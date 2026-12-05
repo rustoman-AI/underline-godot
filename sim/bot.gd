@@ -660,7 +660,8 @@ func _project(game: Game) -> Dictionary:
 		return {"kind": "build", "type": "quarters"}
 	if game.room_count("meeting_hall") == 0 and game.build_possible("meeting_hall"):
 		return {"kind": "build", "type": "meeting_hall"}
-	if game.output_of("food") < game.food_need() and game.food_buffer_weeks() < 1.3 and game.room_count("hydroponics") < 2 and game.build_possible("hydroponics"):
+	## Food recovery: when output falls short of need and reserves run low, add hydroponics however many there are.
+	if game.output_of("food") < game.food_need() and game.food_buffer_weeks() < 1.3 and game.build_possible("hydroponics"):
 		return {"kind": "build", "type": "hydroponics"}
 	if game.output_of("air") < game.air_need() and game.build_possible("air_filter"):
 		return {"kind": "build", "type": "air_filter"}
