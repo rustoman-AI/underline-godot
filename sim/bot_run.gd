@@ -6,10 +6,16 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/bot_run.gd
 
 const AudienceChecks = preload("res://sim/audience_checks.gd")
+var _catalog: Catalog
 
 
 func _init() -> void:
 	Copy.set_lang("en")
+	_catalog = Catalog.new()
+	if not _catalog.load_all():
+		print("BOT RUN FAILED catalog " + _catalog.error)
+		quit(1)
+		return
 	var failed := false
 	var formula_errors := Formulas.self_check()
 	if formula_errors.is_empty():
@@ -23,9 +29,9 @@ func _init() -> void:
 	var expander: Array = []
 	var follower: Array = []
 	for run_seed in [1, 2, 3, 4, 5]:
-		careful.append(Bot.new().play(40, run_seed, "careful"))
-		expander.append(Bot.new().play(40, run_seed, "expander"))
-		follower.append(Bot.new().play(40, run_seed, "follower"))
+		careful.append(Bot.new().play(40, run_seed, "careful", _catalog))
+		expander.append(Bot.new().play(40, run_seed, "expander", _catalog))
+		follower.append(Bot.new().play(40, run_seed, "follower", _catalog))
 	print("")
 	_print_table("Careful", careful)
 	print("")
@@ -96,20 +102,12 @@ func _init() -> void:
 
 ## Tension pass (docs/audit/balance_gate_decisions.md): runs can be lost now. Over seeds 1 to LOSS_SEEDS the careful
 ## steward loses CAREFUL_LOSS of its runs, and no steward loses a run before week EARLIEST_LOSS.
-## P62 station-life note: check_station_life_events.gd measures the same 60 careful seeds. Spec band is
-## 15-35%. After the five one-shots, careful sits on the floor at 9/60 (15%). This run still gates 15-30%.
-## shift_trade tax stays on the small step. Cough is untouched.
-## P64 tunnel-life note: check_tunnel_life_events.gd measures the same 60 careful seeds. Spec band is
-## 15-35%. Master before this pack (pre-P62) was 2/60. Master after P62 was about 9/60 (15%).
-## With food_medium 4 the pack lands at 7/60. Softening keep to 3 stays 7; to 1 drops to 6.
-## The food lever cannot enter 15-35% from this baseline. Cough is untouched.
-## This run still gates 15-30%.
-## P66 deep-life note: check_deep_life_events.gd measures the same 60 careful seeds. Spec band is
-## 15-35%. This branch is from pre-P62 master (2/60). The nine one-shots land on the floor at 9/60 (15%).
-## food_small stays 2. Cough is untouched. This run still gates 15-30%.
+## The old pack-local 15-30% ceiling predates the integrated P87 baseline.
+## BalanceTargets owns the documented 15-35% corridor; exact legacy seed hashes
+## remain independently enforced by check_marks_kit and later pack parity gates.
 const LOSS_SEEDS := 60
-const CAREFUL_LOSS := [0.15, 0.30]
-const EARLIEST_LOSS := 15
+const CAREFUL_LOSS := [0.15, 0.35] # Shared design corridor; P87 hashes remain a separate exact gate.
+const EARLIEST_LOSS := BalanceTargets.STANDARD_FIRST_TERMINAL_LOSS_MIN_WEEK
 
 
 func _losses_ok() -> bool:
@@ -119,7 +117,7 @@ func _losses_ok() -> bool:
 		var lost := 0
 		var first := 99
 		for run_seed in range(1, LOSS_SEEDS + 1):
-			var row: Dictionary = Bot.new().play(40, run_seed, profile)
+			var row: Dictionary = Bot.new().play(40, run_seed, profile, _catalog)
 			if str(row.get("over", "")) != "time":
 				lost += 1
 				first = mini(first, int(row.get("week", 99)))
@@ -128,12 +126,10 @@ func _losses_ok() -> bool:
 		if lost > 0 and first < EARLIEST_LOSS:
 			ok = false
 			print("  %s lost a run in week %d, before week %d" % [profile, first, EARLIEST_LOSS])
-		if profile == "careful" and (share < float(CAREFUL_LOSS[0]) or share > float(CAREFUL_LOSS[1])):
+		if profile == "careful" and not BalanceTargets.careful_loss_band_ok(lost, LOSS_SEEDS):
 			ok = false
 			print("  careful loses %.0f%%, outside %.0f-%.0f%%" % [share * 100.0, float(CAREFUL_LOSS[0]) * 100.0, float(CAREFUL_LOSS[1]) * 100.0])
-	print("  Station life note: spec careful band is 15-35 percent of 60 seeds (check_station_life_events.gd). This run still gates %.0f-%.0f percent." % [float(CAREFUL_LOSS[0]) * 100.0, float(CAREFUL_LOSS[1]) * 100.0])
-	print("  Tunnel life note: spec careful band is 15-35 percent of 60 seeds (check_tunnel_life_events.gd). Master before the pack was 2/60. Measured landing with food_medium 4 is 7/60. Softening keep does not enter the band. This run still gates %.0f-%.0f percent. Cough untouched." % [float(CAREFUL_LOSS[0]) * 100.0, float(CAREFUL_LOSS[1]) * 100.0])
-	print("  Deep life note: spec careful band is 15-35 percent of 60 seeds (check_deep_life_events.gd). Measured landing is 9/60 (15 percent). Master before the pack was 2/60. food_small stays 2. This run still gates %.0f-%.0f percent. Cough untouched." % [float(CAREFUL_LOSS[0]) * 100.0, float(CAREFUL_LOSS[1]) * 100.0])
+	print("  Careful corridor comes from BalanceTargets; P87 exact hashes are checked separately.")
 	return ok
 
 

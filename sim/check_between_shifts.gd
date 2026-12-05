@@ -59,7 +59,7 @@ func _run() -> void:
 		quit(1)
 		return
 	var balance := FileAccess.get_file_as_string("res://data/balance.json")
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema %s" % str(Game.SAVE_SCHEMA))
 	if Game.DAWN_SOFT_STACK != ["rumor", "border.dawn_new", "rail", "homecoming"]:
 		_bad("soft dawn stack changed")
@@ -245,7 +245,7 @@ func _bounds() -> bool:
 		_bad("reader boots night runs")
 		return false
 	var game_src := FileAccess.get_file_as_string("res://sim/game.gd")
-	if game_src.find("const SAVE_SCHEMA := 27") < 0 or game_src.find("V25_ADDED") < 0 or game_src.find("V26_ADDED") < 0 or game_src.find("V24_ADDED") < 0:
+	if game_src.find("const SAVE_SCHEMA := 28") < 0 or game_src.find("V25_ADDED") < 0 or game_src.find("V26_ADDED") < 0 or game_src.find("V24_ADDED") < 0:
 		_bad("schema source")
 		return false
 	if game_src.find("const SAVE_SCHEMA := 25") >= 0 or game_src.find("const SAVE_SCHEMA := 26") >= 0:
@@ -581,11 +581,11 @@ func _save(catalog: Catalog) -> bool:
 		_bad("schema 27 P97-only save " + p97_only.load_error)
 		return false
 	var future := game.export_state()
-	future["schema"] = 28
+	future["schema"] = Game.SAVE_SCHEMA + 1
 	var too_new := Game.new()
 	too_new.catalog = catalog
 	if too_new.import_state(future):
-		_bad("schema 28 accepted")
+		_bad("future schema accepted")
 		return false
 	var bad := game.export_state()
 	bad["schema"] = 26

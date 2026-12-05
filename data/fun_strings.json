@@ -1,0 +1,213 @@
+{
+  "_note": "Fun upgrade localized UI, cliffhanger hooks, pressure outcomes, depth runs, and emergency bills. Strict no dash punctuation in EN and RU.",
+  "by_key": {
+    "fun.lever.button": {
+      "en": "Emergency",
+      "ru": "Резерв"
+    },
+    "fun.lever.panel_title": {
+      "en": "Emergency levers",
+      "ru": "Экстренные меры"
+    },
+    "fun.lever.panel_sub": {
+      "en": "Relief tonight, certain bill ahead. At most one lever a week and two open bills.",
+      "ru": "Передышка сегодня, точный счёт впереди. Не чаще одной меры в неделю и двух долгов."
+    },
+    "fun.lever.confirm": {
+      "en": "Pull lever",
+      "ru": "Принять меру"
+    },
+    "fun.lever.used_week": {
+      "en": "Emergency lever already used this week.",
+      "ru": "Экстренная мера на этой неделе уже принята."
+    },
+    "fun.lever.cap_debts": {
+      "en": "Two emergency bills are still unpaid.",
+      "ru": "Два экстренных долга ещё не закрыты."
+    },
+    "fun.lever.cooldown": {
+      "en": "Available again in week {w}.",
+      "ru": "Снова доступно на неделе {w}."
+    },
+    "fun.lever.no_room": {
+      "en": "Needs an eligible productive room not yet pushed.",
+      "ru": "Нужна рабочая комната с людьми без сверхурочной смены."
+    },
+    "fun.lever.no_ration": {
+      "en": "Requires meal draw of 5 or more and no active ration law.",
+      "ru": "Нужен расход от 5 еды и отсутствие закона о пайках."
+    },
+    "fun.lever.no_worker": {
+      "en": "Needs a healthy free adult not on council or dispatch.",
+      "ru": "Нужен здоровый свободный взрослый вне совета и отряда."
+    },
+    "fun.lever.target_room": {
+      "en": "Room: {room} (accident risk {pct}%)",
+      "ru": "Комната: {room} (риск аварии {pct}%)"
+    },
+    "fun.lever.target_food": {
+      "en": "Saves {n} food tonight",
+      "ru": "Сбережёт {n} еды сегодня ночью"
+    },
+    "fun.lever.target_person": {
+      "en": "Worker: {person} (+6 materials now)",
+      "ru": "Работник: {person} (+6 материалов сразу)"
+    },
+    "fun.lever.debt_paid": {
+      "en": "Emergency bill paid: {detail}",
+      "ru": "Оплачен экстренный счёт: {detail}"
+    },
+    "fun.lever.debt_ticker": {
+      "en": "Bill due W{w}: {title}",
+      "ru": "Счёт Н{w}: {title}"
+    },
+    "fun.lever.chronicle_unpaid": {
+      "en": "Week {w}: {title} left an unpaid station bill for week {due}.",
+      "ru": "Неделя {w}: мера «{title}» оставила неоплаченный долг на неделю {due}."
+    },
+    "fun.open.bill_preview": {
+      "en": "Deferred relay bill due W{w}: {n} materials",
+      "ru": "Отложенный счёт за реле Н{w}: {n} материалов"
+    },
+    "fun.open.bill_paid": {
+      "en": "Relay bill settled: paid {n} materials and cleared the fault.",
+      "ru": "Счёт за реле закрыт: отдано {n} материалов, поломка устранена."
+    },
+    "fun.open.bill_partial": {
+      "en": "Relay bill short: paid {paid} materials, {rem} still needed to clear the fault.",
+      "ru": "На реле не хватило: отдано {paid} материалов, ещё нужно {rem}."
+    },
+    "fun.pressure.wind_station": {
+      "en": "Second Wind: {name} steadied the shift (+3 hope).",
+      "ru": "Второе дыхание: {name} удержал{a} смену (+3 к надежде)."
+    },
+    "fun.pressure.wind_saved": {
+      "en": "Second Wind: {name} pulled a comrade clear, preventing an injury.",
+      "ru": "Второе дыхание: {name} вытащил{a} товарища без ранения."
+    },
+    "fun.pressure.wind_party": {
+      "en": "Second Wind: {name} kept the party together (+2 hope).",
+      "ru": "Второе дыхание: {name} сплотил{a} отряд (+2 к надежде)."
+    },
+    "fun.pressure.break_station": {
+      "en": "Breakdown: {name} froze on shift in {room} ({res} output down {n}).",
+      "ru": "Срыв: {name} выбился{a} из сил в комнате «{room}» ({res} ниже на {n})."
+    },
+    "fun.pressure.break_party": {
+      "en": "Breakdown: {name} dropped {n} cargo units on the retreat.",
+      "ru": "Срыв: {name} бросил{a} {n} ед. груза при отходе."
+    },
+    "fun.pressure.holds": {
+      "en": "{name} kept a steady hand through a hard watch.",
+      "ru": "{name} спокойно отстоял{a} тяжёлую вахту."
+    },
+    "fun.depth.title": {
+      "en": "Tunnel depth {d}: {site}",
+      "ru": "Глубина {d}: {site}"
+    },
+    "fun.depth.held": {
+      "en": "Held in packs ({used}/{cap} units): {loot}",
+      "ru": "В рюкзаках ({used}/{cap} ед.): {loot}"
+    },
+    "fun.depth.blueprint_tag": {
+      "en": "blueprint (3 units)",
+      "ru": "чертёж (3 ед.)"
+    },
+    "fun.depth.extract": {
+      "en": "Extract now: bring crew and held cargo home safely",
+      "ru": "Выйти сейчас: вернуть людей и собранный груз без риска"
+    },
+    "fun.depth.push2": {
+      "en": "Push to depth 2 (1 extra week away, {pct}% encounter, +2 cargo, 20% blueprint)",
+      "ru": "Идти на глубину 2 (ещё 1 неделя, {pct}% стычка, +2 груза, 20% чертёж)"
+    },
+    "fun.depth.push3": {
+      "en": "Push to depth 3 (1 extra week away, {pct}% encounter, +3 cargo, 35% blueprint, +1 intel)",
+      "ru": "Идти на глубину 3 (ещё 1 неделя, {pct}% стычка, +3 груза, 35% чертёж, +1 разведка)"
+    },
+    "fun.depth.listening_on": {
+      "en": "Listening Post active: encounter odds lowered by 10 points. Patrol sweep detected near the inner arch.",
+      "ru": "Пост прослушки в строю: шанс стычки ниже на 10 пунктов. У внутренней арки слышен обход."
+    },
+    "fun.depth.listening_off": {
+      "en": "Encounter outcomes: 50% retreat with half cargo, 35% one injury and half cargo, 15% one injury and empty packs. Any encounter drops unbanked blueprints.",
+      "ru": "При стычке: 50% отход с половиной груза, 35% одно ранение и половина груза, 15% одно ранение и пустые рюкзаки. Чертёж в пути теряется."
+    },
+    "fun.depth.safe_d2": {
+      "en": "Depth 2 cleared safely. Crew secured extra salvage in the dark.",
+      "ru": "Глубина 2 пройдена чисто. Отряд собрал дополнительную добычу."
+    },
+    "fun.depth.safe_d3": {
+      "en": "Depth 3 reached. The deepest chamber is mapped and stripped.",
+      "ru": "Глубина 3 взята. Дальний зал нанесён на карту и разобран."
+    },
+    "fun.depth.enc_retreat": {
+      "en": "Ambush in the dark: crew retreated and saved half the common cargo.",
+      "ru": "Засада в темноте: отряд отошёл и спас половину обычного груза."
+    },
+    "fun.depth.enc_hurt_half": {
+      "en": "Tunnel clash: {name} took a wound while saving half the common cargo.",
+      "ru": "Стычка в тоннеле: {name} ранен{a}, половина обычного груза спасена."
+    },
+    "fun.depth.enc_hurt_empty": {
+      "en": "Hard ambush: {name} was hurt and the crew dropped the packs to escape.",
+      "ru": "Тяжёлая засада: {name} ранен{a}, отряд сбросил груз ради отхода."
+    },
+    "fun.depth.bp_found": {
+      "en": "Found intact technical blueprint (+1 blueprint on extraction).",
+      "ru": "Найден целый технический чертёж (+1 чертёж при выходе)."
+    },
+    "fun.depth.bp_lost": {
+      "en": "Unbanked blueprint was lost during the retreat.",
+      "ru": "Несданный чертёж потерян при отходе."
+    },
+    "fun.depth.overflow_note": {
+      "en": "Packs exceed capacity by {over} units. Choose which common goods to leave so the blueprint fits.",
+      "ru": "Перегруз {over} ед. Выберите, какой обычный груз оставить, чтобы унести чертёж."
+    },
+    "fun.depth.trim_food": {
+      "en": "Extract: keep blueprint and trim food first",
+      "ru": "Выйти: сохранить чертёж, сбросив излишек еды"
+    },
+    "fun.depth.trim_materials": {
+      "en": "Extract: keep blueprint and trim materials first",
+      "ru": "Выйти: сохранить чертёж, сбросив излишек материалов"
+    },
+    "fun.hook.label": {
+      "en": "Next on the line",
+      "ru": "Впереди на линии"
+    },
+    "fun.hook.debt_due": {
+      "en": "The bill comes due next week. Leave something in reserve.",
+      "ru": "На следующей неделе придётся платить. Оставь запас."
+    },
+    "fun.hook.party_deeper": {
+      "en": "Their beds are empty. Their next signal is due.",
+      "ru": "Их койки пустуют. Ждём следующего сигнала."
+    },
+    "fun.hook.cold_forecast": {
+      "en": "Cold on the line. Check the power before the lamps go.",
+      "ru": "На линии холодает. Проверь питание, пока горят лампы."
+    },
+    "fun.hook.season_soon": {
+      "en": "The tunnel air is shifting. Prepare the rooms before {season} arrives.",
+      "ru": "Воздух в тоннеле меняется. Подготовь станции до прихода сезона «{season}»."
+    },
+    "fun.hook.signal_route": {
+      "en": "The riverside route is marked in chalk. A scout crew can walk it tonight.",
+      "ru": "Маршрут к руинам отмечен мелом. Ночью туда можно послать бегунов."
+    },
+    "fun.hook.blueprint_ready": {
+      "en": "We have the drawing. Now we need the parts.",
+      "ru": "Чертёж есть. Теперь нужны детали."
+    },
+    "fun.hook.quiet_opportunity": {
+      "en": "A quiet week. There is still time to mend the filter.",
+      "ru": "Тихая неделя. Ещё можно починить фильтр."
+    },
+    "fun.hook.salvage_goal": {
+      "en": "The line is calm tonight. Use the breathing room to stock up or strip scrap.",
+      "ru": "На линии сегодня тихо. Используй передышку для запасов или разбора лома."
+    }
+  }
+}

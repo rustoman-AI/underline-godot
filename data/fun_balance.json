@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "opening": {
+    "w1_repair_materials": 4,
+    "w1_repair_hope": 1,
+    "w1_blackout_power_loss": 4,
+    "w1_blackout_bill_materials": 6,
+    "w2_aid_food": 4,
+    "w2_aid_hope": 2
+  },
+  "pressure": {
+    "start_week": 4,
+    "station_cooldown_weeks": 3,
+    "hope_max": 20,
+    "discontent_min": 80,
+    "buffer_weeks_lt": 1.0,
+    "second_wind_max_roll": 9,
+    "breakdown_max_roll": 39,
+    "station_wind_hope": 3,
+    "party_wind_fallback_hope": 2,
+    "station_break_output_loss": 2,
+    "party_break_loot_loss": 2
+  },
+  "emergencies": {
+    "max_per_week": 1,
+    "same_lever_cooldown": 3,
+    "max_active_debts": 2,
+    "overtime_w1_discontent": 3,
+    "ration_cut_pct": 0.2,
+    "ration_cut_max_saved": 6,
+    "ration_cut_min_need": 5,
+    "ration_w1_hope": -2,
+    "ration_w1_discontent": 3,
+    "ration_w2_discontent": 2,
+    "salvage_materials_now": 6,
+    "salvage_w1_discontent": 4,
+    "salvage_absent_weeks": 2
+  },
+  "expeditions": {
+    "max_depth": 3,
+    "depth2_base_encounter_pct": 25,
+    "depth2_common_bonus": 2,
+    "depth2_blueprint_pct": 20,
+    "depth3_base_encounter_pct": 45,
+    "depth3_common_bonus": 3,
+    "depth3_blueprint_pct": 35,
+    "danger_step_pct": 10,
+    "encounter_cap_pct": 65,
+    "listening_post_bonus_pct": 10,
+    "encounter_floor_pct": 15,
+    "blueprint_pack_units": 3,
+    "enc_retreat_max": 49,
+    "enc_injury_half_max": 84
+  }
+}

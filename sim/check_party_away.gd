@@ -21,7 +21,7 @@ const RU := {
 	"away.out_unknown": "Отряд вне · на линии",
 	"away.first": "На платформе пустовато.",
 	"away.tip": "Ваш отряд всё ещё на линии.",
-	"away.badge_label": "Вне",
+	"away.badge_label": "В пути",
 	"away.reduce": "Отряд вне.",
 }
 

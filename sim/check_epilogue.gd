@@ -248,7 +248,7 @@ func _check_chronicle(catalog: Catalog, pack: Dictionary) -> bool:
 	if kinds != PackedStringArray(want):
 		print("Chronicle: FAIL order ", kinds)
 		ok = false
-	if str(top[0].get("text", "")) != "Week 9: Rhee died — cough.":
+	if str(top[0].get("text", "")) != "Week 9: Rhee died: cough.":
 		print("Chronicle: FAIL death line ", top[0].get("text", ""))
 		ok = false
 	for moment in top:

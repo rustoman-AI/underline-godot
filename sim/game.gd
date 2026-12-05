@@ -134,6 +134,10 @@ var log: Array = []
 var journal: Array = []
 ## Last issued decision-receipt id. 0 means none yet. Schema 27. Observational only.
 var receipt_seq := 0
+## Fun upgrade persistent campaign state (schema 28). Legacy runs keep enabled = false.
+var fun: Dictionary = FunDirector.blank(false)
+var _party_pressure_dispatch := ""
+var _party_pressure_loot: Dictionary = {}
 ## One ordinary accepted event, from validation until apply() journals that same entry. Not saved.
 var _receipt_buf: Dictionary = {}
 var _receipt_pre: Dictionary = {}
@@ -287,10 +291,36 @@ var catalog: Catalog
 var rng := RandomNumberGenerator.new()
 var net_rng := RandomNumberGenerator.new()
 var story_rng := RandomNumberGenerator.new()
+var fun_rng := RandomNumberGenerator.new()
 var bal := {}
 
 
-func setup(cat: Catalog, run_seed: int, weeks: int) -> void:
+func fun_enabled() -> bool:
+	return bool(fun.get("enabled", false))
+
+
+func set_fun_enabled(on: bool) -> void:
+	if fun.is_empty():
+		fun = FunDirector.blank(on)
+	else:
+		fun["enabled"] = on
+
+
+func exec_action(action: Dictionary) -> bool:
+	return apply(action)
+
+
+func _season_at(at_week: int) -> String:
+	for s in seasons:
+		var start_w := int(s.get("week", -99))
+		var span := int(s.get("weeks", 0))
+		if at_week >= start_w and at_week < start_w + span:
+			return str(s.get("id", ""))
+	return ""
+
+
+func setup(cat: Catalog, run_seed: int, weeks: int, fun_on: bool = false, origin: String = "classic") -> void:
+	var norm_origin := OriginCampaign.normalize_origin(origin)
 	catalog = cat
 	bal = cat.balance
 	seed = run_seed
@@ -298,8 +328,12 @@ func setup(cat: Catalog, run_seed: int, weeks: int) -> void:
 	rng.seed = run_seed
 	net_rng.seed = run_seed * 17 + 3
 	story_rng.seed = run_seed * 41 + 5
+	FunDirector.seed_rng(fun_rng, run_seed)
 	_jitter_seasons()
 	week = 1
+	if norm_origin == "from_one":
+		flags = {}
+		OriginCampaign.begin_flags(self)
 	hardship_now = []
 	chronicle = []
 	departed = []
@@ -321,6 +355,9 @@ func setup(cat: Catalog, run_seed: int, weeks: int) -> void:
 	scars = {}
 	shiftword_state = {}
 	receipt_seq = 0
+	fun = FunDirector.blank(fun_on)
+	_party_pressure_dispatch = ""
+	_party_pressure_loot = {}
 	_receipt_drop()
 	notices = []
 	raid_share = {}
@@ -331,15 +368,18 @@ func setup(cat: Catalog, run_seed: int, weeks: int) -> void:
 	player_lean = str(cat.factions[player].lean)
 	capital_id = str(cat.factions[player].capital)
 	var start: Dictionary = bal.start
-	stock = {
-		"air": int(start.air),
-		"food": int(start.food),
-		"power": int(start.power),
-		"materials": int(start.materials),
-		"tokens": int(start.tokens),
-		"influence": int(start.influence),
-		"blueprints": 0,
-	}
+	if norm_origin == "from_one":
+		OriginCampaign.apply_start_stock(self, start)
+	else:
+		stock = {
+			"air": int(start.air),
+			"food": int(start.food),
+			"power": int(start.power),
+			"materials": int(start.materials),
+			"tokens": int(start.tokens),
+			"influence": int(start.influence),
+			"blueprints": 0,
+		}
 	salvage = {"strip_week": 0, "floated": false, "raid_bp": false, "float_id": "", "float_uid": "", "junk_week": 0}
 	hope = int(start.hope)
 	discontent = int(start.discontent)
@@ -382,15 +422,24 @@ func setup(cat: Catalog, run_seed: int, weeks: int) -> void:
 	last_hope_delta = 0
 	last_dis_delta = 0
 	_init_people()
-	_init_grid()
+	if norm_origin == "from_one":
+		OriginCampaign.trim_initial_roster(self)
+		OriginCampaign.init_grid_from_one(self)
+	else:
+		_init_grid()
 	_init_map()
 	transfer_hub_sids = TransferHubs.current_ids(self)
 	_init_squads()
-	_muster_start_guard()
+	if norm_origin == "from_one":
+		squads[player].guard = true
+		squads[player].size = 0
+	else:
+		_muster_start_guard()
 	_init_standing()
 	laws_on[str(cat.factions[player].law)] = true
 	_auto_staff()
-	if residents.size() != int(bal.start_pop):
+	var want_pop: int = OriginCampaign.ORIGIN_ROSTER.size() if norm_origin == "from_one" else int(bal.start_pop)
+	if residents.size() != want_pop:
 		errors.append("start pop %d" % residents.size())
 	if stations.size() != 25:
 		errors.append("stations %d" % stations.size())
@@ -414,6 +463,8 @@ func setup(cat: Catalog, run_seed: int, weeks: int) -> void:
 	if errors.is_empty():
 		telegraphed = _plan_intents()
 		_dawn()
+		if norm_origin == "from_one":
+			OriginCampaign.start_dawn_cards(self)
 	else:
 		over = "error"
 
@@ -503,6 +554,8 @@ func apply(action: Dictionary) -> bool:
 			_receipt_arm = false
 		"build":
 			ok = _apply_build(str(action.get("type", "")), int(action.get("level", -1)), int(action.get("cell", -1)))
+		"cancel_build":
+			ok = _apply_cancel_build()
 		"dig":
 			ok = _apply_dig_action(action)
 		"clear":
@@ -521,6 +574,7 @@ func apply(action: Dictionary) -> bool:
 			ok = _apply_switch(str(action.get("room", "")), bool(action.get("on", true)))
 		"staff":
 			_auto_staff()
+			OriginCampaign.check_progression(self)
 			decisions += 1
 			_log("STAFF " + _staff_line())
 			ok = true
@@ -556,6 +610,8 @@ func apply(action: Dictionary) -> bool:
 			ok = recall_governor(str(action.get("station", "")))
 		"audience":
 			ok = _apply_help() if bool(action.get("help", false)) else _apply_audience(bool(action.get("accept", false)))
+		"emergency":
+			ok = FunEmergencies.activate(self, str(action.get("lever", "")), str(action.get("target", "")))
 		_:
 			ok = false
 	if ok and kind == "event" and int(_receipt_buf.get("instance", 0)) > 0:
@@ -573,6 +629,8 @@ func _journal_context(kind: String, action: Dictionary) -> Dictionary:
 	match kind:
 		"event":
 			return {"event_id": str(action.get("event_id", "")), "choice_id": str(action.get("choice_id", ""))}
+		"emergency":
+			return {"lever": str(action.get("lever", "")), "target": str(action.get("target", ""))}
 		"build":
 			return {"type": str(action.get("type", ""))}
 		"dig":
@@ -1219,7 +1277,7 @@ func ration_shares() -> float:
 	return shares
 
 
-func food_need() -> int:
+func base_food_need() -> int:
 	var shares := ration_shares()
 	var n := 0
 	if shares > 0.0:
@@ -1231,6 +1289,14 @@ func food_need() -> int:
 		food_mult = float(catalog.laws.soup_line.get("food_mult", 0.9))
 	if not is_equal_approx(food_mult, 1.0):
 		n = int(round(float(n) * food_mult))
+	return n
+
+
+func food_need() -> int:
+	var n := base_food_need()
+	var saved := FunEmergencies.ration_cut_saved_tonight(self)
+	if saved > 0:
+		n = maxi(0, n - saved)
 	return n
 
 
@@ -1246,7 +1312,7 @@ func power_need() -> int:
 	return _power_need()
 
 
-func housing() -> int:
+func real_housing() -> int:
 	var n := 0
 	for room in rooms:
 		if room.offline:
@@ -1262,6 +1328,10 @@ func housing() -> int:
 		if live:
 			n += int(bal.get("merge_housing", 2)) * (b.size() - 1)
 	return n
+
+
+func housing() -> int:
+	return OriginCampaign.effective_housing(self, real_housing())
 
 
 ## Base output multiplier for a room at this upgrade tier. One tier is upgrade_output (0.75 = +75%).
@@ -1896,6 +1966,7 @@ func _dawn() -> void:
 
 ## Dawn after the raid haul is in stock. Events, the dawn log, and the soft chip run from here.
 func _dawn_after_orders() -> void:
+	FunDirector.on_dawn_debts(self)
 	_tick_charges()
 	_sync_perk_notices()
 	_flush_station_life_log()
@@ -1941,6 +2012,8 @@ func _dawn_after_orders() -> void:
 	_offer_home_chip()
 	## P74 dawn resolve card. Not a soft-dawn chip.
 	NightRuns.dawn(self)
+	FunDirector.on_dawn_opening_and_hook(self)
+	NarrativeDirector.on_dawn(self)
 
 
 func _rival_phase() -> void:
@@ -1979,6 +2052,8 @@ func _night() -> void:
 	var bias := int(bal.get("harvest_bias", 0))
 	if swing > 0 or bias != 0:
 		produced.food = maxi(0, int(produced.food) + bias + (rng.randi_range(-swing, swing) if swing > 0 else 0))
+	if fun_enabled():
+		FunPressure.resolve_station_night(self, produced)
 	var before := {}
 	for key in ["food", "air", "power", "materials", "tokens", "influence"]:
 		before[key] = int(stock.get(key, 0))
@@ -2712,6 +2787,31 @@ func forecasts() -> Array:
 			"level": int(beds.get("level", -1)),
 			"cell": int(beds.get("cell", -1)),
 		})
+	if fun_enabled():
+		var opening: Dictionary = fun.get("opening", {})
+		if int(opening.get("repair_due", 0)) > 0 and int(opening.get("repair_remaining", 0)) > 0:
+			var rw := int(opening.repair_due)
+			rows.append({
+				"key": "materials",
+				"weeks": maxi(0, rw - week),
+				"text": Copy.fill("fun.open.bill_preview", {"w": rw, "n": int(opening.repair_remaining)}),
+				"hint": "",
+				"level": -1,
+				"cell": -1,
+			})
+		for debt in FunEmergencies.unresolved_debts(self):
+			var dw := int(debt.get("due_week", week + 1))
+			var lid := str(debt.get("lever", debt.get("kind", "")))
+			var ldef := FunEmergencies.lever_def(self, lid)
+			var ltitle := str(ldef.get("title", {}).get("ru" if Copy.ru() else "en", lid))
+			rows.append({
+				"key": "discontent",
+				"weeks": maxi(0, dw - week),
+				"text": Copy.fill("fun.lever.debt_ticker", {"w": dw, "title": ltitle}),
+				"hint": "",
+				"level": -1,
+				"cell": -1,
+			})
 	return rows
 
 
@@ -3321,13 +3421,17 @@ func _room_store(room: Dictionary, key: String) -> int:
 	return 0
 
 
-func storage_cap(key: String) -> int:
+func real_storage_cap(key: String) -> int:
 	var n := 0
 	for room in rooms:
 		if room.offline or _flood_silences(room) or int(room.get("disabled", 0)) > 0:
 			continue
 		n += _room_store(room, key)
 	return n
+
+
+func storage_cap(key: String) -> int:
+	return OriginCampaign.effective_storage_cap(self, key, real_storage_cap(key))
 
 
 func _clamp_storage() -> void:
@@ -3717,8 +3821,24 @@ func _apply_build(type: String, level: int = -1, cell: int = -1) -> bool:
 		return false
 	stock.materials = int(stock.materials) - int(defin.materials)
 	build = {"type": type, "level": int(spot.level), "cell": int(spot.cell), "left": int(defin.build_turns), "workers": workers}
+	OriginCampaign.on_build_started(self, type, int(spot.level), int(spot.cell))
 	decisions += 1
 	_log("BUILD %s" % defin.name)
+	return true
+
+
+func _apply_cancel_build() -> bool:
+	if build.is_empty():
+		return false
+	var btype := str(build.get("type", ""))
+	if catalog.rooms.has(btype):
+		stock.materials = int(stock.materials) + int(catalog.rooms[btype].materials)
+	OriginCampaign.on_build_cancelled(self)
+	var crew: Array = build.get("workers", []).duplicate()
+	build = {}
+	_restore_posts(crew)
+	decisions += 1
+	_log("CANCEL BUILD %s" % btype)
 	return true
 
 
@@ -3813,6 +3933,9 @@ func build_preview(type: String, level: int, cell: int) -> Dictionary:
 		info.reason = " ".join(reasons)
 		info.ok = false
 		return info
+	var paired := OriginCampaign.paired_preview(self, type, level, cell)
+	if not paired.is_empty():
+		info["paired"] = paired
 	info.reason = " ".join(reasons)
 	info.ok = reasons.is_empty()
 	return info
@@ -4218,6 +4341,7 @@ func _apply_assign(person_id: String, uid: String) -> bool:
 	_log("ASSIGN %s to %s" % [people[person_id].name, catalog.rooms[room.type].name])
 	if str(room.type) == "listening_post":
 		notices.append(listening_assign_line(person_id))
+	OriginCampaign.check_progression(self)
 	return true
 
 
@@ -4229,6 +4353,7 @@ func _apply_unassign(person_id: String) -> bool:
 	_unassign(person_id)
 	decisions += 1
 	_log("UNASSIGN %s" % people[person_id].name)
+	OriginCampaign.check_progression(self)
 	return true
 
 
@@ -4741,6 +4866,7 @@ func _advance_jobs() -> void:
 			_journal("built", {"type": str(build.type)})
 			build = {}
 			_restore_posts(crew)
+			OriginCampaign.on_build_finished(self)
 	if not dig.is_empty():
 		dig.left = int(dig.left) - 1
 		if int(dig.left) <= 0:
@@ -6710,6 +6836,8 @@ func _tick_expedition() -> void:
 # --- rivals ---
 
 func _plan_intents() -> Array:
+	if OriginCampaign.prologue_closed_gate(self):
+		return []
 	var out: Array = []
 	for fid in ["exchange", "directorate"]:
 		if _faction_dead(fid):
@@ -9221,6 +9349,8 @@ static func needs_forced(ev: Dictionary) -> bool:
 ## Weeks left in the event's window this dawn (OPEN_WINDOW when nothing closes it), or -1 when it cannot show
 ## now: it has shown already or a condition in "needs" does not hold. Every key is optional; all must hold.
 func needs_window(ev: Dictionary) -> int:
+	if not NarrativeDirector.allowed(self, ev):
+		return -1
 	var needs = ev.get("needs", null)
 	if not (needs is Dictionary) or events_seen.has(str(ev.id)):
 		return -1
@@ -9314,6 +9444,10 @@ func _present_due_follows() -> void:
 		var ev := _event_by_id(str(item.id))
 		if ev.is_empty():
 			continue
+		if not NarrativeDirector.allowed(self, ev):
+			item.due = week + 1
+			keep.append(item)
+			continue
 		var copy: Dictionary = _copy(ev)
 		var memory := str(item.get("memory", ""))
 		var by = ev.get("by", {})
@@ -9382,6 +9516,8 @@ func front_event() -> Dictionary:
 ## week (ui/station.gd), one at a time as they work, and all that are left when they end the week.
 func event_is_big(ev: Dictionary) -> bool:
 	var id := str(ev.get("id", ""))
+	if NarrativeDirector.enabled(self) and (id.begins_with("narrative_") or id.begins_with("origin_")):
+		return true
 	if str(ev.get("burial_id", "")) != "":
 		return true
 	if bool(ev.get("major", false)) or ev.has("trigger") or not crunch_leg(id).is_empty():
@@ -9452,13 +9588,18 @@ func _cost_empty(cost) -> bool:
 
 
 func _present_event(ev: Dictionary) -> bool:
+	if ev.is_empty() or not NarrativeDirector.allowed(self, ev):
+		return false
 	var id := str(ev.id)
 	if _has_event(pending, id) or week_event_ids.has(id):
 		return false
 	var copy: Dictionary = _copy(ev)
 	if id == "refugees":
 		var n := rng.randi_range(int(bal.refugee_min), int(bal.refugee_max))
-		copy.text = Copy.t("%s at the yard gate with a story about a collapse north of Atlantic Av.") % Words.count(n, "person", "people")
+		if NarrativeDirector.enabled(self):
+			copy.text = Copy.t("%s wait outside our Brooklyn station. Their tunnel collapsed near Atlantic Avenue. Shelter means food, beds and more workers.") % Words.count(n, "person", "people")
+		else:
+			copy.text = Copy.t("%s at the yard gate with a story about a collapse north of Atlantic Av.") % Words.count(n, "person", "people")
 		for choice in copy.choices:
 			if str(choice.id) == "take":
 				choice.people = n
@@ -9499,6 +9640,8 @@ func _event_pool(major_only: bool) -> Array:
 
 
 func _event_ok(ev: Dictionary) -> bool:
+	if not NarrativeDirector.allowed(self, ev):
+		return false
 	var id := str(ev.id)
 	if _state_dilemma(ev):
 		return _dilemma_ready(ev)
@@ -10275,6 +10418,19 @@ func _apply_event(action: Dictionary) -> bool:
 		decisions += 1
 		_log("NIGHT %s" % str(choice.get("id", "")), true)
 		return true
+	if bool(ev.get("fun_opening", false)):
+		var open_receipt := _receipt_arm
+		if open_receipt:
+			_receipt_begin(ev, choice)
+		if not FunDirector.apply_opening_choice(self, ev, choice):
+			_receipt_drop()
+			return false
+		decisions += 1
+		pending.pop_front()
+		if open_receipt:
+			_receipt_finish(choice)
+		_log("EVENT %s: %s" % [line_of(ev, "title"), line_of(choice, "label")], bool(ev.get("major", false)))
+		return true
 	var receipt_on := _receipt_arm and str(ev.get("burial_id", "")) == ""
 	if receipt_on:
 		_receipt_begin(ev, choice)
@@ -10319,6 +10475,7 @@ func _apply_event(action: Dictionary) -> bool:
 		if named != "" and people.has(named):
 			_life_note(people[named], "named_dilemma", {})
 	MarksKit.note_arrivals(self, ev, choice)
+	NarrativeDirector.resolved(self, ev)
 	if receipt_on:
 		_receipt_finish(choice)
 	return true
@@ -10329,6 +10486,7 @@ func _apply_event(action: Dictionary) -> bool:
 ## check, bet}. A check or a bet only pays its cost up front; the rest is decided by the roll.
 func choice_effects(choice: Dictionary) -> Dictionary:
 	var fx := {"stock": {}, "hope": 0, "discontent": 0, "people": 0, "sick": 0, "papers": 0, "standing": {},
+		"artifacts": {}, "fragment": "", "proof": 0, "ending": "",
 		"check": choice.has("check"), "bet": choice.has("bet")}
 	var after: Dictionary = stock.duplicate()
 	var cost = choice.get("cost", {})
@@ -10337,6 +10495,8 @@ func choice_effects(choice: Dictionary) -> Dictionary:
 			if ARTIFACTS.has(str(key)):
 				if str(key) == "papers":
 					fx.papers = -int(cost[key])
+				else:
+					fx.artifacts[str(key)] = -int(cost[key])
 			else:
 				after[key] = int(after.get(key, 0)) - int(cost[key])
 	if not fx.check and not fx.bet:
@@ -10366,6 +10526,19 @@ func choice_effects(choice: Dictionary) -> Dictionary:
 		fx.people = int(choice.get("people", 0))
 		fx.sick = maxi(0, int(choice.get("sick", 0)))
 		fx.papers = int(fx.papers) + int(choice.get("papers", 0))
+		var found = choice.get("artifacts", {})
+		if found is Dictionary:
+			for key in found:
+				if not ARTIFACTS.has(str(key)) or int(found[key]) == 0:
+					continue
+				if str(key) == "papers":
+					fx.papers = int(fx.papers) + int(found[key])
+				else:
+					fx.artifacts[str(key)] = int(fx.artifacts.get(str(key), 0)) + int(found[key])
+		if choice.has("fragment") and not fragment_known(str(choice.fragment)):
+			fx.fragment = str(choice.fragment)
+		fx.proof = maxi(0, int(choice.get("proof", 0)))
+		fx.ending = str(choice.get("ending", ""))
 		var shifts = choice.get("standing", {})
 		if shifts is Dictionary:
 			for fid in shifts:
@@ -11920,6 +12093,8 @@ func _cell_buildable(cell: Dictionary) -> bool:
 		return false
 	if not build.is_empty() and int(build.level) == int(cell.level) and int(build.cell) == int(cell.cell):
 		return false
+	if OriginCampaign.has_paired_cell(self, int(cell.level), int(cell.cell)):
+		return false
 	return true
 
 
@@ -12173,6 +12348,8 @@ func audience_opening_key(fid: String) -> String:
 const LEADER_LINE_GAP := 4
 
 func _leader_flavour(kind: String, fid: String) -> Dictionary:
+	if NarrativeDirector.enabled(self) and not flags.has("narrative_factions"):
+		return {}
 	if fid == "" or fid == player or leader(fid).is_empty():
 		return {}
 	var key := "line_" + fid
@@ -12286,6 +12463,8 @@ func _audience_dawn() -> void:
 
 ## Arrived, deal not done, and either never seen, out of the cooldown, or hostile or pact.
 func audience_eligible(fid: String) -> bool:
+	if not NarrativeDirector.audience_allowed(self, fid):
+		return false
 	if not audience_due.has(fid) or audience_deals.has(fid):
 		return false
 	var band := standing_band(fid)
@@ -12521,7 +12700,7 @@ const PERSIST := [
 	"audience_due", "audience_deals", "vo_cues", "leader_answers", "fragments", "story_words", "help_last",
 	"story_queue", "proof_extra", "charges", "promise", "mandate",
 	"transfer_hub_sids", "obs", "regulars", "sdays", "carry", "echoes", "rival_log", "callers", "scars",
-	"shiftword_state", "receipt_seq",
+	"shiftword_state", "receipt_seq", "fun",
 ]
 
 
@@ -12560,8 +12739,9 @@ const PERSIST := [
 ## fills {}. A shiftword_state that is present is kept. A non-dictionary shiftword_state is rejected.
 ## A bad row inside an otherwise valid dictionary is P96's documented case: the save loads and that
 ## vignette stays hidden. Schema 28 and above is rejected.
-const SAVE_SCHEMA := 27
-const RNG_KEYS := ["rng_state", "crunch_state", "net_state", "check_state", "story_state"]
+## Version 28 added fun upgrade campaign state and dedicated fun_state RNG stream. Legacy saves keep enabled = false.
+const SAVE_SCHEMA := 28
+const RNG_KEYS := ["rng_state", "crunch_state", "net_state", "check_state", "story_state", "fun_state"]
 ## Fields a version 1 save may lack. They get the class defaults of a fresh Game, standing gets each
 ## leader's start_opinion, never anything from the run being replaced.
 const V1_ADDED := [
@@ -12624,6 +12804,9 @@ const V24_ADDED := ["scars"]
 const V25_ADDED := ["shiftword_state"]
 ## Fields a version 1 to 26 save may lack: no decision-receipt sequence yet.
 const V26_ADDED := ["receipt_seq"]
+## Fields a version 1 to 27 save may lack: fun upgrade campaign state and dedicated RNG stream.
+const V27_ADDED := ["fun"]
+const V27_RNG_ADDED := ["fun_state"]
 
 ## Why the last import_state() refused its data; "" after a successful import.
 var load_error := ""
@@ -12633,6 +12816,7 @@ func export_state() -> Dictionary:
 	var data := {
 		"rng_state": rng.state, "crunch_state": crunch_rng.state,
 		"net_state": net_rng.state, "check_state": check_rng.state, "story_state": story_rng.state,
+		"fun_state": fun_rng.state,
 	}
 	for key in PERSIST:
 		var value = get(key)
@@ -12654,6 +12838,7 @@ func import_state(data: Dictionary) -> bool:
 	net_rng.state = int(state.net_state)
 	check_rng.state = int(state.check_state)
 	story_rng.state = int(state.story_state)
+	fun_rng.state = int(state.fun_state)
 	last_check = {}
 	_init_standing()
 	if bal.is_empty():
@@ -12681,7 +12866,7 @@ static func stage_state(data: Dictionary, cat: Catalog) -> Dictionary:
 	for key in PERSIST:
 		if data.has(key):
 			state[key] = data[key]
-		elif (int(schema) == 1 and V1_ADDED.has(key)) or (int(schema) <= 2 and V2_ADDED.has(key)) or (int(schema) <= 3 and V3_ADDED.has(key)) or (int(schema) <= 4 and V4_ADDED.has(key)) or (int(schema) <= 5 and V5_ADDED.has(key)) or (int(schema) <= 8 and V8_ADDED.has(key)) or (int(schema) <= 9 and V9_ADDED.has(key)) or (int(schema) <= 10 and V10_ADDED.has(key)) or (int(schema) <= 11 and V11_ADDED.has(key)) or (int(schema) <= 12 and V12_ADDED.has(key)) or (int(schema) <= 13 and V13_ADDED.has(key)) or (int(schema) <= 14 and V14_ADDED.has(key)) or (int(schema) <= 15 and V15_ADDED.has(key)) or (int(schema) <= 16 and V16_ADDED.has(key)) or (int(schema) <= 17 and V17_ADDED.has(key)) or (int(schema) <= 18 and V18_ADDED.has(key)) or (int(schema) <= 19 and V19_ADDED.has(key)) or (int(schema) <= 20 and V20_ADDED.has(key)) or (int(schema) <= 21 and V21_ADDED.has(key)) or (int(schema) <= 22 and V22_ADDED.has(key)) or (int(schema) <= 23 and V23_ADDED.has(key)) or (int(schema) <= 24 and V24_ADDED.has(key)) or (int(schema) <= 25 and V25_ADDED.has(key)) or (int(schema) <= 26 and V26_ADDED.has(key)) or (int(schema) == 27 and key == "shiftword_state"):
+		elif (int(schema) == 1 and V1_ADDED.has(key)) or (int(schema) <= 2 and V2_ADDED.has(key)) or (int(schema) <= 3 and V3_ADDED.has(key)) or (int(schema) <= 4 and V4_ADDED.has(key)) or (int(schema) <= 5 and V5_ADDED.has(key)) or (int(schema) <= 8 and V8_ADDED.has(key)) or (int(schema) <= 9 and V9_ADDED.has(key)) or (int(schema) <= 10 and V10_ADDED.has(key)) or (int(schema) <= 11 and V11_ADDED.has(key)) or (int(schema) <= 12 and V12_ADDED.has(key)) or (int(schema) <= 13 and V13_ADDED.has(key)) or (int(schema) <= 14 and V14_ADDED.has(key)) or (int(schema) <= 15 and V15_ADDED.has(key)) or (int(schema) <= 16 and V16_ADDED.has(key)) or (int(schema) <= 17 and V17_ADDED.has(key)) or (int(schema) <= 18 and V18_ADDED.has(key)) or (int(schema) <= 19 and V19_ADDED.has(key)) or (int(schema) <= 20 and V20_ADDED.has(key)) or (int(schema) <= 21 and V21_ADDED.has(key)) or (int(schema) <= 22 and V22_ADDED.has(key)) or (int(schema) <= 23 and V23_ADDED.has(key)) or (int(schema) <= 24 and V24_ADDED.has(key)) or (int(schema) <= 25 and V25_ADDED.has(key)) or (int(schema) <= 26 and V26_ADDED.has(key)) or (int(schema) == 27 and key == "shiftword_state") or (int(schema) <= 27 and V27_ADDED.has(key)):
 			state[key] = base.get(key)
 		else:
 			return {"error": "missing %s" % key, "state": {}}
@@ -12694,7 +12879,7 @@ static func stage_state(data: Dictionary, cat: Catalog) -> Dictionary:
 			if typeof(data[key]) != TYPE_INT:
 				return {"error": "%s is not an int" % key, "state": {}}
 			state[key] = data[key]
-		elif (int(schema) == 1 and V1_RNG_ADDED.has(key)) or (int(schema) <= 3 and V3_RNG_ADDED.has(key)):
+		elif (int(schema) == 1 and V1_RNG_ADDED.has(key)) or (int(schema) <= 3 and V3_RNG_ADDED.has(key)) or (int(schema) <= 27 and V27_RNG_ADDED.has(key)):
 			state[key] = _v1_stream(key, int(state.seed))
 		else:
 			return {"error": "missing %s" % key, "state": {}}
@@ -12759,6 +12944,8 @@ static func _v1_stream(key: String, run_seed: int) -> int:
 			stream.seed = run_seed * 17 + 3
 		"story_state":
 			stream.seed = run_seed * 41 + 5
+		"fun_state":
+			return FunDirector.stream_state_for_seed(run_seed)
 		_:
 			stream.seed = run_seed * 29 + 11
 	return stream.state
@@ -12865,6 +13052,12 @@ static func _state_problem(state: Dictionary, cat: Catalog) -> String:
 	var why_shift := BetweenShifts.problem(state.shiftword_state)
 	if why_shift != "":
 		return why_shift
+	var why_fun := FunDirector.problem(state, cat)
+	if why_fun != "":
+		return why_fun
+	var why_origin := OriginCampaign.problem(state, cat)
+	if why_origin != "":
+		return why_origin
 	var why_shape := _shape_problem(state, cat)
 	if why_shape != "":
 		return why_shape
@@ -13075,6 +13268,13 @@ func chronicle_line(moment: Dictionary) -> String:
 		return Copy.fill(combat_key, vars)
 	if kind == "clear":
 		return Copy.t("clear.chronicle")
+	if kind == "emergency_unpaid":
+		var t_key := "title_ru" if Copy.ru() else "title_en"
+		return Copy.fill("fun.lever.chronicle_unpaid", {
+			"w": int(fields.get("week", moment.get("week", week))),
+			"title": str(fields.get(t_key, fields.get("title_en", ""))),
+			"due": int(fields.get("due", week + 1)),
+		})
 	for row in catalog.epilogues.get("chronicle", []):
 		if str(row.get("kind", "")) != kind:
 			continue
@@ -13559,6 +13759,7 @@ func _seal_score() -> void:
 	## Week-40 night has already run. Hold Coney can only be judged here.
 	## +100 stays inside score_now() via stats.mandate_fulfilled.
 	ChargesMandate.before_score(self)
+	FunEmergencies.stamp_unpaid_chronicle(self)
 	stats.scored = true
 	stats.score = score_now()
 	stats.best_score = _write_best(int(stats.score))
@@ -14875,9 +15076,19 @@ func _order_raid(dest: String, immediate: bool) -> bool:
 		return false
 	var hope0 := hope
 	var dis0 := discontent
+	_party_pressure_dispatch = ""
+	_party_pressure_loot = {}
+	if fun_enabled():
+		var bprev := battle_preview("raid", dest)
+		if int(bprev.get("named_at_risk", 0)) > 0:
+			_party_pressure_dispatch = "raid_%s_w%d_%d" % [dest, week, FunDirector.alloc_id(self)]
+			_party_pressure_loot = _raid_loot(dest).duplicate(true)
 	stock.food = int(stock.food) - int(bal.get("raid_pack_food", 2))
 	var sq: Dictionary = squads[player]
 	var fought := _resolve_battle(sq, dest, false)
+	var mitigated_loot := _party_pressure_loot.duplicate(true)
+	_party_pressure_dispatch = ""
+	_party_pressure_loot = {}
 	var win := bool(fought.get("win", false))
 	var st: Dictionary = stations[dest]
 	var raid_owner := str(st.owner)
@@ -14917,7 +15128,7 @@ func _order_raid(dest: String, immediate: bool) -> bool:
 	_note_party_home()
 	if win:
 		## Loot waits until the share pick. A bot, or a sim with no card, resolves it here — after the raid's own opinion hit.
-		raid_share = _raid_loot(dest)
+		raid_share = mitigated_loot if not mitigated_loot.is_empty() else _raid_loot(dest)
 		MarksKit.note_raid(self, dest)
 		if not raid_share_hold:
 			var pick := "stockpile"
@@ -14934,6 +15145,12 @@ func _order_assault(dest: String, _immediate: bool) -> bool:
 		return false
 	var hope0 := hope
 	var dis0 := discontent
+	_party_pressure_dispatch = ""
+	_party_pressure_loot = {}
+	if fun_enabled():
+		var bprev_a := battle_preview("assault", dest)
+		if int(bprev_a.get("named_at_risk", 0)) > 0:
+			_party_pressure_dispatch = "assault_%s_w%d_%d" % [dest, week, FunDirector.alloc_id(self)]
 	var st: Dictionary = stations[dest]
 	var owner := str(st.owner)
 	var place := _station_place(dest)
@@ -14949,6 +15166,8 @@ func _order_assault(dest: String, _immediate: bool) -> bool:
 		notices.append(Copy.fill("combat.toast.unbidden", {"place": place}))
 		_log(Copy.fill("combat.log.unbidden", {"week": str(week), "place": place}), true)
 	var fought := _resolve_battle(squads[player], dest, spend)
+	_party_pressure_dispatch = ""
+	_party_pressure_loot = {}
 	var win := bool(fought.get("win", false))
 	## Scar from ownership at the resolve, before a capture turns the target's other edges into ours.
 	PassageScars.note_raid(self, dest)
@@ -15163,23 +15382,50 @@ func _hurt_side(sq: Dictionary, sid: String, frac: float) -> Dictionary:
 	var loss_n := maxi(0, int(round(_effective_size(sq) * frac)))
 	var pool := _named_pool(sq)
 	var hits := mini(loss_n, pool.size())
+	var pending_injuries: Array = []
+	var pending_deaths: Array = []
 	for i in hits:
 		var person: Dictionary = pool[i]
 		var id := str(person.get("id", ""))
-		var pname := str(person.get("name", id))
-		var known := is_known(person)
 		if _roll_injury():
-			person.absent = 2
-			_unassign(id)
-			_note_fought(person, place)
-			_life_note(person, "injured", {"room": place})
-			injured.append({"name": pname, "known": known, "weeks": 2})
-			_log(Copy.fill("combat.log.named_injury", {"name": pname, "place": place}), true)
+			pending_injuries.append(id)
 		else:
-			_remove_resident(id, true, "battle", "died", place)
-			dead.append({"name": pname, "known": known})
-			_add_battle_discontent(3)
-			_log(Copy.fill("combat.log.named_death", {"name": pname, "place": place}), true)
+			pending_deaths.append(id)
+	if fun_enabled() and _party_pressure_dispatch != "":
+		var roster_ids: Array = sq.get("roster", []).duplicate()
+		if roster_ids.is_empty():
+			for p_row in pool:
+				roster_ids.append(str(p_row.get("id", "")))
+		var pre_sick := {}
+		for rid in roster_ids:
+			var rstr := str(rid)
+			if people.has(rstr) and int(people[rstr].get("sick", 0)) > 0:
+				pre_sick[rstr] = true
+		var dispatch_id := _party_pressure_dispatch
+		_party_pressure_dispatch = ""
+		FunPressure.resolve_party_outcome(self, dispatch_id, roster_ids, pre_sick, pending_injuries, _party_pressure_loot)
+	for id in pending_injuries:
+		if not people.has(str(id)):
+			continue
+		var person: Dictionary = people[str(id)]
+		var pname := str(person.get("name", str(id)))
+		var known := is_known(person)
+		person.absent = 2
+		_unassign(str(id))
+		_note_fought(person, place)
+		_life_note(person, "injured", {"room": place})
+		injured.append({"name": pname, "known": known, "weeks": 2})
+		_log(Copy.fill("combat.log.named_injury", {"name": pname, "place": place}), true)
+	for id in pending_deaths:
+		if not people.has(str(id)):
+			continue
+		var person: Dictionary = people[str(id)]
+		var pname := str(person.get("name", str(id)))
+		var known := is_known(person)
+		_remove_resident(str(id), true, "battle", "died", place)
+		dead.append({"name": pname, "known": known})
+		_add_battle_discontent(3)
+		_log(Copy.fill("combat.log.named_death", {"name": pname, "place": place}), true)
 	var abstract := loss_n - hits
 	if abstract > 0:
 		sq.attrition = int(sq.get("attrition", 0)) + abstract

@@ -33,6 +33,9 @@ var failed := false
 var catalog: Catalog
 
 
+var _owned_nodes: Array[Node] = []
+
+
 func _init() -> void:
 	call_deferred("_run")
 
@@ -43,6 +46,7 @@ func _run() -> void:
 	catalog = Catalog.new()
 	if not catalog.load_all():
 		print("Catalog: FAIL ", catalog.error)
+		_cleanup_owned()
 		quit(1)
 		return
 	_strings()
@@ -67,9 +71,11 @@ func _run() -> void:
 		print("Balance: ok")
 	if failed:
 		print("ORDER WHY FAIL")
+		_cleanup_owned()
 		quit(1)
 		return
 	print("ORDER WHY OK")
+	_cleanup_owned()
 	quit(0)
 
 
@@ -505,6 +511,7 @@ func _approach() -> void:
 		_bad("Approach formula %s" % live)
 		return
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	if view._order_tip(game, "approach", "", live) != live:
 		_bad("Approach tooltip replaced the live line")
 		return
@@ -546,6 +553,7 @@ func _influence_gap() -> void:
 		_bad("Influence formula %s" % live)
 		return
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	var tip := view._order_tip(game, "trade", "", live)
 	if not tip.begins_with(Copy.t("Not enough influence: need")) or tip == Copy.t("why.materials"):
 		_bad("Influence live tip %s" % tip)
@@ -561,6 +569,7 @@ func _uncovered() -> void:
 	var game := _game()
 	game.orders_left = 0
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	var sid := _foreign(game)
 	var why := game.order_block("raid", sid)
 	var tip := view._order_tip(game, "raid", sid, why)
@@ -580,6 +589,7 @@ func _enabled_tip() -> void:
 	game.stock.food = 20
 	var sid := _foreign(game)
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	if game.order_block("move", sid) != "":
 		_bad("Move should be enabled for the unchanged tip")
 		return
@@ -704,3 +714,10 @@ func _yard_card() -> void:
 		return
 	st.queue_free()
 	_ok("Yard card")
+
+
+func _cleanup_owned() -> void:
+	for node in _owned_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_owned_nodes.clear()

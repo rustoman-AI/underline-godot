@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "fun_open_w1_relay",
+      "week": 1,
+      "major": true,
+      "fun_opening": true,
+      "vo_trigger": "dawn.opening.relay",
+      "art": "res://assets/events/fun_relay_fault.webp",
+      "title": {
+        "en": "Blue Arcs in the Relay Box",
+        "ru": "Синяя дуга в релейном щите"
+      },
+      "text": {
+        "en": "Ozone stings your throat before Mara even opens the door. She stands braced in rubber gloves, prying back the cast iron cover of the main feeder while blue sparks spit across a cracked copper contact. \"If this relay welds shut, the dynamo trips and takes our air fans and grow lamps down with it!\" she shouts over the hum. \"Give me four materials to rebuild the contact right now, or I drop the load tonight and we pay six materials next week before the coil burns through.\"",
+        "ru": "Запах озона бьёт в горло раньше, чем Мара успевает распахнуть дверь. Стоя в резиновых перчатках, она отжимает чугунную крышку главного фидера, из которой сыплют злые синие искры по треснувшему медному контакту. «Если реле прикипит намертво, генератор вырубится и положит вентиляцию вместе с лампами!» кричит она сквозь гул. «Дай четыре материала перебрать контакт прямо сейчас, иначе ночью сброшу нагрузку, а на следующей неделе отдадим уже шесть материалов, пока не сгорела катушка!»"
+      },
+      "choices": [
+        {
+          "id": "repair",
+          "cost": {
+            "materials": 4
+          },
+          "hope": 1,
+          "label": {
+            "en": "Repair the relay now",
+            "ru": "Починить реле сейчас"
+          }
+        },
+        {
+          "id": "blackout",
+          "label": {
+            "en": "Cut current for tonight (lose up to 4 power now, 6 materials due in week 2)",
+            "ru": "Сбросить ток на ночь (до 4 энергии сейчас, долг 6 материалов на неделе 2)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fun_open_w2_signal",
+      "week": 2,
+      "major": true,
+      "fun_opening": true,
+      "vo_trigger": "dawn.opening.signal",
+      "art": "res://assets/events/fun_tapping_signal.webp",
+      "title": {
+        "en": "Three Strikes on the Sweating Pipe",
+        "ru": "Три удара по мокрой трубе"
+      },
+      "text": {
+        "en": "At change of watch Jonah motions everyone quiet and presses his scarred knuckle against the riverside water main. Through the cold iron comes the old sandhog distress call: three sharp wrench strikes, a breath, then three again. \"Somebody is trapped alive down the flooded service culvert,\" Jonah whispers, eyes fixed on yours. \"We can slide a sealed canister of four rations down the chute so they last the night, send one scout with a lamp to map the crawlway, or chalk the pipe until we can spare hands.\"",
+        "ru": "На пересменке Джона жестом требует тишины и прикладывает ладонь к ледяной водопроводной магистрали прибрежного хода. По металлу отчётливо идёт старый сигнал проходчиков в беде: три резких удара ключом, пауза, и снова три. «В затопленной штольне зажаты живые люди», вполголоса произносит Джона, глядя вам прямо в глаза. «Можем спустить по жёлобу герметичный пенал на четыре пайка, послать одного разведчика с фонарём проверить лаз или пометить трубу мелом до лучших времён»."
+      },
+      "choices": [
+        {
+          "id": "aid",
+          "cost": {
+            "food": 4
+          },
+          "hope": 2,
+          "label": {
+            "en": "Send warm rations down the pipe",
+            "ru": "Передать горячий паёк по трубе"
+          }
+        },
+        {
+          "id": "scout",
+          "label": {
+            "en": "Send one scout to walk the route tonight",
+            "ru": "Послать разведчика пройти маршрут ночью"
+          }
+        },
+        {
+          "id": "mark_later",
+          "label": {
+            "en": "Chalk the pipe and save the route for later",
+            "ru": "Отметить трубу мелом и отложить выход"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fun_open_relay_arrears",
+      "week": 2,
+      "major": false,
+      "fun_opening": true,
+      "art": "res://assets/events/fun_relay_fault.webp",
+      "title": {
+        "en": "Scorched Copper Coming Due",
+        "ru": "Обгоревшая медь не ждёт"
+      },
+      "text": {
+        "en": "Mara drops the blackened relay shoe onto your crate, its copper edge melted into beads. \"That temporary cutout bought us seven nights, boss, and not an hour more,\" she says flatly, wiping soot on her sleeve. \"Pay the remaining materials now so I bolt in clean busbars, or leave the fault live and pray the main breaker holds one more week.\"",
+        "ru": "Мара бросает на ваш ящик почерневший башмак реле с оплавленными каплями меди по краю. «Временная отсечка подарила нам семь ночей, командир, и ни часом больше», устало бросает она, вытирая копоть рукавом. «Выделяй оставшиеся материалы под чистую шину сейчас, либо оставляем пробой в цепи и молимся, чтобы автомат выдержал ещё неделю»."
+      },
+      "choices": [
+        {
+          "id": "pay_remainder",
+          "label": {
+            "en": "Pay remaining materials and clear the fault",
+            "ru": "Отдать оставшиеся материалы и закрыть поломку"
+          }
+        },
+        {
+          "id": "leave_fault",
+          "label": {
+            "en": "Leave the relay fault active for now",
+            "ru": "Оставить неисправность реле пока как есть"
+          }
+        }
+      ]
+    }
+  ]
+}

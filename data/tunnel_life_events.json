@@ -11,8 +11,8 @@
       },
       "who": "Nora",
       "text": {
-        "en": "Nora found a slow drip above the bunks. Three mattresses are wet through. The pipe sweats when the pumps kick, and nobody marked which joint failed.",
-        "ru": "Нора нашла над койками тихую капель. Три матраса промокли насквозь. Труба потеет, когда включаются насосы, и никто не пометил, какой стык сдался."
+        "en": "Nora finds three mattresses soaked beneath a leaking pump joint. People need somewhere dry tonight. Repair the pipe, move the sleepers, or leave the crew to improvise.",
+        "ru": "Нора нашла три промокших матраса под стыком насосной трубы. Сегодня людям нужно сухое место. Можно починить течь, переселить их или оставить бригаде разбираться самой."
       },
       "choices": [
         {
@@ -68,8 +68,8 @@
       },
       "who": "Ellis",
       "text": {
-        "en": "Ellis says a Synod prayer is traveling the vents at night. Not from the chapel — from somewhere east of the filters. A few of yours are answering under their breath.",
-        "ru": "Эллис говорит, что ночью по вентканалам идёт молитва Синода. Не из часовни — откуда-то к востоку от фильтров. Некоторые из ваших отвечают себе под нос."
+        "en": "Ellis hears a Synod prayer coming through the vents. Several residents answer it during work. The Synod offers comfort, but a workplace is becoming a congregation. Decide how much room to give it.",
+        "ru": "Эллис слышит молитву Синода из вентиляции. Несколько жителей отвечают прямо во время работы. Людям нужна поддержка, но рабочее место превращается в молельню. Реши, где проходит граница."
       },
       "choices": [
         {
@@ -112,7 +112,7 @@
         "ru": [
           {
             "filename": "evt_vent_prayer_body_ru.mp3",
-            "text": "Эллис говорит, что ночью по вентканалам идёт молитва Синода. Не из часовни — откуда-то к востоку от фильтров. Некоторые из ваших отвечают себе под нос."
+            "text": "Эллис говорит, что ночью по вентканалам идёт молитва Синода. Не из часовни, а откуда-то к востоку от фильтров. Некоторые из твоих людей отвечают себе под нос."
           }
         ]
       }
@@ -125,8 +125,8 @@
       },
       "who": "Benny",
       "text": {
-        "en": "Benny's handcar brought a sealed crate with the Exchange stamp scraped off. Inside: dry rice and a folded note with no signature. Lin's people do not answer the radio.",
-        "ru": "Дрезина Бенни привезла запечатанный ящик — штамп Биржи соскоблен. Внутри сухой рис и сложенная записка без подписи. Люди Лин по рации не отвечают."
+        "en": "Benny brings a crate of rice with the Exchange stamp scraped off. There is no signed receipt, and Broker Lin will not answer the radio. Open it, report it, or keep it sealed until ownership is clear.",
+        "ru": "Бенни привёз рис в ящике со соскобленным штампом Биржи. Подписанной накладной нет. Брокер Лин не отвечает. Можно вскрыть груз, заявить о находке или дождаться ясности с владельцем."
       },
       "choices": [
         {
@@ -182,8 +182,8 @@
       },
       "who": "Mara",
       "text": {
-        "en": "Mara found a square cut out of the top air-filter mesh. Someone used it for a blanket on the cold rail. The stack still pulls, but dust is getting past.",
-        "ru": "Мара нашла вырезанный квадрат в верхней сетке воздушного фильтра. Кто-то сделал из него одеяло у холодного рельса. Фильтр ещё тянет, но пыль уже проходит."
+        "en": "Mara finds a square cut from the filter mesh. Someone used it to make bedding. Recover the material, replace it, or accept a weaker filter so somebody can stay warm.",
+        "ru": "Мара обнаружила вырезанный кусок фильтрующей сетки. Из него сделали подстилку. Можно забрать сетку, заменить её или оставить человеку тепло ценой худшей очистки воздуха."
       },
       "choices": [
         {
@@ -239,8 +239,8 @@
       },
       "who": "Tess",
       "text": {
-        "en": "Tess and Vic have not spoken in three days. The quarrel is over a shelf: whose tin, whose lamp oil, whose right to the nail in the wall. The platform is quiet around them on purpose.",
-        "ru": "Тесс и Вик три дня не разговаривают. Ссора из-за полки: чья банка, чьё ламповое масло, чьё право на гвоздь в стене. Платформа вокруг них нарочно молчит."
+        "en": "Tess and Vic are fighting over storage space between their bunks. Each says the other moved private belongings. Set a rule, buy more space, or let their neighbors settle a dispute that is spoiling the whole room.",
+        "ru": "Тесс и Вик спорят о месте между койками. Каждый обвиняет другого в том, что тот трогал его вещи. Можно установить правило, найти новую полку или оставить соседям спор, который отравляет жизнь всей комнате."
       },
       "choices": [
         {
@@ -296,8 +296,8 @@
       },
       "who": "Ruth",
       "text": {
-        "en": "Ruth wants one lamp left on all night over the sick bunk. The generator is already thin. Hal says if that lamp stays, the hydro beds lose an hour at dawn.",
-        "ru": "Рут хочет оставить одну лампу на всю ночь над больной койкой. Генератор и так тянет слабо. Хэл говорит: если лампа останется, гидрогрядки потеряют час на рассвете."
+        "en": "Ruth asks to keep a lamp on beside a feverish patient. Hal warns that the generator is already stretched. Approve the extra light, cut another load, or ask the sick to spend the night in darkness.",
+        "ru": "Рут просит оставить свет у больного с горячкой. Хэл предупреждает: генератор уже перегружен. Можно разрешить лампу, отключить другую нагрузку или оставить больного в темноте."
       },
       "choices": [
         {
@@ -353,8 +353,8 @@
       },
       "who": "Hal",
       "text": {
-        "en": "Hal's evening count is short one wrench and a coil of copper. Nobody signed them out. The workshop door was not locked.",
-        "ru": "Вечерний подсчёт Хэла: не хватает одного ключа и мотка меди. Никто не брал под роспись. Дверь мастерской не запирали."
+        "en": "Hal's tool count is missing a wrench and copper wire. No one signed them out. Investigate before the next repair starts, replace the tools, or accept the loss and keep the shift moving.",
+        "ru": "Хэл не досчитался ключа и медного провода. В журнале выдачи пусто. Можно начать проверку, найти замену или принять потерю, чтобы не останавливать смену."
       },
       "choices": [
         {
@@ -410,8 +410,8 @@
       },
       "who": "Owen",
       "text": {
-        "en": "Owen put his glove on the third rail by the south stair. It is cold. The platform has been running on borrowed heat from the generator room, and tonight even that is thin.",
-        "ru": "Оуэн коснулся перчаткой третьего рельса у южной лестницы. Холодный. Платформа жила заёмным теплом из генераторной, и сегодня даже его почти нет."
+        "en": "Owen reports that the platform heater beside the south stair has gone cold. Residents were sleeping near it. Find another heat source or repair it before the next night makes those bunks unusable.",
+        "ru": "Оуэн сообщил, что отопительная труба у южной лестницы остыла. Рядом спали люди. Нужен ремонт или другой обогрев, пока следующая ночь не сделала эти места непригодными."
       },
       "choices": [
         {

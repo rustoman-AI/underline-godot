@@ -4,6 +4,9 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_map_feedback.gd
 
 
+var _owned_nodes: Array[Node] = []
+
+
 func _init() -> void:
 	var failed := false
 	var catalog := Catalog.new()
@@ -25,6 +28,10 @@ func _init() -> void:
 		failed = true
 	if not _check_queue(catalog):
 		failed = true
+	for node in _owned_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_owned_nodes.clear()
 	if failed:
 		print("MAP FEEDBACK FAIL")
 		quit(1)
@@ -88,6 +95,7 @@ func _check_strings() -> bool:
 
 func _check_bands() -> bool:
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	var expect := {10: "6f8494", 19: "6f8494", 20: "8c8170", 49: "8c8170", 50: "c4a574", 69: "c4a574", 70: "e2a63a", 99: "e2a63a"}
 	for sympathy in expect:
 		var got := view._sympathy_band(int(sympathy)).to_html(false)

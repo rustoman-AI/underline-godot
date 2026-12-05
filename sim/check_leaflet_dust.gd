@@ -536,7 +536,8 @@ func _check_draw() -> bool:
 		print("Draw: FAIL tip or float wiring")
 		return false
 	var float_fn := _body(src, "func _show_leaf_float(")
-	if float_fn.find("_motion_off()") < 0 or float_fn.find("tween_interval") < 0:
+	var shared_float := _body(src, "func _begin_map_float(")
+	if float_fn.find("_begin_map_float") < 0 or shared_float.find("_motion_off()") < 0 or shared_float.find("tween_interval") < 0:
 		print("Draw: FAIL reduce-motion float")
 		return false
 	var note_fn := _body(src, "func _note_first_leaflet(")

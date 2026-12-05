@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://392a8185b10f"
+uid="uid://4a2a8185b10f"
 path="res://.godot/imported/obs_mark_ash_hand_24.png-392a8185b10f8e0eb0de6cb1ea4833c5.ctex"
 metadata={
 "vram_texture": false
@@ -14,7 +14,6 @@ source_file="res://assets/icons/status/obs_mark_ash_hand_24.png"
 dest_files=["res://.godot/imported/obs_mark_ash_hand_24.png-392a8185b10f8e0eb0de6cb1ea4833c5.ctex"]
 
 [params]
-
 
 compress/mode=0
 compress/high_quality=false

@@ -88,7 +88,7 @@ static func fill(key: String, vars: Dictionary) -> String:
 
 
 static func goods_readable(game, sid: String) -> bool:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		return false
 	if game == null or game.catalog == null or not game.stations.has(sid):
 		return false

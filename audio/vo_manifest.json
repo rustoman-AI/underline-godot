@@ -1,0 +1,986 @@
+{
+  "schema_version": 1,
+  "status": "eleven_v3_expressive_cast",
+  "integration_base": "e97db72",
+  "runtime_save_schema": 28,
+  "generation_authorized": true,
+  "notes": "57 authored bilingual cues: 48 existing gameplay cues and 9 new narrative cues. New narrative audio is not generated or wired to playback. Existing recordings remain intact. Changed event transcripts use exact matching; rewritten leaders and radio are silent until rerecorded. No provider or credential access is authorized.",
+  "lines": [
+    {
+      "id": "fun_dawn_relay",
+      "trigger_event": "dawn.opening.relay",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "Blue sparks are spitting off the main relay! Fix it tonight or lose the fans!",
+      "text_ru": "На главном реле бьёт синяя дуга! Чиним сейчас, иначе встанут вентиляторы!",
+      "output_path_en": "res://audio/vo/en/fun_dawn_relay.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_dawn_relay.ogg"
+    },
+    {
+      "id": "fun_dawn_tapping",
+      "trigger_event": "dawn.opening.signal",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Quiet on the rail. Three wrench strikes on the wet pipe, someone is alive down there.",
+      "text_ru": "Тихо у рельсов! Три удара ключом по мокрой трубе, там внизу живые люди.",
+      "output_path_en": "res://audio/vo/en/fun_dawn_tapping.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_dawn_tapping.ogg"
+    },
+    {
+      "id": "fun_dawn_full_pack",
+      "trigger_event": "dawn.opening.depth_offer",
+      "speaker_archetype": "tunnel_scout",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.66,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "text_en": "The pack is full. The tunnel keeps going.",
+      "text_ru": "Рюкзак полон. Тоннель идёт дальше.",
+      "output_path_en": "res://audio/vo/en/fun_dawn_full_pack.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_dawn_full_pack.ogg"
+    },
+    {
+      "id": "fun_dawn_debt",
+      "trigger_event": "dawn.hook.debt_due",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The bill comes due next week. Leave something in reserve.",
+      "text_ru": "На следующей неделе придётся платить. Оставь запас.",
+      "output_path_en": "res://audio/vo/en/fun_dawn_debt.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_dawn_debt.ogg"
+    },
+    {
+      "id": "fun_dawn_party_wait",
+      "trigger_event": "dawn.hook.party_deeper",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Their beds are empty. Their next signal is due.",
+      "text_ru": "Их койки пустуют. Ждём следующего сигнала.",
+      "output_path_en": "res://audio/vo/en/fun_dawn_party_wait.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_dawn_party_wait.ogg"
+    },
+    {
+      "id": "fun_dawn_cold",
+      "trigger_event": "dawn.hook.cold_forecast",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "Cold on the line. Check the power before the lamps go.",
+      "text_ru": "На линии холодает. Проверь питание, пока горят лампы.",
+      "output_path_en": "res://audio/vo/en/fun_dawn_cold.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_dawn_cold.ogg"
+    },
+    {
+      "id": "fun_dawn_quiet",
+      "trigger_event": "dawn.hook.quiet_opportunity",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "A quiet week. There is still time to mend the filter.",
+      "text_ru": "Тихая неделя. Ещё можно починить фильтр.",
+      "output_path_en": "res://audio/vo/en/fun_dawn_quiet.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_dawn_quiet.ogg"
+    },
+    {
+      "id": "fun_dawn_blueprint",
+      "trigger_event": "dawn.hook.blueprint_ready",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "We have the drawing. Now we need the parts.",
+      "text_ru": "Чертёж есть. Теперь нужны детали.",
+      "output_path_en": "res://audio/vo/en/fun_dawn_blueprint.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_dawn_blueprint.ogg"
+    },
+    {
+      "id": "fun_raid_depart",
+      "trigger_event": "raid.launch.confirmed",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Count the people leaving. Leave room for everyone coming back.",
+      "text_ru": "Пересчитай тех, кто уходит. Сохрани место для всех.",
+      "output_path_en": "res://audio/vo/en/fun_raid_depart.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_raid_depart.ogg"
+    },
+    {
+      "id": "fun_raid_intel",
+      "trigger_event": "raid.launch.intel_confirmed",
+      "speaker_archetype": "tunnel_scout",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.66,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "text_en": "We know the entrance. What waits inside is another matter.",
+      "text_ru": "Вход мы знаем. Что внутри, ещё предстоит узнать.",
+      "output_path_en": "res://audio/vo/en/fun_raid_intel.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_raid_intel.ogg"
+    },
+    {
+      "id": "fun_raid_risk",
+      "trigger_event": "raid.launch.named_risk",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "These are our people on the roster. Read every name.",
+      "text_ru": "В списке наши люди. Прочти каждое имя.",
+      "output_path_en": "res://audio/vo/en/fun_raid_risk.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_raid_risk.ogg"
+    },
+    {
+      "id": "fun_raid_return",
+      "trigger_event": "raid.return.no_injuries",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "All accounted for. Let them sit before you ask.",
+      "text_ru": "Все вернулись. Дай им сесть, прежде чем спрашивать.",
+      "output_path_en": "res://audio/vo/en/fun_raid_return.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_raid_return.ogg"
+    },
+    {
+      "id": "fun_raid_wounded",
+      "trigger_event": "raid.return.injured",
+      "speaker_archetype": "medic",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.6,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Make a path to the infirmary. Questions can wait.",
+      "text_ru": "Освободите проход в лазарет. Расспросы подождут.",
+      "output_path_en": "res://audio/vo/en/fun_raid_wounded.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_raid_wounded.ogg"
+    },
+    {
+      "id": "fun_raid_haul",
+      "trigger_event": "raid.share.open",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The haul is here. Decide who gets through the week.",
+      "text_ru": "Добыча здесь. Реши, кому она поможет прожить неделю.",
+      "output_path_en": "res://audio/vo/en/fun_raid_haul.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_raid_haul.ogg"
+    },
+    {
+      "id": "fun_breach_ready",
+      "trigger_event": "breach.craft.completed",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "The charge is ready. The way back must stay open.",
+      "text_ru": "Заряд готов. Обратный путь должен остаться свободным.",
+      "output_path_en": "res://audio/vo/en/fun_breach_ready.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_breach_ready.ogg"
+    },
+    {
+      "id": "fun_breach_confirm",
+      "trigger_event": "breach.assault.confirmed",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Once this opens, we live with what comes through.",
+      "text_ru": "Когда откроем проход, придётся жить с последствиями.",
+      "output_path_en": "res://audio/vo/en/fun_breach_confirm.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_breach_confirm.ogg"
+    },
+    {
+      "id": "fun_breach_open",
+      "trigger_event": "breach.assault.opened",
+      "speaker_archetype": "tunnel_scout",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.66,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "text_en": "The passage is open. Count the crew before moving.",
+      "text_ru": "Проход открыт. Пересчитай отряд перед выходом.",
+      "output_path_en": "res://audio/vo/en/fun_breach_open.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_breach_open.ogg"
+    },
+    {
+      "id": "fun_breach_spent",
+      "trigger_event": "breach.charge.consumed",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "One charge spent. We cannot open every door that way.",
+      "text_ru": "Заряд потрачен. На каждую дверь его не хватит.",
+      "output_path_en": "res://audio/vo/en/fun_breach_spent.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_breach_spent.ogg"
+    },
+    {
+      "id": "fun_wind_station",
+      "trigger_event": "pressure.surge.station",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "One voice holds steady. The platform listens.",
+      "text_ru": "Один голос звучит твёрдо. Платформа слушает.",
+      "output_path_en": "res://audio/vo/en/fun_wind_station.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_wind_station.ogg"
+    },
+    {
+      "id": "fun_wind_saved",
+      "trigger_event": "pressure.surge.injury_prevented",
+      "speaker_archetype": "medic",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.6,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "A hand on the collar. One more person comes home standing.",
+      "text_ru": "Рука схватила за ворот. Ещё один человек вернётся на ногах.",
+      "output_path_en": "res://audio/vo/en/fun_wind_saved.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_wind_saved.ogg"
+    },
+    {
+      "id": "fun_wind_party",
+      "trigger_event": "pressure.surge.party_hope",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "They held together. Bring that courage home.",
+      "text_ru": "Они выстояли вместе. Пусть об этом узнают дома.",
+      "output_path_en": "res://audio/vo/en/fun_wind_party.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_wind_party.ogg"
+    },
+    {
+      "id": "fun_wind_engineer",
+      "trigger_event": "pressure.surge.station_engineer",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "Still turning. Still breathing. We can finish this.",
+      "text_ru": "Ещё крутится. Ещё дышим. Мы справимся.",
+      "output_path_en": "res://audio/vo/en/fun_wind_engineer.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_wind_engineer.ogg"
+    },
+    {
+      "id": "fun_break_room",
+      "trigger_event": "pressure.breakdown.station",
+      "speaker_archetype": "medic",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.6,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The hands have stopped. Give the crew room to breathe.",
+      "text_ru": "Руки замерли. Дайте бригаде перевести дух.",
+      "output_path_en": "res://audio/vo/en/fun_break_room.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_break_room.ogg"
+    },
+    {
+      "id": "fun_break_cargo",
+      "trigger_event": "pressure.breakdown.party",
+      "speaker_archetype": "tunnel_scout",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.66,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "text_en": "Leave the crate. We need the person carrying it.",
+      "text_ru": "Оставь ящик. Нам нужен тот, кто его несёт.",
+      "output_path_en": "res://audio/vo/en/fun_break_cargo.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_break_cargo.ogg"
+    },
+    {
+      "id": "fun_short_food",
+      "trigger_event": "shortage.food.entered",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The last sacks are open. Count meals, not promises.",
+      "text_ru": "Последние мешки открыты. Считай порции, а не обещания.",
+      "output_path_en": "res://audio/vo/en/fun_short_food.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_food.ogg"
+    },
+    {
+      "id": "fun_short_air",
+      "trigger_event": "shortage.air.entered",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "The air is thinning. Get the filter crew back.",
+      "text_ru": "Воздуха всё меньше. Верни бригаду к фильтру.",
+      "output_path_en": "res://audio/vo/en/fun_short_air.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_air.ogg"
+    },
+    {
+      "id": "fun_short_power",
+      "trigger_event": "shortage.power.entered",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "Pick the room that stays lit. Show the others why.",
+      "text_ru": "Выбери комнату, где останется свет. Объясни остальным почему.",
+      "output_path_en": "res://audio/vo/en/fun_short_power.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_power.ogg"
+    },
+    {
+      "id": "fun_short_materials",
+      "trigger_event": "shortage.materials.repair_blocked",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "The fault is small. We have nothing left to mend it.",
+      "text_ru": "Поломка пустяковая. Чинить её уже нечем.",
+      "output_path_en": "res://audio/vo/en/fun_short_materials.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_materials.ogg"
+    },
+    {
+      "id": "fun_short_medkits",
+      "trigger_event": "shortage.medkits.injury_uncovered",
+      "speaker_archetype": "medic",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.6,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Bring the worst case first. We cannot treat everyone at once.",
+      "text_ru": "Сначала ведите самого тяжёлого. Всех сразу не принять.",
+      "output_path_en": "res://audio/vo/en/fun_short_medkits.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_medkits.ogg"
+    },
+    {
+      "id": "fun_short_beds",
+      "trigger_event": "shortage.housing.entered",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Another blanket on the floor. Someone must make room.",
+      "text_ru": "Ещё одно одеяло на полу. Придётся потесниться.",
+      "output_path_en": "res://audio/vo/en/fun_short_beds.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_beds.ogg"
+    },
+    {
+      "id": "fun_short_hope",
+      "trigger_event": "shortage.hope.critical_entered",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "They still come to the platform. Give them a reason.",
+      "text_ru": "Они ещё выходят на платформу. Дай им причину.",
+      "output_path_en": "res://audio/vo/en/fun_short_hope.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_hope.ogg"
+    },
+    {
+      "id": "fun_short_unrest",
+      "trigger_event": "shortage.discontent.critical_entered",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Listen to the platform before it stops listening to you.",
+      "text_ru": "Выслушай платформу, пока она ещё слушает тебя.",
+      "output_path_en": "res://audio/vo/en/fun_short_unrest.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_unrest.ogg"
+    },
+    {
+      "id": "fun_short_recovered",
+      "trigger_event": "shortage.food.cleared",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "There is enough for tonight. Keep enough for tomorrow.",
+      "text_ru": "На сегодня хватит. Оставь и на завтра.",
+      "output_path_en": "res://audio/vo/en/fun_short_recovered.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_recovered.ogg"
+    },
+    {
+      "id": "fun_short_power_back",
+      "trigger_event": "shortage.power.cleared",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "The lamps are back. Find the fault before we forget.",
+      "text_ru": "Лампы снова горят. Найди неисправность, пока о ней помнят.",
+      "output_path_en": "res://audio/vo/en/fun_short_power_back.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_short_power_back.ogg"
+    },
+    {
+      "id": "fun_end_time",
+      "trigger_event": "ending.time.sealed",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Forty weeks. The lamps are burning. Read the names.",
+      "text_ru": "Сорок недель. Лампы горят. Прочти имена.",
+      "output_path_en": "res://audio/vo/en/fun_end_time.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_end_time.ogg"
+    },
+    {
+      "id": "fun_end_hope",
+      "trigger_event": "ending.hope.sealed",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The platform is empty. The voices went quiet before the lamps.",
+      "text_ru": "Платформа пуста. Голоса стихли раньше, чем погас свет.",
+      "output_path_en": "res://audio/vo/en/fun_end_hope.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_end_hope.ogg"
+    },
+    {
+      "id": "fun_end_revolt",
+      "trigger_event": "ending.revolt.sealed",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "They opened the council door. Your chair was already empty.",
+      "text_ru": "Они открыли дверь совета. Твоё кресло уже пустовало.",
+      "output_path_en": "res://audio/vo/en/fun_end_revolt.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_end_revolt.ogg"
+    },
+    {
+      "id": "fun_end_collapse",
+      "trigger_event": "ending.collapse.sealed",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The station kept its name. We could not keep its people.",
+      "text_ru": "Имя станции осталось. Людей сохранить не удалось.",
+      "output_path_en": "res://audio/vo/en/fun_end_collapse.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_end_collapse.ogg"
+    },
+    {
+      "id": "fun_end_door",
+      "trigger_event": "ending.door.sealed",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The door opens. Take the names with you.",
+      "text_ru": "Дверь открывается. Возьми с собой имена.",
+      "output_path_en": "res://audio/vo/en/fun_end_door.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_end_door.ogg"
+    },
+    {
+      "id": "fun_end_climb",
+      "trigger_event": "ending.climb.sealed",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "One more flight of stairs. This time, we keep going.",
+      "text_ru": "Ещё один лестничный пролёт. На этот раз идём дальше.",
+      "output_path_en": "res://audio/vo/en/fun_end_climb.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_end_climb.ogg"
+    },
+    {
+      "id": "fun_lever_overtime",
+      "trigger_event": "emergency.overtime.activated",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "One more shift. The crew will remember who asked.",
+      "text_ru": "Ещё одна смена. Бригада запомнит, кто попросил.",
+      "output_path_en": "res://audio/vo/en/fun_lever_overtime.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_lever_overtime.ogg"
+    },
+    {
+      "id": "fun_lever_rations",
+      "trigger_event": "emergency.rations.activated",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Smaller portions tonight. The hunger stays with us tomorrow.",
+      "text_ru": "Сегодня порции меньше. Завтра голод останется с нами.",
+      "output_path_en": "res://audio/vo/en/fun_lever_rations.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_lever_rations.ogg"
+    },
+    {
+      "id": "fun_lever_salvage",
+      "trigger_event": "emergency.salvage.activated",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "We need those parts. Someone has to leave the light.",
+      "text_ru": "Нам нужны детали. Придётся уйти туда, где нет света.",
+      "output_path_en": "res://audio/vo/en/fun_lever_salvage.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_lever_salvage.ogg"
+    },
+    {
+      "id": "fun_lever_bill",
+      "trigger_event": "emergency.debt.applied",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Relief bought us time. Now the station pays.",
+      "text_ru": "Передышка дала нам время. Теперь станция платит.",
+      "output_path_en": "res://audio/vo/en/fun_lever_bill.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_lever_bill.ogg"
+    },
+    {
+      "id": "fun_depth_offer",
+      "trigger_event": "expedition.depth.choice_ready",
+      "speaker_archetype": "tunnel_scout",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.66,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "text_en": "We can bring this home. Or see what lies beyond.",
+      "text_ru": "Можно вернуться с добычей. Можно узнать, что дальше.",
+      "output_path_en": "res://audio/vo/en/fun_depth_offer.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_depth_offer.ogg"
+    },
+    {
+      "id": "fun_depth_push",
+      "trigger_event": "expedition.depth.push_confirmed",
+      "speaker_archetype": "tunnel_scout",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.66,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "text_en": "Another turn into the dark. Remember the way back.",
+      "text_ru": "Ещё один поворот в темноту. Запомни обратный путь.",
+      "output_path_en": "res://audio/vo/en/fun_depth_push.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_depth_push.ogg"
+    },
+    {
+      "id": "fun_depth_extract",
+      "trigger_event": "expedition.depth.extracted",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Close the gate. Count the people before the cargo.",
+      "text_ru": "Закрой ворота. Сначала пересчитай людей, потом груз.",
+      "output_path_en": "res://audio/vo/en/fun_depth_extract.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_depth_extract.ogg"
+    },
+    {
+      "id": "fun_depth_blueprint",
+      "trigger_event": "expedition.depth.blueprint_banked",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "A drawing worth the journey. Put it somewhere dry.",
+      "text_ru": "Ради такого чертежа стоило идти. Убери его в сухое место.",
+      "output_path_en": "res://audio/vo/en/fun_depth_blueprint.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_depth_blueprint.ogg"
+    },
+    {
+      "id": "fun_intro_world",
+      "trigger_event": "opening.premise",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Eleven seconds of fire killed the streets above Brooklyn. Behind this welded gate, ten lives look to you.",
+      "text_ru": "Одиннадцать секунд огня убили улицы над Бруклином. За этим заваренным шлюзом десять жизней смотрят на вас.",
+      "output_path_en": "res://audio/vo/en/fun_intro_world.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_world.ogg"
+    },
+    {
+      "id": "fun_intro_purpose",
+      "trigger_event": "opening.purpose",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Brooklyn tore apart after Stillwell locked its gates. Hear every envoy out, boss, and guard our own.",
+      "text_ru": "После закрытия Стиллуэлла Бруклин раскололся. Выслушай каждого посла, командир, но береги своих.",
+      "output_path_en": "res://audio/vo/en/fun_intro_purpose.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_purpose.ogg"
+    },
+    {
+      "id": "fun_intro_depot",
+      "trigger_event": "faction.depot.intro",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The Depot repairs the lines. Bernie wants your help, and your silence about Stillwell.",
+      "text_ru": "Депо ремонтирует линии. Берни нужна ваша помощь. И ваше молчание о Стиллвелле.",
+      "output_path_en": "res://audio/vo/en/fun_intro_depot.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_depot.ogg"
+    },
+    {
+      "id": "fun_intro_directorate",
+      "trigger_event": "faction.directorate.intro",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The Iron Directorate holds the junctions. Abelard offers support, but he expects obedience.",
+      "text_ru": "Железная Дирекция держит узлы. Абелард предлагает помощь, но рассчитывает на подчинение.",
+      "output_path_en": "res://audio/vo/en/fun_intro_directorate.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_directorate.ogg"
+    },
+    {
+      "id": "fun_intro_synod",
+      "trigger_event": "faction.synod.intro",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The Synod feeds the sick. Dorothy asks you to stop promising people the surface.",
+      "text_ru": "Синод кормит больных. Дороти просит больше не обещать людям возвращение наверх.",
+      "output_path_en": "res://audio/vo/en/fun_intro_synod.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_synod.ogg"
+    },
+    {
+      "id": "fun_intro_exchange",
+      "trigger_event": "faction.exchange.intro",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The Free Exchange keeps supplies moving. Marcel wants to know everything your station can pay.",
+      "text_ru": "Свободная Биржа возит припасы. Марсель хочет знать всё, чем ваша станция может расплатиться.",
+      "output_path_en": "res://audio/vo/en/fun_intro_exchange.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_exchange.ogg"
+    },
+    {
+      "id": "fun_intro_lamplighters",
+      "trigger_event": "faction.lamplighters.intro",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The Lamplighters guide people through unguarded tunnels. Niki charges for the risk her people take.",
+      "text_ru": "Фонарщики ведут людей по тоннелям без охраны. Ники берёт плату за риск своих проводников.",
+      "output_path_en": "res://audio/vo/en/fun_intro_lamplighters.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_lamplighters.ogg"
+    },
+    {
+      "id": "fun_intro_sisters",
+      "trigger_event": "faction.sisters.intro",
+      "speaker_archetype": "station_narrator",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.62,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The Sisters of the Garden grow food and share seeds. They are a growers' community, separate from the Synod.",
+      "text_ru": "Сёстры Сада выращивают еду и делятся семенами. Это самостоятельная община огородников, а не Синод.",
+      "output_path_en": "res://audio/vo/en/fun_intro_sisters.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_sisters.ogg"
+    },
+    {
+      "id": "fun_intro_gate",
+      "trigger_event": "story.gate_call",
+      "speaker_archetype": "tunnel_scout",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.66,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "text_en": "Current is live behind Stillwell's inner gate! Families are standing in freezing water waiting for our answer!",
+      "text_ru": "За внутренней решёткой Стиллуэлла есть ток! Семьи стоят в ледяной воде и ждут нашего ответа!",
+      "output_path_en": "res://audio/vo/en/fun_intro_gate.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_intro_gate.ogg"
+    },
+    {
+      "id": "fun_origin_p2",
+      "trigger_event": "origin.phase2",
+      "speaker_archetype": "engineer",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.7,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "text_en": "Clean air is finally flowing, boss! Now let us raise Hydroponics and real bunks off this cold stone.",
+      "text_ru": "По залу наконец пошёл чистый воздух, командир! Теперь поднимем ферму и настоящие койки над холодным бетоном.",
+      "output_path_en": "res://audio/vo/en/fun_origin_p2.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_origin_p2.ogg"
+    },
+    {
+      "id": "fun_origin_p3",
+      "trigger_event": "origin.phase3",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Look at the date on this sealed Stillwell folder. Build the Workshop first, then read what they hid.",
+      "text_ru": "Взгляни на дату штампа этой папки Стиллуэлла. Сперва заложи мастерскую, а следом прочти, что они прятали.",
+      "output_path_en": "res://audio/vo/en/fun_origin_p3.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_origin_p3.ogg"
+    },
+    {
+      "id": "fun_origin_p4",
+      "trigger_event": "origin.phase4",
+      "speaker_archetype": "medic",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.6,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "The main platform is open and carrier hum is on the wire. Build a Radio Room so Coney can answer.",
+      "text_ru": "Главная платформа открыта, в кабеле гудит частота. Построй радиорубку, пора станции Кони ответить линиям.",
+      "output_path_en": "res://audio/vo/en/fun_origin_p4.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_origin_p4.ogg"
+    },
+    {
+      "id": "fun_story_paper",
+      "trigger_event": "story.first_paper",
+      "speaker_archetype": "watch_captain",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "text_en": "Somebody stocked private bunkers three months before the Flash. Decide whether we read this aloud or burn it.",
+      "text_ru": "Кто то набивал закрытые бункеры за три месяца до Вспышки. Решай, прочтём это при всех или сожжём.",
+      "output_path_en": "res://audio/vo/en/fun_story_paper.ogg",
+      "output_path_ru": "res://audio/vo/ru/fun_story_paper.ogg"
+    }
+  ]
+}

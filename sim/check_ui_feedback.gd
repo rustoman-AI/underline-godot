@@ -30,7 +30,7 @@ func _run() -> void:
 	Settings.resume = false
 	SaveGame.root = SCRATCH + "/saves/"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SaveGame.root))
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("SAVE_SCHEMA %s" % str(Game.SAVE_SCHEMA))
 	_keys()
 	var st = load("res://ui/station.tscn").instantiate()

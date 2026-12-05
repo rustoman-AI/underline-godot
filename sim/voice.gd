@@ -102,6 +102,8 @@ static func text(row: Dictionary) -> String:
 ## Audio file for the current language, or "" when it has not been recorded.
 ## The VO index spreadsheet names event files <id>_resolve_resolve_<lang>.ogg, so that spelling is accepted too.
 static func audio(row: Dictionary) -> String:
+	if bool(row.get("recording_stale", false)):
+		return ""
 	var path := str(row.get("audio_ru" if Copy.ru() else "audio_en", ""))
 	if path == "":
 		return ""
@@ -138,6 +140,8 @@ static func has_audio(row: Dictionary) -> bool:
 
 ## Starts a line: radio through the Radio bus, everything else through Voice. Returns 0 when there is no audio.
 static func play(row: Dictionary, caption: String, delay := 0.0) -> float:
+	if bool(row.get("recording_stale", false)):
+		return 0.0
 	var path := audio(row)
 	if path == "":
 		return 0.0

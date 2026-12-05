@@ -179,10 +179,10 @@ func _copy_keys() -> void:
 
 
 func _schema_and_source() -> void:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema %s" % str(Game.SAVE_SCHEMA))
 	var src := FileAccess.get_file_as_string("res://sim/who_holds_it.gd")
-	if src.find("SAVE_SCHEMA != 27") < 0:
+	if src.find("SAVE_SCHEMA != 28") < 0:
 		_bad("schema gate missing")
 	if src.find(".apply(") >= 0 or src.find("rng") >= 0:
 		_bad("projection touches apply or rng")
@@ -879,11 +879,18 @@ func _seeds() -> void:
 		_bad("baseline length")
 		return
 	var records := "user://check_who_holds_it/records.cfg"
+	# Full-state historical hashes include prose. Freeze display text only here;
+	# the UI and state-equivalence checks above still use the current catalog.
+	var legacy := Catalog.new()
+	if not legacy.load_all():
+		_bad("legacy catalog " + legacy.error)
+		return
+	preload("res://sim/fixtures/narrative_legacy_text.gd").apply_to(legacy)
 	var matched := 0
 	for run_seed in range(1, 61):
 		var game := Game.new()
 		game.records_path = records
-		game.setup(catalog, run_seed, 40)
+		game.setup(legacy, run_seed, 40)
 		game.audit = false
 		game.raid_share_profile = "careful"
 		var bot := Bot.new()
@@ -1111,7 +1118,10 @@ func _stock(game) -> Dictionary:
 
 
 func _blob(game) -> String:
-	return JSON.stringify(game.export_state(), "", true, true)
+	var data: Dictionary = game.export_state()
+	data.erase("fun")
+	data.erase("fun_state")
+	return JSON.stringify(data, "", true, true)
 
 
 func _rng(game) -> String:

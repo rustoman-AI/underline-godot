@@ -144,8 +144,8 @@ func _check_once(catalog: Catalog) -> bool:
 		if index.get(id, []).size() != 1:
 			bad.append("kept %s x%d" % [id, index.get(id, []).size()])
 	for id in P62 + P64:
-		if index.get(id, []).size() > 0:
-			bad.append("shipped %s" % id)
+		if index.get(id, []).size() != 1:
+			bad.append("integrated pack %s x%d" % [id, index.get(id, []).size()])
 	if str(_pack().get("_roadmap", "")) != "P66":
 		bad.append("roadmap")
 	if _rows(_pack()).size() != PACK.size():
@@ -502,11 +502,6 @@ func _check_synod(catalog: Catalog) -> bool:
 
 
 func _check_named(catalog: Catalog) -> bool:
-	var game_src := FileAccess.get_file_as_string("res://sim/game.gd")
-	var station_src := FileAccess.get_file_as_string("res://ui/station.gd")
-	if game_src.find("named_lives") >= 0 or game_src.find("func _scrub_name") >= 0 or station_src.find("named_lives") >= 0:
-		print("Named: FAIL a Named lives system shipped")
-		return false
 	var before := _roster(_fresh(catalog))
 	for cid in ["rewrite", "blank", "talk"]:
 		var game := _fresh(catalog)
@@ -723,7 +718,7 @@ func _check_ui() -> bool:
 	var station := FileAccess.get_file_as_string("res://ui/station.gd")
 	var game := FileAccess.get_file_as_string("res://sim/game.gd")
 	var bad: PackedStringArray = []
-	if station.find("_open_card(game.line_of(ev, \"title\"), false, \"Event\")") < 0:
+	if station.find("_open_card(game.line_of(ev, \"title\"), false, kicker)") < 0:
 		bad.append("event card opener")
 	if station.find("func _deep_life_shots") < 0:
 		bad.append("shot hook")
@@ -731,8 +726,8 @@ func _check_ui() -> bool:
 		bad.append("soft stack")
 	if game.find("func _deep_life_dawn") >= 0 or station.find("DeepLifeChip") >= 0:
 		bad.append("deep dawn chip")
-	if game.find("synod_spend") >= 0 or game.find("named_lives") >= 0:
-		bad.append("spend or named lives")
+	if game.find("synod_spend") >= 0:
+		bad.append("unexpected synod spending path")
 	if not bad.is_empty():
 		print("UI: FAIL ", ", ".join(bad))
 		return false

@@ -15,7 +15,7 @@
           10
         ]
       },
-      "text": "You burned the Stillwell copy, as Bernie asked. Now a Depot apprentice has found a scorched corner of it in the workshop ash and asks what it was. The whole crew is listening. Bernie is not in the room.",
+      "text": "An apprentice finds a burnt corner of the Stillwell order you agreed to suppress. She asks what it said, in front of the repair crew. Protect the agreement, admit what you hid, or make Bernie answer her himself.",
       "choices": [
         {
           "id": "copy",
@@ -57,7 +57,7 @@
           10
         ]
       },
-      "text": "The relay for the platform lamps has burned out. Since you turned Bernie down, his crew lends you nothing. A Depot driver waits at the gate to see whether you will ask.",
+      "text": "After you refused to destroy the Stillwell copy, the Depot stopped lending parts. A relay has now failed. Bernie's driver waits at the gate with a replacement. Pay him, strip your own equipment, or leave the platform dark.",
       "choices": [
         {
           "id": "ask",
@@ -98,7 +98,7 @@
           10
         ]
       },
-      "text": "The person you gave to the Directorate is gone. Their bunk is still made, and someone has left a spoon on it. In quarters people whisper: does the Directorate count people the way it counts wagons?",
+      "text": "The Directorate took the resident you named in your deal. Their bunk is still made. Neighbors want to know whether anyone will acknowledge what happened. A public answer may calm them or make your bargain impossible to hide.",
       "choices": [
         {
           "id": "silence",
@@ -135,7 +135,7 @@
           10
         ]
       },
-      "text": "You refused Abelard. Now a Directorate clerk arrives with a measuring tape and a clipboard to count your beds \"for the ledger\". He is polite. He counts everything twice.",
+      "text": "You refused Abelard's demand for a resident. His clerk has arrived to count every bed instead. Allowing the inspection gives the Directorate information. Refusing risks a confrontation. A bribe may buy a different report.",
       "choices": [
         {
           "id": "count",
@@ -175,7 +175,7 @@
           10
         ]
       },
-      "text": "Since you told your people there is nothing up there worth climbing for, they sleep without dreams. A woman from hydroponics asks to go to the grate, only to listen. She is not asking to climb.",
+      "text": "You told the station to give up plans for the surface, as Dorothy asked. A grower now wants to listen at the grate. She is not asking to leave. Decide whether your promise forbids even checking what is outside.",
       "choices": [
         {
           "id": "let",
@@ -214,7 +214,7 @@
           10
         ]
       },
-      "text": "Since you turned Dorothy down, half the seats at your supper are empty. Some of your people now eat in the Synod kitchens, where the soup is hot and the talk is short. Dorothy sends word that she keeps a list, and that it is only a list of who is hungry.",
+      "text": "After your refusal, some residents have started eating at the Synod kitchens. Dorothy offers food without asking your permission. Improve your own meals or accept that hungry people will look elsewhere for help.",
       "choices": [
         {
           "id": "soup",
@@ -249,7 +249,7 @@
           10
         ]
       },
-      "text": "Marcel has read your books. Now his clerks bring a printed price list made just for your station: bread, kerosene, bandages. The prices are uncomfortably exact. They know what you eat.",
+      "text": "You opened the station accounts to Marcel. His clerks now offer a price list tailored to your exact needs. Accept a dependable supply, bargain over the terms, or reject the advantage you gave his traders.",
       "choices": [
         {
           "id": "accept",
@@ -289,7 +289,7 @@
           10
         ]
       },
-      "text": "Since you turned Marcel down, his market remembers everything. A boy brings a note: someone from your station has owed the market for a loaf for two months. Marcel writes debts on his arm, the note says, and he does not forget.",
+      "text": "After you refused Marcel access to your books, his market has presented an old bread debt owed by a resident. Settle it, reject it, or send the debtor to work. The trader is testing whether your station stands behind its people.",
       "choices": [
         {
           "id": "pay",
@@ -332,7 +332,7 @@
           10
         ]
       },
-      "text": "You paid Niki's lantern toll. At night you hear it: tapping on the pipes, small lights moving in the tunnel. The Lamplighters are leading a family through your station. A child asks for water.",
+      "text": "You paid Niki for safe passage. Her Lamplighters are now guiding a family through your station. A child asks for water. Helping costs supplies; charging them back makes your own gate another toll point.",
       "choices": [
         {
           "id": "give",
@@ -373,7 +373,7 @@
           10
         ]
       },
-      "text": "You would not pay Niki's toll. A group tried the dark tunnel without a Lamplighter. Two came back. One did not. Niki's people say nothing. Your people say plenty.",
+      "text": "You refused Niki's guide fee. A group attempted the dark route alone, and one person has not returned. Search for them, seek the guides' help, or tell your residents you will not take responsibility.",
       "choices": [
         {
           "id": "search",
@@ -416,7 +416,7 @@
           24
         ]
       },
-      "text": "Bernie comes himself, at night. Under the copy you burned there was a second page: the list of people left outside the gate at 03:40. He wants that one in the stove too. He does not sit down.",
+      "text": "After the apprentice's questions, Bernie brings the missing second page of the Stillwell order. It names people left outside. He asks you to burn this page too. Keeping it could expose the bargain you already made.",
       "choices": [
         {
           "id": "burn",
@@ -428,7 +428,7 @@
         },
         {
           "id": "keep",
-          "label": "Keep it in your own drawer (Papers +1)",
+          "label": "Keep it in your own drawer",
           "artifacts": {
             "papers": 1
           },
@@ -461,7 +461,7 @@
           24
         ]
       },
-      "text": "Bernie's crew has stopped the night carts at the Coney switch. Nothing reaches your platform until you ask him properly. The driver calls it a safety check.",
+      "text": "The dispute over the Stillwell papers has reached the Depot crews. Your loaded carts now sit for repeated safety inspections. Pay to move them, provide your own labor, or wait while supplies stay on the wrong side.",
       "choices": [
         {
           "id": "pay",
@@ -506,7 +506,7 @@
           24
         ]
       },
-      "text": "The clerk with the tape is back. He opens the ledger at your station's page and turns it towards you. There is room for one more line, he says, and the Comptroller would be grateful.",
+      "text": "You already gave Abelard one resident. His clerk now asks for another. The first concession has become a precedent. Supply a name, refuse the new demand, or pay to keep this visit off the record.",
       "choices": [
         {
           "id": "give",
@@ -551,7 +551,7 @@
           24
         ]
       },
-      "text": "Directorate guards have set a table across the junction north of you. Everything that passes pays, and your carts pay double. The sergeant says the order came from above.",
+      "text": "Since the failed bed inspection, Directorate guards have doubled the toll for your carts. Pay, risk a dark detour, or ask the Free Exchange to pressure the guards. Your station cannot ignore a blocked supply route forever.",
       "choices": [
         {
           "id": "pay",
@@ -596,7 +596,7 @@
           24
         ]
       },
-      "text": "Synod orderlies came at dawn and welded the grate shut, \"for your peace\", they said. Most people slept through it. The woman from hydroponics did not, and she is standing under the grate now.",
+      "text": "Synod orderlies have welded shut the grate you promised not to use. The woman who listened there asks you to reopen it. Thanking Dorothy keeps the agreement. Cutting it open admits you are reconsidering.",
       "choices": [
         {
           "id": "thank",
@@ -641,7 +641,7 @@
           24
         ]
       },
-      "text": "Dorothy's list has your families on it now. She offers to take three of them into the Synod kitchens for the season. She says she only feeds people. Their neighbours say she also keeps them.",
+      "text": "Dorothy offers shelter and meals to three hungry families after your people began visiting her kitchens. Their neighbors fear they will not return. Let them go, feed them here, or keep regular contact while they stay with the Synod.",
       "choices": [
         {
           "id": "let",
@@ -685,7 +685,7 @@
           24
         ]
       },
-      "text": "A Directorate courier knows to the sack how much grain you hold. Marcel did not lie to you. He simply sold the copy he made while your books were open on his desk.",
+      "text": "A Directorate courier knows exactly how much grain you hold. Marcel sold information copied from your open accounts. Buy it back, plant a false report, or accept that a rival now knows what your station can pay.",
       "choices": [
         {
           "id": "buy",
@@ -730,7 +730,7 @@
           24
         ]
       },
-      "text": "The market still sells to your people, but at the other price: the one written small, for stations that turned Marcel down. The bakers say nothing. They point at the board.",
+      "text": "After the bread debt dispute, the Exchange charges your residents a higher rate. Pay it, divert work into growing food, or buy from the Synod. Each alternative takes resources from another part of the station.",
       "choices": [
         {
           "id": "pay",
@@ -775,7 +775,7 @@
           24
         ]
       },
-      "text": "Niki sends a boy with a tally stick. Last month your people walked her tunnels on credit, he says, and credit in the dark has a price. The stick has more notches than you remember.",
+      "text": "Niki's messenger brings a bill for journeys your people made on credit. The guide fee you accepted has become a debt. Pay with food or labor, or reject the bill and risk losing safe passage.",
       "choices": [
         {
           "id": "food",
@@ -817,7 +817,7 @@
           24
         ]
       },
-      "text": "The Lamplighters lead people past your station now, not to it. Families who would have stopped here walk on to the Directorate. Your platform watches the lamps go by.",
+      "text": "Since the failed journey, Niki's guides lead new families past your gate. Send a peace offer, make your own entrance safer, or accept that those people will settle elsewhere.",
       "choices": [
         {
           "id": "offer",
@@ -915,7 +915,7 @@
     "Go round through the dark tunnel": "Ходить в обход, тёмным тоннелем",
     "Complain to the Exchange": "Пожаловаться Бирже",
     "The grate is welded": "Решётку заварили",
-    "Synod orderlies came at dawn and welded the grate shut, \"for your peace\", they said. Most people slept through it. The woman from hydroponics did not, and she is standing under the grate now.": "На рассвете пришли санитары Синода и заварили решётку. Сказали, что для вашего же покоя. Почти все это проспали. Женщина из гидропоники не спала и теперь стоит под решёткой.",
+    "Synod orderlies came at dawn and welded the grate shut, \"for your peace\", they said. Most people slept through it. The woman from hydroponics did not, and she is standing under the grate now.": "На рассвете пришли санитары Синода и заварили решётку. Сказали, что ради всеобщего покоя. Почти все это проспали. Женщина из гидропоники не спала и теперь стоит под решёткой.",
     "Thank the Synod": "Поблагодарить Синод",
     "Cut the grate open again": "Снова прорезать решётку",
     "Leave a pipe through it to listen": "Вывести трубу, чтобы слушать",
@@ -943,6 +943,29 @@
     "The Lamplighters lead people past your station now, not to it. Families who would have stopped here walk on to the Directorate. Your platform watches the lamps go by.": "Фонарщики теперь ведут людей мимо твоей станции, а не к ней. Семьи, которые остались бы здесь, идут дальше, к Дирекции. Платформа смотрит, как проходят фонари.",
     "Send Niki food as a peace offer": "Послать Ники еду в знак мира",
     "Hang your own lamps at the tunnel mouth": "Повесить свои фонари у входа в тоннель",
-    "Let them walk past": "Пусть идут мимо"
+    "Let them walk past": "Пусть идут мимо",
+    "An apprentice finds a burnt corner of the Stillwell copy you destroyed for Bernie. She asks what the order said, in front of the repair crew. Protect the bargain, admit what you hid, or make Bernie answer her himself.": "Ученица нашла обгоревший угол копии, которую сожгли для Берни. При всей бригаде она спрашивает, что было в приказе. Можно сохранить сделку, признаться в сокрытии или отправить её за ответом к Берни.",
+    "After you refused to destroy the Stillwell copy, the Depot stopped lending parts. A relay has now failed. Bernie's driver waits at the gate with a replacement. Pay him, strip your own equipment, or leave the platform dark.": "После отказа сжечь копию Депо больше не даёт деталей. Теперь сломалось реле. У ворот ждёт водитель Берни с заменой. Можно заплатить, снять деталь со своего оборудования или оставить платформу без света.",
+    "The Directorate took the resident you named in your deal. Their bunk is still made. Neighbors want to know whether anyone will acknowledge what happened. A public answer may calm them or make your bargain impossible to hide.": "Дирекция увела жителя, которого назвали по сделке. Его койка всё ещё застелена. Соседи хотят, чтобы случившееся признали вслух. Ответ может успокоить людей или сделать сделку явной для всех.",
+    "You refused Abelard's demand for a resident. His clerk has arrived to count every bed instead. Allowing the inspection gives the Directorate information. Refusing risks a confrontation. A bribe may buy a different report.": "После отказа выдать жителя Абеларду пришёл его писарь пересчитать койки. Проверка даст Дирекции сведения. Отказ грозит столкновением. Взятка может изменить отчёт.",
+    "You told the station to give up plans for the surface, as Dorothy asked. A grower now wants to listen at the grate. She is not asking to leave. Decide whether your promise forbids even checking what is outside.": "По просьбе Дороти людям велели забыть о поверхности. Теперь работница просит разрешить ей послушать у решётки. Она не собирается уходить. Реши, запрещает ли твоё обещание даже попытку узнать, что снаружи.",
+    "After your refusal, some residents have started eating at the Synod kitchens. Dorothy offers food without asking your permission. Improve your own meals or accept that hungry people will look elsewhere for help.": "После твоего отказа часть жителей стала есть на кухнях Синода. Дороти кормит их, не спрашивая тебя. Можно улучшить своё питание или смириться, что голодные будут искать помощь в другом месте.",
+    "You opened the station accounts to Marcel. His clerks now offer a price list tailored to your exact needs. Accept a dependable supply, bargain over the terms, or reject the advantage you gave his traders.": "Марсель получил доступ к счетам станции. Его писари принесли цены, рассчитанные под твои точные потребности. Можно принять надёжное снабжение, поторговаться или отказаться от сделки с тем, кто знает твои запасы.",
+    "After you refused Marcel access to your books, his market has presented an old bread debt owed by a resident. Settle it, reject it, or send the debtor to work. The trader is testing whether your station stands behind its people.": "После отказа открыть счета рынок Марселя предъявил старый долг одного жителя за хлеб. Можно заплатить, отвергнуть требование или отправить должника отрабатывать. Торговец проверяет, отвечает ли станция за своих людей.",
+    "You paid Niki for safe passage. Her Lamplighters are now guiding a family through your station. A child asks for water. Helping costs supplies; charging them back makes your own gate another toll point.": "Проход у Ники оплачен. Теперь её Фонарщики ведут через станцию семью. Ребёнок просит воды. Помощь потребует припасов. Если брать плату в ответ, твои ворота тоже станут заставой.",
+    "You refused Niki's guide fee. A group attempted the dark route alone, and one person has not returned. Search for them, seek the guides' help, or tell your residents you will not take responsibility.": "Платить проводникам Ники не стали. Группа пошла в тёмный тоннель сама. Один человек не вернулся. Можно начать поиски, обратиться к проводникам или объявить, что станция не отвечает за чужой выбор.",
+    "After the apprentice's questions, Bernie brings the missing second page of the Stillwell order. It names people left outside. He asks you to burn this page too. Keeping it could expose the bargain you already made.": "После вопросов ученицы Берни принёс вторую страницу приказа. На ней имена оставленных снаружи. Он просит сжечь и её. Если сохранить документ, откроется и твоя прежняя сделка.",
+    "Keep it in your own drawer": "Спрятать у себя в ящике",
+    "The dispute over the Stillwell papers has reached the Depot crews. Your loaded carts now sit for repeated safety inspections. Pay to move them, provide your own labor, or wait while supplies stay on the wrong side.": "Спор о бумагах со Стиллвелла дошёл до бригад Депо. Твои гружёные тележки задерживают бесконечными проверками. Можно заплатить, прислать своих рабочих или ждать, пока припасы стоят за постом.",
+    "You already gave Abelard one resident. His clerk now asks for another. The first concession has become a precedent. Supply a name, refuse the new demand, or pay to keep this visit off the record.": "Одного жителя Абеларду уже выдали. Теперь писарь требует другого. Первая уступка стала основанием для новой. Можно назвать имя, отказать или заплатить, чтобы о визите забыли.",
+    "Since the failed bed inspection, Directorate guards have doubled the toll for your carts. Pay, risk a dark detour, or ask the Free Exchange to pressure the guards. Your station cannot ignore a blocked supply route forever.": "После сорванной переписи солдаты Дирекции удвоили пошлину для твоих тележек. Можно платить, рискнуть обходом или просить Биржу повлиять на гарнизон. Бесконечно терпеть перекрытый путь станция не сможет.",
+    "Synod orderlies have welded shut the grate you promised not to use. The woman who listened there asks you to reopen it. Thanking Dorothy keeps the agreement. Cutting it open admits you are reconsidering.": "Служители Синода заварили решётку, которой обещали не пользоваться. Слушавшая у неё женщина просит открыть проход. Благодарность Дороти сохранит соглашение. Срезанная сварка покажет, что решение пересмотрено.",
+    "Dorothy offers shelter and meals to three hungry families after your people began visiting her kitchens. Their neighbors fear they will not return. Let them go, feed them here, or keep regular contact while they stay with the Synod.": "После визитов в её кухни Дороти предложила кров и еду трём семьям. Соседи боятся, что те не вернутся. Можно отпустить их, накормить здесь или договориться о постоянных встречах, пока они живут у Синода.",
+    "A Directorate courier knows exactly how much grain you hold. Marcel sold information copied from your open accounts. Buy it back, plant a false report, or accept that a rival now knows what your station can pay.": "Курьер Дирекции знает точный запас твоего зерна. Марсель продал сведения из открытых счетов. Можно выкупить копию, подбросить ложный отчёт или смириться, что соперник знает, сколько с тебя требовать.",
+    "After the bread-debt dispute, the Exchange charges your residents a higher rate. Pay it, divert work into growing food, or buy from the Synod. Each alternative takes resources from another part of the station.": "После спора о хлебном долге Биржа подняла цены твоим жителям. Можно платить, направить силы на выращивание еды или покупать у Синода. Любой выход отнимет ресурсы у других нужд станции.",
+    "Niki's messenger brings a bill for journeys your people made on credit. The guide fee you accepted has become a debt. Pay with food or labor, or reject the bill and risk losing safe passage.": "Гонец Ники принёс счёт за проходы в долг. Согласованная плата проводникам превратилась в задолженность. Можно рассчитаться едой или работой либо отвергнуть счёт и рискнуть остаться без проводников.",
+    "Since the failed journey, Niki's guides lead new families past your gate. Send a peace offer, make your own entrance safer, or accept that those people will settle elsewhere.": "После неудачного перехода проводники Ники ведут новые семьи мимо твоих ворот. Можно предложить мир, осветить свой вход или смириться, что переселенцы уйдут на другие станции.",
+    "After the bread debt dispute, the Exchange charges your residents a higher rate. Pay it, divert work into growing food, or buy from the Synod. Each alternative takes resources from another part of the station.": "После спора о хлебном долге Биржа подняла цены твоим жителям. Можно платить, направить силы на выращивание еды или покупать у Синода. Любой выход отнимет ресурсы у других нужд станции.",
+    "An apprentice finds a burnt corner of the Stillwell order you agreed to suppress. She asks what it said, in front of the repair crew. Protect the agreement, admit what you hid, or make Bernie answer her himself.": "Ученица нашла обгоревший угол приказа, который обещали скрыть. При всей бригаде она спрашивает, что там было. Можно сохранить соглашение, признаться в сокрытии или отправить её за ответом к Берни."
   }
 }

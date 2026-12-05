@@ -22,6 +22,7 @@ class Probe extends Control:
 
 
 var _failed := false
+var _owned_nodes: Array[Node] = []
 
 
 func _init() -> void:
@@ -41,6 +42,12 @@ func _run() -> void:
 		_failed = true
 	if not await _check_draw(catalog):
 		_failed = true
+	for node in _owned_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_owned_nodes.clear()
+	ArtPack.release_runtime_caches()
+	await process_frame
 	print("PRESSURE RINGS FAIL" if _failed else "PRESSURE RINGS OK")
 	quit(1 if _failed else 0)
 
@@ -132,6 +139,7 @@ func _check_rules(catalog: Catalog) -> bool:
 		_bad("gate at 2 weeks: " + game._assault_gate(sid))
 		return false
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	if not is_equal_approx(view.pressure_sweep(1), TAU * 0.75) or not is_equal_approx(view.pressure_sweep(2), TAU):
 		_bad("sweep")
 		return false
@@ -264,6 +272,7 @@ func _check_rules(catalog: Catalog) -> bool:
 
 func _host(game: Game) -> Host:
 	var host := Host.new()
+	_owned_nodes.append(host)
 	host.game = game
 	return host
 
@@ -281,6 +290,7 @@ func _check_draw(catalog: Catalog) -> bool:
 	st["pressure_by"] = "directorate"
 	st["claim"] = {"faction": "depot", "weeks_left": 9}
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	view.host = _host(game)
 	var arc := await _shot(Vector2i(220, 220), func(c: CanvasItem):
 		view._draw_pressure_ring(c, Vector2(110, 110), 70.0, 1, view._faction_color(game, "directorate"), false, 0.0)
@@ -348,11 +358,12 @@ func _check_draw(catalog: Catalog) -> bool:
 	if map == null:
 		_bad("map shot")
 		return false
-	var path := "/opt/cursor/artifacts/pressure_rings_map.png"
-	DirAccess.make_dir_recursive_absolute("/opt/cursor/artifacts")
+	var artifacts := ProjectSettings.globalize_path("user://check_pressure_rings/artifacts")
+	var path := artifacts.path_join("pressure_rings_map.png")
+	DirAccess.make_dir_recursive_absolute(artifacts)
 	map.save_png(path)
-	full.save_png("/opt/cursor/artifacts/pressure_rings_close.png")
-	arc.save_png("/opt/cursor/artifacts/pressure_rings_arc.png")
+	full.save_png(artifacts.path_join("pressure_rings_close.png"))
+	arc.save_png(artifacts.path_join("pressure_rings_arc.png"))
 	if not _visit_line(game, view, sid):
 		return false
 	print("Draw: ok")

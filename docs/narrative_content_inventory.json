@@ -1,0 +1,6246 @@
+{
+  "revision": "2026-11-16",
+  "events": [
+    {
+      "id": "lamps",
+      "source": "data/events.json",
+      "title": {
+        "en": "A belt snaps on the grow lamps",
+        "ru": "Лопнул ремень на фитолампах"
+      },
+      "legacy_window": [
+        5,
+        12
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "lamps_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "hydroponics"
+        ],
+        "residents": [
+          "mara"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "refugees",
+      "source": "data/events.json",
+      "title": {
+        "en": "People at the gate",
+        "ru": "Люди у ворот"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "refugees_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "refugees"
+    },
+    {
+      "id": "clog",
+      "source": "data/events.json",
+      "title": {
+        "en": "The filters are clogged",
+        "ru": "Забились угольные фильтры"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "clog_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "air_filter"
+        ],
+        "residents": [
+          "mara"
+        ]
+      },
+      "art": "rat"
+    },
+    {
+      "id": "quarrel",
+      "source": "data/events.json",
+      "title": {
+        "en": "A quarrel on the platform",
+        "ru": "Ссора на платформе"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "quarrel_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "jonah",
+          "owen"
+        ]
+      },
+      "art": "quarrel"
+    },
+    {
+      "id": "preacher",
+      "source": "data/events.json",
+      "title": {
+        "en": "A sermon in the passage",
+        "ru": "Проповедь в проходе"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "preacher_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "ellis"
+        ]
+      },
+      "art": "preacher"
+    },
+    {
+      "id": "smuggler",
+      "source": "data/events.json",
+      "title": {
+        "en": "A crate with no stamp",
+        "ru": "Ящик без клейма"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "smuggler_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "fran"
+        ]
+      },
+      "art": "toll"
+    },
+    {
+      "id": "rumble",
+      "source": "data/events.json",
+      "title": {
+        "en": "A rumble under the platform",
+        "ru": "Гул под платформой"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "rumble_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "lila"
+        ]
+      },
+      "art": "flood"
+    },
+    {
+      "id": "static",
+      "source": "data/events.json",
+      "title": {
+        "en": "A voice in the static",
+        "ru": "Голос в шорохе"
+      },
+      "legacy_window": [
+        8,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "static_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "june"
+        ]
+      },
+      "art": "headphones"
+    },
+    {
+      "id": "market_food",
+      "source": "data/events.json",
+      "title": {
+        "en": "Traders with sacks",
+        "ru": "Торговцы с мешками"
+      },
+      "legacy_window": [
+        2,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "market_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "benny"
+        ]
+      },
+      "art": "market_next"
+    },
+    {
+      "id": "desertion",
+      "source": "data/events.json",
+      "title": {
+        "en": "Two bunks are empty",
+        "ru": "Две койки пусты"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "desertion_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "letter"
+    },
+    {
+      "id": "wire",
+      "source": "data/events.json",
+      "title": {
+        "en": "Spare cable",
+        "ru": "Бесхозный кабель"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "mara"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "cough",
+      "source": "data/events.json",
+      "title": {
+        "en": "A wet cough",
+        "ru": "Мокрый кашель"
+      },
+      "legacy_window": [
+        8,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "cough_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "ruth"
+        ]
+      },
+      "art": "cough"
+    },
+    {
+      "id": "leak",
+      "source": "data/events.json",
+      "title": {
+        "en": "A drip over the bunks",
+        "ru": "Капель над койками"
+      },
+      "legacy_window": [
+        2,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "leak_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "quarters"
+        ],
+        "residents": [
+          "pete"
+        ]
+      },
+      "art": "flood"
+    },
+    {
+      "id": "nightshift",
+      "source": "data/events.json",
+      "title": {
+        "en": "Hal will not sleep",
+        "ru": "Хэл не спит"
+      },
+      "legacy_window": [
+        2,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "hal"
+        ]
+      },
+      "art": "brownout"
+    },
+    {
+      "id": "ration",
+      "source": "data/events.json",
+      "title": {
+        "en": "Owen counts the bowls",
+        "ru": "Оуэн считает миски"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "owen"
+        ]
+      },
+      "art": "ration"
+    },
+    {
+      "id": "tools",
+      "source": "data/events.json",
+      "title": {
+        "en": "Samira's drill walks off",
+        "ru": "Дрель Самиры пропала"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "workshop"
+        ],
+        "residents": [
+          "samira"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "bunks",
+      "source": "data/events.json",
+      "title": {
+        "en": "Ada wants a curtain",
+        "ru": "Эйда хочет занавеску"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "quarters"
+        ],
+        "residents": [
+          "ada"
+        ]
+      },
+      "art": "sleep"
+    },
+    {
+      "id": "salt",
+      "source": "data/events.json",
+      "title": {
+        "en": "Nora tastes salt in the air",
+        "ru": "Нора чувствует соль в воздухе"
+      },
+      "legacy_window": [
+        5,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "nora"
+        ]
+      },
+      "art": "hunger"
+    },
+    {
+      "id": "scrap",
+      "source": "data/events.json",
+      "title": {
+        "en": "Vic's scrap pile",
+        "ru": "Куча лома Вика"
+      },
+      "legacy_window": [
+        2,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "vic"
+        ]
+      },
+      "art": "scrap"
+    },
+    {
+      "id": "overtime",
+      "source": "data/events.json",
+      "title": {
+        "en": "Rob won't leave his machine",
+        "ru": "Роб не отходит от станка"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "rob"
+        ]
+      },
+      "art": "labor"
+    },
+    {
+      "id": "hymn",
+      "source": "data/events.json",
+      "title": {
+        "en": "Tess starts a hymn",
+        "ru": "Тесс заводит гимн"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "tess"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "drill",
+      "source": "data/events.json",
+      "title": {
+        "en": "Paul's old route",
+        "ru": "Старый маршрут Пола"
+      },
+      "legacy_window": [
+        5,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "paul"
+        ]
+      },
+      "art": "labor"
+    },
+    {
+      "id": "lamps_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "The beds remember the belt",
+        "ru": "Грядки помнят про ремень"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "fix",
+        "lose"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lamps"
+        ],
+        "residents": [
+          "mara"
+        ]
+      },
+      "art": "lamps_next"
+    },
+    {
+      "id": "refugees_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Back at the gate",
+        "ru": "Снова у ворот"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "take",
+        "turn"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "refugees"
+        ]
+      },
+      "art": "refugees"
+    },
+    {
+      "id": "clog_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Mara opens the stacks again",
+        "ru": "Мара снова вскрывает кассеты"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "clean",
+        "run"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "clog"
+        ],
+        "residents": [
+          "mara"
+        ]
+      },
+      "art": "clog"
+    },
+    {
+      "id": "quarrel_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Jonah and Owen again",
+        "ru": "Снова Джона и Оуэн"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "hear",
+        "shut"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "quarrel"
+        ],
+        "residents": [
+          "jonah",
+          "owen"
+        ]
+      },
+      "art": "quarrel"
+    },
+    {
+      "id": "preacher_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Ellis asks for a room",
+        "ru": "Эллис просит комнату"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "allow",
+        "stop"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "preacher"
+        ],
+        "residents": [
+          "ellis"
+        ]
+      },
+      "art": "preacher"
+    },
+    {
+      "id": "smuggler_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Fran has another crate",
+        "ru": "У Фрэн ещё ящик"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "take",
+        "refuse"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "smuggler"
+        ],
+        "residents": [
+          "fran"
+        ]
+      },
+      "art": "smuggler_next"
+    },
+    {
+      "id": "rumble_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Lila will not go back down",
+        "ru": "Лила не полезет вниз"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "shore",
+        "push"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "rumble"
+        ],
+        "residents": [
+          "lila"
+        ]
+      },
+      "art": "rumble_next"
+    },
+    {
+      "id": "static_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "June hears it twice",
+        "ru": "Джун слышит это дважды"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "log",
+        "ignore"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "static"
+        ],
+        "residents": [
+          "june"
+        ]
+      },
+      "art": "static"
+    },
+    {
+      "id": "market_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Benny's traders come back",
+        "ru": "Торговцы Бенни возвращаются"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "buy",
+        "pass"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "market_food"
+        ],
+        "residents": [
+          "benny"
+        ]
+      },
+      "art": "market_food"
+    },
+    {
+      "id": "desertion_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "A tag comes back",
+        "ru": "Номерок вернулся"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "search",
+        "let"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "desertion"
+        ]
+      },
+      "art": "desertion_next"
+    },
+    {
+      "id": "cough_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Ruth's cough moves",
+        "ru": "Кашель Рут переходит"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "beds",
+        "work"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "cough"
+        ],
+        "residents": [
+          "ruth"
+        ]
+      },
+      "art": "cough"
+    },
+    {
+      "id": "leak_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Pete's drip is back",
+        "ru": "Капель Пита вернулась"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "patch",
+        "buckets"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "leak"
+        ],
+        "residents": [
+          "pete"
+        ]
+      },
+      "art": "flood"
+    },
+    {
+      "id": "toll",
+      "source": "data/events.json",
+      "title": {
+        "en": "A chain across the tunnel",
+        "ru": "Цепь поперёк тоннеля"
+      },
+      "legacy_window": [
+        7,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "toll_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "toll"
+    },
+    {
+      "id": "toll_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Rhee brings a ledger",
+        "ru": "Ри приносит гроссбух"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "toll_last",
+      "by_branches": [
+        "pay",
+        "goods",
+        "detour"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "toll"
+        ]
+      },
+      "art": "toll"
+    },
+    {
+      "id": "toll_last",
+      "source": "data/events.json",
+      "title": {
+        "en": "Boots on the platform",
+        "ru": "Сапоги на платформе"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "sign",
+        "route",
+        "bar"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "toll_next"
+        ]
+      },
+      "art": "toll"
+    },
+    {
+      "id": "knock",
+      "source": "data/events.json",
+      "title": {
+        "en": "Knocking behind the rock",
+        "ru": "Стук за породой"
+      },
+      "legacy_window": [
+        8,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "knock_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "leo"
+        ]
+      },
+      "art": "knock"
+    },
+    {
+      "id": "knock_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "A hand through the gap",
+        "ru": "Рука в щели"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "knock_last",
+      "by_branches": [
+        "answer",
+        "cut",
+        "fill"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "knock"
+        ],
+        "residents": [
+          "leo"
+        ]
+      },
+      "art": "knock"
+    },
+    {
+      "id": "knock_last",
+      "source": "data/events.json",
+      "title": {
+        "en": "The woman from below",
+        "ru": "Женщина снизу"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "feed",
+        "chapel",
+        "back"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "knock_next"
+        ]
+      },
+      "art": "knock_last"
+    },
+    {
+      "id": "loan",
+      "source": "data/events.json",
+      "title": {
+        "en": "Broker Lin's advance",
+        "ru": "Аванс от Брокера Лин"
+      },
+      "legacy_window": [
+        5,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "loan_next",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "benny"
+        ]
+      },
+      "art": "loan"
+    },
+    {
+      "id": "loan_next",
+      "source": "data/events.json",
+      "title": {
+        "en": "Lin's collector",
+        "ru": "Сборщик от Лин"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [
+        "borrow",
+        "decline"
+      ],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "loan"
+        ],
+        "residents": [
+          "benny"
+        ]
+      },
+      "art": "loan"
+    },
+    {
+      "id": "stores_turn",
+      "source": "data/events.json",
+      "title": {
+        "en": "The stores are sweating",
+        "ru": "Склад потеет"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "kim"
+        ]
+      },
+      "art": "stores_turn"
+    },
+    {
+      "id": "diesel",
+      "source": "data/events.json",
+      "title": {
+        "en": "The last drum rings hollow",
+        "ru": "Последняя бочка звенит пусто"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "mina"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "ration_coat",
+      "source": "data/events.json",
+      "title": {
+        "en": "A ration in Barnum's coat",
+        "ru": "Паёк за пазухой у Барнума"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "chris",
+          "drew"
+        ]
+      },
+      "art": "ration_coat"
+    },
+    {
+      "id": "armband",
+      "source": "data/events.json",
+      "title": {
+        "en": "The man without an armband",
+        "ru": "Человек без повязки"
+      },
+      "legacy_window": [
+        9,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "owen"
+        ]
+      },
+      "art": "armband"
+    },
+    {
+      "id": "two_portions",
+      "source": "data/events.json",
+      "title": {
+        "en": "Two portions short",
+        "ru": "Не хватает двух порций"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {
+        "food_weeks_lt": 1
+      },
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "kim"
+        ]
+      },
+      "art": "two_portions"
+    },
+    {
+      "id": "breathers_price",
+      "source": "data/events.json",
+      "title": {
+        "en": "The Breathers' price",
+        "ru": "Цена Дышащих"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {
+        "air_weeks_lt": 1,
+        "station_known": "bowling"
+      },
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "breathers_price"
+    },
+    {
+      "id": "the_list",
+      "source": "data/events.json",
+      "title": {
+        "en": "The list",
+        "ru": "Список"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {
+        "season": "cough",
+        "sick_gte": 3
+      },
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "the_list"
+    },
+    {
+      "id": "st1_first_paper",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The first paper",
+        "ru": "Первая бумага"
+      },
+      "legacy_window": [
+        3,
+        14
+      ],
+      "legacy_needs": {
+        "week": [
+          3,
+          14
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st1_counting",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "Someone is counting",
+        "ru": "Кто-то ведёт счёт"
+      },
+      "legacy_window": [
+        4,
+        20
+      ],
+      "legacy_needs": {
+        "week": [
+          4,
+          20
+        ],
+        "no_flag": "counting_heard"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st1_names",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "Those who went up",
+        "ru": "Те, кто поднялся"
+      },
+      "legacy_window": [
+        8,
+        26
+      ],
+      "legacy_needs": {
+        "week": [
+          8,
+          26
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st1_floor_rumor",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "A meeting that never ended",
+        "ru": "Бесконечное заседание"
+      },
+      "legacy_window": [
+        6,
+        24
+      ],
+      "legacy_needs": {
+        "week": [
+          6,
+          24
+        ],
+        "no_flag": "floor_rumor"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st1_story_night",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "Story night",
+        "ru": "Вечер историй"
+      },
+      "legacy_window": [
+        4,
+        22
+      ],
+      "legacy_needs": {
+        "week": [
+          4,
+          22
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st1_child",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "A question at the water point",
+        "ru": "Вопрос у воды"
+      },
+      "legacy_window": [
+        7,
+        26
+      ],
+      "legacy_needs": {
+        "week": [
+          7,
+          26
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st2_depot_honest",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The scrap Bernie kept",
+        "ru": "Обрывок, который сберёг Берни"
+      },
+      "legacy_window": [
+        14,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          14,
+          38
+        ],
+        "standing_min": {
+          "depot": 15
+        },
+        "no_flag": "buried_papers",
+        "no_fragment": "depot_order"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "depot"
+        ],
+        "completed": [
+          "st1_first_paper"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st2_depot_dirty",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "What you remember of the copy",
+        "ru": "Что ты помнишь о копии"
+      },
+      "legacy_window": [
+        14,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          14,
+          38
+        ],
+        "flag": "buried_papers",
+        "no_fragment": "depot_order"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "depot"
+        ],
+        "completed": [
+          "st1_first_paper"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st2_dir_honest",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The page with his name",
+        "ru": "Страница с его именем"
+      },
+      "legacy_window": [
+        16,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          16,
+          38
+        ],
+        "standing_min": {
+          "directorate": 30
+        },
+        "no_flag": "collaborator",
+        "no_fragment": "directorate_ledger"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "directorate"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st2_dir_dirty",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "A page left behind",
+        "ru": "Забытая страница"
+      },
+      "legacy_window": [
+        16,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          16,
+          38
+        ],
+        "flag": "collaborator",
+        "no_fragment": "directorate_ledger"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "directorate"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st2_synod_honest",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The end of the recording",
+        "ru": "Конец записи"
+      },
+      "legacy_window": [
+        14,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          14,
+          38
+        ],
+        "standing_min": {
+          "synod": 30
+        },
+        "no_flag": "stayed_down",
+        "no_fragment": "synod_recording"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "synod"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "st2_synod_dirty",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The woman who listened",
+        "ru": "Женщина, которая слушала"
+      },
+      "legacy_window": [
+        14,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          14,
+          38
+        ],
+        "flag": "stayed_down",
+        "no_fragment": "synod_recording"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "synod"
+        ],
+        "completed": [
+          "lc_synod_accepted"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "st2_exchange_honest",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "A packet at a fair price",
+        "ru": "Пакет по честной цене"
+      },
+      "legacy_window": [
+        14,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          14,
+          38
+        ],
+        "standing_min": {
+          "exchange": 15
+        },
+        "no_flag": "open_books",
+        "no_fragment": "exchange_papers"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "exchange"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st2_exchange_dirty",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "A folded packet in your books",
+        "ru": "Сложенный пакет в твоих тетрадях"
+      },
+      "legacy_window": [
+        14,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          14,
+          38
+        ],
+        "flag": "open_books",
+        "no_fragment": "exchange_papers"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "exchange"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st2_lamp_honest",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "A door at the end of the water",
+        "ru": "Дверь в конце воды"
+      },
+      "legacy_window": [
+        14,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          14,
+          38
+        ],
+        "standing_min": {
+          "black_flag": 10
+        },
+        "no_flag": "lantern_toll",
+        "no_fragment": "quarantine_path"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "black_flag"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "st2_lamp_dirty",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The chalk on the wall",
+        "ru": "Мел на стене"
+      },
+      "legacy_window": [
+        14,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          14,
+          38
+        ],
+        "flag": "lantern_toll",
+        "no_fragment": "quarantine_path"
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "black_flag"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "st3_floor",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The meeting that never ended",
+        "ru": "Бесконечное заседание"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {
+        "order": "approach_floor"
+      },
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "st1_first_paper"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st3_quarantine",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The door that no one opens",
+        "ru": "Дверь, которую никто не открывает"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {
+        "order": "approach_quarantine",
+        "needs": {
+          "fragment": "quarantine_path",
+          "artifacts_min": {
+            "iron": 1
+          }
+        }
+      },
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st3_observatory",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The count",
+        "ru": "Счёт"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {
+        "order": "approach_observatory",
+        "needs": {
+          "artifacts_min": {
+            "words": 2
+          },
+          "fragment": "synod_recording"
+        }
+      },
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st3_decision",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The end of the line",
+        "ru": "Конец линии"
+      },
+      "legacy_window": [
+        34,
+        38
+      ],
+      "legacy_needs": {
+        "week": [
+          34,
+          38
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "st1_first_paper"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st1_dosimeter",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The dosimeter in the mud",
+        "ru": "Дозиметр в грязи"
+      },
+      "legacy_window": [
+        6,
+        34
+      ],
+      "legacy_needs": {
+        "week": [
+          6,
+          34
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "st1_substation",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "The dead substation",
+        "ru": "Мёртвая подстанция"
+      },
+      "legacy_window": [
+        10,
+        28
+      ],
+      "legacy_needs": {
+        "week": [
+          10,
+          28
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "st2_scrap_iron",
+      "source": "data/events_story.json",
+      "title": {
+        "en": "A peddler with a sled",
+        "ru": "Торговец с санками"
+      },
+      "legacy_window": [
+        12,
+        32
+      ],
+      "legacy_needs": {
+        "week": [
+          12,
+          32
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc_depot_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "Ash in the stove",
+        "ru": "Пепел в печи"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "depot",
+        "answer": "accepted",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "depot"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc_depot_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "No parts from the Depot",
+        "ru": "Депо не даёт деталей"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "depot",
+        "answer": "refused",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "depot"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc_directorate_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The bunk that stayed made",
+        "ru": "Заправленная койка"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "directorate",
+        "answer": "accepted",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "directorate"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc_directorate_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The clerk with the tape",
+        "ru": "Служащий с рулеткой"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "directorate",
+        "answer": "refused",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "directorate"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc_synod_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "Someone wants to listen",
+        "ru": "Кто-то хочет послушать"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "synod",
+        "answer": "accepted",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "synod"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "lc_synod_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "Empty seats at supper",
+        "ru": "Пустые места за ужином"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "synod",
+        "answer": "refused",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "synod"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "lc_exchange_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The price list",
+        "ru": "Прейскурант"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "exchange",
+        "answer": "accepted",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "exchange"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc_exchange_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "A two-month-old debt for a loaf",
+        "ru": "Долг за буханку"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "exchange",
+        "answer": "refused",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "exchange"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc_lamp_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "Lamps at night",
+        "ru": "Лампы ночью"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "black_flag",
+        "answer": "accepted",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "black_flag"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "lc_lamp_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The tunnel without a lamp",
+        "ru": "Тоннель без лампы"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "black_flag",
+        "answer": "refused",
+        "after_weeks": [
+          3,
+          10
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "audiences": [
+          "black_flag"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "lc2_depot_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The second page",
+        "ru": "Вторая страница"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "depot",
+        "answer": "accepted",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_depot_accepted"
+        ],
+        "audiences": [
+          "depot"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc2_depot_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The Depot stops the night carts",
+        "ru": "Депо держит ночные тележки"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "depot",
+        "answer": "refused",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_depot_refused"
+        ],
+        "audiences": [
+          "depot"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc2_directorate_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "Room for one more line",
+        "ru": "Место ещё для одной строки"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "directorate",
+        "answer": "accepted",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_directorate_accepted"
+        ],
+        "audiences": [
+          "directorate"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc2_directorate_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "A toll at the junction",
+        "ru": "Пошлина на развилке"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "directorate",
+        "answer": "refused",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_directorate_refused"
+        ],
+        "audiences": [
+          "directorate"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc2_synod_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The grate is welded",
+        "ru": "Решётку заварили"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "synod",
+        "answer": "accepted",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_synod_accepted"
+        ],
+        "audiences": [
+          "synod"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "lc2_synod_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The list of the hungry",
+        "ru": "Список голодных"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "synod",
+        "answer": "refused",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_synod_refused"
+        ],
+        "audiences": [
+          "synod"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "lc2_exchange_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "Your books, for sale",
+        "ru": "Твои тетради на продажу"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "exchange",
+        "answer": "accepted",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_exchange_accepted"
+        ],
+        "audiences": [
+          "exchange"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc2_exchange_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "Bread at the other price",
+        "ru": "Хлеб по другой цене"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "exchange",
+        "answer": "refused",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_exchange_refused"
+        ],
+        "audiences": [
+          "exchange"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "lc2_lamp_accepted",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "The toll becomes a debt",
+        "ru": "Плата становится долгом"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "black_flag",
+        "answer": "accepted",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_lamp_accepted"
+        ],
+        "audiences": [
+          "black_flag"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "lc2_lamp_refused",
+      "source": "data/events_leaders.json",
+      "title": {
+        "en": "Lamps going past",
+        "ru": "Фонари идут мимо"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {
+        "leader": "black_flag",
+        "answer": "refused",
+        "after_weeks": [
+          14,
+          24
+        ]
+      },
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "lc_lamp_refused"
+        ],
+        "audiences": [
+          "black_flag"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "inez_count",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "Inez talks the count down",
+        "ru": "Инес сбивает счёт"
+      },
+      "legacy_window": [
+        6,
+        30
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "inez"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "leo_torch",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "A boy with a torch",
+        "ru": "Мальчик с горелкой"
+      },
+      "legacy_window": [
+        10,
+        34
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "leo",
+          "samira"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "fran_crate",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "The woman who sells without stamps",
+        "ru": "Женщина, которая торгует без печатей"
+      },
+      "legacy_window": [
+        8,
+        34
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "fran"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "birth",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "A naming for the newborn",
+        "ru": "Имя для новорождённого"
+      },
+      "legacy_window": [
+        8,
+        36
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "recent_birth": 2
+      },
+      "art": "dark"
+    },
+    {
+      "id": "graves",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "Where the dead go",
+        "ru": "Куда деваются мёртвые"
+      },
+      "legacy_window": [
+        10,
+        36
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "min_deaths": 1
+      },
+      "art": "dark"
+    },
+    {
+      "id": "ration_card",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "Two cards for one name",
+        "ru": "Две карточки на одно имя"
+      },
+      "legacy_window": [
+        6,
+        34
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "hunger"
+    },
+    {
+      "id": "wet_boots",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "Wet boots",
+        "ru": "Мокрые сапоги"
+      },
+      "legacy_window": [
+        10,
+        34
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "quiet_letter",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "A letter from a quiet station",
+        "ru": "Письмо с замолчавшей станции"
+      },
+      "legacy_window": [
+        6,
+        36
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "old_diary",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "A diary behind the tiles",
+        "ru": "Дневник за плиткой"
+      },
+      "legacy_window": [
+        8,
+        36
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "coney_errand",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "The Wheel wants a record",
+        "ru": "Колесу нужна пластинка"
+      },
+      "legacy_window": [
+        8,
+        30
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "chris"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "maggie_salt",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "Salt by the share",
+        "ru": "Соль по долям"
+      },
+      "legacy_window": [
+        6,
+        34
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "mina"
+        ]
+      },
+      "art": "hunger"
+    },
+    {
+      "id": "bait_throw",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "He never misses",
+        "ru": "Он не промахивается"
+      },
+      "legacy_window": [
+        8,
+        34
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "kim"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "barnum_cabinet",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "The curiosity cabinet",
+        "ru": "Кунсткамера Барнума"
+      },
+      "legacy_window": [
+        10,
+        36
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "drew"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "sylvia_tide",
+      "source": "data/events_pool.json",
+      "title": {
+        "en": "The Tide at the grate",
+        "ru": "Прилив у решётки"
+      },
+      "legacy_window": [
+        8,
+        36
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "chalk_marks",
+      "source": "data/station_life_events.json",
+      "title": {
+        "en": "Chalk on the pillar",
+        "ru": "Мел на столбе"
+      },
+      "legacy_window": [
+        2,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "fran"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "silent_car",
+      "source": "data/station_life_events.json",
+      "title": {
+        "en": "A handcar with no crest",
+        "ru": "Дрезина без герба"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "leo"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "mold_cart",
+      "source": "data/station_life_events.json",
+      "title": {
+        "en": "Mold in the cartridge",
+        "ru": "Плесень в кассете"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "air_filter"
+        ],
+        "residents": [
+          "ada"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "shift_trade",
+      "source": "data/station_life_events.json",
+      "title": {
+        "en": "Sleep sold for tokens",
+        "ru": "Сон за жетоны"
+      },
+      "legacy_window": [
+        5,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "vic"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "pickle_stamp",
+      "source": "data/station_life_events.json",
+      "title": {
+        "en": "Pickles with a stamp",
+        "ru": "Соленья со штампом"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "samira"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "wet_bunk",
+      "source": "data/tunnel_life_events.json",
+      "title": {
+        "en": "Water on the bunks",
+        "ru": "Вода на койках"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "quarters"
+        ],
+        "residents": [
+          "nora"
+        ]
+      },
+      "art": "sleep"
+    },
+    {
+      "id": "vent_prayer",
+      "source": "data/tunnel_life_events.json",
+      "title": {
+        "en": "A prayer in the vent",
+        "ru": "Молитва в вентканале"
+      },
+      "legacy_window": [
+        5,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "ellis"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "crate_blank",
+      "source": "data/tunnel_life_events.json",
+      "title": {
+        "en": "A crate with no mark",
+        "ru": "Ящик без метки"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "benny"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "filter_mesh",
+      "source": "data/tunnel_life_events.json",
+      "title": {
+        "en": "Mesh cut from the stack",
+        "ru": "Сетка с фильтра"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "air_filter"
+        ],
+        "residents": [
+          "mara"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "shelf_feud",
+      "source": "data/tunnel_life_events.json",
+      "title": {
+        "en": "The shelf between bunks",
+        "ru": "Полка между койками"
+      },
+      "legacy_window": [
+        2,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "quarters"
+        ],
+        "residents": [
+          "tess",
+          "vic"
+        ]
+      },
+      "art": "quarrel"
+    },
+    {
+      "id": "fever_lamp",
+      "source": "data/tunnel_life_events.json",
+      "title": {
+        "en": "A lamp for the fever bunk",
+        "ru": "Лампа у койки с горячкой"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "hal",
+          "ruth"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "count_short",
+      "source": "data/tunnel_life_events.json",
+      "title": {
+        "en": "The wrench count is short",
+        "ru": "Не хватает ключа"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "workshop"
+        ],
+        "residents": [
+          "hal"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "cold_rail",
+      "source": "data/tunnel_life_events.json",
+      "title": {
+        "en": "The third rail is cold",
+        "ru": "Третий рельс холодный"
+      },
+      "legacy_window": [
+        5,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "owen"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "rust_water",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "Rust in the barrel",
+        "ru": "Ржавчина в бочке"
+      },
+      "legacy_window": [
+        2,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "inez"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "shoe_gate",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "A shoe at the gate",
+        "ru": "Ботинок у ворот"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "june"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "belt_squeal",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "Belt that knows the hour",
+        "ru": "Ремень, который знает час"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "pete"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "synod_sheet",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "Leaflet under the mattress",
+        "ru": "Листовка под матрасом"
+      },
+      "legacy_window": [
+        5,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "rooms": [
+          "quarters"
+        ],
+        "residents": [
+          "lila"
+        ]
+      },
+      "art": "chapel"
+    },
+    {
+      "id": "side_door",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "A quiet side door",
+        "ru": "Тихая боковая дверь"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "jonah"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "frost_glass",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "Frost on the inside",
+        "ru": "Иней изнутри"
+      },
+      "legacy_window": [
+        3,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "paul"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "name_scrubbed",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "Name off the duty board",
+        "ru": "Имя стёрто с доски"
+      },
+      "legacy_window": [
+        4,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "benny"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "twin_marks",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "Two paints on one brick",
+        "ru": "Две краски на одном кирпиче"
+      },
+      "legacy_window": [
+        7,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "tess"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "warm_smell",
+      "source": "data/deep_life_events.json",
+      "title": {
+        "en": "Warm meal in the dark",
+        "ru": "Тёплый запах в темноте"
+      },
+      "legacy_window": [
+        5,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "residents": [
+          "mara"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "fun_open_w1_relay",
+      "source": "data/fun_opening.json",
+      "title": {
+        "en": "Relay fault on the main line",
+        "ru": "Неисправность реле на главной линии"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_premise"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "fun_open_w2_signal",
+      "source": "data/fun_opening.json",
+      "title": {
+        "en": "Three taps on the iron pipe",
+        "ru": "Три стука по железной трубе"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_premise"
+        ]
+      },
+      "art": "dark"
+    },
+    {
+      "id": "fun_open_relay_arrears",
+      "source": "data/fun_opening.json",
+      "title": {
+        "en": "Unpaid relay repair",
+        "ru": "Неоплаченный ремонт реле"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_premise"
+        ]
+      },
+      "art": "tools"
+    },
+    {
+      "id": "queens_expedition",
+      "source": "data/events_checks.json",
+      "title": {
+        "ru": "Экспедиция в Квинс",
+        "en": "Expedition to Queens"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {},
+      "art": "expedition"
+    },
+    {
+      "id": "garden_mold",
+      "source": "data/events_checks.json",
+      "title": {
+        "ru": "Плесень на грядках",
+        "en": "Mold in the beds"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {},
+      "art": "cough"
+    },
+    {
+      "id": "moles_vents",
+      "source": "data/events_checks.json",
+      "title": {
+        "ru": "Кроты в вентиляции",
+        "en": "Moles in the Vents"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {},
+      "art": "moles"
+    },
+    {
+      "id": "generator_sabotage",
+      "source": "data/events_checks.json",
+      "title": {
+        "ru": "Саботаж генератора",
+        "en": "Generator Sabotage"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {},
+      "art": "brownout"
+    },
+    {
+      "id": "showtime_betting",
+      "source": "data/events_checks.json",
+      "title": {
+        "ru": "Крысиные бега «Шоутайма»",
+        "en": "Showtime rat races"
+      },
+      "legacy_window": [
+        6,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {},
+      "art": "showtime"
+    },
+    {
+      "id": "narrative_silence",
+      "source": "data/narrative_campaign.json",
+      "title": {
+        "en": "Brooklyn, after the Silence",
+        "ru": "Бруклин после Тишины"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {},
+      "art": "dark"
+    },
+    {
+      "id": "narrative_neighbors",
+      "source": "data/narrative_campaign.json",
+      "title": {
+        "en": "Who is still out there",
+        "ru": "Кто остался за воротами"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {},
+      "art": "dark"
+    },
+    {
+      "id": "narrative_gate_call",
+      "source": "data/narrative_campaign.json",
+      "title": {
+        "en": "A voice behind the closed gate",
+        "ru": "Голос за закрытыми воротами"
+      },
+      "legacy_window": [
+        1,
+        40
+      ],
+      "legacy_needs": {},
+      "trigger": {},
+      "follow": "",
+      "by_branches": [],
+      "narrative_requirements": {
+        "flags": [
+          "narrative_factions"
+        ],
+        "completed": [
+          "st1_first_paper"
+        ],
+        "min_week": 7
+      },
+      "art": "dark"
+    }
+  ],
+  "voices": [
+    {
+      "source": "data/vo/cable_radio.json",
+      "types": {
+        "radio": 16
+      },
+      "rows": [
+        {
+          "id": "radio_flood_watch",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_trader_route",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_polite_rat",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_surface_weather",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_lost_found",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_accordion",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_market",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_red_scarf",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_purple_notice",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_express_light",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_wedding",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_line_check",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_mechanic",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_poem",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_knock_twice",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_gulls",
+          "type": "radio",
+          "trigger": "radio_rotation",
+          "cast": null,
+          "recording_stale": true
+        }
+      ]
+    },
+    {
+      "source": "data/vo/event_vo.json",
+      "types": {
+        "event_show": 151
+      },
+      "rows": [
+        {
+          "id": "evt_lamps_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_refugees_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_clog_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_quarrel_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_preacher_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_smuggler_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumble_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_static_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_market_food_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_desertion_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_wire_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_cough_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_leak_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_nightshift_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_ration_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_tools_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_bunks_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_salt_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_scrap_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_overtime_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_hymn_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_drill_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_lamps_next_after_fix",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_lamps_next_after_lose",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_refugees_next_after_take",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_refugees_next_after_turn",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_clog_next_after_clean",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_clog_next_after_run",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_quarrel_next_after_hear",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_quarrel_next_after_shut",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_preacher_next_after_allow",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_preacher_next_after_stop",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_smuggler_next_after_take",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_smuggler_next_after_refuse",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumble_next_after_shore",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumble_next_after_push",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_static_next_after_log",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_static_next_after_ignore",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_market_next_after_buy",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_market_next_after_pass",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_desertion_next_after_search",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_desertion_next_after_let",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_cough_next_after_beds",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_cough_next_after_work",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_leak_next_after_patch",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_leak_next_after_buckets",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_queens_expedition_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_queens_expedition_force_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_queens_expedition_force_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_queens_expedition_scout_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_queens_expedition_scout_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_garden_mold_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_garden_mold_order_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_garden_mold_order_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_garden_mold_burn_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_garden_mold_burn_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_moles_vents_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_moles_vents_preach_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_moles_vents_preach_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_moles_vents_cut_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_moles_vents_cut_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_generator_sabotage_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_generator_sabotage_bypass_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_generator_sabotage_bypass_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_generator_sabotage_hammer_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_generator_sabotage_hammer_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_showtime_betting_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_showtime_betting_bet_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_showtime_betting_bet_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_showtime_betting_tax_success",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "chk_showtime_betting_tax_fail",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "crunch_pantry_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "crunch_ducts_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "crunch_belt_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "crunch_stacks_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "crunch_shopbelt_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "crunch_dynamo_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "end_time",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "end_revolt",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "end_hope",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "end_collapse",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "end_capital",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_toll_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_toll_next_after_pay",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_toll_next_after_goods",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_toll_next_after_detour",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_toll_last_after_sign",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_toll_last_after_route",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_toll_last_after_bar",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_next_after_answer",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_next_after_cut",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_next_after_fill",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_last_after_feed",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_last_after_chapel",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_last_after_back",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_loan_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_loan_next_after_borrow",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_loan_next_after_decline",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_stores_turn_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_diesel_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_ration_coat_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_armband_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_toll_next_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_next_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_knock_last_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_loan_next_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "dilemma_two_portions_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "dilemma_breathers_price_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "dilemma_the_list_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_wet_bunk_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_vent_prayer_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_crate_blank_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_filter_mesh_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_shelf_feud_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_fever_lamp_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_count_short_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_cold_rail_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_belt_squeal_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_creed_market_tip_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_creed_watch_tip_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_judgment_turned_away_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_law_line_text_covenant",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_law_line_text_everything_has_a_price_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_law_line_text_timetable",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_mandate_missed",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_mandate_pick_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_marked_crate_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_pickle_stamp_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_bowling_crates_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_bunker_outer_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_court_stair_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_intel_tier_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_jay_freight_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_myrtle_radio_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_neighbor_store_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_party_conflict_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_penn_patrol_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_rumor_pin_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_senses_grit_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rumor_south_ferry_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_rust_water_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_synod_sheet_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_tripwire_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_verdict_collapse_watch_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "evt_verdict_hope_watch_body",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "named_birth",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "named_death_cough",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "named_death_food_shortage",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "named_seasoned",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "obs_kit_whistle_flavor",
+          "type": "event_show",
+          "trigger": null,
+          "cast": null,
+          "recording_stale": false
+        }
+      ]
+    },
+    {
+      "source": "data/vo/fun_upgrade.json",
+      "types": {
+        "fun_cue": 48
+      },
+      "rows": [
+        {
+          "id": "fun_dawn_relay",
+          "type": "fun_cue",
+          "trigger": "dawn.opening.relay",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_dawn_tapping",
+          "type": "fun_cue",
+          "trigger": "dawn.opening.signal",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_dawn_full_pack",
+          "type": "fun_cue",
+          "trigger": "dawn.opening.depth_offer",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_dawn_debt",
+          "type": "fun_cue",
+          "trigger": "dawn.hook.debt_due",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_dawn_party_wait",
+          "type": "fun_cue",
+          "trigger": "dawn.hook.party_deeper",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_dawn_cold",
+          "type": "fun_cue",
+          "trigger": "dawn.hook.cold_forecast",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_dawn_quiet",
+          "type": "fun_cue",
+          "trigger": "dawn.hook.quiet_opportunity",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_dawn_blueprint",
+          "type": "fun_cue",
+          "trigger": "dawn.hook.blueprint_ready",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_raid_depart",
+          "type": "fun_cue",
+          "trigger": "raid.launch.confirmed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_raid_intel",
+          "type": "fun_cue",
+          "trigger": "raid.launch.intel_confirmed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_raid_risk",
+          "type": "fun_cue",
+          "trigger": "raid.launch.named_risk",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_raid_return",
+          "type": "fun_cue",
+          "trigger": "raid.return.no_injuries",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_raid_wounded",
+          "type": "fun_cue",
+          "trigger": "raid.return.injured",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_raid_haul",
+          "type": "fun_cue",
+          "trigger": "raid.share.open",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_breach_ready",
+          "type": "fun_cue",
+          "trigger": "breach.craft.completed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_breach_confirm",
+          "type": "fun_cue",
+          "trigger": "breach.assault.confirmed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_breach_open",
+          "type": "fun_cue",
+          "trigger": "breach.assault.opened",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_breach_spent",
+          "type": "fun_cue",
+          "trigger": "breach.charge.consumed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_wind_station",
+          "type": "fun_cue",
+          "trigger": "pressure.surge.station",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_wind_saved",
+          "type": "fun_cue",
+          "trigger": "pressure.surge.injury_prevented",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_wind_party",
+          "type": "fun_cue",
+          "trigger": "pressure.surge.party_hope",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_wind_engineer",
+          "type": "fun_cue",
+          "trigger": "pressure.surge.station_engineer",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_break_room",
+          "type": "fun_cue",
+          "trigger": "pressure.breakdown.station",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_break_cargo",
+          "type": "fun_cue",
+          "trigger": "pressure.breakdown.party",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_food",
+          "type": "fun_cue",
+          "trigger": "shortage.food.entered",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_air",
+          "type": "fun_cue",
+          "trigger": "shortage.air.entered",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_power",
+          "type": "fun_cue",
+          "trigger": "shortage.power.entered",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_materials",
+          "type": "fun_cue",
+          "trigger": "shortage.materials.repair_blocked",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_medkits",
+          "type": "fun_cue",
+          "trigger": "shortage.medkits.injury_uncovered",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_beds",
+          "type": "fun_cue",
+          "trigger": "shortage.housing.entered",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_hope",
+          "type": "fun_cue",
+          "trigger": "shortage.hope.critical_entered",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_unrest",
+          "type": "fun_cue",
+          "trigger": "shortage.discontent.critical_entered",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_recovered",
+          "type": "fun_cue",
+          "trigger": "shortage.food.cleared",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_short_power_back",
+          "type": "fun_cue",
+          "trigger": "shortage.power.cleared",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_end_time",
+          "type": "fun_cue",
+          "trigger": "ending.time.sealed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_end_hope",
+          "type": "fun_cue",
+          "trigger": "ending.hope.sealed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_end_revolt",
+          "type": "fun_cue",
+          "trigger": "ending.revolt.sealed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_end_collapse",
+          "type": "fun_cue",
+          "trigger": "ending.collapse.sealed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_end_door",
+          "type": "fun_cue",
+          "trigger": "ending.door.sealed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_end_climb",
+          "type": "fun_cue",
+          "trigger": "ending.climb.sealed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_lever_overtime",
+          "type": "fun_cue",
+          "trigger": "emergency.overtime.activated",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_lever_rations",
+          "type": "fun_cue",
+          "trigger": "emergency.rations.activated",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_lever_salvage",
+          "type": "fun_cue",
+          "trigger": "emergency.salvage.activated",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_lever_bill",
+          "type": "fun_cue",
+          "trigger": "emergency.debt.applied",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_depth_offer",
+          "type": "fun_cue",
+          "trigger": "expedition.depth.choice_ready",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_depth_push",
+          "type": "fun_cue",
+          "trigger": "expedition.depth.push_confirmed",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_depth_extract",
+          "type": "fun_cue",
+          "trigger": "expedition.depth.extracted",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "fun_depth_blueprint",
+          "type": "fun_cue",
+          "trigger": "expedition.depth.blueprint_banked",
+          "cast": null,
+          "recording_stale": false
+        }
+      ]
+    },
+    {
+      "source": "data/vo/underline_vo.json",
+      "types": {
+        "story": 30,
+        "radio": 10,
+        "event": 8,
+        "system": 8
+      },
+      "rows": [
+        {
+          "id": "jonah_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "jonah",
+          "recording_stale": true
+        },
+        {
+          "id": "inez_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "inez",
+          "recording_stale": true
+        },
+        {
+          "id": "mara_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "mara",
+          "recording_stale": true
+        },
+        {
+          "id": "old_man_coney_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "old_man_coney",
+          "recording_stale": true
+        },
+        {
+          "id": "salty_maggie_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "salty_maggie",
+          "recording_stale": true
+        },
+        {
+          "id": "bait_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "bait",
+          "recording_stale": true
+        },
+        {
+          "id": "barnum_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "barnum",
+          "recording_stale": true
+        },
+        {
+          "id": "sylvia_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "sylvia",
+          "recording_stale": true
+        },
+        {
+          "id": "ruth_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "ruth",
+          "recording_stale": true
+        },
+        {
+          "id": "benny_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "benny",
+          "recording_stale": true
+        },
+        {
+          "id": "ellis_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "ellis",
+          "recording_stale": true
+        },
+        {
+          "id": "samira_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "samira",
+          "recording_stale": true
+        },
+        {
+          "id": "owen_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "owen",
+          "recording_stale": true
+        },
+        {
+          "id": "lila_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "lila",
+          "recording_stale": true
+        },
+        {
+          "id": "pete_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "pete",
+          "recording_stale": true
+        },
+        {
+          "id": "june_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "june",
+          "recording_stale": true
+        },
+        {
+          "id": "hal_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "hal",
+          "recording_stale": true
+        },
+        {
+          "id": "nora_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "nora",
+          "recording_stale": true
+        },
+        {
+          "id": "vic_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "vic",
+          "recording_stale": true
+        },
+        {
+          "id": "ada_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "ada",
+          "recording_stale": true
+        },
+        {
+          "id": "chris_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "chris",
+          "recording_stale": true
+        },
+        {
+          "id": "mina_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "mina",
+          "recording_stale": true
+        },
+        {
+          "id": "rob_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "rob",
+          "recording_stale": true
+        },
+        {
+          "id": "tess_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "tess",
+          "recording_stale": true
+        },
+        {
+          "id": "paul_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "paul",
+          "recording_stale": true
+        },
+        {
+          "id": "kim_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "kim",
+          "recording_stale": true
+        },
+        {
+          "id": "drew_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "drew",
+          "recording_stale": true
+        },
+        {
+          "id": "ann_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "ann",
+          "recording_stale": true
+        },
+        {
+          "id": "leo_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "leo",
+          "recording_stale": true
+        },
+        {
+          "id": "fran_story",
+          "type": "story",
+          "trigger": "resident_dossier_open",
+          "cast": "fran",
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_001",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_002",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_003",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_004",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_005",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_006",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_007",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_008",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_009",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "radio_news_010",
+          "type": "radio",
+          "trigger": "radio_room_rotation",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "event_lamps_resolve",
+          "type": "event",
+          "trigger": "event_card_resolved",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "event_refugees_resolve",
+          "type": "event",
+          "trigger": "event_card_resolved",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "event_quarrel_resolve",
+          "type": "event",
+          "trigger": "event_card_resolved",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "event_smuggler_resolve",
+          "type": "event",
+          "trigger": "event_card_resolved",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "event_rumble_resolve",
+          "type": "event",
+          "trigger": "event_card_resolved",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "event_static_resolve",
+          "type": "event",
+          "trigger": "event_card_resolved",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "event_desertion_resolve",
+          "type": "event",
+          "trigger": "event_card_resolved",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "event_cough_resolve",
+          "type": "event",
+          "trigger": "event_card_resolved",
+          "cast": null,
+          "recording_stale": true
+        },
+        {
+          "id": "sys_food_critical",
+          "type": "system",
+          "trigger": "system_condition",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "sys_power_restored",
+          "type": "system",
+          "trigger": "system_condition",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "sys_resident_joined",
+          "type": "system",
+          "trigger": "system_condition",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "sys_resident_lost",
+          "type": "system",
+          "trigger": "system_condition",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "sys_caravan_arrived",
+          "type": "system",
+          "trigger": "system_condition",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "sys_disease_contained",
+          "type": "system",
+          "trigger": "system_condition",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "sys_tunnel_warning",
+          "type": "system",
+          "trigger": "system_condition",
+          "cast": null,
+          "recording_stale": false
+        },
+        {
+          "id": "sys_morale_high",
+          "type": "system",
+          "trigger": "system_condition",
+          "cast": null,
+          "recording_stale": false
+        }
+      ]
+    }
+  ],
+  "data_surfaces": [
+    {
+      "source": "data/backstories.json",
+      "string_values": 251,
+      "bilingual_pairs": 125,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/balance.json",
+      "string_values": 9,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/between_shifts.json",
+      "string_values": 96,
+      "bilingual_pairs": 46,
+      "empty_ru_pairs": 46
+    },
+    {
+      "source": "data/book_of_laws.json",
+      "string_values": 441,
+      "bilingual_pairs": 135,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/build_info.json",
+      "string_values": 4,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/carried_word.json",
+      "string_values": 191,
+      "bilingual_pairs": 74,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/carried_word_ru_fragment.json",
+      "string_values": 74,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/cast_portraits.json",
+      "string_values": 6,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/characters_coney.json",
+      "string_values": 56,
+      "bilingual_pairs": 25,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/charges.json",
+      "string_values": 372,
+      "bilingual_pairs": 129,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/cutplan.json",
+      "string_values": 57,
+      "bilingual_pairs": 24,
+      "empty_ru_pairs": 24
+    },
+    {
+      "source": "data/decision_receipts.json",
+      "string_values": 46,
+      "bilingual_pairs": 20,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/deep_life_events.json",
+      "string_values": 202,
+      "bilingual_pairs": 54,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/endings.json",
+      "string_values": 79,
+      "bilingual_pairs": 39,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/epilogues.json",
+      "string_values": 234,
+      "bilingual_pairs": 86,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/events.json",
+      "string_values": 589,
+      "bilingual_pairs": 30,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/events_checks.json",
+      "string_values": 143,
+      "bilingual_pairs": 45,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/events_leaders.json",
+      "string_values": 341,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/events_pool.json",
+      "string_values": 227,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/events_story.json",
+      "string_values": 429,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/faction_leaders.json",
+      "string_values": 59,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/factions.json",
+      "string_values": 42,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/feel.json",
+      "string_values": 51,
+      "bilingual_pairs": 22,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/fun_balance.json",
+      "string_values": 0,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/fun_emergencies.json",
+      "string_values": 27,
+      "bilingual_pairs": 9,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/fun_opening.json",
+      "string_values": 41,
+      "bilingual_pairs": 13,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/fun_strings.json",
+      "string_values": 105,
+      "bilingual_pairs": 52,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/hardship.json",
+      "string_values": 69,
+      "bilingual_pairs": 23,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/hints.json",
+      "string_values": 21,
+      "bilingual_pairs": 5,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/howto.json",
+      "string_values": 17,
+      "bilingual_pairs": 8,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/laws.json",
+      "string_values": 168,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/leader_lines.json",
+      "string_values": 171,
+      "bilingual_pairs": 80,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/line_echo.json",
+      "string_values": 36,
+      "bilingual_pairs": 11,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/line_wall.json",
+      "string_values": 41,
+      "bilingual_pairs": 14,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/map_geo.json",
+      "string_values": 23,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/map_pins.json",
+      "string_values": 3,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/map_schematic.json",
+      "string_values": 7,
+      "bilingual_pairs": 3,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/marks_kit.json",
+      "string_values": 240,
+      "bilingual_pairs": 109,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/marks_kit_ru_fragment.json",
+      "string_values": 109,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/named_lives.json",
+      "string_values": 451,
+      "bilingual_pairs": 155,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/names.json",
+      "string_values": 456,
+      "bilingual_pairs": 150,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/narrative_campaign.json",
+      "string_values": 465,
+      "bilingual_pairs": 16,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/night_runs.json",
+      "string_values": 284,
+      "bilingual_pairs": 111,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/obs.json",
+      "string_values": 114,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/order_why.json",
+      "string_values": 25,
+      "bilingual_pairs": 10,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/outpost_ledger.json",
+      "string_values": 31,
+      "bilingual_pairs": 8,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/outpost_ledger_ru_fragment.json",
+      "string_values": 8,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/passage_scars.json",
+      "string_values": 27,
+      "bilingual_pairs": 6,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/passage_scars_ru_fragment.json",
+      "string_values": 6,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/people_chips.json",
+      "string_values": 19,
+      "bilingual_pairs": 5,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/platform_callers.json",
+      "string_values": 58,
+      "bilingual_pairs": 19,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/platform_faces.json",
+      "string_values": 310,
+      "bilingual_pairs": 126,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/platform_faces_ru_fragment.json",
+      "string_values": 117,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/quiet_toll.json",
+      "string_values": 25,
+      "bilingual_pairs": 8,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/quiet_toll_ru_fragment.json",
+      "string_values": 8,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/raid_share.json",
+      "string_values": 27,
+      "bilingual_pairs": 10,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/release_polish.json",
+      "string_values": 33,
+      "bilingual_pairs": 13,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/resident_profiles.json",
+      "string_values": 249,
+      "bilingual_pairs": 75,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/residents.json",
+      "string_values": 72,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/rival_desk.json",
+      "string_values": 31,
+      "bilingual_pairs": 9,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/rival_desk_ru_fragment.json",
+      "string_values": 9,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/room_trace.json",
+      "string_values": 30,
+      "bilingual_pairs": 8,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/room_trace_ru_fragment.json",
+      "string_values": 8,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/rooms.json",
+      "string_values": 86,
+      "bilingual_pairs": 10,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/ru.json",
+      "string_values": 2141,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/sites.json",
+      "string_values": 43,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/start_grid.json",
+      "string_values": 16,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/station_communities.json",
+      "string_values": 225,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/station_communities_en.json",
+      "string_values": 101,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/station_days.json",
+      "string_values": 196,
+      "bilingual_pairs": 71,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/station_days_ru_fragment.json",
+      "string_values": 71,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/station_life_events.json",
+      "string_values": 114,
+      "bilingual_pairs": 30,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/stations.json",
+      "string_values": 129,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/terms_remembered.json",
+      "string_values": 53,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/transfer_hubs.json",
+      "string_values": 27,
+      "bilingual_pairs": 8,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/truth.json",
+      "string_values": 36,
+      "bilingual_pairs": 15,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/tunnel_life_events.json",
+      "string_values": 180,
+      "bilingual_pairs": 48,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/tunnels.json",
+      "string_values": 34,
+      "bilingual_pairs": 0,
+      "empty_ru_pairs": 0
+    },
+    {
+      "source": "data/ui_strings.json",
+      "string_values": 1010,
+      "bilingual_pairs": 505,
+      "empty_ru_pairs": 14
+    },
+    {
+      "source": "data/who_holds_it.json",
+      "string_values": 40,
+      "bilingual_pairs": 16,
+      "empty_ru_pairs": 16
+    }
+  ],
+  "follow_branches": 38,
+  "notes": "Story state is authoritative. New narrative mode gates are additional to legacy needs/trigger/room/choice constraints. From One Room is specified, not implemented."
+}

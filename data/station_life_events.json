@@ -11,8 +11,8 @@
       },
       "who": "Fran",
       "text": {
-        "en": "Fran found fresh chalk marks on the platform pillar. Three hashes and a curve. Nobody claims them. They were not there at dawn count.",
-        "ru": "Фрэн нашла на столбе платформы свежие меловые метки. Три черты и дуга — своими никто не зовёт. На утреннем пересчёте их ещё не было."
+        "en": "Fran finds fresh route marks on a platform pillar. Someone has been mapping your station without asking. Investigate them, erase them, or wait to see who returns. There is no proof yet that the visitor means harm.",
+        "ru": "Фрэн нашла на столбе свежие маршрутные метки. Кто-то отметил твою станцию без разрешения. Можно проверить след, стереть знаки или дождаться их автора. Доказательств враждебности пока нет."
       },
       "choices": [
         {
@@ -66,10 +66,10 @@
         "en": "A handcar with no crest",
         "ru": "Дрезина без герба"
       },
-      "who": "Leo",
+      "who": "Lila",
       "text": {
-        "en": "Leo's dig crew heard a handcar roll past the cut — no crest, no lamp. The rider did not answer the call. Tracks still warm.",
-        "ru": "Бригада Лео слышала дрезину мимо забоя — без герба и без фонаря. На оклик не ответили. Рельсы ещё тёплые."
+        "en": "Lila's crew hears an unlit handcar pass the cut. Its rider ignores their call. A scout could follow the tracks, but stopping work to chase an unknown traveler is a risk too.",
+        "ru": "Бригада Лилы слышала, как мимо забоя прошла дрезина без света. Водитель не ответил на оклик. По следу можно послать разведчика, но ради неизвестного путника придётся отложить работу."
       },
       "choices": [
         {
@@ -106,13 +106,13 @@
         "en": [
           {
             "filename": "evt_silent_car_body_en.mp3",
-            "text": "Leo's dig crew heard a handcar roll past the cut — no crest, no lamp. The rider did not answer the call. Tracks still warm."
+            "text": "Lila's dig crew heard a handcar roll past the cut, with no crest and no lamp. The rider did not answer the call. The tracks are still warm."
           }
         ],
         "ru": [
           {
             "filename": "evt_silent_car_body_ru.mp3",
-            "text": "Бригада Лео слышала дрезину мимо забоя — без герба и без фонаря. На оклик не ответили. Рельсы ещё тёплые."
+            "text": "Бригада Лилы слышала дрезину мимо забоя — без герба и без фонаря. На оклик не ответили. Рельсы ещё тёплые."
           }
         ]
       }
@@ -125,8 +125,8 @@
       },
       "who": "Ada",
       "text": {
-        "en": "Ada pulled the air-filter cartridge and found green mold along the fold. The stack still draws, but the air tastes sweet in the wrong way.",
-        "ru": "Ада вытащила кассету воздушного фильтра и нашла зелёную плесень по сгибу. Фильтр ещё тянет, но воздух сладковат — не так, как надо."
+        "en": "Ada finds green mold inside a filter cartridge. The stack still runs. Clean or replace the part before it spreads, or keep the air supply going and accept the risk.",
+        "ru": "Ада обнаружила плесень в кассете фильтра. Установка ещё работает. Можно очистить или заменить кассету либо сохранить подачу воздуха и принять риск заражения."
       },
       "choices": [
         {
@@ -182,8 +182,8 @@
       },
       "who": "Vic",
       "text": {
-        "en": "Vic says two on night watch have been selling their sleep shifts for tokens. The posts stay filled on paper. The eyes on them do not.",
-        "ru": "Вик говорит, что двое с ночной вахты продают свои смены за жетоны. На бумаге посты заняты. А глаз на постах нет."
+        "en": "Vic reports that two guards have sold their night watch shifts. The duty sheet still shows full coverage. Investigate, change the rota, or tolerate the trade and hope the gate stays quiet.",
+        "ru": "Вик сообщил, что двое караульных продали свои ночные смены. По ведомости посты заняты. Можно разобраться, изменить наряд или оставить торговлю и надеяться, что у ворот будет тихо."
       },
       "choices": [
         {
@@ -239,8 +239,8 @@
       },
       "who": "Samira",
       "text": {
-        "en": "Samira opened a sealed jar of pickles behind the hydroponics racks. The lid still carries a Directorate stamp. No one admits who brought it in.",
-        "ru": "Самира открыла запечатанную банку солений за стеллажами гидропоники. На крышке ещё штамп Дирекции. Кто принёс — никто на себя не берёт."
+        "en": "Samira opens a food jar with a Directorate supply stamp. Nobody admits bringing it in. It may be a private purchase or an undeclared favor. Decide whether the stamp warrants a public inquiry.",
+        "ru": "Самира нашла банку со снабженческим штампом Дирекции. Никто не признаётся, откуда она взялась. Это может быть покупка или скрытая услуга. Реши, стоит ли поднимать открытое разбирательство."
       },
       "choices": [
         {

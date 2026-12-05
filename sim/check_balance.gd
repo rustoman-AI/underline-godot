@@ -9,7 +9,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_balance.gd [-- --from=31]
 
 const SEEDS := 30
-const MIN_CAREFUL := 28
+const MIN_CAREFUL := BalanceTargets.CAREFUL_RESOURCE_PASS_MIN_30
 const MIN_EXPANDER := 28
 const MIN_FOLLOWER := 28
 const MIN_HOPE_ORDER := 14
@@ -36,9 +36,9 @@ func _init() -> void:
 	var white := [0, 0]
 	var misses: PackedStringArray = []
 	for run_seed in range(first, first + SEEDS):
-		var c: Dictionary = Bot.new().play(40, run_seed, "careful")
-		var e: Dictionary = Bot.new().play(40, run_seed, "expander")
-		var f: Dictionary = Bot.new().play(40, run_seed, "follower")
+		var c: Dictionary = Bot.new().play(40, run_seed, "careful", catalog)
+		var e: Dictionary = Bot.new().play(40, run_seed, "expander", catalog)
+		var f: Dictionary = Bot.new().play(40, run_seed, "follower", catalog)
 		for pair in [["careful", c, _careful_seed(c)], ["expander", e, _expander_seed(e)], ["follower", f, _follower_seed(f)]]:
 			if str(pair[1].get("over", "")) != "time":
 				lost[pair[0]] += 1
@@ -97,7 +97,7 @@ static func _careful_seed(row: Dictionary) -> String:
 	if end != "":
 		why.append(end)
 	var shorts := int(row.get("shortage_weeks", 0))
-	if shorts < 0 or shorts > 2:
+	if shorts < 0 or shorts > BalanceTargets.CAREFUL_MAX_SHORTAGE_WEEKS:
 		why.append("short %d" % shorts)
 	if str(row.get("over", "")) != "time":
 		return ", ".join(why)
@@ -105,10 +105,10 @@ static func _careful_seed(row: Dictionary) -> String:
 	if peak < 60:
 		why.append("dis %d" % peak)
 	var pop := int(row.get("pop40", 0))
-	if pop < 45 or pop > 70:
+	if pop < BalanceTargets.CAREFUL_SURVIVOR_POP_MIN or pop > BalanceTargets.CAREFUL_SURVIVOR_POP_MAX:
 		why.append("pop %d" % pop)
 	var med := float(row.get("food_med", 0))
-	if med < 2.0 or med > 5.0:
+	if med < BalanceTargets.CAREFUL_FOOD_BUFFER_MIN or med > BalanceTargets.CAREFUL_FOOD_BUFFER_MAX:
 		why.append("food %.1f" % med)
 	return ", ".join(why)
 

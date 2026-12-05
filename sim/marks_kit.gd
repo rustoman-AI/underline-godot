@@ -294,6 +294,10 @@ static func note_week(game) -> void:
 
 
 static func prepare_dawn(game) -> void:
+	if NarrativeDirector.enabled(game) and (game.week < 4 or not game.flags.has("narrative_factions")):
+		return
+	if OriginCampaign.is_from_one(game) and OriginCampaign.phase(game) <= 4:
+		return
 	var row := boot(game)
 	if int(row.marks.size()) >= 3:
 		_collapse_full(game, true)

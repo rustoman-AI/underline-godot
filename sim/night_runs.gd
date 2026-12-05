@@ -201,14 +201,20 @@ static func send(game, site_id: String, runners: Array, priority: Array) -> Stri
 ## Dawn of the week after a send. Pushes one event-card. Does not touch soft dawn.
 static func dawn(game) -> void:
 	var st := boot(game)
+	if game != null and game.has_method("fun_enabled") and game.fun_enabled():
+		var trip: Dictionary = game.fun.get("trip", {})
+		if not trip.is_empty():
+			if str(trip.get("phase", "")) == "travel" and int(trip.get("due_week", 999)) <= int(game.week):
+				_dawn_due_depth(game, st, trip)
+			return
 	var active: Dictionary = st.get("active", {})
 	if active.is_empty():
 		return
 	var site := site_by_id(str(active.get("site", "")))
 	var runners: Array = active.get("runners", [])
 	var order: Array = _order(active.get("priority", []))
-	st.active = {}
 	if site.is_empty() or runners.is_empty():
+		st.active = {}
 		_clear_out(game, runners)
 		return
 	var rng := _rng(game)
@@ -245,6 +251,18 @@ static func dawn(game) -> void:
 		if game.people.has(pid):
 			alive.append(pid)
 			named[pid] = _identity(game, pid)
+	# Fun depth expeditions intercept successful depth-1 arrival before clearing active or granting loot.
+	if game != null and game.has_method("fun_enabled") and game.fun_enabled() and band == "hit" and not alive.is_empty():
+		var seen_d1 := false
+		if str(site.get("kind", "")) == "neighbor":
+			var owner_d1 := _owner_faction(game, site)
+			if owner_d1 != "" and rng.randf() < SEEN_P:
+				seen_d1 = true
+				game._add_opinion(owner_d1, -10, "night_run")
+		_save_rng(game, rng)
+		_hold_depth_one(game, st, site, alive, order, pack, thin, seen_d1)
+		return
+	st.active = {}
 	if band == "soft" and not alive.is_empty():
 		var victim := _weakest(game, alive)
 		_injure(game, victim)
@@ -317,6 +335,9 @@ static func apply_choice(game, ev: Dictionary, choice: Dictionary) -> void:
 	if bool(ev.get("granted", false)):
 		return
 	ev["granted"] = true
+	if bool(ev.get("fun_depth", false)):
+		_apply_depth_choice(game, ev, choice)
+		return
 	var pick := str(choice.get("id", ""))
 	var pack: Dictionary = ev.get("pack", {}).duplicate()
 	if pick == "take_half":
@@ -678,3 +699,416 @@ static func _read_json(path: String):
 	if f == null:
 		return {}
 	return JSON.parse_string(f.get_as_text())
+
+
+## --- Fun Upgrade Push-Your-Luck Depth Expeditions (docs/fun_upgrade_spec.md section 5) ---
+
+static func depth_encounter_pct(game, site: Dictionary, target_depth: int) -> int:
+	var cfg: Dictionary = game.catalog.fun_balance.get("expeditions", {}) if game != null and game.catalog != null else {}
+	var base := int(cfg.get("depth2_base_encounter_pct", 25)) if target_depth <= 2 else int(cfg.get("depth3_base_encounter_pct", 45))
+	var danger := danger_of(game, site)
+	var step := int(cfg.get("danger_step_pct", 10))
+	var cap := int(cfg.get("encounter_cap_pct", 65))
+	var pct := mini(cap, base + maxi(0, danger - 1) * step)
+	if game != null and game.has_method("_listening_post_online") and game._listening_post_online():
+		var bonus := int(cfg.get("listening_post_bonus_pct", 10))
+		var floor_pct := int(cfg.get("encounter_floor_pct", 15))
+		pct = maxi(floor_pct, pct - bonus)
+	return pct
+
+
+static func pack_units_used(cargo: Dictionary, blueprint: bool = false, bp_units: int = 3) -> int:
+	var total := int(cargo.get("food", 0)) + int(cargo.get("materials", 0)) + int(cargo.get("intel", 0))
+	total += int(cargo.get("medkits", 0)) * MEDKIT_UNITS
+	if blueprint:
+		total += bp_units
+	return total
+
+
+static func _hold_depth_one(
+	game,
+	st: Dictionary,
+	site: Dictionary,
+	alive: Array,
+	order: Array,
+	pack: Dictionary,
+	thin: bool,
+	seen: bool
+) -> void:
+	for pid in alive:
+		if game.people.has(str(pid)):
+			game._unassign(str(pid))
+			game.people[str(pid)].absent = maxi(int(game.people[str(pid)].get("absent", 0)), 1)
+			game.people[str(pid)]["on_run"] = true
+	st.active["runners"] = alive.duplicate()
+	var trip := {
+		"id": FunDirector.alloc_id(game),
+		"site_id": str(site.get("id", "")),
+		"crew_ids": alive.duplicate(),
+		"depth": 1,
+		"due_week": int(game.week),
+		"cargo": pack.duplicate(),
+		"priority": order.duplicate(),
+		"blueprint_earned": false,
+		"committed_result": {"band": "hit", "thin": thin, "seen": seen},
+		"phase": "choice",
+	}
+	game.fun["trip"] = trip
+	var cap := PACK_UNITS * alive.size()
+	var full_pack := pack_units_used(pack, false) >= cap and int(game.week) <= 4
+	var vo_trig := "dawn.opening.depth_offer" if full_pack else "expedition.depth.choice_ready"
+	var card := _build_depth_card(game, site, trip, [], vo_trig)
+	_replace_minor_and_push_front(game, card)
+	game._log("NIGHT depth1 hold %s" % str(site.get("id", "")), true)
+
+
+static func _dawn_due_depth(game, st: Dictionary, trip: Dictionary) -> void:
+	var site_id := str(trip.get("site_id", ""))
+	var site := site_by_id(site_id)
+	var alive: Array = []
+	var pre_sick := {}
+	for raw_id in trip.get("crew_ids", []):
+		var pid := str(raw_id)
+		if game.people.has(pid) and game.residents.has(game.people[pid]):
+			alive.append(pid)
+			if int(game.people[pid].get("sick", 0)) > 0:
+				pre_sick[pid] = true
+	if site.is_empty() or alive.is_empty():
+		st.active = {}
+		_clear_out(game, trip.get("crew_ids", []))
+		game.fun["trip"] = {}
+		return
+	for pid in alive:
+		game._unassign(pid)
+		game.people[pid].absent = maxi(int(game.people[pid].get("absent", 0)), 1)
+		game.people[pid]["on_run"] = true
+	st.active["runners"] = alive.duplicate()
+	trip["crew_ids"] = alive.duplicate()
+
+	var cfg: Dictionary = game.catalog.fun_balance.get("expeditions", {})
+	var depth := clampi(int(trip.get("depth", 2)), 2, 3)
+	var pct := depth_encounter_pct(game, site, depth)
+	var enc_roll: int = game.fun_rng.randi_range(0, 99)
+	var hit_encounter := enc_roll < pct
+	var cargo: Dictionary = trip.get("cargo", {}).duplicate()
+	var priority: Array = _order(trip.get("priority", []))
+	var cap := PACK_UNITS * alive.size()
+	var bp_units := int(cfg.get("blueprint_pack_units", 3))
+	var extra_notes_en := PackedStringArray()
+	var extra_notes_ru := PackedStringArray()
+
+	if not hit_encounter:
+		var bonus_units := int(cfg.get("depth2_common_bonus", 2)) if depth == 2 else int(cfg.get("depth3_common_bonus", 3))
+		_add_common_cargo(cargo, priority, bonus_units, cap)
+		_push_line(extra_notes_en, extra_notes_ru, "fun.depth.safe_d2" if depth == 2 else "fun.depth.safe_d3", {})
+		var bp_pct := int(cfg.get("depth2_blueprint_pct", 20)) if depth == 2 else int(cfg.get("depth3_blueprint_pct", 35))
+		var bp_roll: int = game.fun_rng.randi_range(0, 99)
+		if not bool(trip.get("blueprint_earned", false)) and bp_roll < bp_pct:
+			trip["blueprint_earned"] = true
+			_push_line(extra_notes_en, extra_notes_ru, "fun.depth.bp_found", {})
+		if depth == 3:
+			st.intel[site_id] = clampi(int(st.intel.get(site_id, 0)) + 1, 0, 3)
+		var used := pack_units_used(cargo, bool(trip.get("blueprint_earned", false)), bp_units)
+		trip["cargo"] = cargo
+		trip["committed_result"] = {"safe": true, "depth": depth, "enc_roll": enc_roll}
+		trip["phase"] = "overflow" if (depth == 3 and used > cap and bool(trip.get("blueprint_earned", false))) else "choice"
+		game.fun["trip"] = trip
+		var card_safe := _build_depth_card(game, site, trip, [extra_notes_en, extra_notes_ru], "expedition.depth.choice_ready")
+		_replace_minor_and_push_front(game, card_safe)
+		game._log("NIGHT depth%d safe %s" % [depth, site_id], true)
+		return
+
+	# Encounter branch: lose unbanked blueprint, roll 50/35/15 outcome, then apply pressure mitigation once.
+	var lost_bp := bool(trip.get("blueprint_earned", false))
+	trip["blueprint_earned"] = false
+	var table_roll: int = game.fun_rng.randi_range(0, 99)
+	var retreat_max := int(cfg.get("enc_retreat_max", 49))
+	var injury_half_max := int(cfg.get("enc_injury_half_max", 84))
+	var new_injuries: Array = []
+	var victim := ""
+	if table_roll <= retreat_max:
+		cargo["food"] = int(cargo.get("food", 0)) / 2
+		cargo["materials"] = int(cargo.get("materials", 0)) / 2
+		_push_line(extra_notes_en, extra_notes_ru, "fun.depth.enc_retreat", {})
+	elif table_roll <= injury_half_max:
+		cargo["food"] = int(cargo.get("food", 0)) / 2
+		cargo["materials"] = int(cargo.get("materials", 0)) / 2
+		victim = _weakest(game, alive)
+		new_injuries.append(victim)
+	else:
+		cargo["food"] = 0
+		cargo["materials"] = 0
+		victim = _weakest(game, alive)
+		new_injuries.append(victim)
+
+	FunPressure.resolve_party_outcome(
+		game,
+		"trip_%d_d%d" % [int(trip.get("id", 0)), depth],
+		alive,
+		pre_sick,
+		new_injuries,
+		cargo
+	)
+
+	if victim != "" and new_injuries.has(victim):
+		if game.people.has(victim):
+			game.people[victim].sick = maxi(int(game.people[victim].get("sick", 0)), 2)
+		st.hurt = int(st.get("hurt", 0)) + 1
+		var who := _identity(game, victim)
+		var enc_key := "fun.depth.enc_hurt_half" if table_roll <= injury_half_max else "fun.depth.enc_hurt_empty"
+		_push_named(extra_notes_en, extra_notes_ru, enc_key, who)
+	elif victim != "":
+		# Injury was mitigated by Second Wind!
+		_push_line(extra_notes_en, extra_notes_ru, "fun.depth.enc_retreat", {})
+
+	if lost_bp:
+		_push_line(extra_notes_en, extra_notes_ru, "fun.depth.bp_lost", {})
+
+	trip["cargo"] = cargo
+	trip["phase"] = "encounter_return"
+	trip["committed_result"] = {"safe": false, "depth": depth, "enc_roll": enc_roll, "table_roll": table_roll}
+	game.fun["trip"] = trip
+	var card_enc := _build_depth_card(game, site, trip, [extra_notes_en, extra_notes_ru], "")
+	_replace_minor_and_push_front(game, card_enc)
+	game._log("NIGHT depth%d encounter %s" % [depth, site_id], true)
+
+
+static func _build_depth_card(
+	game,
+	site: Dictionary,
+	trip: Dictionary,
+	extra_pair: Array,
+	vo_trigger: String
+) -> Dictionary:
+	var depth := int(trip.get("depth", 1))
+	var crew: Array = trip.get("crew_ids", [])
+	var cargo: Dictionary = trip.get("cargo", {})
+	var has_bp := bool(trip.get("blueprint_earned", false))
+	var cfg: Dictionary = game.catalog.fun_balance.get("expeditions", {})
+	var bp_units := int(cfg.get("blueprint_pack_units", 3))
+	var cap := PACK_UNITS * maxi(1, crew.size())
+	var used := pack_units_used(cargo, has_bp, bp_units)
+	var overflow := maxi(0, used - cap)
+
+	var en_lines := PackedStringArray()
+	var ru_lines := PackedStringArray()
+	if extra_pair.size() == 2:
+		for s in extra_pair[0]:
+			en_lines.append(str(s))
+		for s in extra_pair[1]:
+			ru_lines.append(str(s))
+
+	var loot_en := _depth_loot_phrase(cargo, has_bp, "en")
+	var loot_ru := _depth_loot_phrase(cargo, has_bp, "ru")
+	_push_line(en_lines, ru_lines, "fun.depth.held",
+		{"used": used, "cap": cap, "loot": loot_en},
+		{"used": used, "cap": cap, "loot": loot_ru})
+
+	var phase := str(trip.get("phase", "choice"))
+	var choices: Array = []
+
+	if phase != "encounter_return" and depth < 3:
+		var next_d := depth + 1
+		var pct := depth_encounter_pct(game, site, next_d)
+		var listen_on: bool = game.has_method("_listening_post_online") and bool(game._listening_post_online())
+		_push_line(en_lines, ru_lines, "fun.depth.listening_on" if listen_on else "fun.depth.listening_off", {})
+		if overflow > 0 and has_bp:
+			_push_line(en_lines, ru_lines, "fun.depth.overflow_note", {"over": overflow})
+			choices.append(_depth_choice_trimmed("extract_trim_food", "fun.depth.trim_food", cargo, overflow, "food"))
+			if int(cargo.get("materials", 0)) > 0:
+				choices.append(_depth_choice_trimmed("extract_trim_materials", "fun.depth.trim_materials", cargo, overflow, "materials"))
+		else:
+			choices.append(_loot_choice("extract", "fun.depth.extract", cargo))
+		var push_key := "fun.depth.push2" if next_d == 2 else "fun.depth.push3"
+		var push_label := _fill_both(push_key, {"pct": pct})
+		choices.append({"id": "push_%d" % next_d, "label": push_label, "encounter_pct": pct})
+	else:
+		if overflow > 0 and has_bp:
+			_push_line(en_lines, ru_lines, "fun.depth.overflow_note", {"over": overflow})
+			choices.append(_depth_choice_trimmed("extract_trim_food", "fun.depth.trim_food", cargo, overflow, "food"))
+			if int(cargo.get("materials", 0)) > 0:
+				choices.append(_depth_choice_trimmed("extract_trim_materials", "fun.depth.trim_materials", cargo, overflow, "materials"))
+		else:
+			choices.append(_loot_choice("extract", "fun.depth.extract", cargo))
+
+	var site_en := _site_name_lang(game, site, "en")
+	var site_ru := _site_name_lang(game, site, "ru")
+	var title := _fill_both_split("fun.depth.title", {"d": depth, "site": site_en}, {"d": depth, "site": site_ru})
+	return {
+		"id": "fun_depth_%d_d%d_w%d" % [int(trip.get("id", 0)), depth, int(game.week)],
+		"major": true,
+		"night_run": true,
+		"fun_depth": true,
+		"trip_id": int(trip.get("id", 0)),
+		"depth": depth,
+		"vo_trigger": vo_trigger,
+		"title": title,
+		"text": {"en": "\n".join(en_lines), "ru": "\n".join(ru_lines)},
+		"site": str(site.get("id", "")),
+		"art": "res://assets/events/fun_tunnel_depth.webp" if ResourceLoader.exists("res://assets/events/fun_tunnel_depth.webp") else art_path(site),
+		"pack": cargo.duplicate(),
+		"blueprint": has_bp,
+		"choices": choices,
+	}
+
+
+static func _apply_depth_choice(game, _ev: Dictionary, choice: Dictionary) -> void:
+	var st := boot(game)
+	var trip: Dictionary = game.fun.get("trip", {})
+	if trip.is_empty():
+		return
+	var cid := str(choice.get("id", ""))
+	var site_id := str(trip.get("site_id", ""))
+	var crew: Array = trip.get("crew_ids", [])
+
+	if cid == "push_2" or cid == "push_3":
+		var next_d := 2 if cid == "push_2" else 3
+		if next_d > 3:
+			return
+		for raw_id in crew:
+			var pid := str(raw_id)
+			if game.people.has(pid):
+				game._unassign(pid)
+				# Keep absent >= 2 before _night so _tick_sickness leaves absent == 1 at next dawn.
+				game.people[pid].absent = maxi(int(game.people[pid].get("absent", 0)), 2)
+				game.people[pid]["on_run"] = true
+		trip["depth"] = next_d
+		trip["due_week"] = int(game.week) + 1
+		trip["phase"] = "travel"
+		game.fun["trip"] = trip
+		PlaytestLog.event("fun_depth_push", {
+			"week": int(game.week),
+			"trip_id": int(trip.get("id", 0)),
+			"depth": next_d,
+			"site": site_id,
+		})
+		return
+
+	# Extract branch (including explicit overflow trim choices)
+	var cargo: Dictionary = trip.get("cargo", {}).duplicate()
+	var has_bp := bool(trip.get("blueprint_earned", false))
+	var cfg: Dictionary = game.catalog.fun_balance.get("expeditions", {})
+	var bp_units := int(cfg.get("blueprint_pack_units", 3))
+	var cap := PACK_UNITS * maxi(1, crew.size())
+	var over := maxi(0, pack_units_used(cargo, has_bp, bp_units) - cap)
+	if over > 0:
+		var first_key := "materials" if cid == "extract_trim_materials" else "food"
+		cargo = _trim_overflow_pack(cargo, over, first_key)
+
+	_grant(game, {"site": site_id, "voice": voice_band(game, crew)}, cargo)
+	if has_bp:
+		if game.has_method("_gain_blueprint"):
+			game._gain_blueprint("depth_run")
+		else:
+			game.stock.blueprints = int(game.stock.get("blueprints", 0)) + 1
+
+	for raw_id in crew:
+		var pid := str(raw_id)
+		if not game.people.has(pid):
+			continue
+		game.people[pid]["on_run"] = false
+		game.people[pid].absent = maxi(int(game.people[pid].get("absent", 0)), 1)
+		var person: Dictionary = game.people[pid]
+		game.notices.append(Copy.fill("run.rest", {"name": _name(game, pid), "fem": game.sex_of(person) == "f"}))
+
+	st.active = {}
+	st.recover[site_id] = int(game.week) + DEPLETE_WEEKS
+	game.fun["last_extracted_trip"] = {
+		"id": int(trip.get("id", 0)),
+		"week": int(game.week),
+		"blueprint": has_bp,
+	}
+	game.fun["trip"] = {}
+	PlaytestLog.event("fun_depth_extract", {
+		"week": int(game.week),
+		"trip_id": int(trip.get("id", 0)),
+		"depth": int(trip.get("depth", 1)),
+		"blueprint": 1 if has_bp else 0,
+		"food": int(cargo.get("food", 0)),
+		"materials": int(cargo.get("materials", 0)),
+	})
+
+
+static func _add_common_cargo(cargo: Dictionary, priority: Array, bonus: int, cap: int) -> void:
+	var order := ["food", "materials"]
+	for p in priority:
+		if str(p) == "materials":
+			order = ["materials", "food"]
+			break
+		if str(p) == "food":
+			order = ["food", "materials"]
+			break
+	var left := bonus
+	while left > 0 and pack_units_used(cargo, false) < cap:
+		var key: String = order[(bonus - left) % 2]
+		cargo[key] = int(cargo.get(key, 0)) + 1
+		left -= 1
+
+
+static func _trim_overflow_pack(cargo: Dictionary, over: int, primary: String) -> Dictionary:
+	var out := cargo.duplicate()
+	var secondary := "materials" if primary == "food" else "food"
+	var left := over
+	for key in [primary, secondary, "intel"]:
+		while left > 0 and int(out.get(key, 0)) > 0:
+			out[key] = int(out[key]) - 1
+			left -= 1
+	while left > 0 and int(out.get("medkits", 0)) > 0:
+		out["medkits"] = int(out["medkits"]) - 1
+		left = maxi(0, left - MEDKIT_UNITS)
+	return out
+
+
+static func _depth_choice_trimmed(id: String, key: String, cargo: Dictionary, over: int, primary: String) -> Dictionary:
+	var trimmed := _trim_overflow_pack(cargo, over, primary)
+	return _loot_choice(id, key, trimmed)
+
+
+static func _depth_loot_phrase(cargo: Dictionary, has_bp: bool, lang: String) -> String:
+	var was := Copy.lang
+	Copy.set_lang(lang)
+	var phrase := loot_phrase(cargo)
+	if has_bp:
+		var bp := Copy.t("fun.depth.blueprint_tag")
+		phrase = (phrase + ", " + bp) if phrase != "" else bp
+	if phrase == "":
+		phrase = "0"
+	Copy.set_lang(was)
+	return phrase
+
+
+static func _site_name_lang(game, site: Dictionary, lang: String) -> String:
+	var was := Copy.lang
+	Copy.set_lang(lang)
+	var label := site_label(game, site)
+	Copy.set_lang(was)
+	return label
+
+
+static func _fill_both(key: String, vars: Dictionary) -> Dictionary:
+	var was := Copy.lang
+	Copy.set_lang("en")
+	var en := Copy.fill(key, vars)
+	Copy.set_lang("ru")
+	var ru := Copy.fill(key, vars)
+	Copy.set_lang(was)
+	return {"en": en, "ru": ru}
+
+
+static func _fill_both_split(key: String, en_vars: Dictionary, ru_vars: Dictionary) -> Dictionary:
+	var was := Copy.lang
+	Copy.set_lang("en")
+	var en := Copy.fill(key, en_vars)
+	Copy.set_lang("ru")
+	var ru := Copy.fill(key, ru_vars)
+	Copy.set_lang(was)
+	return {"en": en, "ru": ru}
+
+
+static func _replace_minor_and_push_front(game, card: Dictionary) -> void:
+	for i in range(game.pending.size() - 1, -1, -1):
+		var ev: Dictionary = game.pending[i]
+		if not bool(ev.get("major", false)) and str(ev.get("cm", "")) == "" and not bool(ev.get("night_run", false)) and not bool(ev.get("fun_opening", false)) and not ev.has("trigger"):
+			game.pending.remove_at(i)
+			break
+	game.pending.push_front(card)

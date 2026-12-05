@@ -417,7 +417,9 @@ func _check_draw() -> bool:
 		return false
 	var float_fn := src.substr(src.find("func _show_warm_float"))
 	float_fn = float_fn.substr(0, float_fn.find("\nfunc "))
-	if float_fn.find("_motion_off()") < 0 or float_fn.find("tween_interval") < 0:
+	var shared_float := src.substr(src.find("func _begin_map_float"))
+	shared_float = shared_float.substr(0, shared_float.find("\nfunc "))
+	if float_fn.find("_begin_map_float") < 0 or shared_float.find("_motion_off()") < 0 or shared_float.find("tween_interval") < 0:
 		print("Draw: FAIL reduce-motion float")
 		return false
 	if src.find("present_dawn_soft_chip") >= 0 and src.find("func _note_first_pin_warmth") >= 0:

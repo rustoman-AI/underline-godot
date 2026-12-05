@@ -222,9 +222,9 @@ func _strings() -> void:
 
 
 func _schema() -> void:
-	_ok(Game.SAVE_SCHEMA == 27, "schema %s" % str(Game.SAVE_SCHEMA))
+	_ok(Game.SAVE_SCHEMA == 28, "schema %s" % str(Game.SAVE_SCHEMA))
 	var src := FileAccess.get_file_as_string("res://sim/game.gd")
-	_ok(src.find("const SAVE_SCHEMA := 27") >= 0, "schema const")
+	_ok(src.find("const SAVE_SCHEMA := 28") >= 0, "schema const")
 	_ok(src.find("const SAVE_SCHEMA := 26") < 0, "schema const is 26")
 	_ok(src.find("var shiftword_state") >= 0 and src.find("V25_ADDED") >= 0 and src.find("V26_ADDED") >= 0, "both fields")
 	var game := _game()
@@ -281,10 +281,10 @@ func _schema() -> void:
 	no_shift.catalog = catalog
 	_ok(not no_shift.import_state(missing_shift), "schema 26 missing shiftword_state was accepted")
 	var ahead := game.export_state()
-	ahead["schema"] = 28
+	ahead["schema"] = Game.SAVE_SCHEMA + 1
 	var too_new := Game.new()
 	too_new.catalog = catalog
-	_ok(not too_new.import_state(ahead), "schema 28 accepted")
+	_ok(not too_new.import_state(ahead), "future schema accepted")
 	var listed := game.export_state()
 	listed["schema"] = 27
 	listed["shiftword_state"] = []

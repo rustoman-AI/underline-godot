@@ -1,6 +1,17 @@
 class_name Music
 extends Node
 
+
+func _exit_tree() -> void:
+	set_process(false)
+	for player in players:
+		if is_instance_valid(player):
+			player.stop()
+			player.stream = null
+	players.clear()
+	decks = [{}, {}]
+	source = Callable()
+
 ## The score on the Music bus: two players that cross over with equal power, so two tracks are never louder
 ## than one. `source` returns the state below about twice a second; the player only reads it.
 ##   context "menu"     M1 (main menu and hub)

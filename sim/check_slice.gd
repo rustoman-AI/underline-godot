@@ -329,7 +329,9 @@ func _check_events(catalog: Catalog) -> bool:
 	chain.week_event_ids = {}
 	chain._present_due_follows()
 	var front: Dictionary = chain.front_event()
-	if str(front.id) != "clog_next" or not str(front.text).contains("left the filter running"):
+	## The follow-up shows the text written for the earlier choice, whatever its current wording.
+	var by_run := str(chain._event_by_id("clog_next").get("by", {}).get("run", ""))
+	if str(front.id) != "clog_next" or by_run == "" or str(front.text) != by_run:
 		print("Events: FAIL follow-up forgot the choice: ", front)
 		return false
 	print("Events: ok (%d in the pool)" % catalog.events.size())
@@ -573,6 +575,8 @@ func _check_battle(catalog: Catalog) -> bool:
 	if not game.apply({"kind": "upgrade", "room": shop}) or bool(sq.get("armor_fit", false)):
 		print("Battle: FAIL first upgrade")
 		return false
+	# Armor is a tier 1 salvage upgrade and requires a blueprint.
+	game.stock.blueprints = 1
 	if not game.apply({"kind": "upgrade", "room": shop}) or not bool(sq.armor_fit):
 		print("Battle: FAIL armor upgrade")
 		return false
@@ -596,6 +600,7 @@ func _check_battle(catalog: Catalog) -> bool:
 		print("Battle: FAIL patrol fought a hostile")
 		return false
 	game.injury_bias = 0.0
+	game.stations[hop].intel = 2
 	sq.gear = 8.0
 	game.stock.food = 30
 	var pop0 := game.residents.size()

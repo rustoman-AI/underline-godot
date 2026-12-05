@@ -28,11 +28,15 @@ const MUTED_FILL := Color("241c14")
 const EDGE := Color("b89a6a")
 
 
+var _owned_nodes: Array[Node] = []
+
+
 func _init() -> void:
 	var failed := false
 	var catalog := Catalog.new()
 	if not catalog.load_all():
 		print("Catalog: FAIL ", catalog.error)
+		_cleanup_owned()
 		quit(1)
 		return
 	var balance := FileAccess.get_file_as_string("res://data/balance.json")
@@ -53,9 +57,11 @@ func _init() -> void:
 		print("Balance: ok")
 	if failed:
 		print("PEOPLE CHIPS FAIL")
+		_cleanup_owned()
 		quit(1)
 		return
 	print("PEOPLE CHIPS OK")
+	_cleanup_owned()
 	quit(0)
 
 
@@ -111,6 +117,7 @@ func _boot(catalog: Catalog) -> Game:
 
 func _desk(game: Game):
 	var st = load("res://ui/station.gd").new()
+	_owned_nodes.append(st)
 	st.game = game
 	return st
 
@@ -290,7 +297,7 @@ func _check_reads_only(catalog: Catalog) -> bool:
 			print("Read: FAIL motion")
 			Settings.reduce_motion = motion
 			return false
-		st._people_status_chip(id)
+		_owned_nodes.append(st._people_status_chip(id))
 	Settings.reduce_motion = false
 	for person in game.residents:
 		st._people_chip(str(person.id))
@@ -335,6 +342,7 @@ func _check_chip_node(catalog: Catalog) -> bool:
 		return false
 	var person: Dictionary = game.people[loose]
 	var row = st._people_row(person, "labor")
+	_owned_nodes.append(row)
 	var line: Node = row.get_child(0)
 	if line.get_child_count() < 3 or str(line.get_child(line.get_child_count() - 1).name) != "PeopleChip":
 		print("Node: FAIL chip is not the right-hand child")
@@ -351,6 +359,7 @@ func _check_chip_node(catalog: Catalog) -> bool:
 
 
 func _expect_node(node: Control, kind: String, text: String, fill: Color, muted: bool) -> bool:
+	_owned_nodes.append(node)
 	if node == null or str(node.name) != "PeopleChip":
 		print("Node: FAIL missing chip")
 		return false
@@ -463,3 +472,10 @@ func _body(src: String, name: String) -> String:
 	if nxt < 0:
 		return src.substr(at)
 	return src.substr(at, nxt - at)
+
+
+func _cleanup_owned() -> void:
+	for node in _owned_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_owned_nodes.clear()

@@ -140,8 +140,8 @@ func _check_once(catalog: Catalog) -> bool:
 		if index.get(id, []).size() != 1:
 			bad.append("kept %s x%d" % [id, index.get(id, []).size()])
 	for id in P62 + P66:
-		if index.get(id, []).size() > 0:
-			bad.append("shipped %s" % id)
+		if index.get(id, []).size() != 1:
+			bad.append("integrated pack %s x%d" % [id, index.get(id, []).size()])
 	if str(_pack().get("_roadmap", "")) != "P64":
 		bad.append("roadmap")
 	if not bad.is_empty():
@@ -634,7 +634,7 @@ func _check_ui() -> bool:
 	var station := FileAccess.get_file_as_string("res://ui/station.gd")
 	var game := FileAccess.get_file_as_string("res://sim/game.gd")
 	var bad: PackedStringArray = []
-	if station.find("_open_card(game.line_of(ev, \"title\"), false, \"Event\")") < 0:
+	if station.find("_open_card(game.line_of(ev, \"title\"), false, kicker)") < 0:
 		bad.append("event card opener")
 	if station.find("func _tunnel_life_shots") < 0:
 		bad.append("shot hook")

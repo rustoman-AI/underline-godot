@@ -32,7 +32,7 @@ var _did_talk := false
 var _did_ration := false
 
 
-func play(weeks: int, run_seed: int, profile_name: String = "careful", given: Catalog = null) -> Dictionary:
+func play(weeks: int, run_seed: int, profile_name: String = "careful", given: Catalog = null, fun_on: bool = false) -> Dictionary:
 	profile = profile_name
 	var catalog := given
 	if catalog == null:
@@ -40,8 +40,8 @@ func play(weeks: int, run_seed: int, profile_name: String = "careful", given: Ca
 		if not catalog.load_all():
 			return {"ok": false, "summary": catalog.error, "over": "error", "errors": [catalog.error], "week": 0}
 	var game := Game.new()
-	game.setup(catalog, run_seed, weeks)
-	game.audit = profile_name != "follower" and profile_name != "careful" and not CREED_CHAIN.has(profile_name)
+	game.setup(catalog, run_seed, weeks, fun_on)
+	game.audit = profile_name != "follower" and profile_name != "careful" and profile_name != "risk_taker" and not CREED_CHAIN.has(profile_name)
 	game.raid_share_profile = profile
 	var guard := 0
 	while game.over == "" and guard < weeks + 2:
@@ -50,6 +50,9 @@ func play(weeks: int, run_seed: int, profile_name: String = "careful", given: Ca
 		game.end_week()
 	var report := game.report()
 	report["profile"] = profile
+	if game.fun_enabled():
+		report["fun_debts_created"] = (game.fun.get("debts", []) as Array).size()
+		report["fun_opening_step"] = int(game.fun.get("opening", {}).get("step", 0))
 	return report
 
 
@@ -61,6 +64,8 @@ func _act(game: Game) -> void:
 	if _teller():
 		_listen(game)
 	_tend_guard(game)
+	if game.fun_enabled():
+		_resolve_fun_cards(game)
 	if profile == "follower":
 		_follow(game)
 		return
@@ -108,6 +113,8 @@ func _act(game: Game) -> void:
 			best = _scene_choice(game, ev)
 		elif profile == "expander" and _all_checks(ev):
 			best = _expander_check_choice(game, ev)
+		elif game.fun_enabled() and (bool(ev.get("fun_opening", false)) or bool(ev.get("fun_depth", false))):
+			best = _pick_fun_card_choice(game, ev)
 		else:
 			for choice in ev.choices:
 				if bool(choice.get("obs_line", false)):
@@ -141,8 +148,89 @@ func _act(game: Game) -> void:
 			break
 		spent += 1
 	NightRuns.bot_send(game, profile)
+	if game.fun_enabled():
+		_bot_fun_actions(game)
 	if profile != "follower" and game.decisions < 2:
 		game.apply({"kind": "staff"})
+
+
+func _resolve_fun_cards(game: Game) -> void:
+	var guard := 0
+	while not game.pending.is_empty() and guard < 4:
+		guard += 1
+		var ev: Dictionary = game.pending[0]
+		if not bool(ev.get("fun_opening", false)) and not bool(ev.get("fun_depth", false)):
+			break
+		var pick := _pick_fun_card_choice(game, ev)
+		if pick.is_empty():
+			break
+		if not game.apply({"kind": "event", "event_id": str(ev.get("id", "")), "choice_id": str(pick.get("id", ""))}):
+			break
+
+
+func _pick_fun_card_choice(game: Game, ev: Dictionary) -> Dictionary:
+	var by_id := {}
+	for ch in ev.get("choices", []):
+		if ch is Dictionary and not game.choice_locked(ch) and game.choice_offered(ch) and game.afford_choice(ch):
+			by_id[str(ch.get("id", ""))] = ch
+	if by_id.is_empty():
+		return {}
+	if bool(ev.get("fun_opening", false)):
+		var eid := str(ev.get("id", ""))
+		if eid == "fun_open_w1_relay":
+			if profile != "risk_taker" and by_id.has("repair") and int(game.stock.get("materials", 0)) >= 6:
+				return by_id["repair"]
+			if by_id.has("blackout"):
+				return by_id["blackout"]
+		elif eid == "fun_open_w2_signal":
+			if (profile == "expander" or profile == "risk_taker") and by_id.has("scout"):
+				return by_id["scout"]
+			if by_id.has("aid") and int(game.stock.get("food", 0)) >= int(game.food_need()) + 4:
+				return by_id["aid"]
+			if by_id.has("scout"):
+				return by_id["scout"]
+			if by_id.has("mark_later"):
+				return by_id["mark_later"]
+		elif eid == "fun_open_relay_arrears":
+			if by_id.has("pay_remainder") and int(game.stock.get("materials", 0)) >= 6:
+				return by_id["pay_remainder"]
+			if by_id.has("leave_fault"):
+				return by_id["leave_fault"]
+	if bool(ev.get("fun_depth", false)):
+		if profile == "risk_taker":
+			if by_id.has("push_3"):
+				return by_id["push_3"]
+			if by_id.has("push_2"):
+				return by_id["push_2"]
+		elif profile == "expander":
+			var two_wk := int(game.stock.get("food", 0)) >= int(game.food_need()) * 2 and int(game.stock.get("air", 0)) >= int(game.air_need()) * 2
+			if two_wk and by_id.has("push_2"):
+				return by_id["push_2"]
+		for ext in ["extract", "extract_trim_food", "extract_trim_materials"]:
+			if by_id.has(ext):
+				return by_id[ext]
+	return by_id.values()[0]
+
+
+func _bot_fun_actions(game: Game) -> void:
+	if profile == "careful":
+		if int(game.stock.get("food", 0)) < int(game.food_need()) and int(game.hope) >= 35 and int(game.discontent) <= 65:
+			var rprev := FunEmergencies.preview(game, "ration_cut")
+			if bool(rprev.get("ok", false)):
+				game.apply({"kind": "emergency", "lever": "ration_cut"})
+	elif profile == "risk_taker" or profile == "expander":
+		if profile == "risk_taker" and int(game.stock.get("materials", 0)) < 6:
+			var oprev := FunEmergencies.preview(game, "overtime")
+			if bool(oprev.get("ok", false)):
+				game.apply({"kind": "emergency", "lever": "overtime", "target": str(oprev.get("target_id", ""))})
+		var nr := NightRuns.boot(game)
+		if (nr.get("active", {}) as Dictionary).is_empty() and (game.fun.get("trip", {}) as Dictionary).is_empty():
+			var reserve_ok := profile == "risk_taker" or (int(game.stock.get("food", 0)) >= int(game.food_need()) * 2 and int(game.stock.get("air", 0)) >= int(game.air_need()) * 2)
+			if reserve_ok:
+				var known := NightRuns.known_sites(game)
+				var runner := FunDirector.pick_scout_runner(game)
+				if not known.is_empty() and runner != "":
+					NightRuns.send(game, str(known[0].get("id", "")), [runner], ["food", "materials", "medkits", "intel"])
 
 
 ## The expander puts the best matching non-councillor in charge of every settled outpost while influence is at 20
