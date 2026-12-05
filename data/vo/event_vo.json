@@ -1365,7 +1365,7 @@
       "part": "body",
       "speaker": "Narrator",
       "en": "Mara finds a square cut from the filter mesh. Someone used it to make bedding. Recover the material, replace it, or accept a weaker filter so somebody can stay warm.",
-      "ru": "Мара нашла вырезанный квадрат в верхней сетке воздушного фильтра. Кто-то сделал из него одеяло у холодного рельса. Слой ещё тянет, но пыль уже проходит.",
+      "ru": "Мара обнаружила вырезанный кусок фильтрующей сетки. Из него сделали подстилку. Можно забрать сетку, заменить её или оставить человеку тепло ценой худшей очистки воздуха.",
       "audio_en": "res://assets/audio/vo/events/evt_filter_mesh_body_en.mp3",
       "audio_ru": "res://assets/audio/vo/events/evt_filter_mesh_body_ru.mp3"
     },
@@ -1376,8 +1376,8 @@
       "event": "shelf_feud",
       "part": "body",
       "speaker": "Narrator",
-      "en": "Tess and Vic have not spoken in three days. The quarrel is a shelf: whose tin, whose lamp oil, whose right to the nail in the wall. The platform is quiet around them on purpose.",
-      "ru": "Тесс и Вик три дня не разговаривают. Ссора из-за полки: чья банка, чьё лампадное масло, чьё право на гвоздь в стене. Платформа вокруг них нарочно молчит.",
+      "en": "Tess and Vic are fighting over storage space between their bunks. Each says the other moved private belongings. Set a rule, buy more space, or let their neighbors settle a dispute that is spoiling the whole room.",
+      "ru": "Тесс и Вик спорят о месте между койками. Каждый обвиняет другого в том, что тот трогал его вещи. Можно установить правило, найти новую полку или оставить соседям спор, который отравляет жизнь всей комнате.",
       "audio_en": "res://assets/audio/vo/events/evt_shelf_feud_body_en.mp3",
       "audio_ru": "res://assets/audio/vo/events/evt_shelf_feud_body_ru.mp3"
     },
@@ -1388,8 +1388,8 @@
       "event": "fever_lamp",
       "part": "body",
       "speaker": "Narrator",
-      "en": "Ruth wants one lamp left on all night over the sick bunk. The generator is already thin. Hal says if that lamp stays, the hydro beds lose an hour at dawn.",
-      "ru": "Рут хочет оставить одну лампу на всю ночь над больной койкой. Генератор и так тянет слабо. Хэл говорит: если лампа останется, гидрогрядки потеряют час на рассвете.",
+      "en": "Ruth asks to keep a lamp on beside a feverish patient. Hal warns that the generator is already stretched. Approve the extra light, cut another load, or ask the sick to spend the night in darkness.",
+      "ru": "Рут просит оставить свет у больного с горячкой. Хэл предупреждает: генератор уже перегружен. Можно разрешить лампу, отключить другую нагрузку или оставить больного в темноте.",
       "audio_en": "res://assets/audio/vo/events/evt_fever_lamp_body_en.mp3",
       "audio_ru": "res://assets/audio/vo/events/evt_fever_lamp_body_ru.mp3"
     },
@@ -1400,8 +1400,8 @@
       "event": "count_short",
       "part": "body",
       "speaker": "Narrator",
-      "en": "Hal's evening count is short one wrench and a coil of copper. Nobody signed them out. The workshop door was not locked.",
-      "ru": "Вечерний подсчёт Хэла: не хватает одного ключа и мотка меди. Никто их не расписывал. Дверь мастерской не запирали.",
+      "en": "Hal's tool count is missing a wrench and copper wire. No one signed them out. Investigate before the next repair starts, replace the tools, or accept the loss and keep the shift moving.",
+      "ru": "Хэл не досчитался ключа и медного провода. В журнале выдачи пусто. Можно начать проверку, найти замену или принять потерю, чтобы не останавливать смену.",
       "audio_en": "res://assets/audio/vo/events/evt_count_short_body_en.mp3",
       "audio_ru": "res://assets/audio/vo/events/evt_count_short_body_ru.mp3"
     },
@@ -1412,8 +1412,8 @@
       "event": "cold_rail",
       "part": "body",
       "speaker": "Narrator",
-      "en": "Owen put his glove on the third rail by the south stair. It is cold. The platform has been running on borrowed heat from the generator room, and tonight even that is thin.",
-      "ru": "Оуэн положил перчатку на третий рельс у южной лестницы. Холодный. Платформа жила заёмным теплом из генераторной, и сегодня даже его почти нет.",
+      "en": "Owen reports that the platform heater beside the south stair has gone cold. Residents were sleeping near it. Find another heat source or repair it before the next night makes those bunks unusable.",
+      "ru": "Оуэн сообщил, что отопительная труба у южной лестницы остыла. Рядом спали люди. Нужен ремонт или другой обогрев, пока следующая ночь не сделала эти места непригодными.",
       "audio_en": "res://assets/audio/vo/events/evt_cold_rail_body_en.mp3",
       "audio_ru": "res://assets/audio/vo/events/evt_cold_rail_body_ru.mp3"
     },
@@ -1425,7 +1425,7 @@
       "part": "body",
       "speaker": "Narrator",
       "en": "",
-      "ru": "Пит говорит, что ремень генератора начинает визжать в один и тот же час каждую ночь. Та же нота. Так же долго. Он засекал дважды.",
+      "ru": "Пит дважды засёк визг ремня генератора в один и тот же момент ночной смены. Возможно, дело в повторяющейся нагрузке. Можно проверить привод или ждать более явной поломки.",
       "audio_en": "",
       "audio_ru": "res://assets/audio/vo/events/evt_belt_squeal_body_ru.mp3"
     },
@@ -1461,7 +1461,7 @@
       "part": "body",
       "speaker": "Narrator",
       "en": "",
-      "ru": "Вы не пустили людей у ворот. Их номерки всё ещё на столбе. Кого вы спасали?",
+      "ru": "Вы отказали людям в убежище. Внутри сохранилось место. Нужда оставшихся снаружи не исчезла с закрытием ворот.",
       "audio_en": "",
       "audio_ru": "res://assets/audio/vo/events/evt_judgment_turned_away_body_ru.mp3"
     },
@@ -1545,7 +1545,7 @@
       "part": "body",
       "speaker": "Narrator",
       "en": "",
-      "ru": "Самира открыла запечатанную банку солений за стеллажами гидропоники. На крышке ещё штамп Дирекции. Кто принёс — никто на себя не берёт.",
+      "ru": "Самира нашла банку со снабженческим штампом Дирекции. Никто не признаётся, откуда она взялась. Это может быть покупка или скрытая услуга. Реши, стоит ли поднимать открытое разбирательство.",
       "audio_en": "",
       "audio_ru": "res://assets/audio/vo/events/evt_pickle_stamp_body_ru.mp3"
     },
@@ -1701,7 +1701,7 @@
       "part": "body",
       "speaker": "Narrator",
       "en": "",
-      "ru": "Инес зачерпнула ковшиком из питьевой бочки — в ковше оранжевые хлопья. Через минуту вода снова прозрачная. Первым пить никто не хочет.",
+      "ru": "Инес зачерпнула из питьевой бочки воду с ржавчиной. Через минуту вода стала прозрачной, но трубу никто не проверил. Можно промыть систему, осмотреть её или попросить людей довериться непроверенной воде.",
       "audio_en": "",
       "audio_ru": "res://assets/audio/vo/events/evt_rust_water_body_ru.mp3"
     },
@@ -1713,7 +1713,7 @@
       "part": "body",
       "speaker": "Narrator",
       "en": "",
-      "ru": "Лила перевернула матрас на нарах и нашла листовку Синода, сложенную вчетверо. Мягкая бумага. Свежие чернила. Имени на мелу у нар нет.",
+      "ru": "Лила нашла под матрасом листовку Синода. Там призывают отказаться от вылазок наверх и обращаться в общинные кухни. Можно оставить её, поговорить с владельцем койки или убрать. В одной бумаге и вера, и вербовка.",
       "audio_en": "",
       "audio_ru": "res://assets/audio/vo/events/evt_synod_sheet_body_ru.mp3"
     },
@@ -1737,7 +1737,7 @@
       "part": "watch",
       "speaker": "Narrator",
       "en": "",
-      "ru": "Двор опустел под Стражей.",
+      "ru": "Станция больше не могла содержать своих людей. Действовали трудовые правила Расписания.",
       "audio_en": "",
       "audio_ru": "res://assets/audio/vo/events/evt_verdict_collapse_watch_body_ru.mp3"
     },
@@ -1749,7 +1749,7 @@
       "part": "watch",
       "speaker": "Narrator",
       "en": "",
-      "ru": "Надежда кончилась под Стражей.",
+      "ru": "Вы потеряли доверие станции. Действовали трудовые правила Расписания.",
       "audio_en": "",
       "audio_ru": "res://assets/audio/vo/events/evt_verdict_hope_watch_body_ru.mp3"
     },
