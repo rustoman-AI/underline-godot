@@ -354,7 +354,7 @@
       "who": "Benny",
       "text": {
         "en": "Benny finds a name erased from the duty board. No reassignment was recorded. It may be a mistake, a quarrel, or someone avoiding work. Decide whether to investigate before posting the next shift.",
-        "ru": "Бенни заметил стёртое имя на доске нарядов. Перевод на другую работу не записан. Это может быть ошибка, ссора или попытка уклониться. Решите, нужна ли проверка перед следующей сменой."
+        "ru": "Бенни заметил стёртое имя на доске нарядов. Перевод на другую работу не записан. Это может быть ошибка, ссора или попытка уклониться. Реши, нужна ли проверка перед следующей сменой."
       },
       "choices": [
         {
@@ -411,7 +411,7 @@
       "who": "Tess",
       "text": {
         "en": "Tess finds two factions' route symbols painted over one another near the spur. Both groups may be claiming the same passage. Check with them before sending a crew, erase the marks, or avoid the dispute.",
-        "ru": "Тесс нашла у отвода маршрутные знаки двух фракций, нарисованные один поверх другого. Возможно, обе претендуют на проход. Свяжитесь с ними, сотрите знаки или держитесь подальше от спора."
+        "ru": "Тесс нашла у отвода маршрутные знаки двух фракций, нарисованные один поверх другого. Возможно, обе претендуют на проход. Можно связаться с ними, стереть знаки или держаться подальше от спора."
       },
       "choices": [
         {

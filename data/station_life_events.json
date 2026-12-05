@@ -12,7 +12,7 @@
       "who": "Fran",
       "text": {
         "en": "Fran finds fresh route marks on a platform pillar. Someone has been mapping your station without asking. Investigate them, erase them, or wait to see who returns. There is no proof yet that the visitor means harm.",
-        "ru": "Фрэн нашла на столбе свежие маршрутные метки. Неизвестный отметил вашу станцию без разрешения. Можно проверить след, стереть знаки или дождаться их автора. Доказательств враждебности пока нет."
+        "ru": "Фрэн нашла на столбе свежие маршрутные метки. Кто-то отметил твою станцию без разрешения. Можно проверить след, стереть знаки или дождаться их автора. Доказательств враждебности пока нет."
       },
       "choices": [
         {
@@ -66,10 +66,10 @@
         "en": "A handcar with no crest",
         "ru": "Дрезина без герба"
       },
-      "who": "Leo",
+      "who": "Lila",
       "text": {
-        "en": "Leo's crew hears an unlit handcar pass the cut. Its rider ignores their call. A scout could follow the tracks, but stopping work to chase an unknown traveler is a risk too.",
-        "ru": "Бригада Лео слышала, как мимо забоя прошла дрезина без света. Водитель не ответил на оклик. По следу можно послать разведчика, но ради неизвестного путника придётся отложить работу."
+        "en": "Lila's crew hears an unlit handcar pass the cut. Its rider ignores their call. A scout could follow the tracks, but stopping work to chase an unknown traveler is a risk too.",
+        "ru": "Бригада Лилы слышала, как мимо забоя прошла дрезина без света. Водитель не ответил на оклик. По следу можно послать разведчика, но ради неизвестного путника придётся отложить работу."
       },
       "choices": [
         {
@@ -106,13 +106,13 @@
         "en": [
           {
             "filename": "evt_silent_car_body_en.mp3",
-            "text": "Leo's dig crew heard a handcar roll past the cut — no crest, no lamp. The rider did not answer the call. Tracks still warm."
+            "text": "Lila's dig crew heard a handcar roll past the cut, with no crest and no lamp. The rider did not answer the call. The tracks are still warm."
           }
         ],
         "ru": [
           {
             "filename": "evt_silent_car_body_ru.mp3",
-            "text": "Бригада Лео слышала дрезину мимо забоя — без герба и без фонаря. На оклик не ответили. Рельсы ещё тёплые."
+            "text": "Бригада Лилы слышала дрезину мимо забоя — без герба и без фонаря. На оклик не ответили. Рельсы ещё тёплые."
           }
         ]
       }
@@ -240,7 +240,7 @@
       "who": "Samira",
       "text": {
         "en": "Samira opens a food jar with a Directorate supply stamp. Nobody admits bringing it in. It may be a private purchase or an undeclared favor. Decide whether the stamp warrants a public inquiry.",
-        "ru": "Самира нашла банку со снабженческим штампом Дирекции. Никто не признаётся, откуда она взялась. Это может быть покупка или скрытая услуга. Решите, стоит ли поднимать публичное разбирательство."
+        "ru": "Самира нашла банку со снабженческим штампом Дирекции. Никто не признаётся, откуда она взялась. Это может быть покупка или скрытая услуга. Реши, стоит ли поднимать открытое разбирательство."
       },
       "choices": [
         {

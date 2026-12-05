@@ -472,8 +472,8 @@ func _coney() -> void:
 	## plates, the same rule as the three dilemmas. diesel keeps the dark plate.
 	var want := {
 		"stores_turn": ["stores_turn", "hunger", "Bait opens the food store"],
-		"diesel": ["dark", "dark", "Salty Maggie knocks"],
-		"ration_coat": ["ration_coat", "cough", "Old Man Coney caught Barnum"],
+		"diesel": ["dark", "dark", "Salty Maggie checks"],
+		"ration_coat": ["ration_coat", "cough", "Old Man Coney catches Barnum"],
 	}
 	var bad: PackedStringArray = []
 	var game := _game()

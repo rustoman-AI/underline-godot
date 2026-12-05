@@ -10,7 +10,7 @@
     "weight": 4,
     "cooldown": 99,
     "follow": "lamps_next",
-    "text": "Mara, your engineer, points to the dead grow lamps. A belt has snapped. She can take one from the workshop, but that machine will stop. Without a repair, the food beds lose this week's crop.",
+    "text": "Mara, your steward, points to the dead grow lamps. A belt has snapped. She can take one from the workshop, but that machine will stop. Without a repair, the food beds lose this week's crop.",
     "choices": [
       {
         "id": "fix",
@@ -38,7 +38,7 @@
     "weight": 3,
     "cooldown": 10,
     "follow": "refugees_next",
-    "text": "Five survivors wait outside your Brooklyn station. Their tunnel collapsed near Atlantic Avenue. They can work, but they need food and beds tonight. Their youngest keeps asking whether this gate will close too.",
+    "text": "Five survivors wait outside your Brooklyn station. Their tunnel collapsed near Atlantic Av. They can work, but they need food and beds tonight. Their youngest keeps asking whether this gate will close too.",
     "choices": [
       {
         "id": "take",
@@ -241,7 +241,7 @@
     "cooldown": 8,
     "follow": "market_next",
     "who": "Benny",
-    "text": "Benny brings a handcar of grain from the Free Exchange. Its traders keep food moving between stations, and charge for every risk. The sacks are sound. The question is how much of your repair budget dinner is worth.",
+    "text": "Benny brings a handcar of grain from the Free Exchange. Its traders keep food moving between stations, and charge for every risk. The sacks are sound. The question is how much of your repair budget a meal is worth.",
     "choices": [
       {
         "id": "buy",
@@ -843,7 +843,7 @@
     "text": "The Exchange traders return to Benny's handcar stop. They remember your last bargain and have another load to sell. Your people need supplies; the traders need a reason to keep this route open.",
     "by": {
       "buy": "Your last payment brought the Exchange traders back with more food. They want a regular customer. You want a price that leaves something for repairs.",
-      "pass": "The Exchange traders return despite your refusal. They remember the missed sale, and have not reduced the price. The food is still available if you can justify the cost."
+      "pass": "The Exchange traders return despite your refusal. They remember the missed sale and have not reduced the price. The food is still available if you can justify the cost."
     },
     "choices": [
       {
@@ -957,7 +957,7 @@
     "cooldown": 99,
     "follow": "toll_next",
     "who": "Jonah",
-    "text": "Captain Rhee's Directorate guards have chained off the Jay Street route. The Iron Directorate controls junctions with armed patrols. It now wants payment from your handcars. Pay, bargain, or find a route its soldiers do not own.",
+    "text": "Captain Rhee's Directorate guards have chained off the Jay St route. The Iron Directorate controls junctions with armed patrols. It now wants payment from your handcars. Pay, bargain, or find a route its soldiers do not own.",
     "choices": [
       {
         "id": "pay",
@@ -1034,7 +1034,7 @@
     "who": "Jonah",
     "text": "Rhee has brought his squad onto your platform to enforce the toll. Your residents are watching armed strangers stand beside their bunks. The next answer decides whether the dispute stays a negotiation.",
     "by": {
-      "sign": "After you signed the toll agreement, Rhee returned early claiming arrears. He brought six guards. Your station must decide whether this is still a debt negotiation.",
+      "sign": "After you signed the toll agreement, Rhee returned early, claiming arrears. He brought six guards. Your station must decide whether this is still a debt negotiation.",
       "route": "Rhee's guards found Fran's bypass and used it to reach your gate. That route no longer protects your supplies. The soldiers are asking for an answer on the platform.",
       "bar": "You barred the gate against Rhee's demand. His squad has now reached the platform. Your residents are behind you, and the guards are waiting for your response."
     },
@@ -1076,8 +1076,8 @@
     "cooldown": 99,
     "requires": "digging",
     "follow": "knock_next",
-    "who": "Leo",
-    "text": "Leo's crew hears knocks through the rock. Three slow, three fast, then silence when the crew stops. Someone may be trapped behind the cut. Opening it could save a life or expose the station to whatever is beyond.",
+    "who": "Lila",
+    "text": "Lila's crew hears knocks through the rock. Three slow, three fast, then silence when the crew stops. Someone may be trapped behind the cut. Opening it could save a life or expose the station to whatever is beyond.",
     "choices": [
       {
         "id": "answer",
@@ -1109,11 +1109,11 @@
     "chain_only": true,
     "weight": 1,
     "follow": "knock_last",
-    "who": "Leo",
-    "text": "A starving woman has emerged from Leo's cut. She says she escaped the Floor, the administration sealed inside City Hall. Before you decide whether to trust her, she needs water and somewhere to sit.",
+    "who": "Lila",
+    "text": "A starving woman has emerged from Lila's cut. She says she escaped the Floor, the administration sealed inside City Hall. Before you decide whether to trust her, she needs water and somewhere to sit.",
     "by": {
       "answer": "Your crew answered the knocks. After a week, the rock opened and a starving woman crawled through. She says she escaped City Hall's sealed administration, the Floor.",
-      "cut": "Leo's crew opened the cut into a dry pocket. A woman was sheltering there. She says she fled the Floor, the administration inside City Hall, and needs help reaching a safe station.",
+      "cut": "Lila's crew opened the cut into a dry pocket. A woman was sheltering there. She says she fled the Floor, the administration inside City Hall, and needs help reaching a safe station.",
       "fill": "The fill you ordered was dug through from the other side. A starving woman has crawled out. She says she escaped City Hall's administration and will not go back."
     },
     "choices": [
@@ -1212,7 +1212,7 @@
     "text": "Lin's collector has arrived about the advance you discussed. Benny brings the original agreement so nobody can pretend to remember different terms. Decide how the station will settle it.",
     "by": {
       "borrow": "Lin's collector brings the advance agreement you signed. The repayment includes the interest stated at the time. Decide how to settle a debt your station accepted.",
-      "decline": "Lin's collector visits even though you refused the advance. You owe no loan principal. The Exchange is asking for goodwill, not collecting money it lent you."
+      "decline": "Lin's collector visits even though you refused the advance. You owe nothing on a loan. The Exchange is asking for goodwill, not collecting money it lent you."
     },
     "choices": [
       {
@@ -1358,7 +1358,7 @@
     "who": "Old Man Coney",
     "text": {
       "en": "Old Man Coney catches Barnum carrying a ration out of the kitchen. Barnum says it is for Sylvia, too sick to queue. Everyone saw him take it. Decide whether need excuses breaking the ration rules.",
-      "ru": "Старик Кони поймал Барнума с пайком из кухни. Барнум говорит, что несёт его больной Сильвии, которая не может стоять в очереди. Кражу видели все. Решите, оправдывает ли нужда нарушение правил."
+      "ru": "Старик Кони поймал Барнума с пайком из кухни. Барнум говорит, что несёт его больной Сильвии: она не может стоять в очереди. Кражу видели все. Реши, оправдывает ли нужда нарушение правил."
     },
     "choices": [
       {
@@ -1438,7 +1438,7 @@
     },
     "who": "Bait",
     "text": {
-      "en": "Bait counts two meals fewer than the queue needs. You can protect full portions, share the shortage, or send him to salvage food at the flooded Dead Pier. Someone will bear the cost tonight.",
+      "en": "Bait counts two meals short of what the queue needs. You can protect full portions, share the shortage, or send him to salvage food at the flooded Dead Pier. Someone will bear the cost tonight.",
       "ru": "Наживка насчитал на две порции меньше, чем нужно очереди. Можно сохранить полные пайки, разделить нехватку между всеми или отправить его за едой на затопленный Мёртвый пирс. Сегодня придётся заплатить за это решение."
     },
     "major": true,
@@ -1478,11 +1478,11 @@
     "tag": "dark",
     "title": {
       "en": "The Breathers' price",
-      "ru": "Цена Дышащих"
+      "ru": "Цена Дыхателей"
     },
     "text": {
       "en": "The Breathers are the Bowling Green crews who maintain air equipment. They can help your station, but want tokens or labor in return. Your filters need relief before the next shift.",
-      "ru": "Дышащие из Боулинг Грин обслуживают воздушное оборудование. Они могут помочь вашей станции, но требуют жетоны или рабочих. Вашим фильтрам нужна передышка до следующей смены."
+      "ru": "Дыхатели с Боулинг-Грин обслуживают воздушное оборудование. Они могут помочь твоей станции, но просят жетоны или рабочих. Твоим фильтрам нужна передышка до следующей смены."
     },
     "major": true,
     "weight": 0,
@@ -1527,7 +1527,7 @@
     "who": "Ruth",
     "text": {
       "en": "The sick count is rising. Your medics want space and fewer contacts. The Slowwalkers, a Synod care community in Flushing, may take three patients. Isolation, treatment here, or transfer will each hurt someone.",
-      "ru": "Больных становится больше. Медикам нужны места и меньше контактов. Медленные ходоки, лечебная община Синода во Флашинге, могут принять троих. Изоляция, лечение здесь и перевозка одинаково потребуют жертв."
+      "ru": "Больных становится больше. Медикам нужны места и меньше контактов. Тихоходы, лечебная община Синода во Флашинге, могут принять троих. Изоляция, лечение здесь и перевозка одинаково потребуют жертв."
     },
     "major": true,
     "weight": 0,
