@@ -1760,10 +1760,12 @@
       "event": "birth",
       "part": "body",
       "speaker": "Narrator",
-      "en": "",
+      "en": "{name} was born in the yard.",
       "ru": "{name} впервые подал{a} голос во дворе.",
-      "audio_en": "",
-      "audio_ru": "res://assets/audio/vo/events/named_birth_ru.mp3"
+      "audio_en": "res://assets/audio/vo/events/named_birth_en.mp3",
+      "audio_ru": "res://assets/audio/vo/events/named_birth_ru.mp3",
+      "voice_en": "A child was born in the yard.",
+      "voice_ru": "Во дворе родился ребёнок."
     },
     {
       "id": "named_death_cough",
@@ -1772,10 +1774,12 @@
       "event": "death_cough",
       "part": "body",
       "speaker": "Narrator",
-      "en": "",
+      "en": "{name} drowned in the cough. The bunk next to them is empty.",
       "ru": "{name} умер{a}, захлёбываясь кашлем. Соседняя койка пуста.",
-      "audio_en": "",
-      "audio_ru": "res://assets/audio/vo/events/named_death_cough_ru.mp3"
+      "audio_en": "res://assets/audio/vo/events/named_death_cough_en.mp3",
+      "audio_ru": "res://assets/audio/vo/events/named_death_cough_ru.mp3",
+      "voice_en": "One of ours drowned in the cough. The bunk next to theirs is empty.",
+      "voice_ru": "Кашель забрал одного из наших. Соседняя койка пуста."
     },
     {
       "id": "named_death_food_shortage",
@@ -1784,10 +1788,12 @@
       "event": "death_food_shortage",
       "part": "body",
       "speaker": "Narrator",
-      "en": "",
+      "en": "{name} did not wake. The bowls had been short for too many days.",
       "ru": "{name} не встал{a} утром. Мискам не хватало слишком много дней.",
-      "audio_en": "",
-      "audio_ru": "res://assets/audio/vo/events/named_death_food_shortage_ru.mp3"
+      "audio_en": "res://assets/audio/vo/events/named_death_food_shortage_en.mp3",
+      "audio_ru": "res://assets/audio/vo/events/named_death_food_shortage_ru.mp3",
+      "voice_en": "One of ours did not wake. The bowls had been short for too many days.",
+      "voice_ru": "Утром одного из наших не добудились. Миски были скудными слишком много дней."
     },
     {
       "id": "named_seasoned",
@@ -1796,10 +1802,12 @@
       "event": "seasoned",
       "part": "body",
       "speaker": "Narrator",
-      "en": "",
+      "en": "Seasoned in the {room}.",
       "ru": "Из Бывалых ({room}).",
-      "audio_en": "",
-      "audio_ru": "res://assets/audio/vo/events/named_seasoned_ru.mp3"
+      "audio_en": "res://assets/audio/vo/events/named_seasoned_en.mp3",
+      "audio_ru": "res://assets/audio/vo/events/named_seasoned_ru.mp3",
+      "voice_en": "One of ours is Seasoned now.",
+      "voice_ru": "Ещё один из наших теперь из Бывалых."
     },
     {
       "id": "obs_kit_whistle_flavor",
