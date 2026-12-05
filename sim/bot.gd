@@ -127,6 +127,8 @@ func _act(game: Game) -> void:
 	var project := _project(game)
 	if not project.is_empty():
 		game.apply(project)
+	if profile == "careful":
+		_careful_push(game)
 	if profile == "expander":
 		_appoint_governors(game)
 	if profile == "market":
@@ -647,6 +649,10 @@ func _project(game: Game) -> Dictionary:
 			return fit
 	if game.can_quarantine() and _sick(game) >= 2:
 		return {"kind": "quarantine"}
+	if profile == "careful":
+		var food := _careful_food(game)
+		if not food.is_empty():
+			return food
 	if game.room_count("hydroponics") < 1 and game.build_possible("hydroponics"):
 		return {"kind": "build", "type": "hydroponics"}
 	if game.week == 2 and game.room_count("hydroponics") < 2 and game.food_buffer_weeks() < 2.4 and game.build_possible("hydroponics"):
@@ -687,6 +693,34 @@ func _project(game: Game) -> Dictionary:
 	if game.can_enact("open_market") and int(game.stock.tokens) < 24 and game.discontent < 55:
 		return {"kind": "law", "law": "open_market"}
 	return {}
+
+
+## Careful food first: when output is below need (a population jump does this) and reserves are under two weeks,
+## the next build slot goes to hydroponics before quarters or halls; with no slot, a hydroponics room is upgraded.
+func _careful_food(game: Game) -> Dictionary:
+	if game.output_of("food") >= game.food_need() or game.food_buffer_weeks() >= 2.0:
+		return {}
+	if game.build_possible("hydroponics"):
+		return {"kind": "build", "type": "hydroponics"}
+	for room in game.rooms:
+		if str(room.get("type", "")) != "hydroponics":
+			continue
+		var info: Dictionary = game.upgrade_preview(str(room.uid))
+		if bool(info.get("ok", false)):
+			return {"kind": "upgrade", "room": str(room.uid)}
+	return {}
+
+
+## Careful leans on its power reserve in a food deficit: with at least four weeks of power stored, it pushes the
+## best food room for the week (double output, with the push's own incident risk).
+func _careful_push(game: Game) -> void:
+	if game.output_of("food") >= game.food_need() or game.food_buffer_weeks() >= 1.5:
+		return
+	if int(game.stock.power) < 4 * maxi(1, game.power_need()):
+		return
+	var uid := game.push_target("food")
+	if uid != "":
+		game.apply({"kind": "push", "room": uid})
 
 
 func _project_expander(game: Game) -> Dictionary:
