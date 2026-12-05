@@ -1,5 +1,5 @@
 {
-  "_note": "Source of truth for leader names and dialogue (v2, written by the project lead). Faction ids stay as they are (black_flag is an internal id; display name is Lamplighters / Фонарщики). Lines are dialogue only: they promise nothing. Terms and numbers come from Game.audience_effects(). Band keys match opinion_bands in faction_leaders.json.",
+  "_note": "Narrative revision 2026-11-16. Display text is authoritative. Existing leader recordings are stale and must not play until approved rerecording.",
   "factions": {
     "depot": {
       "name": {
@@ -17,59 +17,59 @@
       },
       "voice_note": "58, grizzled beard under a flat cap, half-deaf from the yard, speaks too loud, calls people by their job, never says please",
       "first_contact": {
-        "en": "Every switch from Stillwell to Twenty-fifth is mine. You're standing on my line. While it holds, we talk.",
-        "ru": "Все стрелки от Стиллвелла до Двадцать пятой мои. Ты стоишь на моей линии. Пока она держит, мы разговариваем."
+        "en": "Speak up so an old switchman can hear you over that dynamo! My Depot crews keep Brooklyn's points, pumps, and diesel rigs turning while pretty talkers argue over paper. Keep your shelter running straight, and my mechanics will keep your iron alive.",
+        "ru": "Говори громче, старому стрелочнику за этим дизелем половины слов не разобрать! Мои бригады из Депо держат на ходу стрелки, насосы и моторы всего Бруклина, пока говоруны делят бумажки. Держи свой узел в порядке, и мои механики не дадут твоему железу встать."
       },
       "bands": {
         "hostile": {
-          "en": "You sat on my line and never carried a tie. The next switch won't throw your way.",
-          "ru": "Ты сел на мою ветку и ни одной шпалы не принёс. Следующая стрелка уйдёт не в твою сторону."
+          "en": "My wrench crews spit when your station comes up. Put real parts on the bench if you want the locker opened, because speeches won't move us.",
+          "ru": "Мои слесари плюются при одном слове о твоей станции. Клади на верстак реальное дело, если ждёшь помощи, красивыми словами склад не откроешь."
         },
         "cold": {
-          "en": "I see little work from you and plenty of talk. I'm on shift.",
-          "ru": "Работы от тебя вижу мало, слов много. У меня смена."
+          "en": "Three switches seized up since midnight and my backs are aching. State your business plain and short.",
+          "ru": "С полуночи заклинило три стрелки, и люди валятся с ног. Говори прямо и коротко, зачем пришёл."
         },
         "wary": {
-          "en": "Your lights are on. That's something. Keep it short.",
-          "ru": "Свет у тебя горит. Это уже что-то. Говори коротко."
+          "en": "Your generator still sounds even from down the tunnel. Good sign. Tell me what iron broke this week.",
+          "ru": "Твой дизель ещё ровно стучит по тоннелю, слышу издалека. Добрый знак. Показывай, какое железо полетело на этот раз."
         },
         "useful": {
-          "en": "Your crews keep their rail joints tight. I don't forget that. Sit. I'll pour tea.",
-          "ru": "Твои люди держат стыки. Я это помню. Садись, налью чаю."
+          "en": "Your crew delivered every bolt they promised on time. Working men remember that. Pull up a crate and sit.",
+          "ru": "Твои люди отдали каждый обещанный болт точно в срок. Работяги такое помнят. Подвигай ящик, садись."
         },
         "pact": {
-          "en": "I'd walk a tunnel with you without a lamp. Don't tell anyone I said so.",
-          "ru": "С тобой я бы вошёл в перегон без фонаря. Не говори никому, что я это сказал."
+          "en": "If your main shaft snaps in the night, Depot lanterns roll before dawn. Just keep a hammer ready when our own line calls.",
+          "ru": "Если ночью у тебя лопнет главный вал, дрезина Депо выйдет ещё до рассвета. Только держи кувалду наготове, когда позовёт наша ветка."
         }
       },
       "territory": {
-        "en": "Those are my switches. Want to cross them, ask. Nobody asks, I throw them to a dead end.",
-        "ru": "Это мои стрелки. Хочешь проехать, спроси. Не спросил, переведу в тупик."
+        "en": "Live handcars and welding rigs run this stretch. Whistle clear before your scouts cross our points or somebody loses a leg.",
+        "ru": "На этом перегоне ходят гружёные дрезины и работают резаки. Подавай сигнал до выхода на наши стрелки, иначе покалечишь обе бригады."
       },
       "trade": {
-        "en": "Bread and kerosene from you, metal and repairs from me. We count in shifts, not words.",
-        "ru": "Хлеб и керосин от тебя, металл и ремонт от меня. Считаем по сменам, а не по словам."
+        "en": "Feed my mechanics and bring clean scrap. In return we send machined spares that won't strip on the first turn.",
+        "ru": "Накорми моих слесарей и привези годный лом. Взамен отгрузим точёные детали, которые не сорвёт на первом обороте."
       },
       "pitch": {
-        "en": "One of your papers is a copy of the order we burned at Stillwell. The original went into the stove so my crew wouldn't tear itself apart. Burn the copy too. I'm not asking you to forget. I'm asking you not to print it. My workshop will give yours a step up.",
-        "ru": "Одна из твоих бумаг: копия приказа, который мы сожгли на Стиллвелле. Оригинал ушёл в печь, чтобы моя бригада не перегрызла сама себя. Сожги и копию. Я не прошу забыть. Я прошу не печатать. Моя мастерская подтянет твою на ступень."
+        "en": "Listen close and keep your voice down. You pulled that stamped Stillwell gate order out of the rust. My own switchmen threw those bolts while neighbors were screaming on the wet stairs. Burn every copy you hold, bury it for good, and my best fitters will rebuild your workshop benches.",
+        "ru": "Слушай внимательно и не повышай голоса. Ты вытащил из ржавчины тот проклятый приказ закрыть ворота Стиллуэлла. Мои же ребята двигали те засовы, пока на мокрых лестницах кричали люди. Сожги все копии до пепла, похорони это дело, и лучшие мастера Депо переберут твою мастерскую."
       },
       "accepted": {
-        "en": "Stove's hot. You saw nothing, I asked for nothing.",
-        "ru": "Печка горячая. Ты ничего не видел, я ничего не просил."
+        "en": "Ash stays quiet, and my fitters roll out at shift change. Don't dress it up as noble work. Both of us smell the soot on our hands.",
+        "ru": "Пепел молчит, а мои слесари выйдут к тебе на пересменке. Только не называй эту сделку чистой. У нас обоих ладони в одной саже."
       },
       "declined": {
-        "en": "Your call. Don't complain when the signature comes up.",
-        "ru": "Твоё дело. Только не жалуйся, когда подпись всплывёт."
+        "en": "Keep the damned paper then! My crews won't thank you when that storm hits, though truth told I can't call you a liar for holding it.",
+        "ru": "Ну и тряси этой проклятой бумагой! Мои мужики спасибо тебе не скажут, когда грянет буря, хотя кривить душой не стану, правда на твоей стороне."
       },
       "help": {
         "offer": {
-          "en": "Bring parts for the yard",
-          "ru": "Принести детали для депо"
+          "en": "Give materials to the Depot repair crews",
+          "ru": "Передать материалы ремонтникам Депо"
         },
         "reply": {
-          "en": "Put it on the bench. I don't write it down. I remember.",
-          "ru": "Положи на верстак. Записывать не буду. Запомню."
+          "en": "Those parts will go into working machines. Tell your crew I said thanks.",
+          "ru": "Эти детали пойдут в дело. Передай своим спасибо."
         }
       }
     },
@@ -89,59 +89,59 @@
       },
       "voice_note": "58, gaunt and pale, never raises his voice, writes while he talks, speaks in ledger terms, politeness as armor",
       "first_contact": {
-        "en": "Your station is carried on our books. That is not a threat. That is accounting.",
-        "ru": "Ваша станция числится у нас в ведомости. Это не угроза. Это бухгалтерия."
+        "en": "Kindly set your lantern beside the ledger so my clerk can see the seal. Northern junctions hold because Iron Directorate rifles keep panic off the tracks and rations counted to the gram. Register Coney under our transit roll, and review every obligation before signing.",
+        "ru": "Поставьте фонарь ближе к журналу, чтобы писарь видел печать. Северные узлы живы лишь потому, что патрули Железной Дирекции держат панику под прицелом, а пайки считают до грамма. Поставьте Кони в наш реестр, но сперва внимательно изучите цену порядка."
       },
       "bands": {
         "hostile": {
-          "en": "You are no longer a line in our ledger. You are a line in another column.",
-          "ru": "Вы больше не строка в нашей ведомости. Вы строка в другой графе."
+          "en": "Checkpoints have standing orders to turn your carts back at the wire. Bring a concrete concession if you want that line lifted.",
+          "ru": "Постам отдан приказ разворачивать ваши тележки у проволоки. Если хотите снять блокаду, положите на стол конкретную уступку."
         },
         "cold": {
-          "en": "Your numbers don't reconcile. I'll note it politely. Once.",
-          "ru": "Ваши цифры не сходятся. Я отмечу это вежливо. Один раз."
+          "en": "Your station's last compliance return fell well below standard. Explain the discrepancy before asking my office for materiel.",
+          "ru": "Прошлая сводка по вашей станции оказалась ниже всяких норм. Сперва объясните расхождение, прежде чем просить у конторы снабжение."
         },
         "wary": {
-          "en": "You are listed as pending. That is better than most.",
-          "ru": "Вы у нас пока в графе «на рассмотрении». Это лучше, чем у многих."
+          "en": "Your spur claims autonomy while breathing air down corridors our sentries hold. Let us price both facts without sentiment.",
+          "ru": "Ваша ветка дорожит самостоятельностью, но дышит через коридоры под охраной наших часовых. Обсудим оба факта без лишних чувств."
         },
         "useful": {
-          "en": "Your reports arrive on time. That's rare. Please, sit.",
-          "ru": "Ваши отчёты приходят вовремя. Это редкость. Прошу, садитесь."
+          "en": "Every crate on your last manifest arrived on schedule. Punctuality makes my quartermasters far easier to persuade.",
+          "ru": "Каждый ящик по прошлой накладной прибыл минута в минуту. Точность заметно упрощает разговор с моими интендантами."
         },
         "pact": {
-          "en": "A line in reserve has been found for you. Don't thank me. It's also arithmetic.",
-          "ru": "Для вас нашлась строка в резерве. Не благодарите. Это тоже арифметика."
+          "en": "Directorate rifles now count your bulkhead inside our perimeter. Ensure your watch remembers the discipline attached to that shield.",
+          "ru": "Стрелки Дирекции включили ваш шлюз в контур своей обороны. Проследите, чтобы ваш караул помнил дисциплину, которой оплачен этот щит."
         }
       },
       "territory": {
-        "en": "These runs are on our timetable. Cross them without clearance and you go on my timetable. You will not enjoy it.",
-        "ru": "Эти перегоны стоят в нашем расписании. Пройдёте без допуска, и встанете в моё расписание. Вам не понравится."
+        "en": "Armed Directorate pickets hold these cross passages. Request stamped clearance before sending crews or my sentries will detain them.",
+        "ru": "Эти сбойки заняты вооружёнными пикетами Дирекции. Запросите пропуск с печатью до выхода людей, иначе патруль задержит смену."
       },
       "trade": {
-        "en": "Filters and order for grain and quiet. I will draw it up on two pages.",
-        "ru": "Фильтры и порядок за зерно и тишину. Я оформлю на двух страницах."
+        "en": "Surplus stores move strictly against verified manifests. Count every crate twice because my corporal will.",
+        "ru": "Обмен излишками идёт строго по заверенным ведомостям. Пересчитайте каждый ящик дважды, потому что капрал пересчитает непременно."
       },
       "pitch": {
-        "en": "I need one line. Someone from your roll, not your council, not someone who will be looked for. The name is already chosen from your own figures. In return: a curfew, and a step up for your air filter. You will breathe easier. Not calmer.",
-        "ru": "Мне нужна одна строка. Человек из вашего списка, не из совета, не тот, кого станут искать. Имя уже выбрано по вашим же данным. Взамен комендантский час и ступень вашему воздушному фильтру. Дышать станет легче. Спокойнее нет."
+        "en": "One agitator listed on page four of my dossier is sheltering behind your gate. Remand that resident to Directorate custody tonight. In exchange my engineers upgrade your air scrubbers and post a formal curfew charter. One name for clean lungs. Sign or decline.",
+        "ru": "На четвёртой странице моего досье значится смутьян, укрывшийся за вашими воротами. Передайте этого жителя конвою Дирекции сегодня же. Взамен наши инженеры усилят ваши фильтры и введут устав комендантского часа. Один человек в обмен на чистый воздух. Решайте."
       },
       "accepted": {
-        "en": "Thank you. Sign here. Nothing needs to be said.",
-        "ru": "Благодарю. Подпишите здесь. Говорить ничего не нужно."
+        "en": "My escort will collect the prisoner at dusk, and filter parts ship on the morning rail. Initial the bottom margin so neither of us pretends ignorance later.",
+        "ru": "Конвой заберёт задержанного в сумерках, а узлы фильтрации придут утренней дрезиной. Поставьте подпись внизу листа, чтобы позже никто не ссылался на неведение."
       },
       "declined": {
-        "en": "Refusal noted. I can strike it from the ledger next quarter.",
-        "ru": "Отказ внесён. Вычеркнуть его я смогу в следующем квартале."
+        "en": "Refusal entered into the permanent minutes. Keep a close eye on your junction approaches when our next audit comes due.",
+        "ru": "Отказ занесён в постоянный протокол. Внимательнее следите за подходами к развилке, когда настанет срок следующей ревизии."
       },
       "help": {
         "offer": {
-          "en": "Hand over a clean report",
-          "ru": "Передать чистый отчёт"
+          "en": "Fund the Directorate's station survey",
+          "ru": "Оплатить обследование станции Дирекцией"
         },
         "reply": {
-          "en": "Received. It will be filed as reliable. That is rarer than you think.",
-          "ru": "Принято. Будет подшито как надёжное. Это встречается реже, чем вы думаете."
+          "en": "Received. The contribution will be recorded under your station's name.",
+          "ru": "Принято. Взнос будет записан на вашу станцию."
         }
       }
     },
@@ -161,59 +161,59 @@
       },
       "voice_note": "55, soft and slow, speaks at your eye level, names everyone, uses silence on purpose, always washing her hands",
       "first_contact": {
-        "en": "Don't stand, your hands are shaking. Drink some water. Then I'll tell you why I came.",
-        "ru": "Не вставайте, у вас дрожат руки. Выпейте воды. Потом я скажу, зачем пришла."
+        "en": "Warm your hands by the kettle before we talk, neighbor. Down in Synod halls we wash fevered faces, ladle hot broth, and teach frightened families to stop staring up dead stairwells. Staying below has saved hundreds, even if that mercy weighs heavy.",
+        "ru": "Согрейте ладони у котла, прежде чем начнём разговор. В залах Синода мы обмываем горячечных больных, разливаем похлёбку и учим напуганные семьи не смотреть на мёртвые лестницы вверх. Отказ от поверхности спас сотни душ, хоть эта ноша и тяжела."
       },
       "bands": {
         "hostile": {
-          "en": "You shut the door on my sick. I'm not angry. I wrote down the names.",
-          "ru": "Вы закрыли дверь перед моими больными. Я не злюсь. Я записала имена."
+          "en": "Families in our infirmary went cold after your last decision. Speak plainly, because those patients are waiting for an honest answer.",
+          "ru": "После вашего прошлого решения больные в нашем лазарете остались без тепла. Говорите прямо, эти люди заслужили честный ответ."
         },
         "cold": {
-          "en": "Your people have stopped coming to listen. That is their right. I'm only sorry.",
-          "ru": "Ваши люди перестали приходить слушать. Это их право. Мне просто жаль."
+          "en": "Trust between our platforms has worn thin as gauze. Tell me who on your bunks is hurting tonight.",
+          "ru": "Доверие между нашими залами истончилось, словно старый бинт. Скажите коротко, кому на ваших койках сегодня хуже всех."
         },
         "wary": {
-          "en": "You may be silent here. I'll be nearby if you want to talk.",
-          "ru": "Здесь можно молчать. Я буду рядом, если захотите говорить."
+          "en": "Sit beside the lamp for a breath. Which burden is pressing hardest on your ten sleepers this week?",
+          "ru": "Присядьте к лампе перевести дух. Какая беда сильнее всего давит на ваших людей на этой неделе?"
         },
         "useful": {
-          "en": "Your bread reached the quiet room. People remember. Thank you.",
-          "ru": "Ваш хлеб дошёл до тихой комнаты. Люди помнят. Спасибо."
+          "en": "Soup Kettles boiled till midnight thanks to the crates you spared. Fever broke in three cots because you remembered us.",
+          "ru": "Благодаря присланным вами припасам котлы кипели до полуночи. На трёх койках спала горячка, потому что вы о нас не забыли."
         },
         "pact": {
-          "en": "My room is open to you. No knock. Even at night.",
-          "ru": "Моя комната для вас открыта. Без стука. Даже ночью."
+          "en": "Whenever smoke or flood drives your people out, Synod curtains open for them without question. Keep the same grace for mine.",
+          "ru": "Если дым или вода погонят ваших людей с места, занавеси Синода откроются для них без лишних слов. Храните такое же милосердие для наших."
         }
       },
       "territory": {
-        "en": "Our sick are down here. Pass through if you must. Quietly. Dim your lamps.",
-        "ru": "Здесь лежат наши больные. Проходите, если нужно. Тихо. Приглушите лампы."
+        "en": "Fever cots line both walls of this arch. Dim your headlamps and leave middle stone clear for stretcher bearers.",
+        "ru": "Вдоль обеих стен этого свода стоят койки с лихорадочными. Прикрутите фонари и оставьте середину прохода для санитаров с носилками."
       },
       "trade": {
-        "en": "Medicine and bandages for bread and candles. No interest. I only write it down.",
-        "ru": "Лекарства и бинты за хлеб и свечи. Без процента. Я только записываю."
+        "en": "Share clean grain for our soup lines, and my sisters in the dispensary will divide whatever clean bandages remain.",
+        "ru": "Поделитесь чистой крупой для наших кухонь, и фельдшеры из перевязочной отложат для вас всё, что можно урвать из чистых бинтов."
       },
       "pitch": {
-        "en": "Your people ask what is up there. Tell them there is nothing worth climbing for. It is almost true. I have heard the recording of the wind. There are no voices in it. Don't promise them the sky. Fear is kinder than hope right now. Say it, and your people will breathe out.",
-        "ru": "Ваши люди спрашивают, что там, наверху. Скажите им: ничего, ради чего стоило бы подниматься. Это почти правда. Я слышала запись ветра. В ней нет голосов. Не обещайте им небо. Сейчас страх милосерднее надежды. Скажите это, и ваши люди выдохнут."
+        "en": "Six months ago a scout brought us a tape of wind from an upper stairwell, and twelve young people climbed into the ash chasing that sound. None came home. Stand before your platform tonight and tell them the surface is gone forever. Let me give them peace down here, even if it breaks a dream they cling to.",
+        "ru": "Несколько недель назад разведчик принёс кассету с шумом уличного ветра у верхней решётки, и двенадцать молодых ребят ушли в пепел на этот звук. Не вернулся ни один. Выйдите к своим людям сегодня и скажите твёрдо: поверхности больше нет. Позвольте дать им покой под землёй, даже если придётся отнять последнюю мечту."
       },
       "accepted": {
-        "en": "Peace. They will sleep tonight without fear. I know what it costs.",
-        "ru": "Мир вам. Сегодня они уснут без страха. Я знаю, чего это стоит."
+        "en": "My choir will stand beside you on the tiles when the words are spoken. Neither of us will pretend their silence means joy.",
+        "ru": "Мои люди встанут рядом с вами на платформе, когда прозвучат эти слова. И никто из нас не станет притворяться, будто тишина в зале означает радость."
       },
       "declined": {
-        "en": "Then let them ask for themselves. Only don't promise what you don't have.",
-        "ru": "Тогда пусть спрашивают сами. Только не обещайте того, чего у вас нет."
+        "en": "Keep searching the upper shafts if you must. Only promise me you will name the dead as honestly as you name the hope.",
+        "ru": "Что ж, ищите путь к верхним шахтам, если иначе не можете. Только обещайте называть цену погибших так же честно, как обещаете спасение."
       },
       "help": {
         "offer": {
-          "en": "Bring bread for the quiet room",
-          "ru": "Принести хлеб для тихой комнаты"
+          "en": "Send food to the Synod kitchens",
+          "ru": "Передать еду в кухни Синода"
         },
         "reply": {
-          "en": "Thank you. I will not say whose it was. Someone ate it. That is enough.",
-          "ru": "Спасибо. Я не скажу, чей он был. Его съели. Этого достаточно."
+          "en": "I'll see that it reaches the people who need it. You can come and check.",
+          "ru": "Прослежу, чтобы еда досталась нуждающимся. Можете прийти и проверить."
         }
       }
     },
@@ -233,59 +233,59 @@
       },
       "voice_note": "48, warm and relentless, feeds you first, writes debts on his own forearm in marker, laughs at himself and never at the debtor",
       "first_contact": {
-        "en": "Eat first. Nobody bargains well hungry, and I don't like being overpaid.",
-        "ru": "Сначала ешь. Голодный торгуется плохо, а я не люблю, когда мне переплачивают."
+        "en": "Take a tin cup of chicory while it's hot, friend, hospitality costs zero tokens at my table! Free Exchange handcars haul grain, lamp oil, and penicillin down rails nobody else dares cross. Drink up first, then we haggle over freight and hazard.",
+        "ru": "Бери жестяную кружку горячего цикория, гостеприимство за моим столом жетонов не стоит! Дрезины Свободной Биржи гоняют зерно, керосин и ампулы по таким путям, куда другие боятся сунуть нос. Сперва согрейся, а следом поторгуемся за фрахт и риск."
       },
       "bands": {
         "hostile": {
-          "en": "You went around my scales. Fine. The scales will come to you. They always do.",
-          "ru": "Ты пошёл в обход моих весов. Ладно. Весы придут к тебе сами. Они всегда приходят."
+          "en": "Caravan bosses crossed Coney off the chalk board after your last stunt. Put real coin on the barrel if you want wheels rolling back.",
+          "ru": "После твоей прошлой выходки старшины караванов вычеркнули Кони с меловой доски. Выкладывай звонкую монету на бочку, если хочешь вернуть колёса."
         },
         "cold": {
-          "en": "You're in the red column. Not the end of the world. Just interest.",
-          "ru": "Ты у меня в красной графе. Это не конец света. Это просто процент."
+          "en": "Credit is tight and memories are long on the Exchange floor. Cash up front and small crates until trust grows back.",
+          "ru": "С кредитом на Бирже туго, а память у купцов долгая. Расчёт вперёд и малые партии, пока доверие не вернётся."
         },
         "wary": {
-          "en": "I wrote you down in pencil. Pencil erases. Be useful.",
-          "ru": "Я записал тебя карандашом. Карандаш стирается. Будь полезен."
+          "en": "Pretty promises don't grease axle bearings. One clean shipment, counted weight on both ends, and we build from there.",
+          "ru": "Красивыми клятвами буксы у тележки не смажешь. Один чистый рейс с точным весом на обоих концах, а дальше поглядим."
         },
         "useful": {
-          "en": "You're easy to deal with. You pay on time and you don't lie about taste. Sit.",
-          "ru": "С тобой удобно. Платишь вовремя и не врёшь про вкус. Садись."
+          "en": "Seals intact, tally exact, guards sober at the handoff. Nothing warms a broker's heart like a delightfully boring trade.",
+          "ru": "Пломбы целы, вес тютелька в тютельку, охрана на приёмке трезвая. Ничто так не греет душу брокера, как образцово скучная сделка."
         },
         "pact": {
-          "en": "For you, I don't write it down. People have died for that kind of compliment. Don't abuse it.",
-          "ru": "Для тебя без записи. Из-за такого комплимента у нас убивали. Не злоупотребляй."
+          "en": "When floodwater rises, my heavy sleds still push through to your gate first. Just keep your watch lanterns lit for my runners.",
+          "ru": "Даже когда поднимется вода, мои тяжёлые санки первыми пробьются к твоим воротам. Только держи сигнальные фонари зажжёнными для моих гонцов."
         }
       },
       "territory": {
-        "en": "You're in my markets without a tag. A tag costs food. Come buy one while I'm kind.",
-        "ru": "Ты на моих рынках без бирки. Бирка стоит еды. Подойди и купи, пока я добрый."
+        "en": "Every rail spike in this bazaar pays upkeep to keep thieves off the crates. Clear your transit toll with the market clerk before rolling through.",
+        "ru": "Каждый костыль в шпалах этого базара оплачен, чтобы ворьё не трогало грузы. Закрой дорожный сбор у рыночного писаря до отправления тележек."
       },
       "trade": {
-        "en": "Kerosene for bread, bread for plasters. I'll write it on my arm. Debts don't get lost there.",
-        "ru": "Керосин на хлеб, хлеб на пластыри. Запишу себе на руке. Там долг не потеряется."
+        "en": "Open the crate lid and name a number. Numbers bend in good company; empty speeches break the scale.",
+        "ru": "Открывай крышку ящика и называй цифру. С хорошей цифрой всегда можно столковаться, а пустыми речами весы не сдвинешь."
       },
       "pitch": {
-        "en": "Forty sacks of grain today, from my own store. In return, your books. Who eats how much, what's hidden where, what you've found. I read them and give them back. I won't sell them to the Directorate. I won't promise I won't sell them to anyone.",
-        "ru": "Сорок мешков зерна сегодня, из моего склада. Взамен твои тетради. Кто сколько ест, что где припрятано, что вы нашли. Я прочту и верну. Дирекции не продам. Что не продам никому, не обещаю."
+        "en": "Grain sacks are sitting strapped on my siding right now, ready to roll into your kitchen tonight. My price is one evening alone with your station ledgers: headcount, ration burn, and every strange paper pulled from the dark. You get the books back at dawn, though naturally my memory stays mine.",
+        "ru": "Мешки с зерном уже увязаны на моём отстое и готовы прийти на твою кухню хоть этой ночью. Моя цена проста: один вечер наедине с тетрадями станции, включая списки людей, расход пайков и все странные бумаги из темноты. К рассвету верну книги в целости, ну а прочитанное останется при мне."
       },
       "accepted": {
-        "en": "Good. The sacks are at your gate. Don't count them in front of me. It hurts my feelings.",
-        "ru": "Хорошо. Мешки у твоих ворот. Не считай их при мне, я обижаюсь."
+        "en": "Grain rolls within the hour, and my clerks brought sharp pencils. Keep a second copy of your secrets, friend; smart brokers always do.",
+        "ru": "Зерно тронется в течение часа, а писари уже наточили карандаши. Держи второй экземпляр своих секретов, дружище, умные люди всегда так делают."
       },
       "declined": {
-        "en": "Suit yourself. The store isn't going anywhere. Neither is the price.",
-        "ru": "Как знаешь. Склад никуда не денется. Цена тоже."
+        "en": "Closed books keep secrets warm, though they make remarkably poor soup. Come back if empty bowls change the arithmetic.",
+        "ru": "Закрытые тетради отлично берегут тайны, вот только наваристого супа из них не сваришь. Заглядывай, если пустые миски изменят арифметику."
       },
       "help": {
         "offer": {
-          "en": "Settle an old tab",
-          "ru": "Закрыть старый долг"
+          "en": "Contribute tokens to the Exchange caravan fund",
+          "ru": "Внести жетоны в караванный фонд Биржи"
         },
         "reply": {
-          "en": "Good. One number fewer on my arm.",
-          "ru": "Хорошо. Одним числом на руке меньше."
+          "en": "That keeps another handcar moving. You'll see the benefit when it reaches your gate.",
+          "ru": "Ещё одна дрезина выйдет в путь. Пользу увидишь, когда она доберётся до твоих ворот."
         }
       }
     },
@@ -305,61 +305,62 @@
       },
       "voice_note": "35, quiet, counts steps out loud, never sits with her back to the door, speaks of the dead in the first person plural",
       "first_contact": {
-        "en": "If you can see me, you already have a light. The question is whose.",
-        "ru": "Если ты меня видишь, свет у тебя уже есть. Вопрос в том, чей."
+        "en": "Keep your lantern hooded toward the water, glare carries half a mile down wet tile. Folks call my people Lamplighters because we walk families through black culverts no patrol dares enter. Stations belong to bosses; the dark between them belongs to those who count steps.",
+        "ru": "Прикрой фонарь ладонью со стороны воды, блик по мокрому кафелю бьёт на полмили. Нас прозвали Фонарщиками, потому что мы выводим семьи по чёрным коллекторам, куда не сунется ни один патруль. Станции принадлежат начальникам, а темнота между ними тем, кто считает шаги."
       },
       "bands": {
         "hostile": {
-          "en": "You didn't pay and you went around. Where you walk, the lamps won't light. That's not a threat. That's the route.",
-          "ru": "Ты не заплатил и обошёл. Там, где ты идёшь, лампы не зажгутся. Это не угроза. Это маршрут."
+          "en": "None of my guides will risk drowning on your word tonight. Think twice before sending green scouts into unmarked dark.",
+          "ru": "Ни один мой проводник сегодня не полезет в ледяную воду под твоё честное слово. Подумай дважды, прежде чем гнать новичков в неразмеченную тьму."
         },
         "cold": {
-          "en": "People don't want to travel with you. I didn't talk them out of it. They counted.",
-          "ru": "Люди не хотят идти с тобой. Я их не отговаривала. Они сами посчитали."
+          "en": "You want a dry path and I want my walkers breathing at dawn. Show me where both sides come out whole.",
+          "ru": "Тебе нужен сухой обход, а мне живые проводники к рассвету. Покажи на деле, как нам обоим выйти из тоннеля целыми."
         },
         "wary": {
-          "en": "I'll come if you need me. But you pay first. I'm tired of counting the dead.",
-          "ru": "Приду, если понадоблюсь. Но платишь вперёд. Я устала считать мёртвых."
+          "en": "Tell me how many boots need crossing and whether any children cough. People come first; favors wait.",
+          "ru": "Сперва скажи, сколько человек вести через воду и нет ли среди них кашляющих детей. Сначала живые души, расчёты потом."
         },
         "useful": {
-          "en": "Your station knows: whoever walks with a lamp isn't alone. I value that.",
-          "ru": "Твоя станция знает: кто идёт с лампой, тот не один. Я это ценю."
+          "en": "Your kitchen fed that soaked family last week without grilling them at the gate. Every guide on my line heard about it.",
+          "ru": "На прошлой неделе твоя кухня накормила промокшую семью, не устраивая допросов у решётки. Об этом уже знает каждый проводник на ветке."
         },
         "pact": {
-          "en": "For you, a path without a toll. Once. Don't tell anyone where it is.",
-          "ru": "Для тебя тропа без платы. Один раз. Не говори никому, где она."
+          "en": "When a ceiling sags or Directorate boots march south, our chalk sign hits your wall first. Just keep a dry bench inside for tired lamps.",
+          "ru": "Если просядет свод или на юг двинутся сапоги Дирекции, наш меловый знак появится на твоей стене первым. Только держи сухую скамью для усталых фонарей."
         }
       },
       "territory": {
-        "en": "You're standing on my path. The light here is mine. Step back and nobody will notice.",
-        "ru": "Ты стоишь на моей тропе. Свет здесь мой. Шагни назад, и никто не заметит."
+        "en": "Every dry stone along this culvert cost us rope and blood to mark. Speak to a guide before leading boots across our chalk.",
+        "ru": "Каждый сухой выступ в этой штольне размечен нашей верёвкой и кровью. Поговори с проводником, прежде чем вести сапоги по нашим меткам."
       },
       "trade": {
-        "en": "Tunnel maps for food. I don't haggle. There's a line behind you.",
-        "ru": "Карты тоннелей за еду. Я не торгуюсь. За тобой очередь."
+        "en": "Hardtack and dry socks keep walkers upright in waist deep water. Pack enough for the crossing and the chalk map opens.",
+        "ru": "Сухари и сухие портянки держат проводника на ногах по пояс в воде. Собери паёк на переход, и меловая тропа откроется."
       },
       "pitch": {
-        "en": "The tunnels are bad this season. I can lead your people through them, but my path isn't free. Put some food on my stone. I won't leave anyone in the dark. The ones who can't pay I lead too. Slower.",
-        "ru": "Тоннели в этот сезон плохие. Я могу провести твоих людей, но моя тропа не бесплатна. Положи немного еды на мой камень. Я никого не оставлю в темноте. Тех, кто не может заплатить, я тоже поведу. Медленнее."
+        "en": "Settle my guides' ration fee and your crews get safe chalk marks through the flooded bypasses. Walk alone to save supplies if you want, only don't call the black water an accident when a scout misses the ledge.",
+        "ru": "Оплати дорожный паёк моим проводникам, и твои люди получат верные меловые обходы сквозь затопленные сбойки. Можешь экономить и ходить вслепую, только не списывай потом на случайность, когда разведчик шагнёт с карниза в чёрную воду."
       },
       "accepted": {
-        "en": "Done. At night you'll hear the lamps. Don't go out. It's only people walking.",
-        "ru": "Договорились. Ночью услышишь лампы. Не выходи. Это просто люди идут."
+        "en": "Guides know Coney paid its share. Tell your runners to step directly in our footprints and keep quiet at the grates.",
+        "ru": "Проводники знают: Кони внёс свою долю. Накажи своим идти след в след и держать язык за зубами под вентиляционными шахтами."
       },
       "declined": {
-        "en": "Then they walk without light. I'll remember you chose that.",
-        "ru": "Тогда они пойдут без света. Я запомню, что ты это выбрал."
+        "en": "Your call, boss. Just don't hand two teenagers a flickering torch and tell yourself that counts as a route.",
+        "ru": "Воля твоя, командир. Только не суй потом двоим ребятам мигающий фонарик, убеждая себя, будто это и есть разведанный маршрут."
       },
       "help": {
         "offer": {
-          "en": "Leave water and bread at the stone",
-          "ru": "Оставить воду и хлеб на камне"
+          "en": "Give food to the Lamplighter guides",
+          "ru": "Передать еду проводникам Фонарщиков"
         },
         "reply": {
-          "en": "Someone will drink it tonight. They will not know your name. I will.",
-          "ru": "Сегодня ночью кто-то это выпьет. Он не узнает твоего имени. Я узнаю."
+          "en": "Thanks. That feeds the people bringing the next family through.",
+          "ru": "Спасибо. Это еда для тех, кто поведёт следующую семью."
         }
       }
     }
-  }
+  },
+  "recordings_stale": false
 }

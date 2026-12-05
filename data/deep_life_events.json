@@ -11,8 +11,8 @@
       },
       "who": "Inez",
       "text": {
-        "en": "Inez dipped the ladle into the drinking barrel and brought up orange flakes. The water still runs clear after a minute. Nobody wants to be first to drink.",
-        "ru": "Инес зачерпнула ковшиком из питьевой бочки — в ковше оранжевые хлопья. Через минуту вода снова прозрачная. Первым пить никто не хочет."
+        "en": "Inez draws rust flakes from the drinking barrel. The water clears after a minute, but the pipe has not been checked. Flush it, inspect it, or ask residents to trust a supply you cannot yet explain.",
+        "ru": "Инес зачерпнула из питьевой бочки воду с ржавчиной. Через минуту вода стала прозрачной, но трубу никто не проверил. Можно промыть систему, осмотреть её или попросить людей довериться непроверенной воде."
       },
       "choices": [
         {
@@ -68,8 +68,8 @@
       },
       "who": "June",
       "text": {
-        "en": "June found a child's shoe left outside the gate. No child. No footprints in the grit that match. The lace is still tied.",
-        "ru": "Джун нашла детский ботинок снаружи у ворот. Ребёнка нет. В пыли нет подходящих следов. Шнурок всё ещё завязан."
+        "en": "June finds a child's shoe outside the gate. There is no child nearby. Search the approach, ask neighboring stations, or preserve your watch strength. A clue is not proof that someone is still waiting.",
+        "ru": "Джун нашла детский ботинок снаружи у ворот. Ребёнка рядом нет. Можно проверить подходы, спросить соседей или не ослаблять караул. Находка ещё не доказывает, что там ещё ждут помощи."
       },
       "choices": [
         {
@@ -125,8 +125,8 @@
       },
       "who": "Pete",
       "text": {
-        "en": "Pete says the generator belt starts to squeal at the same hour every night. Same note. Same length. He has timed it twice.",
-        "ru": "Пит говорит, что ремень генератора начинает визжать в один и тот же час каждую ночь. Та же нота. Так же долго. Он засекал дважды."
+        "en": "Pete has timed a generator belt squeal twice at the same point in the night shift. A regular load may be causing it. Inspect the drive or keep working until there is a clearer fault.",
+        "ru": "Пит дважды засёк визг ремня генератора в один и тот же момент ночной смены. Возможно, дело в повторяющейся нагрузке. Можно проверить привод или ждать более явной поломки."
       },
       "choices": [
         {
@@ -182,8 +182,8 @@
       },
       "who": "Lila",
       "text": {
-        "en": "Lila turned a bunk mattress and found a Synod leaflet folded flat. Soft paper. Fresh ink. No name on the bunk chalk.",
-        "ru": "Лила перевернула матрас на нарах и нашла листовку Синода, сложенную вчетверо. Мягкая бумага. Свежие чернила. Имени на мелу у нар нет."
+        "en": "Lila finds a Synod leaflet beneath a bunk mattress. It asks residents to abandon surface expeditions and seek help at the kitchens. Leave the message, question its owner, or remove it. Belief and recruitment share the same paper.",
+        "ru": "Лила нашла под матрасом листовку Синода. Там призывают отказаться от вылазок наверх и обращаться в общинные кухни. Можно оставить её, поговорить с владельцем койки или убрать. В одной бумаге и вера, и вербовка."
       },
       "choices": [
         {
@@ -239,8 +239,8 @@
       },
       "who": "Jonah",
       "text": {
-        "en": "Jonah says an Exchange runner asked for a quiet side door past the toll chalk. No crest shown. Payment offered in sealed tins.",
-        "ru": "Джона говорит, что гонец Биржи просил тихую боковую дверь мимо пошлинного мела. Герба не показал. Плату предложил запечатанными банками."
+        "en": "An Exchange courier asks Jonah for an unregistered route around the toll post. He offers food tins. Helping him may bring supplies and put your station between traders and armed customs guards.",
+        "ru": "Курьер Биржи просит у Джоны тайный проход в обход пошлины. Платит консервами. Помощь даст припасы, но поставит станцию между торговцами и вооружённой таможней."
       },
       "choices": [
         {
@@ -296,8 +296,8 @@
       },
       "who": "Paul",
       "text": {
-        "en": "Paul wiped the platform glass and his glove came away white. Frost on the inside. The tunnel air outside is no colder than yesterday.",
-        "ru": "Пол протёр стекло платформы — перчатка стала белой. Иней изнутри. Снаружи в тоннеле не холоднее, чем вчера."
+        "en": "Paul wipes frost from the inside of a station window. The outside air has not changed. Your heating or insulation is failing. Investigate before people start moving their bunks toward the generator.",
+        "ru": "Пол стёр иней с внутренней стороны станционного окна. Снаружи не похолодало. Значит, подводит отопление или изоляция. Стоит проверить, пока люди не начали перетаскивать койки к генератору."
       },
       "choices": [
         {
@@ -353,8 +353,8 @@
       },
       "who": "Benny",
       "text": {
-        "en": "Benny checked the duty board at shift change. One name had been scratched off clean. The chalk dust still on the floor. No one claims the rag.",
-        "ru": "Бенни сверил доску нарядов при смене. Одно имя соскоблили начисто. Меловая пыль ещё на полу. Тряпку никто на себя не берёт."
+        "en": "Benny finds a name erased from the duty board. No reassignment was recorded. It may be a mistake, a quarrel, or someone avoiding work. Decide whether to investigate before posting the next shift.",
+        "ru": "Бенни заметил стёртое имя на доске нарядов. Перевод на другую работу не записан. Это может быть ошибка, ссора или попытка уклониться. Решите, нужна ли проверка перед следующей сменой."
       },
       "choices": [
         {
@@ -410,8 +410,8 @@
       },
       "who": "Tess",
       "text": {
-        "en": "Tess found two factions' paint marks on the same tunnel brick past the spur. Fresh over dry. Neither mark alone would mean much. Together they do.",
-        "ru": "Тесс нашла метки двух фракций на одном кирпиче тоннеля за отводом. Свежая поверх сухой. По отдельности мало что значат. Вместе — уже значат."
+        "en": "Tess finds two factions' route symbols painted over one another near the spur. Both groups may be claiming the same passage. Check with them before sending a crew, erase the marks, or avoid the dispute.",
+        "ru": "Тесс нашла у отвода маршрутные знаки двух фракций, нарисованные один поверх другого. Возможно, обе претендуют на проход. Свяжитесь с ними, сотрите знаки или держитесь подальше от спора."
       },
       "choices": [
         {
@@ -467,8 +467,8 @@
       },
       "who": "Mara",
       "text": {
-        "en": "Mara caught a warm meal smell from a dark side tunnel. Onion and fat. No lamp. No voices. The smell held for three breaths and went.",
-        "ru": "Мара уловила запах тёплой еды из тёмного бокового тоннеля. Лук и жир. Ни фонаря. Ни голосов. Запах держался три вдоха и пропал."
+        "en": "Mara smells cooking from an unlit side tunnel. Someone may be living beyond your patrol route. Send a scout, call out, or leave them alone. Hunger is a reason to make contact, not proof it will be safe.",
+        "ru": "Мара почувствовала запах еды из тёмного бокового тоннеля. Возможно, там живут люди за границей патрулей. Можно послать разведчика, окликнуть соседей или оставить их в покое. Голод толкает к знакомству, но безопасности не обещает."
       },
       "choices": [
         {

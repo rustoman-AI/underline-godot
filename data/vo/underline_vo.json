@@ -7,10 +7,11 @@
       "trigger": "resident_dossier_open",
       "cast": "jonah",
       "name": "Jonah Peck, Marshal (Veteran)",
-      "en": "I miss the mornings before the Silence. Brooklyn, fifth floor, the elevated rattling past my window like it was clearing its throat. I used to drink my coffee standing up, watching the city wake. I was good at mornings. I'm good at almost nothing now except keeping the gate.\n\nI promised my squad I'd bring them home. All six of them. That was on the bridge, the night the lights went out for good. I brought home their tags. That's the arithmetic I do every night instead of sleeping.\n\nBut the gate, the gate I held. Forty days, first winter, with half a rifle and people who'd never held one. Nobody got through that wasn't supposed to. That's mine. Nobody can take that off me.\n\nThe rookies think I'm angry at them. I'm not. I'm angry at the man I was at twenty-four, who thought a promise was a kind of armor. I still polish Doyle's boots. He hated polishing his own. Somebody should do it right.",
+      "en": "I used to drink coffee beside an open Brooklyn window.\n\nI promised my squad a safe way back. I returned with their tags.\n\nNow I check a route before I promise anything.\n\nIf I ask who is behind you, answer. I am counting people, not making conversation.\n\nI still clean a friend's boots. He hated doing it. I wish I could complain to him.",
       "audio_en": "res://assets/audio/vo/jonah_story_en.ogg",
-      "ru": "Я скучаю по утрам до Тишины. Бруклин, пятый этаж, надземка гремит за окном, будто прочищает горло. Я пил кофе стоя и смотрел, как просыпается город. Утра мне давались. Теперь мне даются почти только ворота.\n\nЯ обещал своему отделению вернуть их домой. Всех шестерых. Это было на мосту, в ночь, когда свет погас навсегда. Я принёс домой их жетоны. Вот такую арифметику я считаю каждую ночь вместо сна.\n\nА вот ворота я удержал. Сорок дней, первая зима, с половиной винтовки и людьми, которые винтовки в руках не держали. Никто не прошёл, кому не положено. Это моё. Этого у меня не отнять.\n\nНовички думают, я на них злюсь. Нет. Я злюсь на себя двадцатичетырёхлетнего, который думал, что обещание и есть броня. Я до сих пор чищу ботинки Дойла. Он свои чистить ненавидел. Кто-то должен делать это как следует.",
-      "audio_ru": "res://assets/audio/vo/jonah_story_ru.ogg"
+      "ru": "Раньше я пил кофе у открытого окна в Бруклине.\n\nЯ обещал отделению безопасное возвращение. Вернулся с их жетонами.\n\nТеперь проверяю маршрут, прежде чем обещать.\n\nЕсли спрашиваю, кто идёт за тобой, отвечай. Я считаю людей, а не поддерживаю беседу.\n\nДо сих пор чищу ботинки друга. Он это ненавидел. Хотел бы я ему пожаловаться.",
+      "audio_ru": "res://assets/audio/vo/jonah_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "inez_story",
@@ -18,10 +19,11 @@
       "trigger": "resident_dossier_open",
       "cast": "inez",
       "name": "Inez Calder, Envoy",
-      "en": "My mother kept the kitchen radio on from breakfast to midnight. News, ball games, preachers, static, she said a quiet house is a house that's given up. I talk for a living now. Every word I learned, I learned at that table.\n\nI promised her I'd get her out of the city. I had the papers, I had the truck, I had everything except time. The Silence took the roads first. So I talk. I talk to the Depot, to the Directorate, to anyone with a gun and a grievance, and I get our people one more week, one more winter.\n\nLast spring a Directorate patrol came for our grain. Twelve men, no patience. I talked them into leaving with half and a handshake. Nobody bled. Jonah called it a miracle. It wasn't a miracle. It was Tuesday, and I'd had coffee.\n\nOnce I stopped a knife fight with a joke about soup. True story. The secret is that everybody, even a man with a knife, would rather laugh than bleed. My mother taught me that too. She taught me everything except how to say goodbye, and for that I can't forgive her, and I can't forgive myself.",
+      "en": "My mother kept the kitchen radio on all day. There was always another voice.\n\nI had papers to get her out. The road closed before we reached the truck.\n\nNow I read every agreement before I let a guard call it routine.\n\nLet me finish talking before somebody reaches for a weapon.\n\nI once stopped a fight by asking who would wash the bloody floor. Nobody volunteered.",
       "audio_en": "res://assets/audio/vo/inez_story_en.ogg",
-      "ru": "У мамы кухонное радио играло с завтрака до полуночи. Новости, бейсбол, проповедники, помехи. Она говорила: если в доме тихо, значит, дом сдался. Теперь я зарабатываю разговорами. Каждое слово я выучила за тем столом.\n\nЯ обещала вывезти её из города. У меня были документы, был грузовик, было всё, кроме времени. Тишина первым делом забрала дороги. Поэтому я говорю. Я говорю с Депо, с Директорией, со всяким, у кого ружьё и обида, и выбиваю нашим ещё неделю, ещё зиму.\n\nПрошлой весной патруль Директории пришёл за нашим зерном. Двенадцать человек, никакого терпения. Я уговорила их уйти с половиной и рукопожатием. Никто не истёк кровью. Джона назвал это чудом. Это было не чудо. Это был вторник, и я выпила кофе.\n\nОднажды я остановила поножовщину шуткой про суп. Честное слово. Секрет в том, что всякий, даже человек с ножом, предпочтёт смеяться, а не истекать кровью. Этому меня тоже научила мама. Она научила меня всему, кроме прощания, и за это я не могу простить её, и не могу простить себя.",
-      "audio_ru": "res://assets/audio/vo/inez_story_ru.ogg"
+      "ru": "У мамы весь день работало кухонное радио. Рядом всегда звучал чужой голос.\n\nЯ достала ей документы на выезд. Дорогу закрыли раньше, чем мы добрались до грузовика.\n\nТеперь я читаю каждое соглашение, прежде чем караульный назовёт его формальностью.\n\nДайте договорить, пока никто не взялся за оружие.\n\nОднажды остановила драку вопросом, кто будет смывать кровь с пола. Желающих не оказалось.",
+      "audio_ru": "res://assets/audio/vo/inez_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "mara_story",
@@ -29,10 +31,11 @@
       "trigger": "resident_dossier_open",
       "cast": "mara",
       "name": "Mara Quill, Steward (Ex-driver)",
-      "en": "Dawn on the rails. That's what I miss. Taking the express out of Stillwell while the city was still deciding whether to wake up, the whole train humming under my hands like a held breath. I knew every curve of that line the way you know a song.\n\nMe and Reyes were going to retire together. Buy the little house past the fence, grow tomatoes, never hear brakes again. He didn't make it to the yard. I drive a desk now. I tell myself it's the same, keeping things moving, keeping people alive. It's not the same.\n\nBut the generators, those are mine. Scrap, spite, and three weeks without sleep, and now the lights stay on. When the first one caught, the whole platform cheered, and I cried like an idiot, and nobody said a word about it.\n\nI named the big generator after my ex-husband. It only works when it feels like it, it's loud about nothing, and the whole station depends on it anyway. Reyes would've loved that joke. He always said I'd marry a machine.",
+      "en": "I drove trains out of Stillwell before the Silence. I knew the morning crews by their footsteps.\n\nReyes and I planned to retire together. He never reached the shelter.\n\nI can repair a generator. That is something useful I can still do for the living.\n\nWhen I say a part is worn, I mean worn. Don't wait for smoke.\n\nThe loudest engine gets my former husband's name. Neither appreciates maintenance advice.",
       "audio_en": "res://assets/audio/vo/mara_story_en.ogg",
-      "ru": "Рассвет на рельсах. Вот по чему я скучаю. Выводить экспресс из Стилвелла, пока город ещё решал, просыпаться ли, и весь состав гудел под руками, как задержанное дыхание. Я знала каждый изгиб этой линии, как знаешь песню.\n\nМы с Рейесом собирались уйти на покой вместе. Купить домик за забором, выращивать помидоры, больше никогда не слышать тормозов. Он до депо не дошёл. Теперь я вожу стол. Говорю себе, что это то же самое: двигать дела, держать людей в живых. Это не то же самое.\n\nА вот генераторы мои. Хлам, злость и три недели без сна, и теперь свет не гаснет. Когда первый завёлся, вся платформа закричала от радости, а я ревела как дура, и никто слова не сказал.\n\nБольшой генератор я назвала в честь бывшего мужа. Работает, только когда захочет, шумит без толку, а без него всей станции крышка. Рейес оценил бы шутку. Он всегда говорил, что я выйду замуж за машину.",
-      "audio_ru": "res://assets/audio/vo/mara_story_ru.ogg"
+      "ru": "До Тишины я водила поезда со Стиллвелла. Утренние бригады узнавала по шагам.\n\nМы с Рейесом собирались вместе уйти на пенсию. Он до убежища не добрался.\n\nГенератор я починить могу. Хоть это ещё могу сделать для живых.\n\nГоворю, что деталь изношена, значит, изношена. Не надо ждать дыма.\n\nСамый шумный двигатель получает имя бывшего мужа. Оба не терпят советов по обслуживанию.",
+      "audio_ru": "res://assets/audio/vo/mara_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "old_man_coney_story",
@@ -40,10 +43,11 @@
       "trigger": "resident_dossier_open",
       "cast": "old_man_coney",
       "name": "Old Man Coney, Keeper of the Rusted Rides",
-      "en": "Summers, the boardwalk smelled of sugar and hot iron. I ran the ring-toss by the Wonder Wheel. Kids with sticky hands, girls laughing too loud, the ocean doing what the ocean does. I was twenty and the world was a carnival that never closed. I can still hear it, some nights. The calliope.\n\nI promised my girl, my daughter, Lina, I'd take her up on the Cyclone when she turned ten. Big kids' ride. She turned ten the spring everything stopped. I keep her ticket. It's in the tiger's ear. Ten years old, punched and ready, and the ride hasn't moved since.\n\nBut I know things. I know every ride's birthday. I know which bolt on the Parachute Jump sings in the wind. The young ones laugh, let them. When the blueprints ran out, who drew the new ones? Me. From memory. Every gear.\n\nI married the Wheel, you know. August, three years back. Bottle caps for rings. She doesn't answer, but she listens better than most people. Don't you laugh. You've talked to worse.",
+      "en": "I worked the rides near the Wonder Wheel. The place smelled of hot sugar.\n\nI kept a ticket for my daughter. We never got that last ride together.\n\nOld fairground machines taught me gears. Those skills still have a use.\n\nIf I call the Wheel my wife, let an old man have his joke. I know it is a machine.\n\nBring me a record with a tune people remember. I want to hear this place sound like home.",
       "audio_en": "res://assets/audio/vo/old_man_coney_story_en.ogg",
-      "ru": "Летом набережная пахла сахаром и горячим железом. Я держал кольцеброс у Чёртова колеса. Дети с липкими руками, девчонки смеются слишком громко, океан делает своё океаническое дело. Мне было двадцать, и мир был карнавалом, который никогда не закрывается. Иногда ночами я его слышу. Шарманку.\n\nЯ обещал своей девочке, дочке моей Лине, прокатить её на «Циклоне», когда ей стукнет десять. Взрослый аттракцион. Десять ей стукнуло весной, когда всё остановилось. Я храню её билет. Он в ухе у тигра. Десять лет, пробит, готов, а аттракцион с тех пор не двигался.\n\nЗато я знаю всякое. Знаю день рождения каждого аттракциона. Знаю, какой болт на «Парашютной вышке» поёт на ветру. Молодые смеются. Пусть. Когда чертежи кончились, кто нарисовал новые? Я. По памяти. Каждую шестерёнку.\n\nЯ ведь женился на Колесе. В августе, три года назад. Кольца из крышек. Она не отвечает, но слушает лучше многих. Не смейся. Ты и похуже разговаривал.",
-      "audio_ru": "res://assets/audio/vo/old_man_coney_story_ru.ogg"
+      "ru": "Я работал на аттракционах у колеса. Вокруг пахло горячим сахаром.\n\nХранил билет для дочери. В последний раз вместе так и не прокатились.\n\nНа ярмарочных машинах я выучил механизмы. Эти знания ещё нужны.\n\nЕсли называю колесо женой, дайте старику пошутить. Я знаю, что это машина.\n\nПринеси пластинку со знакомой людям мелодией. Хочу, чтобы здесь хоть ненадолго стало как дома.",
+      "audio_ru": "res://assets/audio/vo/old_man_coney_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "salty_maggie_story",
@@ -51,10 +55,11 @@
       "trigger": "resident_dossier_open",
       "cast": "salty_maggie",
       "name": "Salty Maggie, Queen of the Salt Pans",
-      "en": "The sea before. Not this grey soup, the real sea, blue enough to hurt your eyes, and the air so clean it made you dizzy. We used to swim out past the pier and float, just float, and let the water hold us. I think about that when the pans steam. I think about floating.\n\nI promised my crew full shares. Then the winter came early and the math stopped working, and I cut them to half and told myself it was temporary. It wasn't temporary. Two of them left. One didn't make it to spring. I still owe her. Salt doesn't pay that kind of debt.\n\nBut the pans, I built those with these hands. Boiling seawater in oil drums while everyone said I'd poison us all. Now our salt keeps the meat, and the Exchange pays premium, and nobody laughs. A person is worth exactly as much salt as you could boil out of them, and I am worth a great deal.\n\nA Directorate officer once tried to tax my pans. I told him the rate: one officer, boiled down, is about nine pounds. He left. People always leave when you do the math out loud.",
+      "en": "My sister and I sold food near the beach. The queue could block the pavement.\n\nI promised my crew equal portions. Then I cut them when supplies failed.\n\nI learned to preserve food because being sorry did not fill a bowl.\n\nPay the people who do the work. Praise won't keep them standing.\n\nA guard once asked what my salt was worth. I told him to try eating without it.",
       "audio_en": "res://assets/audio/vo/salty_maggie_story_en.ogg",
-      "ru": "Море до. Не эта серая похлёбка, а настоящее море, синее так, что глазам больно, и воздух такой чистый, что кружилась голова. Мы заплывали за пирс и лежали на воде, просто лежали, и вода нас держала. Я думаю об этом, когда пар стоит над чанами. Думаю о том, как лежала.\n\nЯ обещала своей артели полные доли. Потом зима пришла рано, арифметика перестала сходиться, и я урезала их вдвое и сказала себе: временно. Временно не вышло. Двое ушли. Одна до весны не дожила. Я ей до сих пор должна. Солью такой долг не платят.\n\nА чаны держатся на моих руках. Кипятила морскую воду в бочках из-под масла, пока все говорили, что я нас отравлю. Теперь наша соль держит мясо, Биржа платит по верхней цене, и никто не смеётся. Человек стоит ровно столько соли, сколько из него можно выварить, а я стою дорого.\n\nОфицер Директории как-то вздумал обложить мои чаны налогом. Я назвала ему ставку: из одного офицера вываривается фунтов девять. Он ушёл. Люди всегда уходят, когда считаешь вслух.",
-      "audio_ru": "res://assets/audio/vo/salty_maggie_story_ru.ogg"
+      "ru": "Мы с сестрой торговали едой у пляжа. Очередь перекрывала тротуар.\n\nОбещала артели равные доли. Потом урезала их, когда кончались припасы.\n\nНаучилась сохранять еду. Одними извинениями миску не наполнить.\n\nПлати тем, кто работает. На похвале долго не простоят.\n\nОдин караульный спросил, чего стоит моя соль. Я предложила ему поесть без неё.",
+      "audio_ru": "res://assets/audio/vo/salty_maggie_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "bait_story",
@@ -62,10 +67,11 @@
       "trigger": "resident_dossier_open",
       "cast": "bait",
       "name": "Bait, Harpooner of the Dead Pier",
-      "en": "The crew used to sing. Hauling nets at dusk, off the pier, they'd sing those old harbor songs, and the gulls would scream along like they knew the words. I miss the noise. God, I miss the noise. Down here it's all dripping and humming. Nothing alive.\n\nThe storm took them. I was on the line, I felt it go, I felt every hand let go, one by one, through the rope. I promised Mikey, the kid, I promised I'd hold on. The sea doesn't care about promises. I check my line now the way other men check their pulse.\n\nI never miss a throw. That's true on the pier, in the yard, anywhere. Give me a harpoon and a moving target and I will put steel where I aim. It's the only thing the storm didn't take.\n\nI don't go in the tunnels. Not ever. Down there you can't see the sky, and a man who can't see the sky is already buried. I talk to the harpoon sometimes. It's the only one of the crew that came back.",
+      "en": "We sang while hauling nets off the pier. Mostly to keep time.\n\nA storm broke the crew's line. I could not hold them.\n\nI practice every throw now. It doesn't change what happened.\n\nDon't call a dangerous job easy just because I know how to do it.\n\nPeople gave me this name because I brought fish back. I would rather they used my own, but I still answer.",
       "audio_en": "res://assets/audio/vo/bait_story_en.ogg",
-      "ru": "Артель пела. Тянули сети в сумерках, у пирса, пели старые портовые песни, а чайки орали следом, будто знали слова. Скучаю по шуму. Боже, как скучаю по шуму. А тут только капает и гудит. Ничего живого.\n\nИх забрал шторм. Я был на лине и почувствовал, как она ушла, почувствовал, как руки отпускают, одна за другой, через верёвку. Я обещал Майки, мальчишке, я обещал, что удержу. Морю плевать на обещания. Теперь я проверяю линь так, как другие проверяют пульс.\n\nЯ никогда не мажу. Это правда: на пирсе, во дворе, где угодно. Дай мне гарпун и движущуюся цель, и сталь ляжет туда, куда я целюсь. Это единственное, чего шторм не забрал.\n\nВ тоннели я не хожу. Никогда. Там не видно неба, а человек, который не видит неба, уже закопан. Иногда я разговариваю с гарпуном. Он единственный из артели, кто вернулся.",
-      "audio_ru": "res://assets/audio/vo/bait_story_ru.ogg"
+      "ru": "Мы пели, когда тянули сети у пирса. В основном чтобы не сбиться.\n\nШторм оборвал трос бригады. Я не удержал людей.\n\nТеперь отрабатываю каждый бросок. Прошлого это не меняет.\n\nНе называй опасную работу простой только потому, что я умею её делать.\n\nТак меня прозвали за рыбу, которую я приносил. Хотелось бы слышать своё имя, но на прозвище тоже отвечаю.",
+      "audio_ru": "res://assets/audio/vo/bait_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "barnum_story",
@@ -73,10 +79,11 @@
       "trigger": "resident_dossier_open",
       "cast": "barnum",
       "name": "Barnum, Keeper of the Curiosity Cabinet",
-      "en": "The museum halls! Marble floors, that particular hush, the whale skeleton hanging over the lobby like a question nobody had to ask. I was a taxidermist there, well. Mostly. Some of my specimens arrived through channels I won't describe. The end of the world was the best thing that ever happened to New York biology. Nobody's watching anymore. Everything is a specimen now.\n\nI promised the curator I'd return the dodo skeleton. It was only ever a loan, I said. Then the Silence came and the museum went dark, and honestly? I kept it. It's the centerpiece of my cabinet. If the curator's alive, he can come and take it up with my rats.\n\nMy cabinet is the finest collection below 14th Street. Skulls, fungi, things in jars that the old books don't name. When the purple mold came, who figured it out? Barnum. You're welcome.\n\nI keep a two-headed rat. Tax and Customs, I call them, one head eats, the other watches. They're very good at their jobs. Unlike the old tax office, they never take more than they need.",
+      "en": "I prepared museum specimens. People lowered their voices around a skeleton.\n\nI borrowed a dodo for an exhibit and never returned it. The museum went dark first.\n\nKnowing what a thing is can make it less frightening.\n\nMy cabinet is for looking. Please stop tasting the specimens.\n\nI charge for admission when I can. Carefully preserved rubbish still takes work.",
       "audio_en": "res://assets/audio/vo/barnum_story_en.ogg",
-      "ru": "Залы музея! Мраморные полы, особенная тишина, скелет кита над вестибюлем, как вопрос, который не надо задавать. Я был там таксидермистом. Ну, вроде того. В основном. Некоторые экспонаты прибывали каналами, которые я описывать не стану. Конец света стал лучшим, что случалось с нью-йоркской биологией. Никто больше не смотрит. Теперь всё стало экспонатом.\n\nЯ обещал хранителю вернуть скелет додо. Это же только на время, говорил я. Потом пришла Тишина, музей погас, и, честно? Я его оставил. Это жемчужина моей коллекции. Если хранитель жив, пусть придёт и разбирается с моими крысами.\n\nУ меня лучшее собрание ниже Четырнадцатой улицы. Черепа, грибы, твари в банках, которых старые книги не называют. Когда пришла пурпурная плесень, кто разобрался? Барнум. Пожалуйста.\n\nУ меня живёт двухголовая крыса. Налог и Таможня: одна голова ест, другая смотрит. Они отлично справляются. В отличие от старой налоговой, берут не больше, чем нужно.",
-      "audio_ru": "res://assets/audio/vo/barnum_story_ru.ogg"
+      "ru": "Я готовил музейные экспонаты. Возле скелетов люди начинали говорить тише.\n\nОдолжил дронта для выставки и не вернул. Музей погас раньше.\n\nКогда знаешь, что перед тобой, бояться проще.\n\nНа коллекцию надо смотреть. Пожалуйста, перестаньте пробовать экспонаты на вкус.\n\nЕсли могу, беру плату за вход. Заботливо сохранённый хлам тоже требует труда.",
+      "audio_ru": "res://assets/audio/vo/barnum_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "sylvia_story",
@@ -84,10 +91,11 @@
       "trigger": "resident_dossier_open",
       "cast": "sylvia",
       "name": "Sylvia the Mermaid, Voice of the Surf",
-      "en": "I sang in the choir at St. Brendan's. Twenty voices rising like the tide itself, and mine on top, clear as a bell buoy. The old ladies cried. I was sixteen and I thought that feeling, that lift, was God. Maybe it was. Maybe it still is.\n\nI promised the families at Rockaway I'd bring them word when the relief ships came. I stood on the pier and I promised, with my hand on my heart. The ships never came. Some of those families followed me down here instead. I don't know if that was mercy or theft. I pray about it. The Tide doesn't answer prayers. The Tide just comes.\n\nBut my voice, my voice holds a crowd. Through a dead megaphone, through the dark, two hundred people standing shoulder to shoulder, breathing together. I have done that. Me. A girl from the choir loft.\n\nLast month I baptized a newborn in a mop bucket, seawater and all. The mother laughed and cried at once. The Tide provides. The ocean will heal, and it will carry the faithful up to paradise. I believe it the way I believe in breathing.",
+      "en": "I sang in a church choir before the Silence. We could fill a room without a microphone.\n\nI told families at the pier that help would come. I had no proof.\n\nNow I will promise a song. Only that. People deserve to know the difference.\n\nLet me sing without turning it into an announcement.\n\nWhen someone joins in, I lower my voice. I like hearing that they are still there.",
       "audio_en": "res://assets/audio/vo/sylvia_story_en.ogg",
-      "ru": "Я пела в хоре у Святого Брендана. Двадцать голосов поднимаются, как сам прилив, а мой звучит сверху, чистый, как буй-колокол. Старушки плакали. Мне было шестнадцать, и я думала, это чувство, этот подъём, и есть Бог. Может, так и было. Может, так и есть.\n\nЯ обещала семьям в Рокавее принести весть, когда придут спасательные суда. Я стояла на пирсе и обещала, рука на сердце. Суда не пришли. Некоторые семьи спустились сюда за мной. Не знаю, милость это была или кража. Я молюсь об этом. Прилив не отвечает на молитвы. Прилив просто приходит.\n\nА вот мой голос держит толпу. Через дохлый мегафон, через темноту: двести человек плечом к плечу, дышат в такт. Это сделала я. Я. Девчонка с хоров.\n\nВ прошлом месяце я крестила новорождённого в ведре для швабры, в морской воде. Мать смеялась и плакала сразу. Прилив даёт. Океан исцелит и вознесёт верных в рай. Я верю в это так же, как верю в дыхание.",
-      "audio_ru": "res://assets/audio/vo/sylvia_story_ru.ogg"
+      "ru": "До Тишины я пела в церковном хоре. Мы заполняли зал без микрофона.\n\nСказала семьям на пирсе, что помощь придёт. Доказательств не было.\n\nТеперь могу обещать песню. Только песню. Люди должны понимать разницу.\n\nДайте спеть, не превращая это в объявление.\n\nКогда подхватывают, пою тише. Хочу слышать, что они ещё рядом.",
+      "audio_ru": "res://assets/audio/vo/sylvia_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "ruth_story",
@@ -95,10 +103,11 @@
       "trigger": "resident_dossier_open",
       "cast": "ruth",
       "name": "Ruth Adel (Insomniac)",
-      "en": "I miss hospital nights. The quiet ones, monitors beeping soft, the hallway lights low. I was good in the quiet. Then one night I fell asleep on watch, just for a minute, and Mrs. Abernathy, I have not slept properly since. So now I don't sleep at all, and nobody dies on my shift. That's the trade, and I'd make it again.\n\nI knit. Everybody down here owns one of my scarves, whether they wanted one or not. It's something for the hands at 3 a.m. The hands need work, or the mind starts doing inventory of the dead.",
+      "en": "I worked hospital nights. A quiet corridor once meant things were going well.\n\nI fell asleep beside a patient who needed watching. I remember the exact chair.\n\nI check the sick because somebody has to notice the change.\n\nRest is treatment. It is not a reward for finishing work.\n\nI knit between rounds. If I hand you a scarf, put it on before arguing.",
       "audio_en": "res://assets/audio/vo/ruth_story_en.ogg",
-      "ru": "Скучаю по больничным ночам. Тихим: мониторы попискивают, свет в коридоре приглушён. В тишине я была хороша. А потом однажды задремала на дежурстве, на минутку, и миссис Абернати... С тех пор я толком не сплю. Теперь я не сплю вообще, и на моей смене никто не умирает. Такой обмен, и я бы повторила.\n\nЯ вяжу. У каждого здесь есть мой шарф, хотели они или нет. Рукам нужно дело в три часа ночи. А то голова начинает пересчитывать мёртвых.",
-      "audio_ru": "res://assets/audio/vo/ruth_story_ru.ogg"
+      "ru": "Я работала в больнице по ночам. Тихий коридор прежде был добрым знаком.\n\nОднажды уснула у пациента, за которым надо было следить. До сих пор помню тот стул.\n\nПроверяю больных. Нужно заметить, когда станет хуже.\n\nОтдых лечит. Это не награда за законченную смену.\n\nМежду обходами вяжу. Если дала шарф, сначала надень, потом спорь.",
+      "audio_ru": "res://assets/audio/vo/ruth_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "benny_story",
@@ -106,10 +115,11 @@
       "trigger": "resident_dossier_open",
       "cast": "benny",
       "name": "Benny Cho (Black marketeer)",
-      "en": "I had a bodega on Neptune Avenue. Coffee, lottery tickets, gossip, I knew everybody's brand of cigarettes and everybody's business. I miss the bell over the door. Best sound in the world, that bell.\n\nI sold my brother's seat on the last truck north. He understood, he said he understood. He didn't get on another one. I tell myself the money fed twelve people that winter. It did. It doesn't balance.\n\nBut here's what I'll say: I never cheated a hungry person. Short weights, watered soup, never. My prices are robbery, but they're honest robbery.\n\nFinest hour? Traded a whole crate of batteries for a working toaster. A toaster! The whole platform smelled like breakfast for a week. Best deal I ever made.",
+      "en": "My shop sold coffee, groceries and lottery tickets. The bell over the door barely stopped.\n\nI sold a place on a northbound truck. The food it bought was real. So was the person left behind.\n\nNow I tell buyers the price before they decide.\n\nCheck my weights. I'd rather have an argument than a hungry customer who thinks I cheated.\n\nI kept the shop bell. One day I want a door worth putting it over.",
       "audio_en": "res://assets/audio/vo/benny_story_en.ogg",
-      "ru": "У меня была лавка на Нептун-авеню. Кофе, лотерейные билеты, сплетни. Я знал, кто какие сигареты курит и у кого какие дела. Скучаю по колокольчику над дверью. Лучший звук на свете, этот колокольчик.\n\nЯ продал место брата в последнем грузовике на север. Он понял. Сказал, что понял. На другой он не сел. Я говорю себе, что те деньги кормили двенадцать человек той зимой. Кормили. Не сходится всё равно.\n\nНо вот что скажу: голодного я не обманывал никогда. Недовес, водянистый суп? Никогда. Цены у меня грабительские, но честные грабительские.\n\nЛучший час? Выменял целый ящик батареек на рабочий тостер. Тостер! Целую неделю вся платформа пахла завтраком. Лучшая сделка в моей жизни.",
-      "audio_ru": "res://assets/audio/vo/benny_story_ru.ogg"
+      "ru": "В лавке были кофе, продукты и лотерейные билеты. Колокольчик почти не умолкал.\n\nЯ продал место в грузовике на север. Купленная еда была настоящей. Оставшийся человек тоже.\n\nТеперь называю цену до того, как покупатель решит.\n\nПроверяй весы. Лучше спор, чем голодный человек, уверенный, что я его обманул.\n\nКолокольчик сохранил. Хочу однажды повесить его над нормальной дверью.",
+      "audio_ru": "res://assets/audio/vo/benny_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "ellis_story",
@@ -117,10 +127,11 @@
       "trigger": "resident_dossier_open",
       "cast": "ellis",
       "name": "Ellis Ward (Devout)",
-      "en": "Sunday bells. You could set your watch by them, well, your heart. I miss knowing exactly where I was supposed to be and when. The world had a shape then. Now the shape is whatever Jonah says it is.\n\nWhen the panic came, I locked the chapel doors. I told myself it was to keep the crowd from trampling the old ones. Maybe. Maybe I was just afraid. People pounded on those doors, Ellis. I hear it still, some nights.\n\nBut I buried them right. Every one we lost that winter, I said the words, I marked the ground. Nobody went into the dark unnamed. That's something. That's mine.\n\nI keep my hymnal, pages all water-stained, binding held with wire. I preach in the passage on Sundays. Fewer bells now. More listening.",
+      "en": "I remember church bells and knowing where I should be on a Sunday.\n\nWhen a frightened crowd reached the chapel, I locked the doors. I still cannot separate caution from cowardice.\n\nI make sure the dead have names when we bury them.\n\nI speak for the Synod. You can refuse the sermon and still ask me for help.\n\nThe hymnal is held together with wire. The people don't have to be.",
       "audio_en": "res://assets/audio/vo/ellis_story_en.ogg",
-      "ru": "Воскресные колокола. По ним можно было сверять часы. Ну, сердце. Скучаю по чувству, что точно знаешь, где тебе быть и когда. У мира тогда была форма. Теперь форма такая, какую скажет Джона.\n\nКогда пришла паника, я запер двери часовни. Сказал себе: чтобы толпа не потоптала стариков. Может быть. А может, просто испугался. Люди колотили в эти двери, Эллис. Ночами я это до сих пор слышу.\n\nНо хоронил я их как следует. Каждого, кого мы потеряли той зимой, я проводил словом, отметил землю. Никто не ушёл во тьму безымянным. Это кое-что. Это моё.\n\nХраню свой молитвенник: страницы в пятнах от воды, переплёт на проволоке. По воскресеньям проповедую в переходе. Колоколов меньше. Слушают больше.",
-      "audio_ru": "res://assets/audio/vo/ellis_story_ru.ogg"
+      "ru": "Помню церковный звон и уверенность, куда идти в воскресенье.\n\nКогда к часовне прибежала толпа, я запер двери. До сих пор не знаю, где там осторожность, а где трусость.\n\nСлежу, чтобы при погребении у умерших оставались имена.\n\nЯ говорю от Синода. Можно отказаться от проповеди и всё равно попросить помощи.\n\nПсалтырь держится на проволоке. С людьми так обходиться не надо.",
+      "audio_ru": "res://assets/audio/vo/ellis_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "samira_story",
@@ -128,10 +139,11 @@
       "trigger": "resident_dossier_open",
       "cast": "samira",
       "name": "Samira Holt",
-      "en": "My father's workshop smelled of oil and oranges, he'd eat one while he worked, peel curling onto the bench. We were building an engine together, a little two-stroke for a boat we'd never own. I miss the sound of him humming through a mouthful of orange.\n\nWe never finished it. He got sick, then the Silence came, and the half-built engine is still on that bench wherever the bench is now. I dream about the missing parts sometimes. In the dream I always almost have them.\n\nBut machines listen to me. The drill, the pumps, the belts, I keep them alive, and they know it. When the main pump seized last month, I had it breathing again by dawn. Mara just stared.\n\nI talk to them, yes. The drill's name is Clementine. Don't laugh, she's older than half this station and twice as reliable.",
+      "en": "My father ate oranges at his workbench. The tools smelled of peel and oil.\n\nWe left an engine unfinished. I still know which parts were missing.\n\nIf a machine can be repaired, I want the time and tools to do it properly.\n\nReturn what you borrow. The next person may need it to keep a pump running.\n\nThe drill has a name. That does not mean it is available for adoption.",
       "audio_en": "res://assets/audio/vo/samira_story_en.ogg",
-      "ru": "Мастерская отца пахла маслом и апельсинами: он ел апельсин за работой, кожура вилась на верстак. Мы собирали вместе мотор, двухтактный, для лодки, которой у нас никогда не будет. Скучаю по тому, как он мурлыкал с полным ртом апельсина.\n\nМы его не достроили. Он заболел, потом пришла Тишина, и недособранный мотор так и стоит на том верстаке, где бы он теперь ни был. Мне иногда снятся недостающие детали. Во сне мне их всегда почти хватает.\n\nА машины меня слушаются. Дрель, насосы, транспортёры: я держу их в живых, и они это знают. Когда в прошлом месяце встал главный насос, к рассвету я его оживила. Мара только смотрела.\n\nДа, я с ними разговариваю. Дрель зовут Клементина. Не смейся, она старше половины станции и вдвое надёжнее.",
-      "audio_ru": "res://assets/audio/vo/samira_story_ru.ogg"
+      "ru": "Отец ел апельсины за верстаком. Инструменты пахли маслом и кожурой.\n\nОдин двигатель мы не закончили. Я всё ещё помню, каких деталей не хватало.\n\nЕсли машину можно починить, дайте время и нормальный инструмент.\n\nВозвращайте взятое. Следующему ключ может понадобиться для работающего насоса.\n\nУ дрели есть имя. Это не значит, что её можно забрать домой.",
+      "audio_ru": "res://assets/audio/vo/samira_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "owen_story",
@@ -139,10 +151,11 @@
       "trigger": "resident_dossier_open",
       "cast": "owen",
       "name": "Owen Briggs (Veteran)",
-      "en": "Parades. I miss parades, the drums in your chest, the whole street standing a little straighter. We were somebody then. Now I'm somebody who counts bowls. It's honest work. Somebody has to do it.\n\nFirst winter, I shorted a kid. Not on purpose, miscounted, hands shaking from cold. He didn't complain. He just looked at the bowl, then at me. I see that look every night when I count. So I count twice now. Every bowl, twice.\n\nI held the north stair in the tunnel riots. Three of us, forty of them, and we did not move. That's in the record books, if anyone's keeping records.\n\nThe kids call me Bowlman behind my back. I pretend not to hear. Let them laugh. Everybody eats the same. That's the whole sermon.",
+      "en": "I used to like the sound of parade drums. Now I mostly hear bowls.\n\nI once miscounted a child's portion. He didn't complain. That made it worse.\n\nI count the food twice because a mistake has a face now.\n\nIf the ration is short, say so. Don't make me pretend the bowl is full.\n\nThe children call me Bowlman. Let them. It is an honest title.",
       "audio_en": "res://assets/audio/vo/owen_story_en.ogg",
-      "ru": "Парады. Скучаю по парадам: барабаны в груди, вся улица стоит чуть прямее. Мы тогда были кем-то. Теперь я тот, кто считает миски. Честная работа. Кто-то должен её делать.\n\nВ первую зиму я обделил мальчишку. Не нарочно: обсчитался, руки тряслись от холода. Он не жаловался. Просто посмотрел на миску, потом на меня. Этот взгляд я вижу каждый вечер, когда считаю. Теперь считаю дважды. Каждую миску считаю дважды.\n\nЯ держал северную лестницу в тоннельных бунтах. Нас трое, их сорок, и мы не сдвинулись. Это в книгах записано, если кто-то ещё ведёт книги.\n\nДети за спиной зовут меня Мисковедом. Делаю вид, что не слышу. Пусть смеются. Едят все одинаково. Вся проповедь.",
-      "audio_ru": "res://assets/audio/vo/owen_story_ru.ogg"
+      "ru": "Раньше любил барабаны на парадах. Теперь чаще слышу миски.\n\nОднажды ошибся с детской порцией. Мальчик не пожаловался. От этого было хуже.\n\nСчитаю дважды. У ошибки теперь есть лицо.\n\nЕсли пайка не хватает, говорите прямо. Не заставляйте делать вид, что миска полна.\n\nДети зовут меня Мисочником. Пусть. Честное звание.",
+      "audio_ru": "res://assets/audio/vo/owen_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "lila_story",
@@ -150,10 +163,11 @@
       "trigger": "resident_dossier_open",
       "cast": "lila",
       "name": "Lila Voss (Claustrophobic)",
-      "en": "Rooftops. I miss rooftops, tar paper warm under your back, the whole city laid out like somebody's model train set, sky going on forever. I used to go up just to remember how big the world was.\n\nDuring the scare last year I froze at the stairwell. My sister was two flights below, calling my name, and my legs just, stopped. Somebody else went down for her. She's fine. I'm the one who still hears her calling.\n\nBut when the rumble came and the little ones were in the lower passage, I went down. I don't know how. My hands were shaking so hard I could barely hold the lamp, but I went. Fear doesn't get a vote when kids are involved. That's the rule I made.\n\nI sleep on the platform edge. Never in the bunks. The ceiling down there, no. Up here I can see the dark coming from far away.",
+      "en": "I liked rooftops. You could see how much room there was beyond your block.\n\nOnce I froze on a stair while my sister needed help. Another person went down.\n\nI can work underground. I need people to hear me when a cut feels wrong.\n\nFear is information. It is not always an excuse.\n\nGive me the bunk nearest the platform. I sleep better where I can see the stairs.",
       "audio_en": "res://assets/audio/vo/lila_story_en.ogg",
-      "ru": "Крыши. Скучаю по крышам: тёплый рубероид под спиной, весь город как чья-то модель железной дороги, и небо без конца. Я поднималась просто чтобы вспомнить, какой мир большой.\n\nВ прошлогоднюю тревогу я застыла на лестнице. Сестра была двумя пролётами ниже, звала меня, а ноги просто взяли и встали. За ней спустился кто-то другой. С ней всё хорошо. Это я до сих пор слышу, как она зовёт.\n\nА когда случился гул и малыши оказались в нижнем переходе, я спустилась. Не знаю как. Руки тряслись так, что лампу едва держала, но я пошла. Когда дело касается детей, страх голоса не имеет. Такое у меня правило.\n\nЯ сплю на краю платформы. Никогда в общих нарах. Потолок там внизу... нет. А здесь я вижу, как темнота подходит издалека.",
-      "audio_ru": "res://assets/audio/vo/lila_story_ru.ogg"
+      "ru": "Любила крыши. Сверху было видно, как много места за пределами квартала.\n\nОднажды застыла на лестнице, когда сестре нужна была помощь. За ней спустился другой человек.\n\nПод землёй работать могу. Только слушайте, когда говорю об опасном забое.\n\nСтрах тоже даёт сведения. Это не всегда оправдание.\n\nДайте койку ближе к платформе. Легче спать, когда видишь лестницу.",
+      "audio_ru": "res://assets/audio/vo/lila_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "pete_story",
@@ -161,10 +175,11 @@
       "trigger": "resident_dossier_open",
       "cast": "pete",
       "name": "Pete Navarro",
-      "en": "Rain on the fire escape. That was my weather, lying awake listening to it hit the metal, drip by drip, like the city was thinking out loud. I miss rain you didn't have to catch in a bucket.\n\nMy mother's roof leaked for three years. Every Sunday I'd say, \"Next weekend, Ma, I promise.\" Next weekend never came. Then the Silence came, and the roof doesn't matter anymore, and I still owe her those shingles.\n\nBut my patchwork holds. The drip over the bunks, I fixed it with tar paper, wire, and a tin cup as a gutter. Three months, not a drop on anybody's blanket. Pete's drip is back, they joke. Let them joke. The blankets are dry.\n\nI named the drips, you know. Before I fixed them. There was Old Faithful, and the Twins, and one I called Ma's Roof. That one's fixed first. Always.",
+      "en": "Rain on a fire escape used to help me sleep.\n\nI kept putting off my mother's roof repair. There was always another job.\n\nNow I mark a leak when I see it. Waiting doesn't make a pipe easier to fix.\n\nGive me the joint, the pressure and a dry rag. Then ask for a deadline.\n\nI name bad leaks so people remember which one they promised to report.",
       "audio_en": "res://assets/audio/vo/pete_story_en.ogg",
-      "ru": "Дождь по пожарной лестнице. Это была моя погода: лежишь без сна и слушаешь, как он бьёт по железу, капля за каплей, будто город думает вслух. Скучаю по дождю, который не надо ловить ведром.\n\nУ мамы крыша текла три года. Каждое воскресенье я говорил: «На следующих выходных, ма, обещаю». Следующие выходные не наступали. Потом пришла Тишина, и крыша больше не важна, а черепицу я ей так и должен.\n\nЗато мои заплаты держат. Капель над нарами я заделал рубероидом, проволокой, а желобом служит жестяная кружка. Три месяца ни капли никому на одеяло. «Капель Пита вернулась», шутят. Пусть шутят. Одеяла сухие.\n\nЯ ведь давал каплям имена. До починки. Была Старая Верная, были Близнецы и одна по имени Мамина Крыша. Её я чиню первой. Всегда.",
-      "audio_ru": "res://assets/audio/vo/pete_story_ru.ogg"
+      "ru": "Под дождь на пожарной лестнице мне хорошо спалось.\n\nВсё откладывал ремонт маминой крыши. Всегда находилась другая работа.\n\nТеперь отмечаю течь сразу. От ожидания труба лучше не станет.\n\nПокажи стык, давление и сухую тряпку. Потом спрашивай о сроке.\n\nПлохим течам даю имена. Так люди помнят, о какой обещали сообщить.",
+      "audio_ru": "res://assets/audio/vo/pete_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "june_story",
@@ -172,10 +187,11 @@
       "trigger": "resident_dossier_open",
       "cast": "june",
       "name": "June Park",
-      "en": "Late-night radio. I used to fall asleep to it, some DJ with a voice like warm gravel, reading the news slow, like none of it could hurt you if he said it right. I miss being told the world was still there by a stranger in the dark.\n\nMy brother called the night before the Silence. I saw the name on the screen and thought, I'll call back tomorrow, I'm tired. There was no tomorrow. Not that kind. I keep his number in the logbook. It's the first entry. It'll be the last one too.\n\nBut I keep the radio room alive. Static, whispers, half a song from somewhere, I log all of it. Twice now I've heard a voice say my station's name, clear as anything. Nobody believes me. That's fine. I heard it.\n\nEvery voice in that notebook is somebody, somewhere, still talking. That's not nothing. That's the opposite of nothing.",
+      "en": "I fell asleep to radio voices before the Silence. A stranger could make a room feel less empty.\n\nMy brother called. I decided to answer later. I still keep the number.\n\nNow I record unfamiliar calls with the time and the actual words.\n\nI won't tell you a voice promised rescue if all I heard was static.\n\nSometimes I tune for music. Operators are allowed to want something besides an answer.",
       "audio_en": "res://assets/audio/vo/june_story_en.ogg",
-      "ru": "Ночное радио. Я под него засыпала: диджей с голосом как тёплый гравий, читал новости медленно, будто ничто не может тебя ранить, если сказать правильно. Скучаю по чувству, что незнакомец в темноте говорит тебе: мир ещё на месте.\n\nБрат позвонил в ночь перед Тишиной. Я увидела имя на экране и подумала: перезвоню завтра, устала. Завтра не наступило. Не такое. Его номер у меня в журнале. Первая запись. И последняя тоже будет.\n\nА радиоточку я держу в живых. Помехи, шёпот, полпесни откуда-то: я всё записываю. Дважды я слышала голос, который чисто, отчётливо назвал нашу станцию. Мне никто не верит. Ничего. Я слышала.\n\nЗа каждым голосом в этой тетради стоит кто-то, где-то, кто всё ещё говорит. Это не ничто. Это наоборот.",
-      "audio_ru": "res://assets/audio/vo/june_story_ru.ogg"
+      "ru": "До Тишины я засыпала под радио. С чужим голосом комната казалась менее пустой.\n\nБрат позвонил. Я решила ответить позже. Номер до сих пор храню.\n\nТеперь записываю незнакомые вызовы. Время и услышанные слова.\n\nЕсли разобрала только помехи, обещаний спасения от меня не услышите.\n\nИногда ищу музыку. Радистам тоже можно хотеть не только ответов.",
+      "audio_ru": "res://assets/audio/vo/june_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "hal_story",
@@ -183,10 +199,11 @@
       "trigger": "resident_dossier_open",
       "cast": "hal",
       "name": "Hal Denny (Insomniac)",
-      "en": "I drove the night bus. The Q35, airport run, 1 a.m. to 5. The city at that hour belongs to the tired and the strange, and I liked them both. I miss the windshield, the whole sleeping world sliding past while I stayed awake for it.\n\nMy wife asked me to quit the nights. \"You're disappearing,\" she said. I promised I'd switch to days in the spring. Spring came with the Silence instead. I don't know where she is. The nights are all I have left of the deal.\n\nBut I take every night shift. Every single one. Somebody has to be awake when the generators cough, and it might as well be the man who's good at it. Ruth and I split the 3 a.m. tea. She's knitting; I'm watching the dials. The station sleeps because we don't.\n\nPeople say I never sleep. Not true. I sleep from six to ten, like a vampire with a union card. The bus taught me: somebody's always driving. Might as well be me.",
+      "en": "I drove a night bus. Most passengers wanted silence and a way home.\n\nMy wife asked me to change shifts. I kept saying soon. I don't know where she is now.\n\nI can cover nights, but being used to them doesn't make me tireless.\n\nIf I miss a gauge reading, tell me to sit down.\n\nI make tea strong enough to discourage casual conversation. It rarely works.",
       "audio_en": "res://assets/audio/vo/hal_story_en.ogg",
-      "ru": "Я водил ночной автобус. Q35, в аэропорт, с часу до пяти. Город в эти часы принадлежит усталым и странным, и мне нравились и те, и другие. Скучаю по лобовому стеклу: весь спящий мир плывёт мимо, а я за него не сплю.\n\nЖена просила бросить ночи. «Ты исчезаешь», говорила. Я обещал перейти на дни весной. Весна пришла вместе с Тишиной. Не знаю, где она. От уговора мне остались одни ночи.\n\nЗато я беру каждую ночную смену. Каждую. Кто-то должен не спать, когда кашляют генераторы, и пусть это будет человек, который это умеет. Мы с Рут делим трёхчасовой чай. Она вяжет, я смотрю на приборы. Станция спит, потому что не спим мы.\n\nГоворят, я вообще не сплю. Неправда. Я сплю с шести до десяти, как вампир с профсоюзным билетом. Автобус научил: кто-то всегда за рулём. Пусть это буду я.",
-      "audio_ru": "res://assets/audio/vo/hal_story_ru.ogg"
+      "ru": "Водил ночной автобус. Пассажирам обычно нужны были тишина и дорога домой.\n\nЖена просила сменить график. Всё отвечал: скоро. Теперь не знаю, где она.\n\nНочами работать могу. Привычка не делает меня неутомимым.\n\nПропустил показание прибора, прикажи сесть.\n\nЧай завариваю такой, чтобы отбить охоту болтать. Обычно не помогает.",
+      "audio_ru": "res://assets/audio/vo/hal_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "nora_story",
@@ -194,10 +211,11 @@
       "trigger": "resident_dossier_open",
       "cast": "nora",
       "name": "Nora Kim",
-      "en": "The ocean. Not the grey thing out there now, the real one, when the air tasted like salt and distance. I'd stand at the rail and breathe it in until I was dizzy. I miss having a horizon you couldn't walk to.\n\nMy father was a fisherman. He told me: learn the water's moods and you'll never be surprised. I laughed. Then the Silence came and I learned nothing in time for anybody. I taste the air now the way he watched the clouds. It's late. It's all late.\n\nBut I'm the first to know. When the damp shifts, when something's wrong in the lower tunnels, I taste it before the instruments do. Last month I caught the mold two days early. Two days! Mara says I have a superpower. I say I have a father's voice in my head.\n\nI can tell which tunnel the wind came through. By taste. Go ahead, test me. Nobody's stumped me yet.",
+      "en": "My father taught me to watch the water before it changed.\n\nI used to laugh when he checked the wind before leaving home.\n\nNow I report damp, salt and unfamiliar smells. A warning still needs checking.\n\nDon't call it a gift. It is practice, and I can be wrong.\n\nIf I ask you to smell a wall, do it before making the joke.",
       "audio_en": "res://assets/audio/vo/nora_story_en.ogg",
-      "ru": "Океан. Не та серая штука, что теперь, а настоящий, когда воздух был со вкусом соли и дали. Я стояла у поручней и дышала, пока не закружится голова. Скучаю по горизонту, до которого не дойти пешком.\n\nОтец был рыбаком. Он говорил: выучи настроения воды, и ничто тебя не застанет врасплох. Я смеялась. Потом пришла Тишина, и я ничему не научилась вовремя ни для кого. Теперь я пробую воздух на вкус так, как он смотрел на облака. Поздно. Всё поздно.\n\nЗато я узнаю первой. Когда меняется сырость, когда что-то не так в нижних тоннелях, я чувствую вкус раньше приборов. В прошлом месяце я почуяла плесень на два дня раньше. На два дня! Мара говорит, у меня суперсила. А я говорю: у меня в голове отцовский голос.\n\nЯ различаю на вкус, из какого тоннеля пришёл ветер. Проверяйте. Пока никто не подловил.",
-      "audio_ru": "res://assets/audio/vo/nora_story_ru.ogg"
+      "ru": "Отец учил смотреть на воду до того, как она изменится.\n\nЯ смеялась, когда он проверял ветер перед выходом.\n\nТеперь сообщаю о сырости, соли и незнакомых запахах. Любое предупреждение ещё надо проверить.\n\nНе называйте это даром. Это навык. Я тоже ошибаюсь.\n\nПрошу понюхать стену, сначала понюхайте. Потом шутите.",
+      "audio_ru": "res://assets/audio/vo/nora_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "vic_story",
@@ -205,10 +223,11 @@
       "trigger": "resident_dossier_open",
       "cast": "vic",
       "name": "Vic Ellis",
-      "en": "Junkyard Sundays. My dad would take me to the big yard out on Flatlands, and we'd walk the rows like it was a museum. \"One man's trash,\" he'd say, and I'd finish it: \"is Vic's treasure.\" I miss him pointing at things. He always knew what something used to be.\n\nWhen we fled, I left his toolbox. Not the tools, the box, the wooden one he made himself, with my name burned into the lid when I was eight. I grabbed the food instead. Right call. Wrong feeling. It still sits wrong.\n\nBut my pile, my pile has saved this station twice. The pump gasket came out of it. The radio's new antenna came out of it. Everything's labeled. Everything has a place. You need a left-handed flange at 2 a.m.? Vic's got it. Vic always has it.\n\nPeople joke about the mountain. Let them. One day the thing that saves us will have my name painted on it, and then who's laughing. Me. I'll be laughing.",
+      "en": "My dad took me through scrapyards and told me what each piece used to do.\n\nWhen we fled, I carried food instead of his wooden toolbox. It was the right choice. I still miss the box.\n\nI keep salvage labeled because somebody will need the part in a hurry.\n\nAsk before taking it. Finding useful scrap is work.\n\nYes, the pile looks like rubbish. So did the pump before somebody built it.",
       "audio_en": "res://assets/audio/vo/vic_story_en.ogg",
-      "ru": "Воскресенья на свалке. Отец водил меня на большую свалку на Флэтлендс, и мы ходили по рядам, как по музею. «Чужой хлам», говорил он, а я заканчивал: «сокровище Вика». Скучаю по тому, как он показывал на вещи. Он всегда знал, чем что-то было раньше.\n\nКогда мы бежали, я оставил его ящик. Не инструменты, а ящик, деревянный, который он сам сделал и выжег на крышке моё имя, когда мне было восемь. Схватил вместо него еду. Правильное решение. Неправильное чувство. До сих пор сидит криво.\n\nА моя куча дважды спасала станцию. Прокладка для насоса вышла из неё. Новая антенна для радио тоже из неё. Всё подписано. У всего своё место. Нужен левосторонний фланец в два часа ночи? У Вика есть. У Вика всегда есть.\n\nЛюди шутят про гору. Пусть. Однажды то, что нас спасёт, будет с моим именем краской, и тогда посмеёмся. Я посмеюсь.",
-      "audio_ru": "res://assets/audio/vo/vic_story_ru.ogg"
+      "ru": "Отец водил меня по свалкам и объяснял, для чего служила каждая деталь.\n\nКогда уходили, взял еду вместо его деревянного ящика. Выбор правильный. По ящику всё равно скучаю.\n\nПодписываю находки. Нужную деталь обычно ищут в спешке.\n\nПрежде чем брать, спросите. Найти полезный лом тоже работа.\n\nДа, куча похожа на мусор. Насос до сборки тоже был на него похож.",
+      "audio_ru": "res://assets/audio/vo/vic_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "ada_story",
@@ -216,10 +235,11 @@
       "trigger": "resident_dossier_open",
       "cast": "ada",
       "name": "Ada Brooks",
-      "en": "I had a room with a door. A real door, that locked, with my name on a little brass plate I bought for myself. I miss closing it. Just, closing it, and the world staying out for a while.\n\nMy sister and I shared everything growing up, and I swore when I got my own place I'd never share a wall again. Well. The Silence has a sense of humor. Forty bunks, one room, everybody's elbows. I owe my sister an apology. And a door.\n\nBut I made curtains. Every bunk has one now, cloth, canvas, whatever I could find, and I embroidered the good ones. Mine has little trains on it. You pull that curtain and for a minute you have a room. A door you can't lock, but a door.\n\nPeople cry behind those curtains sometimes. That's fine. That's what they're for. A room should hold whatever you bring into it.",
+      "en": "I once had a room with a door that locked. That is what I miss.\n\nI told my sister I'd never share a wall again. I owe her an apology.\n\nI can sew curtains if we find cloth. A bunk should not mean being watched all night.\n\nPrivacy won't repair a filter. It can still make living here bearable.\n\nMine will have little trains on it. I am allowed one useless improvement.",
       "audio_en": "res://assets/audio/vo/ada_story_en.ogg",
-      "ru": "У меня была комната с дверью. Настоящей, запирающейся, с моим именем на латунной табличке, которую я сама себе купила. Скучаю по тому, как её закрываешь. Просто закрываешь, и мир на время остаётся снаружи.\n\nВ детстве мы с сестрой делили всё, и я поклялась: будет свой угол: ни одной общей стены. Ну что ж. У Тишины есть чувство юмора. Сорок нар, одна комната, сплошные локти. Я должна сестре извинение. И дверь.\n\nЗато я сшила занавески. Теперь занавеска есть у каждой нары: ткань, брезент, что нашла, а лучшие я вышила. На моей вышиты паровозики. Дёрнешь занавеску, и на минутку у тебя комната. Дверь, которую не запереть, но дверь.\n\nЗа этими занавесками иногда плачут. Ничего. Для того они и есть. Комната должна вмещать всё, что в неё приносишь.",
-      "audio_ru": "res://assets/audio/vo/ada_story_ru.ogg"
+      "ru": "Раньше у меня была комната с запирающейся дверью. По ней и скучаю.\n\nГоворила сестре, что больше ни с кем не разделю стену. Должна ей извиниться.\n\nЕсли найдётся ткань, сошью занавески. Койка не должна означать чужой взгляд всю ночь.\n\nУединение не чинит фильтры. Но делает жизнь здесь терпимее.\n\nНа моей занавеске будут поезда. Одно бесполезное украшение я могу себе позволить.",
+      "audio_ru": "res://assets/audio/vo/ada_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "chris_story",
@@ -227,10 +247,11 @@
       "trigger": "resident_dossier_open",
       "cast": "chris",
       "name": "Chris Daley (Veteran)",
-      "en": "Reveille. I miss reveille, that trumpet cutting through the dark like it had somewhere important to be. You never slept through it twice. It made a day start whether you wanted one or not.\n\nI promised a kid in my unit, nineteen, scared of his own shadow, that I'd watch his six. Then the orders came and the unit scattered, and I don't know if anybody watched anybody's six after that. I still do bunk checks. Old habits. Somebody's six needs watching.\n\nI ran the morning inspections here for two years. Boots, bunks, belts, everything squared away by 0700. Fell apart when the fever took half the roster, but for two years this station ran like a barracks. A clean one.\n\nThe kids hide from my inspections. They think I don't see. I see. I just pretend it's still 0700 and they're still soldiers. Everybody deserves somebody who expects them to measure up.",
+      "en": "I liked a clear morning routine. You knew what was expected before the day became difficult.\n\nMy unit scattered after an order nobody could explain. I don't know who got home.\n\nI check equipment because a loose belt is easier to find before departure.\n\nRoutine should help frightened people. It shouldn't give us permission to bully them.\n\nChildren hide from inspections. If their boots are dry, I sometimes fail to find them.",
       "audio_en": "res://assets/audio/vo/chris_story_en.ogg",
-      "ru": "Подъём. Скучаю по подъёму: труба режет темноту, будто ей срочно куда-то надо. Дважды под неё не проспишь. День начинался, хочешь ты того или нет.\n\nЯ обещал мальчишке из своего взвода (девятнадцать лет, собственной тени боялся), что прикрою ему спину. Потом пришли приказы, взвод рассыпался, и не знаю, прикрывал ли после этого кто-то чью-то спину. А я до сих пор проверяю нары. Старые привычки. Чью-то спину надо прикрывать.\n\nДва года я проводил здесь утренние смотры. Ботинки, нары, ремни: всё по линейке к семи ноль-ноль. Развалилось, когда лихорадка скосила полсостава, но два года станция работала как казарма. Чистая.\n\nДети прячутся от моих смотров. Думают, я не вижу. Вижу. Просто делаю вид, что всё ещё семь ноль-ноль, а они всё ещё солдаты. Каждый заслуживает того, кто ждёт от него, что он вытянется.",
-      "audio_ru": "res://assets/audio/vo/chris_story_ru.ogg"
+      "ru": "Любил понятный утренний порядок. Знал, что нужно сделать до первых неприятностей.\n\nОтделение разошлось после приказа, который никто не смог объяснить. Кто вернулся, не знаю.\n\nПроверяю снаряжение. Ослабший ремень проще заметить до выхода.\n\nПорядок должен помогать испуганным людям, а не разрешать нам издеваться над ними.\n\nДети прячутся от проверок. Если сапоги сухие, иногда не могу их найти.",
+      "audio_ru": "res://assets/audio/vo/chris_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "mina_story",
@@ -238,10 +259,11 @@
       "trigger": "resident_dossier_open",
       "cast": "mina",
       "name": "Mina Shah ⚠ thin",
-      "en": "My grandmother's garden. Tomatoes bigger than your fist, and she'd scold the aphids like they were rude guests. I miss dirt that wasn't trying to kill us. Real dirt, that smelled like rain.\n\nThe last fresh apple, I ate it. It was supposed to be for seeds. I was hungry, it was there, and I ate it, seeds and all. I think about that apple every time I look at the grow beds. Stupid. It's just an apple. It's never just an apple.\n\nBut I sprouted the first green thing down here. A bean, in a tin can, under a jury-rigged lamp. When it broke the soil, Hal cried. Hal! The night bus vampire, crying over a bean. I talk to the seedlings. They don't mind.\n\nGrandmother would've liked the hydroponics. She'd have scolded the lamps like aphids. Some things grow anywhere, if you're stubborn enough.",
+      "en": "My grandmother grew tomatoes and argued with the insects.\n\nI ate an apple meant for seeds. I was hungry. Knowing better didn't stop me.\n\nNow I save seed before serving the crop.\n\nGrowing food takes light, clean water and people who can rest.\n\nI talk to the seedlings. They have yet to complain about my advice.",
       "audio_en": "res://assets/audio/vo/mina_story_en.ogg",
-      "ru": "Бабушкин огород. Помидоры больше кулака, а тлю она ругала, как невежливых гостей. Скучаю по земле, которая не пыталась нас убить. Настоящей земле, пахнувшей дождём.\n\nПоследнее свежее яблоко съела я. Оно было на семена. Я была голодна, оно было рядом, и я его съела, вместе с семечками. Я думаю об этом яблоке каждый раз, когда смотрю на грядки. Глупо. Это же просто яблоко. Это никогда не просто яблоко.\n\nА первый росток здесь пробила я. Фасоль, в жестяной банке, под лампой на соплях. Когда она пробила землю, Хэл заплакал. Хэл! Ночной вампир с автобусом, плачет над фасолью. Я разговариваю с рассадой. Она не против.\n\nБабушке понравилась бы гидропоника. Она ругала бы лампы, как тлю. Кое-что растёт где угодно, если упереться.",
-      "audio_ru": "res://assets/audio/vo/mina_story_ru.ogg"
+      "ru": "Бабушка выращивала помидоры и ругалась с насекомыми.\n\nЯ съела яблоко, оставленное на семена. Была голодная. Знание правильного ответа не остановило.\n\nТеперь откладываю семена до раздачи урожая.\n\nДля еды нужны свет, чистая вода и отдохнувшие люди.\n\nС ростками разговариваю. На мои советы они пока не жаловались.",
+      "audio_ru": "res://assets/audio/vo/mina_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "rob_story",
@@ -249,10 +271,11 @@
       "trigger": "resident_dossier_open",
       "cast": "rob",
       "name": "Rob Keller",
-      "en": "The line at the plant. I miss the rhythm of it, the belt moving, hands knowing their job, the whistle at shift end. You were part of something bigger than you, and it moved, and you moved with it. I miss moving with it.\n\nMy daughter was born while I was on overtime. Third shift, double pay, \"one more week,\" I said. She was three days old before I held her. I promised I'd be there for the next one. There wasn't a next one. There's overtime, though. There's always overtime.\n\nI have never left a shift unfinished. Not once. Belts jam, lights die, the world ends, Rob stays on the belt until the work is done. Ask anybody.\n\nFell asleep standing up once, right here on the belt. Woke up still moving my hands. Mara says that's not a skill, that's a medical condition. She's probably right. The belt kept moving, though.",
+      "en": "Factory work had a whistle that told you when to stop. I didn't listen enough.\n\nI first held my daughter after finishing overtime. I remember how small she felt.\n\nI can finish a hard shift. I also need somebody to tell me when finishing has become dangerous.\n\nDon't mistake staying at the machine for having nowhere else to go.\n\nIf the replacement crew is ready, make me put the tools down.",
       "audio_en": "res://assets/audio/vo/rob_story_en.ogg",
-      "ru": "Конвейер на заводе. Скучаю по ритму: лента идёт, руки знают своё дело, гудок в конце смены. Ты был частью чего-то больше тебя, и оно двигалось, и ты двигался вместе с ним. Скучаю по этому движению.\n\nДочка родилась, когда я был на сверхурочных. Третья смена, двойная оплата, «ещё недельку», говорил я. Ей было три дня, когда я впервые взял её на руки. Я обещал, что в следующий раз буду рядом. Следующего раза не было. А сверхурочные есть. Сверхурочные всегда есть.\n\nЯ ни разу не бросил смену незаконченной. Ни разу. Заедает лента, гаснет свет, кончается свет, а Роб стоит у ленты, пока работа не сделана. Спроси кого хочешь.\n\nОднажды заснул стоя, прямо у ленты. Проснулся, а руки всё ещё двигаются. Мара говорит, это не навык, а диагноз. Наверное, права. Но лента-то шла.",
-      "audio_ru": "res://assets/audio/vo/rob_story_ru.ogg"
+      "ru": "На заводе был свисток конца смены. Я слишком редко его слушал.\n\nПервый раз взял дочь на руки после сверхурочной работы. Помню, какая она была маленькая.\n\nТяжёлую смену выдержу. Но нужно говорить, когда работа становится опасной.\n\nТо, что я не отхожу от станка, не значит, что мне больше некуда идти.\n\nЕсли сменщик пришёл, заставь меня положить инструмент.",
+      "audio_ru": "res://assets/audio/vo/rob_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "tess_story",
@@ -260,10 +283,11 @@
       "trigger": "resident_dossier_open",
       "cast": "tess",
       "name": "Tess Nguyen (Devout)",
-      "en": "The choir. Not the big cathedral kind, our little parish, twenty of us, folding chairs, a piano that hadn't been tuned since before I was born. I miss singing harmony with people who knew when to breathe. You can't fake that. You just breathe together or you don't.\n\nWhen the panic hit the platform, I froze. Everyone screaming, and me with all my faith just, stuck in my throat. Ellis was the one who moved. I promised God I'd be brave next time. I'm still waiting for next time to prove it.\n\nBut I started the hymn. Right there on the platform, shaking like a leaf, I started singing, and one by one they joined in, and the screaming stopped. Fear can't sing and scream at the same time. I know that now. That's mine.\n\nI teach the kids the old songs. They don't know the words, so we make up new ones about the tunnels. God doesn't mind. He's heard worse rhymes.",
+      "en": "Our little choir had folding chairs and a piano nobody could tune.\n\nWhen a crowd panicked, I froze. Knowing the hymns didn't make me brave.\n\nI found I could start one song. A few people joined me.\n\nIt doesn't cure fear. It gives people something to do together while they are afraid.\n\nYou don't have to believe what I believe to know the next verse.",
       "audio_en": "res://assets/audio/vo/tess_story_en.ogg",
-      "ru": "Хор. Не соборный, а наш маленький приход, двадцать человек, складные стулья, пианино, которое не настраивали с моего рождения. Скучаю по пению в терцию с людьми, которые знали, когда дышать. Это не подделаешь. Либо дышите вместе, либо нет.\n\nКогда паника накрыла платформу, я застыла. Все кричат, а у меня вся вера просто застряла в горле. Двинулся Эллис. Я пообещала Богу, что в следующий раз буду храброй. До сих пор жду следующего раза, чтобы доказать.\n\nА гимн начала я. Прямо на платформе, трясясь как лист, я запела, и один за другим они подхватили, и крик стих. Страх не может петь и кричать одновременно. Теперь я это знаю. Это моё.\n\nЯ учу детей старым песням. Слов они не знают, так мы сочиняем новые, про тоннели. Бог не против. Он и похуже рифмы слышал.",
-      "audio_ru": "res://assets/audio/vo/tess_story_ru.ogg"
+      "ru": "В нашем маленьком хоре были складные стулья и расстроенное пианино.\n\nКогда толпа запаниковала, я застыла. Знание молитв не сделало меня смелее.\n\nСмогла начать песню. Несколько человек подхватили.\n\nСтрах она не лечит. Просто даёт испуганным людям общее дело.\n\nЧтобы знать следующий куплет, необязательно верить в то же, что и я.",
+      "audio_ru": "res://assets/audio/vo/tess_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "paul_story",
@@ -271,10 +295,11 @@
       "trigger": "resident_dossier_open",
       "cast": "paul",
       "name": "Paul Ortiz (Ex-driver)",
-      "en": "My route. The old Brighton line, every stop, every signal, the way the tunnel breathed cold at Church Avenue. I could drive it blindfolded, I practically did, some nights, running on coffee and muscle memory. I miss knowing exactly where I was in the dark.\n\nThe night of the derailment I was two minutes behind schedule. Two minutes. If I'd been on time, I'd have been past the curve when the rail gave. If I'd been later, well. I promised the families I'd tell them what happened. The rail gave. That's what happened. It doesn't satisfy anybody, me least of all.\n\nBut I know these tunnels. Every one of them, by heart, by foot, by the sound the dark makes. When the scouts need a way through, they ask Paul. The line remembers me, even if the trains don't run.\n\nOnce a month I walk my old route. Topside is gone, but down here the stations are still there, the tiles, the signs. I say the stops out loud. Somebody should. They were good stops.",
+      "en": "I drove the Brighton line. I still remember the stations in order.\n\nA rail failed on a run I should have finished earlier. I keep trying to calculate a better departure.\n\nMemory helps me find a route. It doesn't tell me which roof has fallen since.\n\nSend somebody to check before you send families through.\n\nSometimes I call the stops out loud. If you remember one, say it with me.",
       "audio_en": "res://assets/audio/vo/paul_story_en.ogg",
-      "ru": "Мой маршрут. Старая Брайтонская линия, каждая станция, каждый семафор, и как тоннель дышал холодом у Чёрч-авеню. Я мог вести с закрытыми глазами, иногда почти так и было, на кофе и мышечной памяти. Скучаю по чувству, что точно знаешь, где ты в темноте.\n\nВ ночь схода я шёл с опозданием на две минуты. Две минуты. Будь я вовремя, прошёл бы кривую до того, как лопнул рельс. А опоздай я сильнее... ну. Я обещал семьям рассказать, что случилось. Рельс лопнул. Вот что случилось. Никого это не утешает, меня меньше всех.\n\nЗато я знаю эти тоннели. Все, наизусть, ногами, по звуку, каким звучит темнота. Когда разведчикам нужен проход, спрашивают Пола. Линия меня помнит, даже если поезда не ходят.\n\nРаз в месяц я прохожу свой старый маршрут пешком. Наверху ничего нет, а здесь станции на месте: плитка, вывески. Я называю остановки вслух. Кто-то должен. Хорошие были остановки.",
-      "audio_ru": "res://assets/audio/vo/paul_story_ru.ogg"
+      "ru": "Водил по Брайтонской линии. Остановки до сих пор помню по порядку.\n\nНа одном рейсе лопнул рельс. Я должен был закончить раньше. Всё пытаюсь рассчитать другой момент отправления.\n\nПамять помогает найти путь. Но не скажет, где с тех пор рухнул потолок.\n\nПроверьте маршрут до того, как поведёте семьи.\n\nИногда называю остановки вслух. Если помнишь следующую, скажи вместе со мной.",
+      "audio_ru": "res://assets/audio/vo/paul_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "kim_story",
@@ -282,10 +307,11 @@
       "trigger": "resident_dossier_open",
       "cast": "kim",
       "name": "Kim Walsh ⚠ thin",
-      "en": "Rain. Real rain, the kind that soaks you through in a minute and you don't even run. I used to stand in it on purpose. My mother called me her little frog. I miss being wet for no reason.\n\nMy brother and I were supposed to fix the cistern together. He was the one who knew the valves. Then he got the fever, and I promised I'd learn them myself, and he, he didn't wait to see if I did. I learned them anyway. Every valve, every pipe. For him.\n\nThe tanks have never run dry on my watch. Not once. People drink because I check the levels at dawn and dusk, because I know the sound of a tank that's lying about how full it is.\n\nI mark the levels with chalk drawings. A fish when it's full. A smaller fish when it's not. The kids check the fish before they check the gauge. The fish has never lied.",
+      "en": "I liked standing in the rain when I had somewhere dry to go afterward.\n\nMy brother knew the cistern valves. When he got sick, I had to learn.\n\nNow I check levels instead of trusting how full a tank sounds.\n\nWater needs maintenance, not reassurance.\n\nI draw fish beside the gauge for children. Big fish means more water. They check my work.",
       "audio_en": "res://assets/audio/vo/kim_story_en.ogg",
-      "ru": "Дождь. Настоящий, который промачивает за минуту, а ты даже не бежишь. Я специально под ним стояла. Мама звала меня лягушонком. Скучаю по тому, как мокнешь просто так.\n\nМы с братом собирались чинить цистерну вместе. В вентилях разбирался он. Потом пришла лихорадка, и я пообещала, что разберусь сама, а он... не дождался, разберусь ли. Я всё равно разобралась. Каждый вентиль, каждая труба. Для него.\n\nПри мне баки ни разу не стояли сухими. Ни разу. Люди пьют, потому что я проверяю уровень на рассвете и на закате, потому что я знаю звук бака, который врёт, что он полон.\n\nУровень я отмечаю мелом, рисунками. Рыба, когда полно. Рыбёшка, когда нет. Дети смотрят на рыбу раньше, чем на прибор. Рыба не врала ни разу.",
-      "audio_ru": "res://assets/audio/vo/kim_story_ru.ogg"
+      "ru": "Любила стоять под дождём, когда потом можно было уйти в сухое место.\n\nБрат разбирался в вентилях цистерны. Когда он заболел, пришлось научиться самой.\n\nТеперь проверяю уровень, а не доверяю звуку бака.\n\nВоде нужен уход за оборудованием, а не успокоительные речи.\n\nРисую детям рыб возле прибора. Большая рыба означает больше воды. Они меня проверяют.",
+      "audio_ru": "res://assets/audio/vo/kim_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "drew_story",
@@ -293,10 +319,11 @@
       "trigger": "resident_dossier_open",
       "cast": "drew",
       "name": "Drew Santos ⚠ thin",
-      "en": "Streetball. The court on 18th, chain nets, everybody talking trash and nobody meaning it. I miss being fast for no reason, just fast, because the afternoon was long and my legs were new.\n\nI told my girl I'd be back before dark. That was the rule, back before dark, or she'd worry. The dark came early that day, the permanent kind, and I was three stations away. I ran the whole way. I don't know what I thought running would fix. I still run everywhere. Old habits.\n\nI'm the fastest feet in the tunnels. Messages, medicine, bad news, Drew carries it, and Drew gets there. Nobody's died waiting on me yet. That's the stat I care about.\n\nI deliver messages nobody asked for, too. \"Mara says the generator sounds happy.\" \"Jonah's in a good mood, today's the day to ask.\" Somebody has to carry the good news. It's lighter.",
+      "en": "We played basketball until somebody's mother called down from a window.\n\nI promised to be home before dark. When the power failed, I was still several stations away.\n\nI run messages now. A late warning can be as bad as no warning.\n\nIf the route is blocked, I turn back. Speed won't carry me through a collapsed wall.\n\nI like delivering good news. People let you finish the sentence.",
       "audio_en": "res://assets/audio/vo/drew_story_en.ogg",
-      "ru": "Стритбол. Площадка на 18-й, сетки из цепи, все травят друг друга и никто не всерьёз. Скучаю по быстроте без причины: просто быстрый, потому что день длинный, а ноги новые.\n\nЯ сказал своей, что вернусь до темноты. Такое было правило: до темноты, а то будет волноваться. В тот день темнота пришла рано, навсегда, а я был в трёх станциях оттуда. Я бежал всю дорогу. Не знаю, что, по-моему, бег мог исправить. Я до сих пор везде бегу. Старые привычки.\n\nЯ самые быстрые ноги в тоннелях. Сообщения, лекарства, плохие вести: Дрю несёт, Дрю добегает. Пока никто не умер, меня дожидаясь. Вот какая статистика мне важна.\n\nЯ и непрошеные вести разношу. «Мара говорит, генератор доволен». «Джона в хорошем настроении, сегодня можно просить». Кто-то должен носить хорошие новости. Они легче.",
-      "audio_ru": "res://assets/audio/vo/drew_story_ru.ogg"
+      "ru": "Гоняли мяч, пока мамы не начинали звать из окон.\n\nОбещал вернуться до темноты. Когда свет погас, был ещё далеко.\n\nТеперь разношу сообщения. Позднее предупреждение бывает не лучше молчания.\n\nЕсли путь перекрыт, возвращаюсь. Быстрота через обвал не перенесёт.\n\nХорошие вести носить приятнее. Люди дают закончить фразу.",
+      "audio_ru": "res://assets/audio/vo/drew_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "ann_story",
@@ -304,10 +331,11 @@
       "trigger": "resident_dossier_open",
       "cast": "ann",
       "name": "Ann Cho (Claustrophobic)",
-      "en": "Open markets. I miss the crush of them, shouting vendors, steam off the carts, sky wide open above it all. My brother Benny had his bodega, and I'd work his stall on Saturdays, and the whole world smelled like oranges and exhaust. Best days.\n\nBenny got me a spot on the truck north. A real seat, papers and everything. I gave it to old Mrs. Abernathy, Ruth's patient. She cried. Benny didn't speak to me for a month. I'd do it again. Don't tell him I said that. He'd only worry.\n\nI run the market stall now, down here, under this ceiling that keeps trying to sit on my head. Every morning I do inventory in the yard, in the open, rain or shine. Then I come down and I smile at customers until my face hurts. Nobody's ever seen me flinch. That's the job.\n\nBenny says I'm braver than him. He's wrong, he's just braver out loud. Somebody in this family has to be quiet about it.",
+      "en": "I helped at a family market stall. I miss arguing about oranges under an open sky.\n\nI gave my place on an evacuation truck to an older patient. My family still disagrees with me.\n\nI can keep accounts and talk to customers without letting them see every worry.\n\nCheck the stock before promising a sale.\n\nI smile while working. It doesn't mean I am never frightened. It means the next customer still needs help.",
       "audio_en": "res://assets/audio/vo/ann_story_en.ogg",
-      "ru": "Открытые рынки. Скучаю по их толчее: орущие торговцы, пар от тележек, а над всем распахнутое небо. У брата Бенни была лавка, по субботам я стояла за его прилавком, и весь мир пах апельсинами и выхлопом. Лучшие дни.\n\nБенни достал мне место в грузовике на север. Настоящее место, с бумагами. Я отдала его старушке Абернати, пациентке Рут. Она плакала. Бенни месяц со мной не разговаривал. Я бы повторила. Не говори ему, что я так сказала. Он только волноваться будет.\n\nТеперь я держу лавку здесь, внизу, под потолком, который всё норовит сесть мне на голову. Каждое утро я делаю учёт во дворе, на открытом воздухе, в дождь и вёдро. Потом спускаюсь и улыбаюсь покупателям, пока лицо не заболит. Никто никогда не видел, как я вздрагиваю. Такая работа.\n\nБенни говорит, я храбрее него. Врёт. Он просто храбрый вслух. Кто-то в этой семье должен быть храбрым тихо.",
-      "audio_ru": "res://assets/audio/vo/ann_story_ru.ogg"
+      "ru": "Помогала за семейным прилавком. Скучаю по спорам об апельсинах под открытым небом.\n\nОтдала место в эвакуационном грузовике пожилой больной. Семья до сих пор со мной спорит.\n\nМогу вести счета и разговаривать с покупателями, не показывая каждую тревогу.\n\nПеред обещанием продажи проверьте товар.\n\nНа работе улыбаюсь. Это не значит, что мне не страшно. Следующему покупателю всё равно нужна помощь.",
+      "audio_ru": "res://assets/audio/vo/ann_story_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "leo_story",
@@ -315,10 +343,11 @@
       "trigger": "resident_dossier_open",
       "cast": "leo",
       "name": "Leo Marsh ⚠ thin",
-      "en": "School. I miss school, the bells, the chalk dust, somebody telling you what the day was for. I was thirteen when the Silence came. I don't really remember being a kid. I remember being small, and then I remember being useful. There wasn't much in between.\n\nMr. Harrow, my shop teacher, promised he'd teach me to weld. \"Next term,\" he said. There was no next term. I learned anyway, watched Samira for a month, then just did it. My first bead looked like a caterpillar. My tenth looked like a weld.\n\nLast week I fixed a valve by myself. Alone. Mara checked it after and just nodded. Nodded! I carry that nod around like a medal.\n\nMy wrench is too big for me. Everybody says so. I'm growing into it. That's the plan. Grow into the wrench, then grow past it.",
+      "en": "I miss school bells. They used to tell me when work was over.\n\nMy teacher promised to show me welding. We never had that lesson.\n\nI watch the mechanics because I want to learn properly, not just fit into a small gap.\n\nBeing the smallest person here isn't a reason to give me the most dangerous job.\n\nThe wrench is too big. I would like time to grow into it.",
       "audio_en": "res://assets/audio/vo/leo_story_en.ogg",
-      "ru": "Школа. Скучаю по школе: звонки, меловая пыль, кто-то говорит тебе, для чего этот день. Мне было тринадцать, когда пришла Тишина. Я толком не помню, как был ребёнком. Помню, как был маленьким, а потом как стал полезным. Между почти ничего не было.\n\nМистер Хэрроу, трудовик, обещал научить меня варить. «В следующей четверти», говорил. Следующей четверти не было. Я научился сам: месяц смотрел на Самиру, а потом просто сделал. Первый шов был как гусеница. Десятый уже был похож на шов.\n\nНа прошлой неделе я сам починил вентиль. Один. Мара потом проверила и просто кивнула. Кивнула! Я ношу этот кивок как медаль.\n\nМой ключ мне велик. Все так говорят. Я в него врастаю. Такой план. Сначала врасти в ключ, потом перерасти.",
-      "audio_ru": "res://assets/audio/vo/leo_story_ru.ogg"
+      "ru": "Скучаю по школьным звонкам. Они говорили, когда работа закончилась.\n\nУчитель обещал показать сварку. До этого урока мы не дошли.\n\nСмотрю на механиков. Хочу научиться как следует, а не просто пролезать в тесную щель.\n\nТо, что я здесь самый маленький, не причина отдавать мне самую опасную работу.\n\nКлюч мне велик. Хотелось бы успеть до него дорасти.",
+      "audio_ru": "res://assets/audio/vo/leo_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "fran_story",
@@ -326,10 +355,11 @@
       "trigger": "resident_dossier_open",
       "cast": "fran",
       "name": "Fran Doyle (Black marketeer)",
-      "en": "The docks at dawn. I miss the docks, cranes like patient giants, the smell of diesel and fish guts, men shouting in six languages. I ran messages for the longshoremen when I was twelve. They paid in candy and life advice, and the advice was better.\n\nI promised my ma I'd stay out of trouble. Ma, I'm sorry. But trouble is where the margins are, and the margins are where the food is. She knew. She always knew. She just liked hearing me promise.\n\nI have never been caught. Not once. Directorate patrols, Exchange auditors, Jonah's own marshals, the crates move, the stamps appear, Fran smiles. The crate with no stamp? There is no crate with no stamp. You imagined it.\n\nBest run ever: antibiotics past three checkpoints in a hollowed-out accordion. Played a sad song at each one. The guards wept. The accordion was terrible. The medicine wasn't.",
+      "en": "I carried messages around the docks. Six languages and nobody spoke quietly.\n\nI promised my mother to stay out of trouble. That promise needs a better lawyer.\n\nI know how cargo gets through checkpoints. A route is useful only while people can use it.\n\nIf you sell the route to a guard, tell the people still walking it.\n\nI once hid medicine inside a damaged accordion. The guards were grateful when I stopped playing.",
       "audio_en": "res://assets/audio/vo/fran_story_en.ogg",
-      "ru": "Доки на рассвете. Скучаю по докам: краны как терпеливые великаны, запах солярки и рыбьих потрохов, мужики орут на шести языках. В двенадцать я бегала у докеров на посылках. Платили конфетами и житейскими советами, и советы были лучше.\n\nЯ обещала маме не влипать в истории. Мам, прости. Но истории водятся там, где навар, а навар там, где еда. Она знала. Она всегда знала. Ей просто нравилось слушать, как я обещаю.\n\nМеня ни разу не ловили. Ни разу. Патрули Директории, ревизоры Биржи, собственные люди Джоны, а ящики идут, печати появляются, Фрэн улыбается. Ящик без печати? Нет никакого ящика без печати. Тебе показалось.\n\nЛучший рейс: антибиотики через три поста в аккордеоне с выдолбленным нутром. На каждом играла грустную песню. Охранники плакали. Аккордеон был ужасен. Зато лекарство было в полном порядке.",
-      "audio_ru": "res://assets/audio/vo/fran_story_ru.ogg"
+      "ru": "Бегала с поручениями по докам. Шесть языков, и ни на одном не говорили тихо.\n\nОбещала маме не влипать в неприятности. Этому обещанию нужен хороший адвокат.\n\nЗнаю, как грузы проходят посты. Маршрут полезен, пока им могут пользоваться люди.\n\nПродали путь караульному, предупредите тех, кто по нему ещё идёт.\n\nОднажды спрятала лекарства в сломанном аккордеоне. Караул был благодарен, когда я перестала играть.",
+      "audio_ru": "res://assets/audio/vo/fran_story_ru.ogg",
+      "recording_stale": true
     },
     {
       "id": "radio_news_001",
@@ -337,10 +367,11 @@
       "trigger": "radio_room_rotation",
       "title": "missing persons",
       "mood": "anxious",
-      "en": "This is Cable Nine with the evening list. Still missing: Tomas Beck, last seen near the Canal Street junction, and the Okafor girl, fourteen, who went to check the snares and never came back. If you've seen them, the radio room is listening. Don't go looking alone after lights-down.",
+      "en": "Cable Nine notice of missing people. Canal Street families seek Tomas Beck and a girl from the Okafor family. Report sightings to the relay. This bulletin confirms no deaths and gives no safe search route.",
       "audio_en": "res://assets/audio/vo/radio_news_001_en.ogg",
-      "ru": "Это Девятый кабель, вечерний список. По-прежнему не найдены: Томас Бек, в последний раз видели у развилки на Канал-стрит, и девочка Окафор, четырнадцать лет, пошла проверять силки и не вернулась. Если вы их видели, радиоточка слушает. После отбоя в одиночку не ходите.",
-      "audio_ru": "res://assets/audio/vo/radio_news_001_ru.ogg"
+      "ru": "Кабельная девятая, поиск пропавших. Семьи с Канал стрит ищут Томаса Бека и девочку из семьи Окафор. О встречах сообщайте ретранслятору. Гибель не подтверждена, безопасный маршрут поисков неизвестен.",
+      "audio_ru": "res://assets/audio/vo/radio_news_001_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_002",
@@ -348,10 +379,11 @@
       "trigger": "radio_room_rotation",
       "title": "found toolbox",
       "mood": "light",
-      "en": "Good news from the yard: Vic Ellis's missing toolbox turned up behind the generator housing. Vic would like everyone to know the tools are fine, the box is fine, and he is accepting apologies in the form of scrap metal. Business as usual at the mountain.",
+      "en": "Regional workshop notice. A lost toolbox was found at the Avenue X depot. Its owner would like to apologize to everyone he accused. He would prefer to do it over radio, from a safe distance.",
       "audio_en": "res://assets/audio/vo/radio_news_002_en.ogg",
-      "ru": "Хорошие вести со станции: пропавший ящик Вика Эллиса нашёлся за кожухом генератора. Вик сообщает всем: инструменты целы, ящик цел, а извинения принимаются металлоломом. У горы всё по-прежнему.",
-      "audio_ru": "res://assets/audio/vo/radio_news_002_ru.ogg"
+      "ru": "Объявление мастерских. На складе Авеню Икс нашли потерянный ящик инструментов. Владелец хочет извиниться перед всеми, кого обвинил. Желательно по радио и с безопасного расстояния.",
+      "audio_ru": "res://assets/audio/vo/radio_news_002_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_003",
@@ -359,10 +391,11 @@
       "trigger": "radio_room_rotation",
       "title": "tunnel rumble warning",
       "mood": "anxious",
-      "en": "A reminder from the stewards: the lower passage past the Air filter is rumbling again. Lila Voss will not go back down there, and frankly, neither should you. Flagged sections are marked in yellow. Yellow means the ceiling is thinking about it. Stay clear.",
+      "en": "Depot crews remind travelers that yellow markings indicate an inspected hazard, not a cleared passage. Ask the local watch before entering. Do not copy yesterday's route from memory.",
       "audio_en": "res://assets/audio/vo/radio_news_003_en.ogg",
-      "ru": "Напоминание от старост: нижний переход за воздушным фильтром снова гудит. Лила Восс туда больше не спускается, и вам, честно говоря, тоже не стоит. Опасные участки помечены жёлтым. Жёлтый значит: потолок задумался. Держитесь подальше.",
-      "audio_ru": "res://assets/audio/vo/radio_news_003_ru.ogg"
+      "ru": "Ремонтники Депо напоминают: жёлтая метка обозначает найденную опасность, а не открытый путь. Перед входом спросите местный караул. Не полагайтесь на вчерашний маршрут.",
+      "audio_ru": "res://assets/audio/vo/radio_news_003_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_004",
@@ -370,10 +403,11 @@
       "trigger": "radio_room_rotation",
       "title": "rats in hydroponics",
       "mood": "neutral/funny",
-      "en": "Hydroponics reports a minor incident: rats. Again. Mina Shah caught three of them holding what she describes as \"a meeting\" in grow bed four. The meeting has been adjourned. The beds are fine. Barnum has requested the minutes.",
+      "en": "The Sisters of the Garden share seeds between growers' stations. They are an independent food cooperative, not the Synod. Ask a caravan for contact before promising them a delivery.",
       "audio_en": "res://assets/audio/vo/radio_news_004_en.ogg",
-      "ru": "Гидропоника сообщает о мелком происшествии: крысы. Опять. Мина Шах застала троих за тем, что она описывает как «совещание» на четвёртой грядке. Совещание распущено. Грядки целы. Барнум запросил протокол.",
-      "audio_ru": "res://assets/audio/vo/radio_news_004_ru.ogg"
+      "ru": "Сёстры Сада обменивают семена между станциями огородников. Это независимая продовольственная община, не Синод. Уточните связь у каравана, прежде чем обещать им поставку.",
+      "audio_ru": "res://assets/audio/vo/radio_news_004_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_005",
@@ -381,10 +415,11 @@
       "trigger": "radio_room_rotation",
       "title": "directorate patrol",
       "mood": "anxious",
-      "en": "Heads up, Coney Island: a Directorate patrol was spotted at Atlantic Avenue, asking questions about grain stores and headcounts. Inez Calder is handling it, which means it will probably end with handshakes. Probably. Keep the children off the platform until further notice.",
+      "en": "Regional watch notice. Iron Directorate patrols may request head counts at controlled junctions. A request on their territory is not an agreement signed by your station. Read before you put a name on paper.",
       "audio_en": "res://assets/audio/vo/radio_news_005_en.ogg",
-      "ru": "Внимание, Кони-Айленд: патруль Директории замечен на Атлантик-авеню, расспрашивают про запасы зерна и перепись. Разбирается Инес Кальдер, а это значит, всё, скорее всего, кончится рукопожатиями. Скорее всего. Детей с платформы пока убрать.",
-      "audio_ru": "res://assets/audio/vo/radio_news_005_ru.ogg"
+      "ru": "Общая караульная сводка. На подконтрольных узлах патрули Железной Дирекции могут требовать списки людей. Их требование ещё не соглашение вашей станции. Читайте бумагу до подписи.",
+      "audio_ru": "res://assets/audio/vo/radio_news_005_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_006",
@@ -392,10 +427,11 @@
       "trigger": "radio_room_rotation",
       "title": "found: wedding ring",
       "mood": "light",
-      "en": "Lost and found: one brass wedding ring, found in the Workshop drain trap by Samira Holt. Engraved \"E + J, always.\" If it's yours, you know where the Workshop is, and Samira knows where the ring is. She's keeping it oiled until then.",
+      "en": "A brass wedding ring was found at the regional workshop drain. Describe the engraving to claim it. Samira says guessing every name in Brooklyn is not a description.",
       "audio_en": "res://assets/audio/vo/radio_news_006_en.ogg",
-      "ru": "Бюро находок: латунное обручальное кольцо, найдено Самирой Холт в сифоне мастерской. Гравировка «Э + Д, навсегда». Если оно ваше, вы знаете, где мастерская, а Самира знает, где кольцо. До тех пор держит его в масле.",
-      "audio_ru": "res://assets/audio/vo/radio_news_006_ru.ogg"
+      "ru": "В сливе общей мастерской нашли обручальное кольцо. Для получения назовите гравировку. Самира предупреждает: перебирать все имена Бруклина не считается ответом.",
+      "audio_ru": "res://assets/audio/vo/radio_news_006_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_007",
@@ -403,10 +439,11 @@
       "trigger": "radio_room_rotation",
       "title": "the static voice",
       "mood": "anxious",
-      "en": "June Park reports hearing a voice in the static again, the third time this month, saying our station's name, clear as a bell. The stewards say it's bounce, interference, nothing to worry about. June has logged it anyway. Make of that what you will. Cable Nine will keep listening.",
+      "en": "Radio operators are collecting unidentified calls from old municipal lines. If you hear one, record the words and the time. Do not fill the gaps with a story you want to be true.",
       "audio_en": "res://assets/audio/vo/radio_news_007_en.ogg",
-      "ru": "Джун Парк сообщает, что снова слышала голос в помехах, третий раз за месяц, чисто, как колокол, назвавший нашу станцию. Старосты говорят: отражение, наводки, беспокоиться не о чем. Джун всё равно записала. Делайте выводы сами. Девятый кабель продолжает слушать.",
-      "audio_ru": "res://assets/audio/vo/radio_news_007_ru.ogg"
+      "ru": "Радисты собирают неизвестные вызовы со старых городских линий. Записывайте слова и время. Не заполняйте помехи тем, во что хочется поверить.",
+      "audio_ru": "res://assets/audio/vo/radio_news_007_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_008",
@@ -414,10 +451,11 @@
       "trigger": "radio_room_rotation",
       "title": "soup kitchen record",
       "mood": "positive",
-      "en": "A small celebration: the kitchen served its ten-thousandth bowl of soup this week. Owen Briggs, who counts every bowl twice, confirms the number and refuses to take the day off. The ten-thousandth bowl went to little Ana Cho, who pronounced it, quote, \"acceptable.\" High praise.",
+      "en": "A kitchen at Ocean Parkway reports its first week without a missed meal. No speeches were scheduled. The cook says washing the bowls would be a better tribute.",
       "audio_en": "res://assets/audio/vo/radio_news_008_en.ogg",
-      "ru": "Маленький праздник: на этой неделе кухня выдала десятитысячную миску супа. Оуэн Бриггс, который считает каждую миску дважды, число подтверждает, а выходной брать отказывается. Десятитысячная миска досталась малышке Ане Чо, которая назвала суп, цитата, «приемлемым». Высшая похвала.",
-      "audio_ru": "res://assets/audio/vo/radio_news_008_ru.ogg"
+      "ru": "Кухня на Оушен Паркуэй впервые накормила всех целую неделю подряд. Речей не будет. Повар считает, что лучшей благодарностью станет помощь с посудой.",
+      "audio_ru": "res://assets/audio/vo/radio_news_008_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_009",
@@ -425,10 +463,11 @@
       "trigger": "radio_room_rotation",
       "title": "water pressure drop",
       "mood": "anxious",
-      "en": "Attention: water pressure is dropping in the east line. Kim Walsh is on it and says not to panic, which is Kim for \"panic quietly and fill your bottles.\" Rationing starts at lights-down if the pressure doesn't recover. Updates as they come.",
+      "en": "Regional water notice. Report pressure changes to your own maintenance crew. Another station's shortage does not prove your supply is failing. Check the gauge before starting a panic.",
       "audio_en": "res://assets/audio/vo/radio_news_009_en.ogg",
-      "ru": "Внимание: падает давление воды в восточной линии. Ким Уолш уже разбирается и просит не паниковать, что по-кимовски значит «паникуйте тихо и наполняйте бутылки». Если давление не восстановится, с отбоя вводится нормирование. Новости по мере поступления.",
-      "audio_ru": "res://assets/audio/vo/radio_news_009_ru.ogg"
+      "ru": "Общая сводка о воде. Об изменении давления сообщайте своим ремонтникам. Нехватка у соседей ещё не означает поломку у вас. Прежде чем паниковать, проверьте прибор.",
+      "audio_ru": "res://assets/audio/vo/radio_news_009_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "radio_news_010",
@@ -436,90 +475,99 @@
       "trigger": "radio_room_rotation",
       "title": "curtain day",
       "mood": "light",
-      "en": "And finally: Ada Brooks has finished curtains for all forty bunks. The embroidered ones go to the families with children first, Ada's orders. Pull yours closed tonight and get some proper dark. You've earned it, Coney Island. This is Cable Nine, signing off.",
+      "en": "A sewing circle at Bay Parkway offers patterns for bunk curtains. Bring your own cloth. Privacy is still a luxury, but at least somebody has worked out the measurements.",
       "audio_en": "res://assets/audio/vo/radio_news_010_en.ogg",
-      "ru": "И напоследок: Ада Брукс дошила занавески на все сорок нар. Вышитые в первую очередь достанутся семьям с детьми, таков приказ Ады. Задёрните сегодня свою и поспите в настоящей темноте. Вы заслужили, Кони-Айленд. Это был Девятый кабель, конец связи.",
-      "audio_ru": "res://assets/audio/vo/radio_news_010_ru.ogg"
+      "ru": "Швейный кружок на Бей Паркуэй делится выкройками занавесок для коек. Ткань приносите свою. Уединение пока роскошь, но размеры для него уже рассчитали.",
+      "audio_ru": "res://assets/audio/vo/radio_news_010_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "event_lamps_resolve",
       "type": "event",
       "trigger": "event_card_resolved",
       "event": "lamps",
-      "en": "The belt held. The lamps are humming again, and the beds never knew how close they came. Somebody's hands are blistered, somebody's back is done for a week, but there'll be greens in the bowls. There'll be greens.",
+      "en": "Mara, your engineer, points to the dead grow lamps. A belt has snapped. She can take one from the workshop, but that machine will stop. Without a repair, the food beds lose this week's crop.",
       "audio_en": "res://assets/audio/vo/event_lamps_resolve_en.ogg",
-      "ru": "Ремень выдержал. Лампы снова гудят, а грядки так и не узнали, как близко всё было. У кого-то руки в волдырях, у кого-то спина выбыла на неделю, но в мисках будет зелень. Будет зелень.",
-      "audio_ru": "res://assets/audio/vo/event_lamps_resolve_ru.ogg"
+      "ru": "Инженер Мара показывает на погасшие лампы. Порвался приводной ремень. Запасной можно снять со станка в мастерской, но тогда станок встанет. Без ремонта грядки не дадут урожая на этой неделе.",
+      "audio_ru": "res://assets/audio/vo/event_lamps_resolve_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "event_refugees_resolve",
       "type": "event",
       "trigger": "event_card_resolved",
       "event": "refugees",
-      "en": "The gate opened. They're thin, they're scared, and they're ours now. Bunks found, bowls filled, names taken down. Whatever they ran from, it doesn't get them here. Not while Jonah holds the gate.",
+      "en": "Five survivors wait outside your Brooklyn station. Their tunnel collapsed near Atlantic Avenue. They can work, but they need food and beds tonight. Their youngest keeps asking whether this gate will close too.",
       "audio_en": "res://assets/audio/vo/event_refugees_resolve_en.ogg",
-      "ru": "Ворота открылись. Они худые, напуганные, и теперь они наши. Нары нашлись, миски наполнены, имена записаны. От чего бы они ни бежали, сюда оно не дотянется. Пока ворота держит Джона.",
-      "audio_ru": "res://assets/audio/vo/event_refugees_resolve_ru.ogg"
+      "ru": "У ворот вашей станции ждут пятеро. Их тоннель обрушился возле Атлантик-авеню. Они готовы работать, но уже сегодня им нужны еда и койки. Самый младший всё спрашивает, не закроются ли и эти ворота.",
+      "audio_ru": "res://assets/audio/vo/event_refugees_resolve_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "event_quarrel_resolve",
       "type": "event",
       "trigger": "event_card_resolved",
       "event": "quarrel",
-      "en": "It ended the way these things end: shouting, then silence, then somebody mopping the platform like nothing happened. Jonah didn't raise his voice once. That's worse, somehow. Everybody's back to work.",
+      "en": "Jonah accuses Owen of taking an extra ration. Owen says the serving was short. Their shift has stopped to watch. Settle it publicly, pay for peace, or let the argument poison the next meal.",
       "audio_en": "res://assets/audio/vo/event_quarrel_resolve_en.ogg",
-      "ru": "Кончилось как всегда: крики, потом тишина, потом кто-то моет платформу, будто ничего не было. Джона ни разу не повысил голоса. От этого почему-то только хуже. Все вернулись к работе.",
-      "audio_ru": "res://assets/audio/vo/event_quarrel_resolve_ru.ogg"
+      "ru": "Джона обвиняет Оуэна в краже пайка. Оуэн говорит, что ему недоложили. Вся смена бросила работу и смотрит на вас. Разберите спор при всех, заплатите за примирение или оставьте их ссориться дальше.",
+      "audio_ru": "res://assets/audio/vo/event_quarrel_resolve_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "event_smuggler_resolve",
       "type": "event",
       "trigger": "event_card_resolved",
       "event": "smuggler",
-      "en": "The crate had no stamp. It also had no owner, no manifest, and, according to Fran Doyle, no existence whatsoever. The antibiotics inside it, however, exist very much. Funny how that works.",
+      "en": "Fran offers a crate brought through Bowling Green without a customs stamp. The Free Exchange controls much of the tunnel trade. Buying outside its rules may save tokens now and cost you goodwill later.",
       "audio_en": "res://assets/audio/vo/event_smuggler_resolve_en.ogg",
-      "ru": "На ящике не было печати. А ещё у него не было владельца, накладной и, по словам Фрэн Дойл, вообще существования. А вот антибиотики внутри существуют вполне. Забавно, как оно бывает.",
-      "audio_ru": "res://assets/audio/vo/event_smuggler_resolve_ru.ogg"
+      "ru": "Фрэн предлагает ящик из Боулинг-Грин без таможенного штампа. Свободная Биржа контролирует значительную часть торговли в тоннелях. Покупка в обход её правил сбережёт жетоны, но может испортить отношения.",
+      "audio_ru": "res://assets/audio/vo/event_smuggler_resolve_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "event_rumble_resolve",
       "type": "event",
       "trigger": "event_card_resolved",
       "event": "rumble",
-      "en": "The rumbling stopped. The engineers say it was settling, old concrete finding a new way to sit. Lila still won't go back down. Nobody's making her. The yellow marks stay up, just in case the ceiling changes its mind.",
+      "en": "Lila's digging crew has opened a hollow beneath the station. Dust pours through the cut. She wants supports before anyone goes back down. You can spend materials, risk sick workers, or abandon the work.",
       "audio_en": "res://assets/audio/vo/event_rumble_resolve_en.ogg",
-      "ru": "Гул стих. Инженеры говорят: усадка, старый бетон ищет, как лечь поудобнее. Лила вниз всё равно не спускается. Никто её не заставляет. Жёлтые метки остаются, на случай, если потолок передумает.",
-      "audio_ru": "res://assets/audio/vo/event_rumble_resolve_ru.ogg"
+      "ru": "Бригада Лилы вскрыла пустоту под станцией. Из забоя валит пыль. Лила не хочет спускать людей без креплений. Можно потратить материалы, рискнуть здоровьем рабочих или остановить проходку.",
+      "audio_ru": "res://assets/audio/vo/event_rumble_resolve_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "event_static_resolve",
       "type": "event",
       "trigger": "event_card_resolved",
       "event": "static",
-      "en": "June played the recording for the whole radio room. There it is, under the hiss, under the crackle, something almost like a voice, almost like a name. Almost. The logbook has a new entry. The static keeps the rest.",
+      "en": "June hears the word \"Floor\" through an old communications line. That is what couriers call the surviving City Hall administration. She can record the signal, investigate it, or stop wasting power on a voice she cannot identify.",
       "audio_en": "res://assets/audio/vo/event_static_resolve_en.ogg",
-      "ru": "Джун прокрутила запись всей радиоточке. Вот оно: под шипением, под треском что-то почти как голос, почти как имя. Почти. В журнале новая запись. Остальное помехи оставили себе.",
-      "audio_ru": "res://assets/audio/vo/event_static_resolve_ru.ogg"
+      "ru": "Джун разбирает в старой линии связи слово «Этаж». Так курьеры называют уцелевшую администрацию Сити-холла. Можно записать сигнал, проверить его источник или перестать тратить энергию на неизвестный голос.",
+      "audio_ru": "res://assets/audio/vo/event_static_resolve_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "event_desertion_resolve",
       "type": "event",
       "trigger": "event_card_resolved",
       "event": "desertion",
-      "en": "Two bunks were empty at count. By morning, one tag came back, left on the gate, no note. Whoever left, left quiet, and whoever came back isn't saying. The empty bunk stays made. Just in case.",
+      "en": "Two residents left during the night. They took their coats and left their bunk tags. A search party might catch them before the river junction. It would also mean sending more people into an unsafe tunnel.",
       "audio_en": "res://assets/audio/vo/event_desertion_resolve_en.ogg",
-      "ru": "На поверке две койки пустовали. К утру вернулся один номерок: лежал на воротах, без записки. Кто ушёл, ушёл тихо, а кто его вернул, молчит. Пустая койка так и стоит застеленной. На всякий случай.",
-      "audio_ru": "res://assets/audio/vo/event_desertion_resolve_ru.ogg"
+      "ru": "Ночью ушли двое жителей. Забрали одежду, оставили бирки с коек. Поисковая группа ещё может догнать их у речной развилки. Но ради этого придётся отправить в опасный тоннель других людей.",
+      "audio_ru": "res://assets/audio/vo/event_desertion_resolve_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "event_cough_resolve",
       "type": "event",
       "trigger": "event_card_resolved",
       "event": "cough",
-      "en": "Ruth says it's moving through the bunks the way weather moves, slow, then all at once. The infirmary is ready. Tea, blankets, and Ruth not sleeping, which is to say: everything we have. It'll pass. These things pass.",
+      "en": "Ruth and two coworkers are coughing through their shift. Rest could keep the sickness from spreading, but their machines still need workers. Ruth asks you to decide before the next crew comes in.",
       "audio_en": "res://assets/audio/vo/event_cough_resolve_en.ogg",
-      "ru": "Рут говорит, оно идёт по нарам, как погода, медленно, а потом сразу. Лазарет готов. Чай, одеяла и неспящая Рут, то есть всё, что у нас есть. Пройдёт. Такое проходит.",
-      "audio_ru": "res://assets/audio/vo/event_cough_resolve_ru.ogg"
+      "ru": "Рут и двое её товарищей всю смену кашляют. Отдых может остановить болезнь, но у станков тогда некому стоять. Рут просит решить до прихода следующей смены.",
+      "audio_ru": "res://assets/audio/vo/event_cough_resolve_ru.ogg",
+      "recording_synced": true
     },
     {
       "id": "sys_food_critical",
@@ -548,7 +596,7 @@
       "condition": "resident_joined",
       "en": "New faces at the gate. They've been checked, fed, and given bunks. Make room, learn names. We were all new once, most of us don't remember when, which tells you everything.",
       "audio_en": "res://assets/audio/vo/sys_resident_joined_en.ogg",
-      "ru": "У ворот новые лица. Их проверили, накормили, разместили. Потеснитесь, выучите имена. Мы все когда-то были новыми, большинство уже не помнит когда, и это говорит обо всём.",
+      "ru": "У ворот новые лица. Их проверили, накормили, разместили. Потеснитесь, выучите имена. Мы все прежде были новыми, большинство уже не помнит когда, и это говорит обо всём.",
       "audio_ru": "res://assets/audio/vo/sys_resident_joined_ru.ogg"
     },
     {

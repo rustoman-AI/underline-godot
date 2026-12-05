@@ -30,120 +30,120 @@
       "ru": "Рельсовый шов"
     },
     "obs.mark.rail_stitch.flavor": {
-      "en": "Track stitched up the arm. You've walked further than most.",
-      "ru": "Колея стежками вверх по руке. За тобой больше путей, чем у многих."
+      "en": "A track tattoo earned by holding a distant station. Travelers may recognize your work on the line.",
+      "ru": "Знак путей за удержание дальней станции. Путники могут узнать человека, работавшего на линии."
     },
     "obs.mark.ash_hand.name": {
       "en": "Ash Hand",
       "ru": "Пепельная ладонь"
     },
     "obs.mark.ash_hand.flavor": {
-      "en": "Ash from three graves, rubbed into the palm.",
-      "ru": "Пепел с трёх могил, втёртый в ладонь."
+      "en": "An ash tattoo commemorating people you buried. It records responsibility for the dead.",
+      "ru": "Знак сажи в память о похороненных вами людях. Напоминание об ответственности за умерших."
     },
     "obs.mark.word_knot.name": {
       "en": "Word Knot",
       "ru": "Шнур слова"
     },
     "obs.mark.word_knot.flavor": {
-      "en": "A knot that doesn't come undone. Neither did your word.",
-      "ru": "Затянуто намертво. Как и твоё слово."
+      "en": "A knot marks a promise you kept. People who know the custom may trust you enough to listen.",
+      "ru": "Узел отмечает сдержанное обещание. Знакомые с обычаем могут согласиться вас выслушать."
     },
     "obs.mark.signal_scar.name": {
       "en": "Signal Scar",
       "ru": "Сигнальный шрам"
     },
     "obs.mark.signal_scar.flavor": {
-      "en": "They heard you listening. You kept your ear.",
-      "ru": "Тебя услышали за прослушкой. Ухо осталось при тебе."
+      "en": "A listening mark earned after an intercepted signal. Operators may recognize it when you ask about a transmission.",
+      "ru": "Знак связиста после раскрытой прослушки. Радисты могут узнать его, когда вы расспрашиваете о передаче."
     },
     "obs.mark.raid_tally.name": {
       "en": "Raid Tally",
       "ru": "Счёт набегов"
     },
     "obs.mark.raid_tally.flavor": {
-      "en": "A stroke for every raid. Someone always asks what they count.",
-      "ru": "По черте за каждый набег. Всегда кто-то спросит, что они считают."
+      "en": "Tally strokes remember a successful raid. Survivors may recognize the experience.",
+      "ru": "Черты в память об удачной вылазке. Выжившие могут узнать опытного бойца."
     },
     "obs.mark.open_door.name": {
       "en": "Open Door",
       "ru": "Открытая дверь"
     },
     "obs.mark.open_door.flavor": {
-      "en": "A door frame over the heart, left ajar.",
-      "ru": "Дверной косяк над сердцем. Дверь приоткрыта."
+      "en": "An open doorway records that you sheltered strangers. People asking for help may recognize its meaning.",
+      "ru": "Открытая дверь означает, что вы приняли чужих. Просящие помощи могут узнать этот знак."
     },
     "obs.kit.oilskin.name": {
       "en": "Oilskin Coat",
       "ru": "Просмолённый плащ"
     },
     "obs.kit.oilskin.flavor": {
-      "en": "Barge tar and canal water. Chambers St doesn't give these out.",
-      "ru": "Баржевая смола и вода из канала. Чемберс-стрит такие просто так не отдаёт."
+      "en": "A waterproof coat associated with the canal crews. The people who gave it may recognize you in it.",
+      "ru": "Непромокаемый плащ канальных бригад. Подарившие его люди могут вас узнать."
     },
     "obs.kit.barrel_quilt.name": {
       "en": "Barrel-fire Quilt",
       "ru": "Стёганка с бочки"
     },
     "obs.kit.barrel_quilt.flavor": {
-      "en": "Scorched at the hem. It has stood close to a lot of fires.",
-      "ru": "Подпалена по краю. Много раз стояла близко к огню."
+      "en": "A patched coat from the stove crew. Warm enough to work in; recognizable to the people who made it.",
+      "ru": "Латаная стёганка от печников. В ней можно работать в холоде. Те, кто её шил, узнают свою работу."
     },
     "obs.kit.linesman_vest.name": {
       "en": "Linesman's Vest",
       "ru": "Жилет путейца"
     },
     "obs.kit.linesman_vest.flavor": {
-      "en": "Orange gone to rust. The strips still catch a lamp.",
-      "ru": "Оранжевый давно стал ржавым. Полосы ещё ловят свет лампы."
+      "en": "An old reflective work vest. It identifies you with the maintenance crews who wore it.",
+      "ru": "Старый сигнальный жилет. В нём вас могут принять за человека из ремонтной бригады."
     },
     "obs.kit.carbide.name": {
       "en": "Carbide Lamp",
       "ru": "Карбидка"
     },
     "obs.kit.carbide.flavor": {
-      "en": "Hisses like it disapproves. Lights the car end to end.",
-      "ru": "Шипит, будто не одобряет. Светит на весь вагон."
+      "en": "A serviceable carbide lamp. Some tunnel crews recognize the make and the people who supplied it.",
+      "ru": "Рабочая карбидная лампа. Некоторые бригады узнают её образец и тех, кто такие выдаёт."
     },
     "obs.kit.filter_hood.name": {
       "en": "Filter Hood",
       "ru": "Капюшон с фильтром"
     },
     "obs.kit.filter_hood.flavor": {
-      "en": "One can, no light. You breathe or you see.",
-      "ru": "Одна банка, света нет. Или дышишь, или видишь."
+      "en": "A patched protective hood from the filter crews. It changes greetings, not the station's air supply.",
+      "ru": "Латаный защитный капюшон фильтровщиков. Меняет приветствие знакомой бригады, а не запас воздуха станции."
     },
     "obs.kit.headset.name": {
       "en": "Signal Headset",
       "ru": "Наушники связиста"
     },
     "obs.kit.headset.flavor": {
-      "en": "One wire is mended with hair. It still hums.",
-      "ru": "Один провод зашит волосом. Всё ещё гудит."
+      "en": "A repaired operator's headset. It adds context to radio descriptions without creating a new signal.",
+      "ru": "Починенная гарнитура радиста. Помогает понять описание передачи, но не создаёт новый сигнал."
     },
     "obs.kit.dispatcher_brass.name": {
       "en": "Dispatcher's Brass",
       "ru": "Бляха диспетчера"
     },
     "obs.kit.dispatcher_brass.flavor": {
-      "en": "Number 14. The switch room remembers who carried it.",
-      "ru": "Номер 14. Диспетчерская помнит, кто её носил."
+      "en": "An old dispatcher badge. Guards may check its number before deciding how to address you.",
+      "ru": "Старая диспетчерская бляха. Караульные могут проверить номер, прежде чем решить, как с вами говорить."
     },
     "obs.kit.free_mask.name": {
       "en": "Free City Mask",
       "ru": "Маска Свободного города"
     },
     "obs.kit.free_mask.flavor": {
-      "en": "One eye painted shut. Nobody's face, nobody's fault.",
-      "ru": "Один глаз закрашен. Ничьё лицо, ничья вина."
+      "en": "A mask for speakers withholding their names. It offers another way to speak, not freedom from consequences.",
+      "ru": "Маска для выступления без имени. Даёт другой способ сказать своё, но не освобождает от последствий."
     },
     "obs.kit.whistle.name": {
       "en": "Conductor's Whistle",
       "ru": "Свисток кондуктора"
     },
     "obs.kit.whistle.flavor": {
-      "en": "Two notes. Everyone in the tunnel knows the second one.",
-      "ru": "Две ноты. Вторую в тоннеле знает каждый."
+      "en": "A conductor's signal whistle. Its call helps people hear you over machinery.",
+      "ru": "Сигнальный свисток кондуктора. Помогает докричаться сквозь шум машин."
     },
     "obs.mark.rail_stitch.opt": {
       "en": "Walk the rails",
@@ -202,8 +202,8 @@
       "ru": "Наблюдатель"
     },
     "obs.hint": {
-      "en": "Marks come from what you do. Kit comes from people who trust you.",
-      "ru": "Наколки — за дела. Пожитки — от тех, кто тебе верит."
+      "en": "Marks remember deeds. Clothing comes from people and places. Neither changes the price or outcome of an existing choice.",
+      "ru": "Наколки отмечают поступки. Вещи достаются от людей и на станциях. Они не меняют цену или исход уже доступного решения."
     },
     "obs.slot_coat": {
       "en": "Coat",
@@ -218,20 +218,20 @@
       "ru": "При себе"
     },
     "obs.ink.title": {
-      "en": "Needle and soot",
-      "ru": "Игла и сажа"
+      "en": "A tattoo for what you did",
+      "ru": "Наколка в память о поступке"
     },
     "obs.ink.body": {
-      "en": "Someone heats the needle in the lamp. It won't come off.",
-      "ru": "Кто-то калит иглу над лампой. Это уже не сойдёт."
+      "en": "A resident offers to tattoo a symbol of your deed with a sterilized needle and soot ink. Other survivors may recognize it. It is permanent, you can wear only three marks, and you can refuse.",
+      "ru": "Житель предлагает набить знак вашего поступка прокалённой иглой и сажей. Другие выжившие могут узнать его. Наколка останется навсегда. Всего можно выбрать три знака. Отказ допустим."
     },
     "obs.ink.yes": {
-      "en": "Ink it",
-      "ru": "Набить"
+      "en": "Accept this permanent tattoo",
+      "ru": "Согласиться на постоянную наколку"
     },
     "obs.ink.later": {
-      "en": "Not yet",
-      "ru": "Не сейчас"
+      "en": "Decline for now",
+      "ru": "Пока отказаться"
     },
     "obs.ink.slots": {
       "en": "{n} of 3 left",
@@ -246,8 +246,8 @@
       "ru": "Нет места на коже: {name}."
     },
     "obs.first_mark": {
-      "en": "Your first mark is inked.",
-      "ru": "Первая наколка набита."
+      "en": "Your first tattoo records a deed people witnessed.",
+      "ru": "Первая наколка напоминает о поступке, который видели люди."
     },
     "obs.gift.title": {
       "en": "A gift from {station}",
@@ -258,8 +258,8 @@
       "ru": "Взять"
     },
     "obs.first_kit": {
-      "en": "Someone gave you something to wear.",
-      "ru": "Тебе дали что-то носить."
+      "en": "Your first personal item is stored. Open Kit to wear it or leave it off.",
+      "ru": "Первая личная вещь сохранена. В разделе вещей её можно надеть или оставить на хранении."
     },
     "obs.worn": {
       "en": "Wearing {item}",
@@ -366,36 +366,36 @@
       "ru": "Чужих пустили"
     },
     "obs.gift.body": {
-      "en": "{station} hands you {item}.",
-      "ru": "{station} отдаёт тебе: {item}."
+      "en": "People at {station} give you {item} in recognition of your help. You can keep it without wearing it.",
+      "ru": "За помощь жители станции {station} дарят вам предмет «{item}». Его можно хранить, не надевая."
     },
     "obs.find.title": {
       "en": "Found on the line",
       "ru": "Нашлось на линии"
     },
     "obs.find.body": {
-      "en": "{item}. Nobody's coming back for it.",
-      "ru": "{item}. За этим уже никто не вернётся."
+      "en": "You recover {item} from an abandoned part of the line. Keep it as personal kit; this is not a new resource bill.",
+      "ru": "В заброшенной части линии вы нашли предмет «{item}». Это личная вещь, а не новый счёт за припасы."
     },
     "obs.greet.line_walker": {
       "en": "A line-walker. Mind the third rail.",
       "ru": "Ходок по путям. Берегись третьего рельса."
     },
     "obs.greet.tally": {
-      "en": "They count your knuckles before they talk.",
-      "ru": "Прежде чем говорить, считают твои костяшки."
+      "en": "They recognize the raid marks on your hand and let you finish speaking.",
+      "ru": "Они узнают отметки вылазок на вашей руке и дают договорить."
     },
     "obs.greet.open_door": {
       "en": "They say your door doesn't shut.",
       "ru": "Говорят, твоя дверь не закрывается."
     },
     "obs.greet.oilskin": {
-      "en": "Still wearing it. Good. The canal remembers.",
-      "ru": "Всё ещё носишь. Хорошо. Канал помнит."
+      "en": "I recognize that coat. Our people gave it to you after the canal work.",
+      "ru": "Узнаю этот плащ. Наши дали его тебе после работы у канала."
     },
     "obs.greet.barrel_quilt": {
-      "en": "That quilt has been by our fire. Sit.",
-      "ru": "Эта стёганка грелась у нашего огня. Садись."
+      "en": "That's one of our coats. Come sit by the stove.",
+      "ru": "Это наша стёганка. Садись к печке."
     },
     "obs.greet.carbide": {
       "en": "Lamp's still lit. Keep it trimmed.",
@@ -406,12 +406,12 @@
       "ru": "Капюшон на месте. Можешь остаться."
     },
     "obs.greet.dispatcher_brass": {
-      "en": "They read the number on your brass. Then they nod.",
-      "ru": "Читают номер на бляхе. Потом кивают."
+      "en": "The guard recognizes your dispatcher badge and checks its number.",
+      "ru": "Караульный узнаёт диспетчерскую бляху и сверяет номер."
     },
     "obs.greet.free_mask": {
-      "en": "Nobody's here. Nobody says hello.",
-      "ru": "Никого нет. Никто не здоровается."
+      "en": "That mask means you want to speak without giving a name. We'll listen.",
+      "ru": "В этой маске ты можешь говорить без имени. Мы выслушаем."
     },
     "obs.ink.queue": {
       "en": "Ink at dawn",
@@ -446,20 +446,20 @@
       "ru": "Сначала закончи с карточкой."
     },
     "obs.does.line": {
-      "en": "Opens a line on some cards.",
-      "ru": "На некоторых карточках даёт ещё один ответ."
+      "en": "Offers a different way to say an existing answer. Its cost and outcome stay the same.",
+      "ru": "Даёт другой способ произнести уже доступный ответ. Цена и исход не меняются."
     },
     "obs.does.read": {
-      "en": "Shows one more line where you look.",
-      "ru": "Там, куда смотришь, видно на строку больше."
+      "en": "Adds context to some descriptions.",
+      "ru": "Дополняет некоторые описания."
     },
     "obs.does.greet": {
-      "en": "Some stations notice it.",
-      "ru": "На некоторых станциях это замечают."
+      "en": "Some people recognize the item or tattoo.",
+      "ru": "Некоторые узнают эту вещь или наколку."
     },
     "obs.line_why": {
-      "en": "Because of your {name}.",
-      "ru": "Потому что у тебя {name}."
+      "en": "Your {name} makes people willing to hear this approach. It has the same consequences as the ordinary answer.",
+      "ru": "Из-за предмета «{name}» люди готовы выслушать этот ответ. Последствия те же, что у обычного варианта."
     }
   },
   "_designer": "APPROVED"

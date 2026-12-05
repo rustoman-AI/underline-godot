@@ -13,11 +13,11 @@
           14
         ]
       },
-      "text": "Scavengers bring a damp folder up from the ruins. Inside is a memo from three months before the Silence, headed \"reserve procurement\". The amounts are far too large for a station this size. Someone was stocking up in advance.",
+      "text": "Jonah shuts the workshop door with his boot and lays a damp waxcloth folder under the lamp. Inside sits a stamped Stillwell gate order beside a reserve ration manifest for four thousand souls, signed three full months before the Flash. \"Somebody stocked private bunkers while Brooklyn was still riding the morning train to work,\" Jonah says, his voice tight with anger. \"Do we read this aloud on the platform, lock it in our files, or feed it to the stove before panic starts?\"",
       "choices": [
         {
           "id": "read",
-          "label": "Read it aloud on the platform (Papers +1)",
+          "label": "Read it aloud on the platform",
           "hope": -1,
           "discontent": 0,
           "artifacts": {
@@ -26,7 +26,7 @@
         },
         {
           "id": "keep",
-          "label": "File it quietly in the workshop (Papers +1)",
+          "label": "File it quietly in the workshop",
           "artifacts": {
             "papers": 1
           }
@@ -53,7 +53,7 @@
         ],
         "no_flag": "counting_heard"
       },
-      "text": "At night the old pipe along the platform taps. Always the same: forty-one taps, a pause, forty-one again. The engineer says it is only the metal cooling. The old man in quarters says metal cannot count.",
+      "text": "At three in the morning Mara wakes you with a wrench in her hand and leads you to the sweating iron pipe along the wall. Clink, clink, clink: forty one measured taps, ten seconds of silence, then forty one again. \"Cooling iron doesn't keep time like a metronome,\" Mara whispers while Old Man Coney crosses himself in the doorway. \"Someone out there is counting. Do we stay up listening, pay three materials to send a scout down that line, or tell the bunks it is only settling steel?\"",
       "choices": [
         {
           "id": "listen",
@@ -63,7 +63,7 @@
         },
         {
           "id": "trace",
-          "label": "Send someone to follow the pipe (Iron +1)",
+          "label": "Send someone to follow the pipe",
           "cost": {
             "materials": 3
           },
@@ -92,7 +92,7 @@
           26
         ]
       },
-      "text": "A woman from the hydroponics crew has a list of the people who went up on the first day. Eleven names. She asks for someone to read it out on the platform, in front of everyone, just once.",
+      "text": "Nora Kim waits by the water tap holding a torn cardboard flap written over in pencil: eleven names of neighbors from our stair who climbed back into the toxic street smog on the first night and never came down. \"Their kin walk past that welded bulkhead every shift without a grave to touch,\" she says softly. \"Let me read these eleven names aloud on the platform just once so nobody thinks this station forgot their faces.\"",
       "choices": [
         {
           "id": "read",
@@ -127,11 +127,11 @@
         ],
         "no_flag": "floor_rumor"
       },
-      "text": "A courier from the north swears the lights are still on in City Hall. The people inside argue over the minutes day and night, and nobody has ever seen the door open. They call themselves the Floor.",
+      "text": "A mud splashed Exchange runner warms his hands at your stove, swearing over hot broth that generator lamps still burn deep beneath Manhattan's City Hall. \"Clerks and commissioners locked themselves in before the Flash and never adjourned the session,\" he mutters, tapping his temple. \"Folks up north call them the Floor, and their ledgers list every stocked shelter in New York. Pay four tokens and my scout will slip up the line and bring back a page.\"",
       "choices": [
         {
           "id": "send",
-          "label": "Pay a scout to go and look (Papers +1)",
+          "label": "Pay a scout to go and look",
           "cost": {
             "tokens": 4
           },
@@ -160,11 +160,11 @@
           22
         ]
       },
-      "text": "After the shift, a resident asks to tell what happened to them on the first day. Not for anyone in particular. Just so it is said once, out loud, here.",
+      "text": "A resident asks to describe the night New York went silent. Other people have stories too, but the next shift is waiting. Make time to hear them, limit the meeting, or send everyone back to work.",
       "choices": [
         {
           "id": "listen",
-          "label": "Gather the platform and listen (Words +1)",
+          "label": "Gather the platform and listen",
           "hope": 1,
           "discontent": 0,
           "artifacts": {
@@ -186,7 +186,7 @@
     },
     {
       "id": "st1_child",
-      "title": "A child's question",
+      "title": "A question at the water point",
       "major": false,
       "weight": 5,
       "cooldown": 99,
@@ -196,7 +196,7 @@
           26
         ]
       },
-      "text": "At the water point, a nine-year-old girl asks you whether the surface will come back. She asks it the way she would ask for a cup. The adults pretend not to listen.",
+      "text": "A young resident asks when she can see the sky again. Other people stop to hear your answer. Admit what you do not know, offer a promise, or suggest that the Synod may help her cope with the uncertainty.",
       "choices": [
         {
           "id": "truth",
@@ -234,11 +234,11 @@
         "no_flag": "buried_papers",
         "no_fragment": "depot_order"
       },
-      "text": "Bernie Shaw asks you into the stove room and shuts the door. From his boot he takes a burnt corner of paper, all that is left of the order the Depot burned at Stillwell. \"Only the first line survived,\" he says. \"Lock the gates. Let no one into the tunnel.\" He does not look up.",
+      "text": "Bernie shows you a surviving corner of the Stillwell order. It told his crew to lock the gates while people were still outside. He kept it because he could not bear to destroy every trace. He wants you to decide what to do with it.",
       "choices": [
         {
           "id": "take",
-          "label": "Take the scrap and ask his price (truth fragment)",
+          "label": "Take the scrap and ask his price",
           "fragment": "depot_order",
           "how": "honest",
           "hope": -1,
@@ -270,11 +270,11 @@
         "flag": "buried_papers",
         "no_fragment": "depot_order"
       },
-      "text": "The copy is ashes, but you read it before it burned. At night the first line comes back on its own: lock the gates, let no one into the tunnel. There is no paper left to show anyone. Only your memory.",
+      "text": "The Stillwell copy is gone. Since your agreement with Bernie, you keep remembering its first instruction: lock the gates against the crowd. Write down that testimony or let it fade. Memory will not replace the missing original.",
       "choices": [
         {
           "id": "write",
-          "label": "Write down what you remember (truth fragment)",
+          "label": "Write down what you remember",
           "fragment": "depot_order",
           "how": "dirty",
           "hope": -2
@@ -303,11 +303,11 @@
         "no_flag": "collaborator",
         "no_fragment": "directorate_ledger"
       },
-      "text": "Lionel Abelard slides a ledger across the table, open at one page. Rations for four thousand, dated three months before the Silence. The signature at the bottom is his. \"I would like someone to read it,\" he says, \"who is not me.\"",
+      "text": "Abelard opens the reserve ledger at his own signature. Before the Silence, his office ordered food for four thousand at a terminal with three hundred workers. He knew the figures were wrong. He wants someone else to carry that knowledge.",
       "choices": [
         {
           "id": "read",
-          "label": "Read it to the end (truth fragment)",
+          "label": "Read it to the end",
           "fragment": "directorate_ledger",
           "how": "honest",
           "hope": -1,
@@ -340,11 +340,11 @@
         "flag": "collaborator",
         "no_fragment": "directorate_ledger"
       },
-      "text": "The Directorate clerk has gone, but one page is still lying on your table. Rations for four thousand. A date three months before the Silence. A signature you know. He did not forget it. Clerks do not forget pages.",
+      "text": "After your deal, a Directorate clerk leaves a reserve ledger page on your desk. It records advance supplies for four thousand and bears Abelard's signature. Copying it could give you evidence your new allies would rather control.",
       "choices": [
         {
           "id": "copy",
-          "label": "Copy the figures before anyone comes back (truth fragment)",
+          "label": "Copy the figures before anyone comes back",
           "fragment": "directorate_ledger",
           "how": "dirty",
           "standing": {
@@ -378,11 +378,11 @@
         "no_flag": "stayed_down",
         "no_fragment": "synod_recording"
       },
-      "text": "In the quiet room, with the door closed and the lamp turned low, Dorothy Chen plays you the recording. Wind, only wind. Then, at the very end, a click, steady and evenly spaced. She switches it off. \"Someone is counting,\" she says. \"I did not want to be the one who said so.\"",
+      "text": "Dorothy plays her surface recording. After the wind comes a regular click. She admits the signal led an earlier expedition out, and nobody returned. You can preserve the evidence without pretending it proves the surface is safe.",
       "choices": [
         {
           "id": "listen",
-          "label": "Ask to hear it again (truth fragment)",
+          "label": "Ask to hear it again",
           "fragment": "synod_recording",
           "how": "honest",
           "hope": 1,
@@ -415,11 +415,11 @@
         "flag": "stayed_down",
         "no_fragment": "synod_recording"
       },
-      "text": "The woman from hydroponics who asked to listen at the grate comes back to the platform and sits down. \"There is wind,\" she says. \"And at the end, a click. Regular. Like someone counting.\" She says it only once, to you.",
+      "text": "The woman who went to listen at the grate returns. She heard wind and regular clicks. Your public promise to stay underground has not stopped people searching for answers. Record her testimony or suppress it.",
       "choices": [
         {
           "id": "write",
-          "label": "Write down exactly what she says (truth fragment)",
+          "label": "Write down exactly what she says",
           "fragment": "synod_recording",
           "how": "dirty",
           "hope": -1
@@ -452,11 +452,11 @@
         "no_flag": "open_books",
         "no_fragment": "exchange_papers"
       },
-      "text": "Marcel Toussaint sets a sealed packet on the table between you. \"Bought it from the Floor,\" he says. \"Bought it again from the Directorate. A fair price both times. I would like a third party to hold it while I decide who gets to pay for it.\"",
+      "text": "Marcel offers a packet he bought from both City Hall and the Directorate. The matching pages suggest they shared plans before the Silence. He will sell evidence, but he is still deciding whom else to approach.",
       "choices": [
         {
           "id": "buy",
-          "label": "Buy the packet (truth fragment)",
+          "label": "Buy the packet",
           "cost": {
             "tokens": 20
           },
@@ -468,7 +468,7 @@
         },
         {
           "id": "haggle",
-          "label": "Haggle him down and take only a transcript (truth fragment)",
+          "label": "Haggle him down and take only a transcript",
           "cost": {
             "tokens": 10
           },
@@ -499,11 +499,11 @@
         "flag": "open_books",
         "no_fragment": "exchange_papers"
       },
-      "text": "Marcel returns your books in a neat stack. Between two pages is a sealed packet that is not yours. The note says: bought twice, a gift, for later. He has read everything you know. Now you know what he knows.",
+      "text": "Marcel returns the station books you let him inspect. Inside is a packet linking City Hall to the Directorate's advance preparations. He now knows your shortages. In exchange, you know something dangerous about his other customers.",
       "choices": [
         {
           "id": "keep",
-          "label": "Keep the packet (truth fragment)",
+          "label": "Keep the packet",
           "fragment": "exchange_papers",
           "how": "dirty",
           "standing": {
@@ -537,11 +537,11 @@
         "no_flag": "lantern_toll",
         "no_fragment": "quarantine_path"
       },
-      "text": "Niki Ortega leads you into the flooded tunnel with a single lamp. She counts her steps out loud, and you count with her. Where the water ends there is a steel door, still wet. She knocks twice. Nobody answers.",
+      "text": "Niki guides you through a flooded passage to a military shelter called Quarantine. Soldiers are still behind its sealed door. Marking this route could bring rescue or conflict. Turning back leaves the entrance known only to her guides.",
       "choices": [
         {
           "id": "follow",
-          "label": "Go all the way with her and mark the route (truth fragment, Iron +1)",
+          "label": "Go all the way with her and mark the route",
           "cost": {
             "food": 4
           },
@@ -579,11 +579,11 @@
         "flag": "lantern_toll",
         "no_fragment": "quarantine_path"
       },
-      "text": "Where the Lamplighters led a family through your station, someone has left chalk marks on the tunnel wall: a line, a knot of water, a door. They did not mean for you to read them. They did not hide them either.",
+      "text": "After paying Niki's toll, you find her guides' chalk route toward Quarantine. Copying it gives you a way to the military shelter. Erasing it protects her monopoly and may strand the next traveler.",
       "choices": [
         {
           "id": "sketch",
-          "label": "Copy the marks (truth fragment)",
+          "label": "Copy the marks",
           "fragment": "quarantine_path",
           "how": "dirty",
           "standing": {
@@ -609,11 +609,11 @@
       "trigger": {
         "order": "approach_floor"
       },
-      "text": "The door of City Hall is open. Inside, forty people sit around a long table and nobody looks up. Helena Brook checks the quorum and asks who speaks for Coney Island. Then she asks what you have come to change in the minutes.",
+      "text": "Helena Brook opens City Hall's emergency records. She represents the Floor, the administration that chose who would receive shelter. You can publish the minutes, trade silence for access, or give the Directorate control of the office.",
       "choices": [
         {
           "id": "publish",
-          "label": "Have the minutes read out to every station (proof)",
+          "label": "Have the minutes read out to every station",
           "proof": 1,
           "flag": "floor_published",
           "hope": -3,
@@ -677,11 +677,11 @@
           }
         }
       },
-      "text": "On this side the steel door is dry. Captain Ray Dawson answers through a slot. His orders are not to open, and there is no one left who can cancel them. Behind him his soldiers stand at attention in a corridor with nothing to guard.",
+      "text": "Captain Ray Dawson answers through Quarantine's door. His surviving soldiers still obey an order to admit nobody. Proof of the old gate order could persuade him to release them. Force would open a different kind of negotiation.",
       "choices": [
         {
           "id": "order",
-          "label": "Show him the order the Depot burned (proof, they come out)",
+          "label": "Show him the order the Depot burned",
           "requires": {
             "fragment": "depot_order"
           },
@@ -737,11 +737,11 @@
           "fragment": "synod_recording"
         }
       },
-      "text": "Dr. Theodor Reed has not slept with the lights off for forty weeks. He shows you his log: a click every few seconds, in groups of forty-one. By his count the surface will be safe to walk on in week forty-one. He has kept count since the first day. All he asks is whether anyone is listening.",
+      "text": "Dr. Theodor Reed shows you the Observatory's measurements. He predicts a possible surface window in week forty one. Testimony could help him check the signal. You can support his people or take their instruments, but a prediction is not a guarantee.",
       "choices": [
         {
           "id": "testimony",
-          "label": "Give him your people's testimonies (Words -2, proof)",
+          "label": "Give him your people's testimonies",
           "cost": {
             "words": 2
           },
@@ -762,7 +762,7 @@
         },
         {
           "id": "instruments",
-          "label": "Take his instruments (Iron +3)",
+          "label": "Take his instruments",
           "flag": "observatory_stripped",
           "artifacts": {
             "iron": 3
@@ -785,11 +785,11 @@
         ]
       },
       "forced": true,
-      "text": "The pipe taps forty-one. Your people no longer ask what is up there. They ask when. What you have found is enough for one decision, and that decision ends the story. The leaders are waiting on the platform, and nobody will speak first.",
+      "text": "Your people need a plan beyond surviving another shift. Publish what you learned, prepare a climb using the Observatory's findings, or let the Directorate impose its order. Each route needs evidence and allies. You can still wait if you are not ready.",
       "choices": [
         {
           "id": "door",
-          "label": "Open the door: send everything down every wire (ending)",
+          "label": "Open the door: send everything down every wire",
           "requires": {
             "proofs_min": 3,
             "flag": "floor_published"
@@ -798,7 +798,7 @@
         },
         {
           "id": "climb",
-          "label": "Prepare the climb for week forty-one (ending)",
+          "label": "Prepare the climb for week forty-one",
           "requires": {
             "hope_min": 50,
             "any_flag": [
@@ -810,7 +810,7 @@
         },
         {
           "id": "order",
-          "label": "Close the ledger: the Directorate keeps the lists, the rest stays hidden (ending)",
+          "label": "Close the ledger: the Directorate keeps the lists, the rest stays hidden",
           "requires": {
             "any_of": [
               {
@@ -845,11 +845,11 @@
           34
         ]
       },
-      "text": "The dig crew breaks into a flooded service room. On a rack above the waterline hang eleven dosimeters, every needle stuck on the same number. Someone left them here in a hurry. Or hung them up like that on purpose.",
+      "text": "Your crew finds dosimeters in a flooded service room. Their readings cannot be trusted until the instruments are cleaned. Repair them for future expeditions, sell them, or leave them without sending anyone into the water.",
       "choices": [
         {
           "id": "carry",
-          "label": "Carry them out and clean them (Iron +2)",
+          "label": "Carry them out and clean them",
           "cost": {
             "materials": 2
           },
@@ -883,11 +883,11 @@
           28
         ]
       },
-      "text": "A scout reports a substation two stops north, its doors rusted open. Relays, copper bus bars, and one cabinet still sealed. It is also exactly the kind of place where scouts go missing.",
+      "text": "A scout has located a dead substation two stops north. Copper and sealed instruments remain inside. A full salvage crew could bring back more; a single scout risks fewer lives. Neither knows what damaged the place.",
       "choices": [
         {
           "id": "strip",
-          "label": "Send a crew to strip it (Iron +2)",
+          "label": "Send a crew to strip it",
           "cost": {
             "materials": 3
           },
@@ -898,7 +898,7 @@
         },
         {
           "id": "scout",
-          "label": "Send one scout to look and come back (Iron +1)",
+          "label": "Send one scout to look and come back",
           "artifacts": {
             "iron": 1
           }
@@ -922,11 +922,11 @@
           32
         ]
       },
-      "text": "A peddler drags a sled of pipe sections and old instrument casings through your tunnel. He will not say where he got them. The price is fixed, he says, no matter who you are.",
+      "text": "An old tunnel peddler in a patched rubber coat hauls a wooden sled across your platform, iron runners screeching on the tiles as he unwraps oiled canvas around brass pressure gauges and intact relay coils. \"Pulled these dry out of a sealed signal tower south of Brighton,\" he rasps without meeting anyone's eyes. \"Five tokens takes the whole sled, three takes half, and I don't haggle twice.\"",
       "choices": [
         {
           "id": "buy",
-          "label": "Buy all of it (Iron +2)",
+          "label": "Buy all of it",
           "cost": {
             "tokens": 5
           },
@@ -936,7 +936,7 @@
         },
         {
           "id": "half",
-          "label": "Buy half (Iron +1)",
+          "label": "Buy half",
           "cost": {
             "tokens": 3
           },
@@ -972,7 +972,7 @@
     "Let her read them to herself": "Пусть прочтёт их про себя",
     "Say now is not the time": "Сказать, что сейчас не время",
     "A meeting that never ended": "Бесконечное заседание",
-    "A courier from the north swears the lights are still on in City Hall. The people inside argue over the minutes day and night, and nobody has ever seen the door open. They call themselves the Floor.": "Курьер с севера клянётся, что в Сити-холле до сих пор горит свет. Люди внутри днём и ночью спорят над протоколами, и никто ни разу не видел, чтобы дверь открывалась. Сами себя они зовут Этажом.",
+    "A courier from the north swears the lights are still on in City Hall. The people inside argue over the minutes day and night, and nobody has ever seen the door open. They call themselves the Floor.": "Курьер с севера клянётся, что в городской ратуше до сих пор горит свет. Люди внутри днём и ночью спорят над протоколами, и никто ни разу не видел, чтобы дверь открывалась. Сами себя они зовут Этажом.",
     "Pay a scout to go and look (Papers +1)": "Нанять разведчика (бумаги +1)",
     "Write it off as a tall tale": "Отмахнуться: байки",
     "Story night": "Вечер историй",
@@ -1024,7 +1024,7 @@
     "Copy the marks (truth fragment)": "Перерисовать знаки (осколок правды)",
     "Rub them out": "Стереть их",
     "The meeting that never ended": "Бесконечное заседание",
-    "The door of City Hall is open. Inside, forty people sit around a long table and nobody looks up. Helena Brook checks the quorum and asks who speaks for Coney Island. Then she asks what you have come to change in the minutes.": "Дверь Сити-холла открыта. Внутри за длинным столом сидят сорок человек, и никто не поднимает глаз. Хелена Брук проверяет кворум и спрашивает, кто говорит от имени Кони-Айленда. Потом спрашивает, что ты пришёл исправить в протоколе.",
+    "The door of City Hall is open. Inside, forty people sit around a long table and nobody looks up. Helena Brook checks the quorum and asks who speaks for Coney Island. Then she asks what you have come to change in the minutes.": "Дверь городской ратуши открыта. Внутри за длинным столом сидят сорок человек, и никто не поднимает глаз. Хелена Брук проверяет кворум и спрашивает, кто говорит от имени Кони-Айленда. Потом спрашивает, что ты пришёл исправить в протоколе.",
     "Have the minutes read out to every station (proof)": "Добиться, чтобы протокол зачитали для всех станций (доказательство)",
     "Keep quiet in exchange for a place on their list": "Молчать в обмен на место в их списке",
     "Hand the Floor over to the Directorate": "Отдать Этаж Дирекции",
@@ -1062,6 +1062,68 @@
     "A peddler drags a sled of pipe sections and old instrument casings through your tunnel. He will not say where he got them. The price is fixed, he says, no matter who you are.": "Через твой тоннель торговец тащит санки с обрезками труб и старыми корпусами приборов. Откуда они, не говорит. Цена твёрдая, говорит он, кто бы ты ни был.",
     "Buy all of it (Iron +2)": "Купить всё (железо +2)",
     "Buy half (Iron +1)": "Купить половину (железо +1)",
-    "Let him pass": "Пропустить"
+    "Let him pass": "Пропустить",
+    "A salvage crew brings you a Stillwell evacuation order and a supply memo dated three months before the Silence. Someone stocked a shelter while New York was still going to work. Keep the evidence, share it, or destroy the first lead you have.": "Разведчики принесли приказ об эвакуации Стиллвелла и ведомость припасов за три месяца до Тишины. Убежище готовили заранее, пока остальные жили обычной жизнью. Сохраните документы, прочтите их людям или уничтожьте первую зацепку.",
+    "Read it aloud on the platform": "Прочесть вслух на платформе",
+    "File it quietly in the workshop": "Тихо подшить к бумагам в мастерской",
+    "Your engineer hears forty-one taps repeating along a service pipe. The pattern is too regular to dismiss without checking. Tracing it could reveal another shelter. Sending someone after an unknown signal could also lose them.": "Инженер слышит в служебной трубе повторяющуюся серию из сорока одного удара. Ритм слишком точный, чтобы просто отмахнуться. Проверка может вывести к другому убежищу. А может стоить разведчика.",
+    "Send someone to follow the pipe": "Послать кого-нибудь пройти вдоль трубы",
+    "A grower brings eleven names of neighbors who went above ground when the gates closed. None returned. She asks for a public reading so their families will know the station has not forgotten them.": "Работница с грядок принесла одиннадцать имён. Эти соседи вышли наверх, когда закрылись ворота, и не вернулись. Она просит прочесть список при всех, чтобы семьи знали: станция помнит погибших.",
+    "A courier says the emergency administration is still inside City Hall. Survivors call it the Floor. Its records may explain who received shelter before the Silence. A scout can check the story, for a price.": "Курьер уверяет, что в городской ратуше сохранилась чрезвычайная администрация. Выжившие называют её Этажом. В её записях может быть ответ, кому заранее выделили убежища. Разведчик проверит слух, если заплатить.",
+    "Pay a scout to go and look": "Нанять разведчика",
+    "A resident asks to describe the night New York went silent. Other people have stories too, but the next shift is waiting. Make time to hear them, limit the meeting, or send everyone back to work.": "Житель просит рассказать о ночи, когда город замолчал. Другим тоже есть что сказать, но скоро новая смена. Выслушайте их, ограничьте встречу или отправьте всех работать.",
+    "Gather the platform and listen": "Собрать всех на платформе и выслушать",
+    "At the water point, a girl asks when she can see the sky again. Her mother cannot answer. You can admit what you do not know, offer a promise, or ask the Synod to comfort her.": "У воды девочка спрашивает, когда снова увидит небо. Мать не знает, что сказать. Можно признаться в неведении, дать обещание или попросить Синод её утешить.",
+    "Bernie shows you a surviving corner of the Stillwell order. It told his crew to lock the gates while people were still outside. He kept it because he could not bear to destroy every trace. He wants you to decide what to do with it.": "Берни показывает уцелевший угол приказа со Стиллвелла. Бригаде велели закрыть ворота, пока снаружи оставались люди. Он не смог уничтожить последнее доказательство. Теперь просит вас решить его судьбу.",
+    "Take the scrap and ask his price": "Взять обрывок и спросить, чего он хочет взамен",
+    "You destroyed the Stillwell copy for Bernie, but you remember its first instruction: lock the gates against the crowd. Writing it down will preserve testimony. It will not turn your memory back into the missing original.": "Вы сожгли копию по просьбе Берни, но помните первый приказ: закрыть ворота перед толпой. Запись сохранит свидетельство. Подлинный документ она не вернёт.",
+    "Write down what you remember": "Записать, что помнишь",
+    "Abelard opens the reserve ledger at his own signature. Before the Silence, his office ordered food for four thousand at a terminal with three hundred workers. He knew the figures were wrong. He wants someone else to carry that knowledge.": "Абелард открывает резервный журнал на своей подписи. До Тишины его контора заказала паёк на четыре тысячи для терминала с тремястами рабочими. Он видел несоответствие. Теперь просит вас прочесть журнал.",
+    "Read it to the end": "Дочитать до конца",
+    "After your deal, a Directorate clerk leaves a reserve-ledger page on your desk. It records advance supplies for four thousand and bears Abelard's signature. Copying it could give you evidence your new allies would rather control.": "После вашей сделки писарь Дирекции оставил страницу резервного журнала. Припасы на четыре тысячи, закупленные заранее. Подпись Абеларда. Копия даст вам доказательство, которое ваши новые союзники предпочли бы держать у себя.",
+    "Copy the figures before anyone comes back": "Переписать цифры, пока никто не вернулся",
+    "Dorothy plays her surface recording. After the wind comes a regular click. She admits the signal led an earlier expedition out, and nobody returned. You can preserve the evidence without pretending it proves the surface is safe.": "Дороти включает запись с поверхности. За шумом ветра слышны ровные щелчки. По этому сигналу уже ушла экспедиция и не вернулась. Запись стоит сохранить, но безопасную поверхность она не обещает.",
+    "Ask to hear it again": "Попросить включить ещё раз",
+    "The woman who went to listen at the grate returns. She heard wind and regular clicks. Your public promise to stay underground has not stopped people searching for answers. Record her testimony or suppress it.": "Женщина, ходившая к решётке, вернулась. Она слышала ветер и ровные щелчки. Ваш призыв оставаться под землёй не заставил людей отказаться от поисков. Запишите её рассказ или потребуйте молчать.",
+    "Write down exactly what she says": "Записать её слова в точности",
+    "Marcel offers a packet he bought from both City Hall and the Directorate. The matching pages suggest they shared plans before the Silence. He will sell evidence, but he is still deciding whom else to approach.": "Марсель предлагает пакет документов, купленных у городской ратуши и Дирекции. Совпадающие страницы указывают на общие планы ещё до Тишины. Он готов продать доказательства. И всё ещё решает, кому предложить их следом.",
+    "Buy the packet": "Купить пакет",
+    "Haggle him down and take only a transcript": "Сбить цену и взять только расшифровку",
+    "Marcel returns the station books you let him inspect. Inside is a packet linking City Hall to the Directorate's advance preparations. He now knows your shortages. In exchange, you know something dangerous about his other customers.": "Марсель вернул тетради станции, которые вы разрешили ему изучить. Внутри пакет о совместных приготовлениях городской ратуши и Дирекции. Теперь ему известны ваши слабые места. Вам известна опасная тайна его других клиентов.",
+    "Keep the packet": "Оставить пакет себе",
+    "Niki guides you through a flooded passage to a military shelter called Quarantine. Soldiers are still behind its sealed door. Marking this route could bring rescue or conflict. Turning back leaves the entrance known only to her guides.": "Ники провела вас по затопленному ходу к военному убежищу «Карантин». За закрытой дверью остались солдаты. Отмеченный маршрут даст возможность помочь им или напасть. Если уйти, путь останется только у проводников Ники.",
+    "Go all the way with her and mark the route": "Пройти с ней до конца и отметить путь",
+    "After paying Niki's toll, you find her guides' chalk route toward Quarantine. Copying it gives you a way to the military shelter. Erasing it protects her monopoly and may strand the next traveler.": "После уплаты Ники вы нашли меловые указатели её проводников к «Карантину». Копия откроет путь к военному убежищу. Если стереть метки, её монополия сохранится, но следующий путник может заблудиться.",
+    "Copy the marks": "Перерисовать знаки",
+    "Helena Brook opens City Hall's emergency records. She represents the Floor, the administration that chose who would receive shelter. You can publish the minutes, trade silence for access, or give the Directorate control of the office.": "Хелена Брук открывает чрезвычайные протоколы городской ратуши. Она представляет Этаж, администрацию, решавшую, кого пустят в убежища. Можно обнародовать записи, обменять молчание на допуск или передать контору Дирекции.",
+    "Have the minutes read out to every station": "Добиться, чтобы протокол зачитали для всех станций",
+    "Captain Ray Dawson answers through Quarantine's door. His surviving soldiers still obey an order to admit nobody. Proof of the old gate order could persuade him to release them. Force would open a different kind of negotiation.": "Капитан Рэй Доусон отвечает через смотровую щель «Карантина». Его солдаты всё ещё исполняют приказ никого не впускать. Доказательство старого приказа поможет убедить его вывести людей. Силой можно добиться другого разговора.",
+    "Show him the order the Depot burned": "Предъявить приказ, сожжённый Депо",
+    "Dr. Theodor Reed shows you the Observatory's measurements. He predicts a possible surface window in week forty-one. Testimony could help him check the signal. You can support his people or take their instruments, but a prediction is not a guarantee.": "Доктор Теодор Рид показывает замеры Обсерватории. Он предполагает, что на сорок первой неделе появится возможность выйти наверх. Свидетельства помогут проверить сигнал. Можно помочь учёным или забрать приборы. Прогноз ещё не гарантия.",
+    "Give him your people's testimonies": "Отдать ему свидетельства твоих людей",
+    "Take his instruments": "Забрать его приборы",
+    "Your people need a plan beyond surviving another shift. Publish what you learned, prepare a climb using the Observatory's findings, or let the Directorate impose its order. Each route needs evidence and allies. You can still wait if you are not ready.": "Людям нужен план, кроме очередной пережитой смены. Обнародуйте находки, готовьте выход по данным Обсерватории или примите порядок Дирекции. Для каждого пути нужны доказательства и союзники. Если не готовы, ещё можно подождать.",
+    "Open the door: send everything down every wire": "Открыть дверь: передать всё по всем проводам",
+    "Prepare the climb for week forty-one": "Готовить подъём к сорок первой неделе",
+    "Close the ledger: the Directorate keeps the lists, the rest stays hidden": "Закрыть ведомость: списки у Дирекции, остальное под спудом",
+    "Your crew finds dosimeters in a flooded service room. Their readings cannot be trusted until the instruments are cleaned. Repair them for future expeditions, sell them, or leave them without sending anyone into the water.": "Бригада нашла дозиметры в затопленном помещении. Показаниям нельзя верить, пока приборы не очищены. Можно восстановить их для вылазок, продать или оставить, не рискуя людьми в воде.",
+    "Carry them out and clean them": "Вынести и отчистить",
+    "A scout has located a dead substation two stops north. Copper and sealed instruments remain inside. A full salvage crew could bring back more; a single scout risks fewer lives. Neither knows what damaged the place.": "Разведчик нашёл заброшенную подстанцию в двух остановках к северу. Внутри остались медь и приборы. Бригада принесёт больше, одиночка подвергнет риску меньше людей. Что разрушило подстанцию, пока неизвестно.",
+    "Send a crew to strip it": "Отправить бригаду разобрать её",
+    "Send one scout to look and come back": "Послать одного разведчика: посмотреть и вернуться",
+    "A peddler offers salvaged instrument parts. They could help equip an expedition, but buying them uses supplies your station may need for repairs. He will sell the lot or split it.": "Торговец предлагает детали приборов. Они пригодятся для экспедиции, но покупка отнимет средства у ремонта станции. Он готов продать весь груз или половину.",
+    "Buy all of it": "Купить всё",
+    "Buy half": "Купить половину",
+    "Your engineer hears forty one taps repeating along a service pipe. The pattern is too regular to dismiss without checking. Tracing it could reveal another shelter. Sending someone after an unknown signal could also lose them.": "Инженер слышит в служебной трубе повторяющуюся серию из сорока одного удара. Ритм слишком точный, чтобы просто отмахнуться. Проверка может вывести к другому убежищу. А может стоить разведчика.",
+    "After your deal, a Directorate clerk leaves a reserve ledger page on your desk. It records advance supplies for four thousand and bears Abelard's signature. Copying it could give you evidence your new allies would rather control.": "После вашей сделки писарь Дирекции оставил страницу резервного журнала. Припасы на четыре тысячи, закупленные заранее. Подпись Абеларда. Копия даст вам доказательство, которое ваши новые союзники предпочли бы держать у себя.",
+    "Dr. Theodor Reed shows you the Observatory's measurements. He predicts a possible surface window in week forty one. Testimony could help him check the signal. You can support his people or take their instruments, but a prediction is not a guarantee.": "Доктор Теодор Рид показывает замеры Обсерватории. Он предполагает, что на сорок первой неделе появится возможность выйти наверх. Свидетельства помогут проверить сигнал. Можно помочь учёным или забрать приборы. Прогноз ещё не гарантия.",
+    "A question at the water point": "Вопрос у воды",
+    "A young resident asks when she can see the sky again. Other people stop to hear your answer. Admit what you do not know, offer a promise, or suggest that the Synod may help her cope with the uncertainty.": "Молодая жительница спрашивает, когда снова увидит небо. Остальные остановились послушать ваш ответ. Можно признаться в неведении, дать обещание или предложить обратиться к Синоду за поддержкой.",
+    "The Stillwell copy is gone. Since your agreement with Bernie, you keep remembering its first instruction: lock the gates against the crowd. Write down that testimony or let it fade. Memory will not replace the missing original.": "Копии приказа больше нет. После соглашения с Берни вам снова вспоминается первая строка: закрыть ворота перед толпой. Запишите свидетельство или постарайтесь забыть. Память не заменит уничтоженный подлинник.",
+    "Jonah shuts the workshop door with his boot and lays a damp waxcloth folder under the lamp. Inside sits a stamped Stillwell gate order beside a reserve ration manifest for four thousand souls, signed three full months before the Flash. \"Somebody stocked private bunkers while Brooklyn was still riding the morning train to work,\" Jonah says, his voice tight with anger. \"Do we read this aloud on the platform, lock it in our files, or feed it to the stove before panic starts?\"": "Джона прикрывает дверь мастерской сапогом и кладёт под лампу отсыревшую вощёную папку. Внутри лежат казённый приказ запереть ворота Стиллуэлла и накладная резервных пайков на четыре тысячи человек, подписанная за три полных месяца до Вспышки. «Кто то набивал закрытые бункеры едой, пока весь Бруклин спокойно ездил в утренних вагонах на работу», глухо цедит Джона, сжимая челюсти. «Прочтём это вслух при всех на платформе, спрячем под замок в бумагах или сожжём в печке от греха подальше?»",
+    "At three in the morning Mara wakes you with a wrench in her hand and leads you to the sweating iron pipe along the wall. Clink, clink, clink: forty one measured taps, ten seconds of silence, then forty one again. \"Cooling iron doesn't keep time like a metronome,\" Mara whispers while Old Man Coney crosses himself in the doorway. \"Someone out there is counting. Do we stay up listening, pay three materials to send a scout down that line, or tell the bunks it is only settling steel?\"": "В три часа ночи Мара будит вас с ключом в руке и ведёт к запотевшей чугунной трубе вдоль стены. Тонкий звон идёт как по часам: ровно сорок один удар, десять секунд тишины, и снова сорок один. «Остывающий чугун не держит ритм метронома», шепчет Мара, пока Старик Кони хмурится в дверях. «Кто то на том конце ведёт точный счёт. Будем дежурить у трубы, дадим три материала разведчику пройти вдоль линии или скажем людям, что это просто играет металл?»",
+    "Nora Kim waits by the water tap holding a torn cardboard flap written over in pencil: eleven names of neighbors from our stair who climbed back into the toxic street smog on the first night and never came down. \"Their kin walk past that welded bulkhead every shift without a grave to touch,\" she says softly. \"Let me read these eleven names aloud on the platform just once so nobody thinks this station forgot their faces.\"": "Нора Ким ждёт у водяной колонки, прижимая к груди кусок картона с одиннадцатью карандашными строчками: имена соседей с нашей лестницы, которые в первую ночь поднялись обратно в ядовитый уличный смог и не вернулись. «Их родные каждую смену ходят мимо заваренного шлюза, где даже могильного камня нет», тихо просит она. «Разреши один раз прочесть эти одиннадцать имён вслух на платформе, чтобы люди знали: станция никого не забыла».",
+    "A mud splashed Exchange runner warms his hands at your stove, swearing over hot broth that generator lamps still burn deep beneath Manhattan's City Hall. \"Clerks and commissioners locked themselves in before the Flash and never adjourned the session,\" he mutters, tapping his temple. \"Folks up north call them the Floor, and their ledgers list every stocked shelter in New York. Pay four tokens and my scout will slip up the line and bring back a page.\"": "Забрызганный грязью гонец Биржи греет ладони у вашей печки и над кружкой бульона клянётся, что глубоко под ратушей Манхэттена до сих пор горят лампы. «Чиновники заперлись там ещё до Вспышки и так и не закрыли чрезвычайное заседание», бормочет он, понижая голос. «На севере их прозвали Этажом, и в их протоколах записан каждый тайный склад Нью Йорка. Дай четыре жетона, и разведчик принесёт тебе лист из их бумаг».",
+    "An old tunnel peddler in a patched rubber coat hauls a wooden sled across your platform, iron runners screeching on the tiles as he unwraps oiled canvas around brass pressure gauges and intact relay coils. \"Pulled these dry out of a sealed signal tower south of Brighton,\" he rasps without meeting anyone's eyes. \"Five tokens takes the whole sled, three takes half, and I don't haggle twice.\"": "Старый туннельный коробейник в латаном прорезиненном плаще втаскивает на платформу деревянные санки, с визгом полозьев по плитке разворачивая промасленный брезент с латунными манометрами и целыми катушками реле. «Снял посуху с запечатанного поста южнее Брайтона», сипит он, не поднимая глаз. «За пять жетонов забирай все санки целиком, за три отдам половину, и дважды я не торгуюсь»."
   }
 }

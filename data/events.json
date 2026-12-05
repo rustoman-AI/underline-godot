@@ -1,212 +1,1564 @@
 [
-  {"id": "lamps", "banner": "dark", "tag": "dark", "title": "A belt snaps on the grow lamps", "major": true, "min_week": 5, "max_week": 12, "weight": 4, "cooldown": 99, "follow": "lamps_next", "text": "The drive belt on the hydroponic lamps has snapped. Without light the beds will die this week. The only spare belt is on a workshop machine.", "choices": [
-    {"id": "fix", "label": "Take the belt off a workshop machine", "cost": {"materials": 8}, "hope": 0},
-    {"id": "lose", "label": "Let this crop die", "food": -18, "hope": -2}
-  ]},
-  {"id": "refugees", "banner": "refugees", "tag": "sleep", "title": "People at the gate", "major": true, "min_week": 6, "weight": 3, "cooldown": 10, "follow": "refugees_next", "text": "Five people are at the gate. Their tunnel north of Atlantic Av collapsed and they have nowhere else to go. Five more mouths, and five more pairs of hands.", "choices": [
-    {"id": "take", "label": "Let them in", "people": 5, "hope": 0, "discontent": 2},
-    {"id": "turn", "label": "Keep the gate shut", "hope": -4, "discontent": 1}
-  ]},
-  {"id": "clog", "banner": "rat", "tag": "scrap", "title": "The filters are clogged", "sasha": true, "major": false, "weight": 2, "cooldown": 8, "follow": "clog_next", "who": "Mara", "text": "Mara says the charcoal in the air filters is clogged and dust is getting into the passages. To clean it, one filter has to stop for a while.", "choices": [
-    {"id": "clean", "label": "Stop one filter and clean it", "cost": {"power": 4}, "air": -4, "hope": 0},
-    {"id": "run", "label": "Leave it running dirty (the filters work worse)", "discontent": 3, "efficiency": -0.08}
-  ]},
-  {"id": "quarrel", "banner": "quarrel", "tag": "quarrel", "title": "A quarrel on the platform", "sasha": true, "major": false, "weight": 2, "cooldown": 8, "follow": "quarrel_next", "who": "Jonah", "text": "Jonah and Owen are shouting across the platform about who ate the extra rations. Everyone has stopped work to watch.", "choices": [
-    {"id": "hear", "label": "Hear them both out", "influence": -2, "discontent": -1},
-    {"id": "shut", "label": "Send them both back to work", "discontent": 4, "hope": -1}
-  ]},
-  {"id": "preacher", "banner": "preacher", "tag": "chapel", "title": "A sermon in the passage", "sasha": true, "major": false, "min_week": 3, "weight": 2, "cooldown": 8, "follow": "preacher_next", "who": "Ellis", "text": "Ellis is preaching the Synod's teaching by the filter room, and a few of your people have stopped to listen. Let it go on, and the Synod takes root on your station.", "choices": [
-    {"id": "allow", "label": "Let Ellis preach (the Synod gains followers)", "hope": 1, "synod": 6},
-    {"id": "stop", "label": "Break it up", "discontent": 2, "hope": -1}
-  ]},
-  {"id": "smuggler", "banner": "toll", "tag": "scrap", "title": "A crate with no stamp", "sasha": true, "major": false, "min_week": 4, "weight": 2, "cooldown": 8, "follow": "smuggler_next", "who": "Fran", "text": "Fran has a crate brought in through Bowling Green. No stamp, no receipt, and it is worth good tokens. The Exchange traders will take a refusal badly.", "choices": [
-    {"id": "take", "label": "Take the crate", "tokens": 10, "discontent": 1},
-    {"id": "refuse", "label": "Send it back (the Exchange takes offence)", "hope": -1, "opinion_exchange": -4}
-  ]},
-  {"id": "rumble", "banner": "flood", "tag": "labor", "title": "A rumble under the platform", "sasha": true, "major": false, "min_week": 6, "weight": 2, "cooldown": 8, "requires": "digging", "follow": "rumble_next", "who": "Lila", "text": "Lila's dig crew has broken into a hollow and dust is pouring into the lower level. Props will cost materials. Dig on without them and someone will breathe that dust and fall sick.", "choices": [
-    {"id": "shore", "label": "Put in props", "cost": {"materials": 4}, "hope": 0},
-    {"id": "push", "label": "Keep digging without props", "hope": -2, "sick": 1, "trait_absent": {"Claustrophobic": 2}}
-  ]},
-  {"id": "static", "banner": "headphones", "tag": "dark", "title": "A voice in the static", "sasha": true, "major": false, "min_week": 8, "weight": 1, "cooldown": 14, "follow": "static_next", "who": "June", "text": "In the static on June's radio, or in a pipe that sounds like one, a voice says one word twice: \"Floor\". June asks whether she should write down what she hears.", "choices": [
-    {"id": "log", "label": "Have her write down every word", "papers": 1, "hope": 0},
-    {"id": "ignore", "label": "Tell her to ignore it", "hope": -1}
-  ]},
-  {"id": "market_food", "banner": "market_next", "tag": "hunger", "title": "Traders with sacks", "sasha": true, "major": false, "min_week": 2, "weight": 3, "cooldown": 8, "follow": "market_next", "who": "Benny", "text": "Benny waves in a handcar from the Exchange side. The sacks of food are real, but the price is steep.", "choices": [
-    {"id": "buy", "label": "Buy the sacks", "cost": {"tokens": 12}, "food": 16},
-    {"id": "pass", "label": "Let them through without a toll", "discontent": 1, "opinion_exchange": 2}
-  ]},
-  {"id": "desertion", "banner": "letter", "tag": "sleep", "title": "Two bunks are empty", "major": false, "min_discontent": 40, "weight": 2, "cooldown": 10, "follow": "desertion_next", "text": "In the night two residents walked off into the tunnel toward the river. They left their name tags on their bunks. A crew could still catch them.", "choices": [
-    {"id": "search", "label": "Send a crew after them", "cost": {"food": 4}, "hope": 0},
-    {"id": "let", "label": "Let them go", "people": -2, "discontent": -1, "hope": -3}
-  ]},
-  {"id": "wire", "banner": "dark", "tag": "dark", "title": "Spare cable", "sasha": true, "major": false, "weight": 2, "cooldown": 8, "who": "Mara", "text": "Mara's crew finds a spool of cable in a sealed locker: old Depot stock nobody remembers. Use it yourselves, or sell it.", "choices": [
-    {"id": "reel", "label": "Take it to the workshop", "materials": 8},
-    {"id": "trade", "label": "Sell it to passing traders", "hope": -1, "tokens": 8, "materials": 2}
-  ]},
-  {"id": "cough", "banner": "cough", "tag": "sleep", "title": "A wet cough", "sasha": true, "major": false, "min_week": 8, "weight": 2, "cooldown": 9, "follow": "cough_next", "who": "Ruth", "text": "Ruth and two others on the platform are coughing into their sleeves. Put them to bed and the cough may stop with them. Keep them working and it will spread.", "choices": [
-    {"id": "beds", "label": "Put them to bed and lose their shift", "cost": {"food": 4}, "sick": 1, "hope": 0},
-    {"id": "work", "label": "Make them work through it", "sick": 3, "discontent": 2}
-  ]},
-  {"id": "leak", "banner": "flood", "tag": "dark", "title": "A drip over the bunks", "major": false, "min_week": 2, "weight": 2, "cooldown": 8, "follow": "leak_next", "who": "Pete", "text": "Pete finds water dripping over the bunks. Left alone it will get worse, and when the flood comes the water will reach the rooms.", "choices": [
-    {"id": "patch", "label": "Patch it with workshop cloth (protects from the flood)", "cost": {"materials": 3}, "hope": 0, "flag": "leak_patched"},
-    {"id": "buckets", "label": "Put out buckets and move on", "discontent": 2, "hope": -1}
-  ]},
-  {"id": "nightshift", "banner": "brownout", "tag": "sleep", "title": "Hal will not sleep", "major": false, "min_week": 2, "weight": 2, "cooldown": 8, "who": "Hal", "text": "Hal can't sleep and walks the platform all night. The night shift says he is a danger at the machines and wants him kept away from the tools.", "choices": [
-    {"id": "bench", "label": "Put him on night watch", "hope": 1, "discontent": -1},
-    {"id": "order", "label": "Order him to bed", "discontent": 2, "hope": -1}
-  ]},
-  {"id": "ration", "banner": "ration", "tag": "hunger", "title": "Owen counts the bowls", "major": false, "min_week": 3, "weight": 2, "cooldown": 8, "who": "Owen", "text": "Owen counts the bowls twice: tonight there is one meal too few. Either everyone eats a little less, or someone goes hungry until tomorrow.", "choices": [
-    {"id": "share", "label": "Split what there is between everyone", "food": -2, "discontent": 1},
-    {"id": "hold", "label": "Someone goes without, promise more tomorrow", "hope": -1, "discontent": 2}
-  ]},
-  {"id": "tools", "banner": "tools", "tag": "tools", "title": "Samira's drill walks off", "major": false, "min_week": 3, "weight": 2, "cooldown": 8, "who": "Samira", "text": "Samira's drill is gone from its peg in the workshop. Someone borrowed it and never brought it back.", "choices": [
-    {"id": "ask", "label": "Go room to room and ask", "influence": -1, "hope": 0},
-    {"id": "drop", "label": "Let it go", "discontent": 1, "hope": -1}
-  ]},
-  {"id": "bunks", "banner": "sleep", "tag": "sleep", "title": "Ada wants a curtain", "major": false, "min_week": 4, "weight": 2, "cooldown": 8, "who": "Ada", "text": "Ada asks for a curtain between the bunks. It is a small thing, and everyone is waiting to see how you answer.", "choices": [
-    {"id": "hang", "label": "Hang a curtain", "cost": {"materials": 2}, "hope": 1},
-    {"id": "no", "label": "Refuse: the cloth is needed for the filters", "discontent": 2}
-  ]},
-  {"id": "salt", "banner": "hunger", "tag": "hunger", "title": "Nora tastes salt in the air", "major": false, "min_week": 5, "weight": 2, "cooldown": 8, "who": "Nora", "text": "Nora tastes salt in the air by the east wall. There is a crack there, and the river is closer than the map says.", "choices": [
-    {"id": "seal", "label": "Seal the crack", "cost": {"materials": 3}, "hope": 0},
-    {"id": "note", "label": "Write it down and leave it", "hope": -1, "discontent": 1}
-  ]},
-  {"id": "scrap", "banner": "scrap", "tag": "scrap", "title": "Vic's scrap pile", "major": false, "min_week": 2, "weight": 2, "cooldown": 8, "who": "Vic", "text": "Vic has gathered a pile of scrap. The workshop could use it, but Vic says it is his, and taking it will cause bad blood.", "choices": [
-    {"id": "shop", "label": "Take it for the workshop anyway", "materials": 4, "discontent": 1},
-    {"id": "leave", "label": "Leave it with Vic", "hope": -1}
-  ]},
-  {"id": "overtime", "banner": "labor", "tag": "labor", "title": "Rob won't leave his machine", "major": false, "min_week": 4, "weight": 2, "cooldown": 8, "who": "Rob", "text": "Rob has worked two shifts in a row and will not leave his machine. The next shift is standing behind him with nothing to do.", "choices": [
-    {"id": "relief", "label": "Send him off to eat", "food": -1, "hope": 1},
-    {"id": "keep", "label": "Let him finish the run", "discontent": 2, "hope": -1}
-  ]},
-  {"id": "hymn", "banner": "chapel", "tag": "chapel", "title": "Tess starts a hymn", "major": false, "min_week": 3, "weight": 2, "cooldown": 8, "who": "Tess", "text": "Tess starts a hymn in the passage. It is not a Synod hymn. People join in anyway.", "choices": [
-    {"id": "join", "label": "Let her finish", "hope": 2, "discontent": -1},
-    {"id": "quiet", "label": "Ask for quiet on the platform", "discontent": 1, "hope": -1}
-  ]},
-  {"id": "drill", "banner": "labor", "tag": "labor", "title": "Paul's old route", "major": false, "min_week": 5, "weight": 2, "cooldown": 8, "who": "Paul", "text": "Paul swears he can still drive a handcar to the ferry by his old route. That tunnel is not on your map. If he gets through, more stations will hear of you.", "choices": [
-    {"id": "map", "label": "Send him with a lamp and a partner", "hope": 0, "influence": 2},
-    {"id": "stay", "label": "Keep him at the station", "discontent": 1, "hope": -1}
-  ]},
-  {"id": "lamps_next", "tag": "dark", "title": "The beds remember the belt", "banner": "lamps_next", "chain_only": true, "weight": 1, "text": "The hydroponic beds still have not recovered.", "by": {"fix": "The new belt holds. The beds are back, and the crew knows who climbed in for it.", "lose": "The lost crop is still talked about at meals. The next belt looks worn too."}, "choices": [
-    {"id": "thank", "label": "Thank the crew in front of everyone", "hope": 1},
-    {"id": "move", "label": "Get back to work", "discontent": 1}
-  ]},
-  {"id": "refugees_next", "banner": "refugees", "tag": "sleep", "title": "Back at the gate", "chain_only": true, "weight": 1, "text": "Someone from that crowd is back at the gate.", "by": {"take": "One of the people you took in has family still outside. They ask if the yard can stand one more.", "turn": "The people you turned away left a mark on the gate. A child keeps calling their names."}, "choices": [
-    {"id": "open", "label": "Promise to let their people in later", "hope": -1, "discontent": 1},
-    {"id": "names", "label": "Write down the names and promise nothing", "hope": -2}
-  ]},
-  {"id": "clog_next", "tag": "scrap", "title": "Mara opens the stacks again", "banner": "clog", "chain_only": true, "weight": 1, "who": "Mara", "text": "Mara is back at the charcoal.", "by": {"clean": "Mara's crew still talks about the shift they stopped the filter to clean it. The dust is back.", "run": "Mara still tastes the dust from the week she left the filter running."}, "choices": [
-    {"id": "clean", "label": "Clean it properly this time", "cost": {"power": 2}, "hope": 0},
-    {"id": "live", "label": "Live with the dust", "discontent": 2, "hope": -1}
-  ]},
-  {"id": "quarrel_next", "tag": "quarrel", "title": "Jonah and Owen again", "banner": "quarrel", "chain_only": true, "weight": 1, "who": "Jonah", "text": "Jonah and Owen are not finished.", "by": {"hear": "Jonah and Owen kept the peace you made, until the bowls came up short again.", "shut": "Jonah and Owen are louder than last time. Sending them back to work did not settle it."}, "choices": [
-    {"id": "table", "label": "Sit them down to eat at one table", "food": -1, "discontent": -1},
-    {"id": "split", "label": "Put them on different shifts", "discontent": 2, "hope": -1}
-  ]},
-  {"id": "preacher_next", "banner": "preacher", "tag": "chapel", "title": "Ellis asks for a room", "chain_only": true, "weight": 1, "who": "Ellis", "text": "Ellis wants a room for the talking.", "by": {"allow": "Ellis says the sermon you allowed needs a room now, not a passage.", "stop": "Ellis is quieter, and the people you pulled away from the sermon have not forgotten."}, "choices": [
-    {"id": "corner", "label": "Give Ellis a corner of the meeting hall", "hope": 1, "discontent": 1},
-    {"id": "no", "label": "Keep the hall for everyone", "discontent": 2, "hope": -1}
-  ]},
-  {"id": "smuggler_next", "tag": "scrap", "title": "Fran has another crate", "banner": "smuggler_next", "chain_only": true, "weight": 1, "who": "Fran", "text": "Fran is back with another offer.", "by": {"take": "Fran says the crate you took opened a route. She can run it again, for a cut.", "refuse": "Fran tells the line you sent her crate back. The next offer is smaller, and colder."}, "choices": [
-    {"id": "cut", "label": "Take your cut and say nothing", "tokens": 4, "discontent": 2},
-    {"id": "end", "label": "Stop dealing with Fran (the Exchange takes offence)", "hope": -1, "opinion_exchange": -2}
-  ]},
-  {"id": "rumble_next", "tag": "labor", "title": "Lila will not go back down", "banner": "rumble_next", "chain_only": true, "weight": 1, "who": "Lila", "text": "Lila stands on the platform and will not go near the ladder.", "by": {"shore": "Lila says the shore you built held. She still will not be the first one down.", "push": "Lila remembers being told to keep digging. She will not take the ladder."}, "choices": [
-    {"id": "pair", "label": "Send her down with a partner", "hope": 0, "discontent": 1},
-    {"id": "up", "label": "Keep her on the upper level", "hope": -1, "discontent": 1}
-  ]},
-  {"id": "static_next", "tag": "dark", "title": "June hears it twice", "banner": "static", "chain_only": true, "weight": 1, "who": "June", "text": "June has the word again.", "by": {"log": "June brings the page you told her to keep. The voice said Floor a second time.", "ignore": "June heard it again, after you told her to ignore it. She wrote it down anyway."}, "choices": [
-    {"id": "keep", "label": "Add it to the papers", "papers": 1, "hope": 0},
-    {"id": "stop", "label": "Take her off the radio", "hope": -1, "discontent": 1}
-  ]},
-  {"id": "market_next", "tag": "hunger", "title": "Benny's traders come back", "banner": "market_food", "chain_only": true, "weight": 1, "who": "Benny", "text": "Benny's traders are at the handcar again.", "by": {"buy": "Benny's traders are back with more sacks, because you paid last time.", "pass": "Benny's traders are back. They remember that you let them pass, and the price has not improved."}, "choices": [
-    {"id": "buy", "label": "Buy a smaller load", "cost": {"tokens": 6}, "food": 8},
-    {"id": "wave", "label": "Wave them through", "discontent": 1, "hope": -1}
-  ]},
-  {"id": "desertion_next", "tag": "sleep", "title": "A tag comes back", "banner": "desertion_next", "chain_only": true, "weight": 1, "text": "One of the name tags from the empty bunks has turned up at the station.", "by": {"search": "The crew you sent comes back with one tag and no person. The other bunk is still empty.", "let": "Someone left a tag on the gate. It belongs to one of the two you let go."}, "choices": [
-    {"id": "hang", "label": "Hang the tag in the hall for all to see", "hope": -1, "discontent": -1},
-    {"id": "box", "label": "Put it away in a box", "hope": -2}
-  ]},
-  {"id": "cough_next", "banner": "cough", "tag": "sleep", "title": "Ruth's cough moves", "chain_only": true, "weight": 1, "who": "Ruth", "text": "Ruth's cough is in another room.", "by": {"beds": "The beds you cleared held Ruth. The cough is in the next bunk now.", "work": "Ruth worked through it, like you asked. Two more people are coughing."}, "choices": [
-    {"id": "beds", "label": "Put the sick to bed again", "food": -2, "hope": 0, "sick": 1},
-    {"id": "push", "label": "Keep everyone on shift", "discontent": 2, "sick": 2}
-  ]},
-  {"id": "leak_next", "banner": "flood", "tag": "dark", "title": "Pete's drip is back", "chain_only": true, "weight": 1, "who": "Pete", "text": "Pete is under the same pipe.", "by": {"patch": "The cloth held the first seam. Pete found one more, smaller.", "buckets": "The buckets Pete set are full. The bunks under them are not dry."}, "choices": [
-    {"id": "patch", "label": "Patch the new seam (protects from the flood)", "cost": {"materials": 2}, "hope": 1, "flag": "leak_patched"},
-    {"id": "move", "label": "Move the bunks away from the drip", "discontent": 2, "hope": -1}
-  ]},
-  {"id": "toll", "title": "A chain across the tunnel", "major": true, "min_week": 7, "weight": 3, "cooldown": 99, "follow": "toll_next", "who": "Jonah", "text": "Captain Rhee's men have strung a chain across the tunnel on the Jay St side. Every handcar through now pays the Directorate. Jonah says they asked for the yard by name.", "choices": [
-    {"id": "pay", "label": "Pay the toll", "cost": {"tokens": 8}, "opinion_directorate": 2},
-    {"id": "goods", "label": "Pay in cable and bolts", "cost": {"materials": 5}, "opinion_directorate": 2, "discontent": 1},
-    {"id": "detour", "label": "Send the handcars the long way", "opinion_directorate": -4, "influence": -1, "hope": 1}
-  ]},
-  {"id": "toll_next", "title": "Rhee brings a ledger", "banner": "toll", "chain_only": true, "weight": 1, "follow": "toll_last", "who": "Jonah", "text": "Captain Rhee is at the gate with a ledger.", "by": {"pay": "Rhee says the toll you paid was only the first instalment. The ledger now has the yard on a monthly line.", "goods": "Rhee liked the cable. He wants it every month now, and he has already written it down.", "detour": "Rhee's patrol walked the long way your handcars took. Now he knows where it goes."}, "choices": [
-    {"id": "sign", "label": "Sign the ledger", "cost": {"tokens": 10}, "opinion_directorate": 4, "discontent": 1},
-    {"id": "route", "label": "Give him Fran's route instead", "opinion_directorate": 8, "opinion_exchange": -4, "hope": -1},
-    {"id": "bar", "label": "Bar the gate", "opinion_directorate": -8, "hope": 1, "discontent": 1}
-  ]},
-  {"id": "toll_last", "title": "Boots on the platform", "banner": "toll", "chain_only": true, "weight": 1, "who": "Jonah", "text": "Rhee's squad is on the platform.", "by": {"sign": "Rhee is back early. The ledger says the yard is behind, and he brought six men to read it aloud.", "route": "Fran's route is shut. Rhee's men used it to walk straight to your gate. Fran has not said a word to anyone since.", "bar": "Rhee's squad is on the platform. They did not knock."}, "choices": [
-    {"id": "settle", "label": "Pay what he asks", "cost": {"tokens": 14}, "opinion_directorate": 8, "hope": -2},
-    {"id": "lin", "label": "Ask Broker Lin to stand with you", "cost": {"influence": 3}, "opinion_exchange": 4, "opinion_directorate": -4},
-    {"id": "guard", "label": "Put the platform guard at the gate", "opinion_directorate": -8, "hope": 2, "discontent": 1}
-  ]},
-  {"id": "knock", "title": "Knocking behind the rock", "sasha": true, "major": false, "min_week": 8, "weight": 2, "cooldown": 99, "requires": "digging", "follow": "knock_next", "who": "Leo", "text": "Leo's crew hears knocking behind the rock face. Three slow, three fast. When they stop, it stops.", "choices": [
-    {"id": "answer", "label": "Knock back", "hope": 1},
-    {"id": "cut", "label": "Cut toward the sound", "cost": {"materials": 3}, "trait_absent": {"Claustrophobic": 2}},
-    {"id": "fill", "label": "Fill the cut and keep quiet", "hope": -1, "discontent": 1}
-  ]},
-  {"id": "knock_next", "title": "A hand through the gap", "banner": "knock", "chain_only": true, "weight": 1, "follow": "knock_last", "who": "Leo", "text": "A woman has come through the rock in Leo's cut.", "by": {"answer": "The knocking answered for a week. Then the rock gave, and a woman crawled through. She is thin to the bone, and she says she came up from the Floor.", "cut": "Leo's cut broke into a dry pocket. A woman was sitting in it with her lamp turned low. She says she came up from the Floor.", "fill": "The fill did not hold. Someone dug through it from the other side. A woman, thin to the bone, says she came up from the Floor."}, "choices": [
-    {"id": "feed", "label": "Feed her and write down what she says", "cost": {"food": 3}, "papers": 1, "hope": 1},
-    {"id": "chapel", "label": "Send her to the Synod's chapel", "synod": 3, "trait_hope": {"Devout": 1}},
-    {"id": "back", "label": "Send her back down and seal it", "materials": -2, "hope": -2}
-  ]},
-  {"id": "knock_last", "title": "The woman from below", "banner": "knock_last", "chain_only": true, "weight": 1, "who": "Paul", "text": "The woman from the Floor is back in the yard.", "by": {"feed": "She has eaten three days running and drawn a map on the back of a ration card. She says the Floor has power, and it is not sharing. Paul knows the first turn on it.", "chapel": "The Synod sent her back with a blessing and a map they could not read. Paul can. Your devout are already calling her a sign.", "back": "The seal broke from below. The same woman came through again, her hands torn on the rock. She has a map, and she will not go back down."}, "choices": [
-    {"id": "stay", "label": "Give her a bunk", "people": 1, "hope": 1},
-    {"id": "route", "label": "Send Paul's crew down her route", "cost": {"materials": 6}, "papers": 1, "influence": 1},
-    {"id": "gate", "label": "Walk her to the gate", "hope": -1}
-  ]},
-  {"id": "loan", "title": "Broker Lin's advance", "major": false, "min_week": 5, "weight": 2, "cooldown": 99, "follow": "loan_next", "who": "Benny", "text": "Benny brings a note from Broker Lin. The Exchange will advance the yard tokens now. In a few weeks it wants them back, with a cut on top.", "choices": [
-    {"id": "borrow", "label": "Take the advance", "tokens": 14, "opinion_exchange": 2},
-    {"id": "decline", "label": "Thank her and decline", "opinion_exchange": -2}
-  ]},
-  {"id": "loan_next", "title": "Lin's collector", "banner": "loan", "chain_only": true, "weight": 1, "who": "Benny", "text": "The Exchange's collector is at the handcar.", "by": {"borrow": "Lin's collector is at the handcar with the note you signed. The cut is on top, as promised.", "decline": "Lin's collector stops by anyway. The Exchange remembers who turned its money down, and wants a show of goodwill."}, "choices": [
-    {"id": "repay", "label": "Pay Lin in full", "cost": {"tokens": 18}, "opinion_exchange": 4},
-    {"id": "stall", "label": "Pay in cable and ask for time", "cost": {"materials": 6}, "opinion_exchange": -2},
-    {"id": "default", "label": "Tell him the yard is dry", "opinion_exchange": -8, "discontent": 1}
-  ]},
-  {"id": "stores_turn", "banner": "stores_turn", "tag": "hunger", "title": {"en": "The stores are sweating", "ru": "Склад потеет"}, "sasha": true, "major": false, "min_week": 4, "weight": 2, "cooldown": 8, "who": "Bait", "text": {"en": "Bait opens the food store and the air inside is warm and sweet. The top row of sacks is turning. It will not keep another week.", "ru": "Наживка открывает продсклад, а оттуда тянет тёплым и сладким. Верхний ряд мешков пошёл. Ещё неделю не пролежит."}, "choices": [
-    {"id": "feast", "label": {"en": "Cook all of it tonight", "ru": "Сварить всё сегодня же"}, "food": -6, "hope": 2, "discontent": -1},
-    {"id": "pick", "label": {"en": "Sort it by hand and eat the edges", "ru": "Перебрать руками, подпорченное доесть"}, "food": -3, "sick": 1},
-    {"id": "salt", "label": {"en": "Buy salt off the Exchange", "ru": "Купить соль у Биржи"}, "cost": {"tokens": 4}, "opinion_exchange": 2}
-  ]},
-  {"id": "diesel", "banner": "dark", "tag": "dark", "title": {"en": "The last drum rings hollow", "ru": "Последняя бочка звенит пусто"}, "sasha": true, "major": false, "min_week": 6, "weight": 2, "cooldown": 8, "who": "Salty Maggie", "text": {"en": "Salty Maggie knocks on the last fuel drum and it rings high. The generator will run tonight, but not at full.", "ru": "Солёная Мэгги стучит по последней бочке с соляркой, и та звенит высоко. Генератор сегодня поработает, но не в полную силу."}, "choices": [
-    {"id": "scrap", "label": {"en": "Feed it workshop scrap", "ru": "Скормить ему лом из мастерской"}, "cost": {"materials": 6}},
-    {"id": "drum", "label": {"en": "Buy a drum off the Exchange", "ru": "Купить бочку у Биржи"}, "cost": {"tokens": 8}, "opinion_exchange": 2},
-    {"id": "dim", "label": {"en": "Run it at half and dim the lamps", "ru": "Пустить вполсилы и притушить свет"}, "gen_down": true, "discontent": 1, "hope": -1}
-  ]},
-  {"id": "ration_coat", "banner": "ration_coat", "tag": "cough", "title": {"en": "A ration in Barnum's coat", "ru": "Паёк за пазухой у Барнума"}, "sasha": true, "major": false, "min_week": 4, "weight": 2, "cooldown": 8, "who": "Old Man Coney", "text": {"en": "Old Man Coney caught Barnum leaving the kitchen with a ration inside his coat. Barnum says it was for Sylvia, who has been too sick to stand in line for two days. The whole platform saw it.", "ru": "Старик Кони поймал Барнума на выходе из кухни с пайком за пазухой. Барнум говорит, что нёс его Сильвии: она второй день не может выстоять очередь. Это видела вся платформа."}, "choices": [
-    {"id": "dock", "label": {"en": "Dock Barnum's share for a week", "ru": "Урезать Барнуму паёк на неделю"}, "discontent": -1, "hope": -1},
-    {"id": "feed", "label": {"en": "Let it go and bring Sylvia her bowl", "ru": "Простить, а Сильвии отнести миску"}, "cost": {"food": 2}, "hope": 1, "discontent": 1},
-    {"id": "vote", "label": {"en": "Let the platform decide", "ru": "Пусть решает платформа"}, "cost": {"influence": 2}, "discontent": -2}
-  ]},
-  {"id": "armband", "title": "The man without an armband", "major": false, "min_week": 9, "weight": 2, "cooldown": 99, "who": "Owen", "text": "Owen found a Directorate man asleep behind the generator. He took his armband off before he lay down. He asks not to be sent back to Rhee.", "choices": [
-    {"id": "hide", "label": "Give him a bunk and a new name", "people": 1, "opinion_directorate": -4, "hope": 1},
-    {"id": "return", "label": "Walk him back to the chain", "opinion_directorate": 4, "hope": -2},
-    {"id": "north", "label": "Feed him and point him north", "cost": {"food": 2}, "opinion_directorate": -2}
-  ]},
-  {"id": "two_portions", "banner": "two_portions", "tag": "hunger", "title": {"en": "Two portions short", "ru": "Не хватает двух порций"}, "who": "Bait", "text": {"en": "The bowls will not reach the end of the line. Someone eats full, or everyone eats less, or Bait goes to the Dead Pier for what the sea still holds.", "ru": "Мисок не хватит до конца очереди. Кто-то поест досыта, или все поедят меньше, или Наживка пойдёт на Мёртвый пирс за тем, что море ещё отдаёт."}, "major": true, "weight": 0, "chain_only": false, "trigger": {"food_weeks_lt": 1}, "choices": [
-    {"id": "workers", "label": {"en": "Feed the workers first", "ru": "Сначала накормить рабочих"}},
-    {"id": "share", "label": {"en": "Share equally", "ru": "Делить поровну"}},
-    {"id": "pier", "label": {"en": "Send Bait to the Dead Pier", "ru": "Послать Наживку на Мёртвый пирс"}, "map": true}
-  ]},
-  {"id": "breathers_price", "banner": "breathers_price", "tag": "dark", "title": {"en": "The Breathers' price", "ru": "Цена Дышащих"}, "text": {"en": "Bowling Green will sell air, but not for kindness. They want hands, tokens, or a night you will not admit to.", "ru": "Боулинг-Грин продаст воздух, но не из доброты. Им нужны руки, жетоны — или ночь, о которой лучше молчать."}, "major": true, "weight": 0, "chain_only": false, "trigger": {"air_weeks_lt": 1, "station_known": "bowling"}, "choices": [
-    {"id": "lend", "label": {"en": "Lend two residents for four weeks", "ru": "Отдать двоих жителей на четыре недели"}},
-    {"id": "pay", "label": {"en": "Pay in tokens", "ru": "Заплатить жетонами"}},
-    {"id": "night", "label": {"en": "Take it at night", "ru": "Взять ночью"}, "map": true}
-  ]},
-  {"id": "the_list", "banner": "the_list", "tag": "cough", "title": {"en": "The list", "ru": "Список"}, "who": "Ruth", "text": {"en": "The cough has a list now. Seal them below, open every bed, or send three sick to the Slowwalkers at Flushing and hope the Synod still answers.", "ru": "У кашля теперь есть список. Запечатать их внизу, открыть все койки — или отправить троих больных к Медленным ходокам во Флашинг и надеяться, что Синод ещё отвечает."}, "major": true, "weight": 0, "chain_only": false, "trigger": {"season": "cough", "sick_gte": 3}, "choices": [
-    {"id": "seal", "label": {"en": "Seal the lower level", "ru": "Запечатать нижний ярус"}},
-    {"id": "open", "label": {"en": "Open the infirmary to all", "ru": "Открыть медпункт для всех"}},
-    {"id": "flushing", "label": {"en": "Send three sick to Flushing", "ru": "Отправить троих больных во Флашинг"}, "map": true}
-  ]}
+  {
+    "id": "lamps",
+    "banner": "dark",
+    "tag": "dark",
+    "title": "A belt snaps on the grow lamps",
+    "major": true,
+    "min_week": 5,
+    "max_week": 12,
+    "weight": 4,
+    "cooldown": 99,
+    "follow": "lamps_next",
+    "text": "Mara, your engineer, points to the dead grow lamps. A belt has snapped. She can take one from the workshop, but that machine will stop. Without a repair, the food beds lose this week's crop.",
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Take the belt off a workshop machine",
+        "cost": {
+          "materials": 8
+        },
+        "hope": 0
+      },
+      {
+        "id": "lose",
+        "label": "Let this crop die",
+        "food": -18,
+        "hope": -2
+      }
+    ]
+  },
+  {
+    "id": "refugees",
+    "banner": "refugees",
+    "tag": "sleep",
+    "title": "People at the gate",
+    "major": true,
+    "min_week": 6,
+    "weight": 3,
+    "cooldown": 10,
+    "follow": "refugees_next",
+    "text": "Five survivors wait outside your Brooklyn station. Their tunnel collapsed near Atlantic Avenue. They can work, but they need food and beds tonight. Their youngest keeps asking whether this gate will close too.",
+    "choices": [
+      {
+        "id": "take",
+        "label": "Let them in",
+        "people": 5,
+        "hope": 0,
+        "discontent": 2
+      },
+      {
+        "id": "turn",
+        "label": "Keep the gate shut",
+        "hope": -4,
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "clog",
+    "banner": "rat",
+    "tag": "scrap",
+    "title": "The filters are clogged",
+    "sasha": true,
+    "major": false,
+    "weight": 2,
+    "cooldown": 8,
+    "follow": "clog_next",
+    "who": "Mara",
+    "text": "Mara opens an air filter. The charcoal is packed with dust. Cleaning it means taking the stack offline; leaving it running means breathing whatever gets through. She asks which risk the station can afford.",
+    "choices": [
+      {
+        "id": "clean",
+        "label": "Stop one filter and clean it",
+        "cost": {
+          "power": 4
+        },
+        "air": -4,
+        "hope": 0
+      },
+      {
+        "id": "run",
+        "label": "Leave it running dirty (the filters work worse)",
+        "discontent": 3,
+        "efficiency": -0.08
+      }
+    ]
+  },
+  {
+    "id": "quarrel",
+    "banner": "quarrel",
+    "tag": "quarrel",
+    "title": "A quarrel on the platform",
+    "sasha": true,
+    "major": false,
+    "weight": 2,
+    "cooldown": 8,
+    "follow": "quarrel_next",
+    "who": "Jonah",
+    "text": "Jonah accuses Owen of taking an extra ration. Owen says the serving was short. Their shift has stopped to watch. Settle it publicly, pay for peace, or let the argument poison the next meal.",
+    "choices": [
+      {
+        "id": "hear",
+        "label": "Hear them both out",
+        "influence": -2,
+        "discontent": -1
+      },
+      {
+        "id": "shut",
+        "label": "Send them both back to work",
+        "discontent": 4,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "preacher",
+    "banner": "preacher",
+    "tag": "chapel",
+    "title": "A sermon in the passage",
+    "sasha": true,
+    "major": false,
+    "min_week": 3,
+    "weight": 2,
+    "cooldown": 8,
+    "follow": "preacher_next",
+    "who": "Ellis",
+    "text": "Ellis asks to preach beside the filters. He speaks for the Synod of the Tunnel, a religious network that feeds the sick and urges people to stay underground. A few residents want to hear him. Others want their workplace back.",
+    "choices": [
+      {
+        "id": "allow",
+        "label": "Let Ellis preach (the Synod gains followers)",
+        "hope": 1,
+        "synod": 6
+      },
+      {
+        "id": "stop",
+        "label": "Break it up",
+        "discontent": 2,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "smuggler",
+    "banner": "toll",
+    "tag": "scrap",
+    "title": "A crate with no stamp",
+    "sasha": true,
+    "major": false,
+    "min_week": 4,
+    "weight": 2,
+    "cooldown": 8,
+    "follow": "smuggler_next",
+    "who": "Fran",
+    "text": "Fran offers a crate brought through Bowling Green without a customs stamp. The Free Exchange controls much of the tunnel trade. Buying outside its rules may save tokens now and cost you goodwill later.",
+    "choices": [
+      {
+        "id": "take",
+        "label": "Take the crate",
+        "tokens": 10,
+        "discontent": 1
+      },
+      {
+        "id": "refuse",
+        "label": "Send it back (the Exchange takes offence)",
+        "hope": -1,
+        "opinion_exchange": -4
+      }
+    ]
+  },
+  {
+    "id": "rumble",
+    "banner": "flood",
+    "tag": "labor",
+    "title": "A rumble under the platform",
+    "sasha": true,
+    "major": false,
+    "min_week": 6,
+    "weight": 2,
+    "cooldown": 8,
+    "requires": "digging",
+    "follow": "rumble_next",
+    "who": "Lila",
+    "text": "Lila's digging crew has opened a hollow beneath the station. Dust pours through the cut. She wants supports before anyone goes back down. You can spend materials, risk sick workers, or abandon the work.",
+    "choices": [
+      {
+        "id": "shore",
+        "label": "Put in props",
+        "cost": {
+          "materials": 4
+        },
+        "hope": 0
+      },
+      {
+        "id": "push",
+        "label": "Keep digging without props",
+        "hope": -2,
+        "sick": 1,
+        "trait_absent": {
+          "Claustrophobic": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "static",
+    "banner": "headphones",
+    "tag": "dark",
+    "title": "A voice in the static",
+    "sasha": true,
+    "major": false,
+    "min_week": 8,
+    "weight": 1,
+    "cooldown": 14,
+    "follow": "static_next",
+    "who": "June",
+    "text": "June hears the word \"Floor\" through an old communications line. That is what couriers call the surviving City Hall administration. She can record the signal, investigate it, or stop wasting power on a voice she cannot identify.",
+    "choices": [
+      {
+        "id": "log",
+        "label": "Have her write down every word",
+        "papers": 1,
+        "hope": 0
+      },
+      {
+        "id": "ignore",
+        "label": "Tell her to ignore it",
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "market_food",
+    "banner": "market_next",
+    "tag": "hunger",
+    "title": "Traders with sacks",
+    "sasha": true,
+    "major": false,
+    "min_week": 2,
+    "weight": 3,
+    "cooldown": 8,
+    "follow": "market_next",
+    "who": "Benny",
+    "text": "Benny brings a handcar of grain from the Free Exchange. Its traders keep food moving between stations, and charge for every risk. The sacks are sound. The question is how much of your repair budget dinner is worth.",
+    "choices": [
+      {
+        "id": "buy",
+        "label": "Buy the sacks",
+        "cost": {
+          "tokens": 12
+        },
+        "food": 16
+      },
+      {
+        "id": "pass",
+        "label": "Let them through without a toll",
+        "discontent": 1,
+        "opinion_exchange": 2
+      }
+    ]
+  },
+  {
+    "id": "desertion",
+    "banner": "letter",
+    "tag": "sleep",
+    "title": "Two bunks are empty",
+    "major": false,
+    "min_discontent": 40,
+    "weight": 2,
+    "cooldown": 10,
+    "follow": "desertion_next",
+    "text": "Two residents left during the night. They took their coats and left their bunk tags. A search party might catch them before the river junction. It would also mean sending more people into an unsafe tunnel.",
+    "choices": [
+      {
+        "id": "search",
+        "label": "Send a crew after them",
+        "cost": {
+          "food": 4
+        },
+        "hope": 0
+      },
+      {
+        "id": "let",
+        "label": "Let them go",
+        "people": -2,
+        "discontent": -1,
+        "hope": -3
+      }
+    ]
+  },
+  {
+    "id": "wire",
+    "banner": "dark",
+    "tag": "dark",
+    "title": "Spare cable",
+    "sasha": true,
+    "major": false,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Mara",
+    "text": "Mara finds a sealed spool of Depot cable. The Depot is the repair crews' union that keeps the old rail equipment working. This spool could fix your station or buy supplies. Nobody has come to claim it.",
+    "choices": [
+      {
+        "id": "reel",
+        "label": "Take it to the workshop",
+        "materials": 8
+      },
+      {
+        "id": "trade",
+        "label": "Sell it to passing traders",
+        "hope": -1,
+        "tokens": 8,
+        "materials": 2
+      }
+    ]
+  },
+  {
+    "id": "cough",
+    "banner": "cough",
+    "tag": "sleep",
+    "title": "A wet cough",
+    "sasha": true,
+    "major": false,
+    "min_week": 8,
+    "weight": 2,
+    "cooldown": 9,
+    "follow": "cough_next",
+    "who": "Ruth",
+    "text": "Ruth and two coworkers are coughing through their shift. Rest could keep the sickness from spreading, but their machines still need workers. Ruth asks you to decide before the next crew comes in.",
+    "choices": [
+      {
+        "id": "beds",
+        "label": "Put them to bed and lose their shift",
+        "cost": {
+          "food": 4
+        },
+        "sick": 1,
+        "hope": 0
+      },
+      {
+        "id": "work",
+        "label": "Make them work through it",
+        "sick": 3,
+        "discontent": 2
+      }
+    ]
+  },
+  {
+    "id": "leak",
+    "banner": "flood",
+    "tag": "dark",
+    "title": "A drip over the bunks",
+    "major": false,
+    "min_week": 2,
+    "weight": 2,
+    "cooldown": 8,
+    "follow": "leak_next",
+    "who": "Pete",
+    "text": "Pete has found water above the bunks. He can patch the pipe now or leave it until the pumps next surge. Nobody wants to spend another night moving wet mattresses.",
+    "choices": [
+      {
+        "id": "patch",
+        "label": "Patch it with workshop cloth (protects from the flood)",
+        "cost": {
+          "materials": 3
+        },
+        "hope": 0,
+        "flag": "leak_patched"
+      },
+      {
+        "id": "buckets",
+        "label": "Put out buckets and move on",
+        "discontent": 2,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "nightshift",
+    "banner": "brownout",
+    "tag": "sleep",
+    "title": "Hal will not sleep",
+    "major": false,
+    "min_week": 2,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Hal",
+    "text": "Hal has barely slept, and he is still reaching for tools. The night crew wants him off the machines before someone loses a hand. He says the station cannot afford to let him stop.",
+    "choices": [
+      {
+        "id": "bench",
+        "label": "Put him on night watch",
+        "hope": 1,
+        "discontent": -1
+      },
+      {
+        "id": "order",
+        "label": "Order him to bed",
+        "discontent": 2,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "ration",
+    "banner": "ration",
+    "tag": "hunger",
+    "title": "Owen counts the bowls",
+    "major": false,
+    "min_week": 3,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Owen",
+    "text": "Owen reaches the end of the food queue with one bowl missing. He asks who gets less tonight. Sharing the loss may keep the peace; protecting working portions may keep tomorrow's machines running.",
+    "choices": [
+      {
+        "id": "share",
+        "label": "Split what there is between everyone",
+        "food": -2,
+        "discontent": 1
+      },
+      {
+        "id": "hold",
+        "label": "Someone goes without, promise more tomorrow",
+        "hope": -1,
+        "discontent": 2
+      }
+    ]
+  },
+  {
+    "id": "tools",
+    "banner": "tools",
+    "tag": "tools",
+    "title": "Samira's drill walks off",
+    "major": false,
+    "min_week": 3,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Samira",
+    "text": "Samira's drill has vanished from the workshop. The next repair cannot start without it. You can spend time finding the borrower, buy a replacement, or make the crew work with what remains.",
+    "choices": [
+      {
+        "id": "ask",
+        "label": "Go room to room and ask",
+        "influence": -1,
+        "hope": 0
+      },
+      {
+        "id": "drop",
+        "label": "Let it go",
+        "discontent": 1,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "bunks",
+    "banner": "sleep",
+    "tag": "sleep",
+    "title": "Ada wants a curtain",
+    "major": false,
+    "min_week": 4,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Ada",
+    "text": "Ada asks for a curtain between the bunks. She has not been alone since the gates closed. Cloth costs supplies, but she is asking for privacy, not a private room.",
+    "choices": [
+      {
+        "id": "hang",
+        "label": "Hang a curtain",
+        "cost": {
+          "materials": 2
+        },
+        "hope": 1
+      },
+      {
+        "id": "no",
+        "label": "Refuse: the cloth is needed for the filters",
+        "discontent": 2
+      }
+    ]
+  },
+  {
+    "id": "salt",
+    "banner": "hunger",
+    "tag": "hunger",
+    "title": "Nora tastes salt in the air",
+    "major": false,
+    "min_week": 5,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Nora",
+    "text": "Nora finds salt crystals around a crack in the east wall. Water from the river is reaching the station. Repairing the seam now is cheaper than draining a flooded room later, if you can spare the materials.",
+    "choices": [
+      {
+        "id": "seal",
+        "label": "Seal the crack",
+        "cost": {
+          "materials": 3
+        },
+        "hope": 0
+      },
+      {
+        "id": "note",
+        "label": "Write it down and leave it",
+        "hope": -1,
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "scrap",
+    "banner": "scrap",
+    "tag": "scrap",
+    "title": "Vic's scrap pile",
+    "major": false,
+    "min_week": 2,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Vic",
+    "text": "Vic has collected useful scrap after his shifts. The workshop needs it, but he says he earned it himself. Pay him, persuade him, or take it and explain to everyone else what private property means here.",
+    "choices": [
+      {
+        "id": "shop",
+        "label": "Take it for the workshop anyway",
+        "materials": 4,
+        "discontent": 1
+      },
+      {
+        "id": "leave",
+        "label": "Leave it with Vic",
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "overtime",
+    "banner": "labor",
+    "tag": "labor",
+    "title": "Rob won't leave his machine",
+    "major": false,
+    "min_week": 4,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Rob",
+    "text": "Rob refuses to leave his machine after a double shift. He says stopping would waste the work. His relief is ready, and Rob is starting to miss things. Decide who gets to tell a tired man he is finished.",
+    "choices": [
+      {
+        "id": "relief",
+        "label": "Send him off to eat",
+        "food": -1,
+        "hope": 1
+      },
+      {
+        "id": "keep",
+        "label": "Let him finish the run",
+        "discontent": 2,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "hymn",
+    "banner": "chapel",
+    "tag": "chapel",
+    "title": "Tess starts a hymn",
+    "major": false,
+    "min_week": 3,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Tess",
+    "text": "Tess starts a song people remember from before the Silence. Workers join in. It is not a Synod service, just a few minutes of home. Let the shift pause, or insist that they sing after work.",
+    "choices": [
+      {
+        "id": "join",
+        "label": "Let her finish",
+        "hope": 2,
+        "discontent": -1
+      },
+      {
+        "id": "quiet",
+        "label": "Ask for quiet on the platform",
+        "discontent": 1,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "drill",
+    "banner": "labor",
+    "tag": "labor",
+    "title": "Paul's old route",
+    "major": false,
+    "min_week": 5,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Paul",
+    "text": "Paul remembers a service route toward the ferry. Your map does not show whether it is still passable. He offers to take a handcar through. A successful trip could bring contacts; a failed one could cost the crew.",
+    "choices": [
+      {
+        "id": "map",
+        "label": "Send him with a lamp and a partner",
+        "hope": 0,
+        "influence": 2
+      },
+      {
+        "id": "stay",
+        "label": "Keep him at the station",
+        "discontent": 1,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "lamps_next",
+    "tag": "dark",
+    "title": "The beds remember the belt",
+    "banner": "lamps_next",
+    "chain_only": true,
+    "weight": 1,
+    "text": "Mara checks the beds after the lamp failure. Some plants survived; others will not recover. The crew needs a decision about what to save before it spends another shift on dead roots.",
+    "by": {
+      "fix": "The replacement belt held, and the crop survived. Mara wants to inspect the rest of the drive before another worn part fails.",
+      "lose": "You accepted the lost crop. People still remember the smaller meals. Mara has now found wear on the next belt."
+    },
+    "choices": [
+      {
+        "id": "thank",
+        "label": "Thank the crew in front of everyone",
+        "hope": 1
+      },
+      {
+        "id": "move",
+        "label": "Get back to work",
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "refugees_next",
+    "banner": "refugees",
+    "tag": "sleep",
+    "title": "Back at the gate",
+    "chain_only": true,
+    "weight": 1,
+    "text": "A survivor from the group at your gate has returned. The others are waiting nearby for news of your decision. Whatever you offered before, there are still people outside who need an answer.",
+    "by": {
+      "take": "One of the survivors you admitted has family outside. They ask you to shelter another person. The first rescue has become a responsibility to people you have not yet met.",
+      "turn": "The people you refused have marked the gate so others will know the answer they received. A child inside keeps asking where they went."
+    },
+    "choices": [
+      {
+        "id": "open",
+        "label": "Promise to let their people in later",
+        "hope": -1,
+        "discontent": 1
+      },
+      {
+        "id": "names",
+        "label": "Write down the names and promise nothing",
+        "hope": -2
+      }
+    ]
+  },
+  {
+    "id": "clog_next",
+    "tag": "scrap",
+    "title": "Mara opens the stacks again",
+    "banner": "clog",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Mara",
+    "text": "Mara has reopened the filter stacks you dealt with last week. The repair crew now knows where the dust is getting through. Finishing the job will take another decision and more station time.",
+    "by": {
+      "clean": "You stopped the filter for cleaning. Dust has returned, and Mara wants time to find the source rather than repeat the same temporary repair.",
+      "run": "You kept the filter working. Mara's crew breathed the dust that shift. She is asking again, now with a cartridge you can see through."
+    },
+    "choices": [
+      {
+        "id": "clean",
+        "label": "Clean it properly this time",
+        "cost": {
+          "power": 2
+        },
+        "hope": 0
+      },
+      {
+        "id": "live",
+        "label": "Live with the dust",
+        "discontent": 2,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "quarrel_next",
+    "tag": "quarrel",
+    "title": "Jonah and Owen again",
+    "banner": "quarrel",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Jonah",
+    "text": "Jonah and Owen have brought their ration dispute back to you. Their coworkers are choosing sides. The first ruling did not settle what each man believes he is owed.",
+    "by": {
+      "hear": "Your hearing settled Jonah and Owen's first argument. Another short ration has reopened it. They want to know whether the same rule still applies.",
+      "shut": "You sent Jonah and Owen back to work without a hearing. Now they are arguing louder, and their shift wants a ruling before it starts."
+    },
+    "choices": [
+      {
+        "id": "table",
+        "label": "Sit them down to eat at one table",
+        "food": -1,
+        "discontent": -1
+      },
+      {
+        "id": "split",
+        "label": "Put them on different shifts",
+        "discontent": 2,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "preacher_next",
+    "banner": "preacher",
+    "tag": "chapel",
+    "title": "Ellis asks for a room",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Ellis",
+    "text": "After his platform sermon, Ellis asks for a permanent meeting space. The Synod would gain a foothold inside your station. Believers want a place to gather; the work crews want to keep their room.",
+    "by": {
+      "allow": "You allowed Ellis to preach. He now wants a permanent room for Synod meetings. Permission for one sermon is becoming a claim on station space.",
+      "stop": "You stopped Ellis's sermon. His listeners still want somewhere to gather. He asks for a room instead of another argument beside the filters."
+    },
+    "choices": [
+      {
+        "id": "corner",
+        "label": "Give Ellis a corner of the meeting hall",
+        "hope": 1,
+        "discontent": 1
+      },
+      {
+        "id": "no",
+        "label": "Keep the hall for everyone",
+        "discontent": 2,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "smuggler_next",
+    "tag": "scrap",
+    "title": "Fran has another crate",
+    "banner": "smuggler_next",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Fran",
+    "text": "Fran returns with another unstamped crate. Your previous deal has made you part of her route. This time she wants a clear answer about whether she can keep using your station.",
+    "by": {
+      "take": "Fran says your purchase made the unstamped route worthwhile. She wants to keep using it, with your station taking a share and sharing the risk.",
+      "refuse": "Fran remembers you refused the crate. She has returned with a smaller offer and wants to know whether any unstamped trade is welcome here."
+    },
+    "choices": [
+      {
+        "id": "cut",
+        "label": "Take your cut and say nothing",
+        "tokens": 4,
+        "discontent": 2
+      },
+      {
+        "id": "end",
+        "label": "Stop dealing with Fran (the Exchange takes offence)",
+        "hope": -1,
+        "opinion_exchange": -2
+      }
+    ]
+  },
+  {
+    "id": "rumble_next",
+    "tag": "labor",
+    "title": "Lila will not go back down",
+    "banner": "rumble_next",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Lila",
+    "text": "Lila will not send her crew back into the damaged cut. They remember the dust and the movement overhead. You must make the work safer, convince them to continue, or accept the delay.",
+    "by": {
+      "shore": "Your supports held. Lila still wants the cut checked before her crew returns. A repaired ceiling has not erased the memory of the collapse.",
+      "push": "You ordered digging to continue. Lila now refuses the ladder. The next order must address the danger her crew believes you ignored."
+    },
+    "choices": [
+      {
+        "id": "pair",
+        "label": "Send her down with a partner",
+        "hope": 0,
+        "discontent": 1
+      },
+      {
+        "id": "up",
+        "label": "Keep her on the upper level",
+        "hope": -1,
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "static_next",
+    "tag": "dark",
+    "title": "June hears it twice",
+    "banner": "static",
+    "chain_only": true,
+    "weight": 1,
+    "who": "June",
+    "text": "June has caught the City Hall signal again. The same voice repeats \"Floor.\" This is a second transmission, not a new caller. She asks whether you want to answer it.",
+    "by": {
+      "log": "June brings the log you asked her to keep. The voice has repeated the name \"Floor.\" You now have two transmissions, but still no confirmed sender.",
+      "ignore": "You told June to ignore the signal. She heard it again and recorded it anyway. The voice repeated \"Floor.\" Decide whether the new evidence changes your answer."
+    },
+    "choices": [
+      {
+        "id": "keep",
+        "label": "Add it to the papers",
+        "papers": 1,
+        "hope": 0
+      },
+      {
+        "id": "stop",
+        "label": "Take her off the radio",
+        "hope": -1,
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "market_next",
+    "tag": "hunger",
+    "title": "Benny's traders come back",
+    "banner": "market_food",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Benny",
+    "text": "The Exchange traders return to Benny's handcar stop. They remember your last bargain and have another load to sell. Your people need supplies; the traders need a reason to keep this route open.",
+    "by": {
+      "buy": "Your last payment brought the Exchange traders back with more food. They want a regular customer. You want a price that leaves something for repairs.",
+      "pass": "The Exchange traders return despite your refusal. They remember the missed sale, and have not reduced the price. The food is still available if you can justify the cost."
+    },
+    "choices": [
+      {
+        "id": "buy",
+        "label": "Buy a smaller load",
+        "cost": {
+          "tokens": 6
+        },
+        "food": 8
+      },
+      {
+        "id": "wave",
+        "label": "Wave them through",
+        "discontent": 1,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "desertion_next",
+    "tag": "sleep",
+    "title": "A tag comes back",
+    "banner": "desertion_next",
+    "chain_only": true,
+    "weight": 1,
+    "text": "A courier brings back a bunk tag from one of the residents who left. It was found farther along their route. You still do not know whether its owner is safe. Decide whether to keep looking.",
+    "by": {
+      "search": "Your search crew returns with one bunk tag and no survivor. Both residents are still missing. Decide how much longer to risk people looking for them.",
+      "let": "Someone has left a bunk tag at the gate. It belongs to a resident you allowed to leave. It tells you where a journey started, not how it ended."
+    },
+    "choices": [
+      {
+        "id": "hang",
+        "label": "Hang the tag in the hall for all to see",
+        "hope": -1,
+        "discontent": -1
+      },
+      {
+        "id": "box",
+        "label": "Put it away in a box",
+        "hope": -2
+      }
+    ]
+  },
+  {
+    "id": "cough_next",
+    "banner": "cough",
+    "tag": "sleep",
+    "title": "Ruth's cough moves",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Ruth",
+    "text": "Ruth's cough has reached another crew. The first response did not contain it. More rest will cost work; another crowded shift may cost more sick people.",
+    "by": {
+      "beds": "Ruth rested in the bed you cleared. A neighboring bunk now has another coughing patient. Isolation has bought time, but the illness is not contained.",
+      "work": "Ruth worked through the cough as you ordered. Two more people are now coughing. The crew wants to know whether the next shift will be treated the same way."
+    },
+    "choices": [
+      {
+        "id": "beds",
+        "label": "Put the sick to bed again",
+        "food": -2,
+        "hope": 0,
+        "sick": 1
+      },
+      {
+        "id": "push",
+        "label": "Keep everyone on shift",
+        "discontent": 2,
+        "sick": 2
+      }
+    ]
+  },
+  {
+    "id": "leak_next",
+    "banner": "flood",
+    "tag": "dark",
+    "title": "Pete's drip is back",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Pete",
+    "text": "Water is back at the pipe Pete showed you. The earlier response bought time, but the joint is still failing. Repair it properly or prepare to move people away from the leak.",
+    "by": {
+      "patch": "The cloth patch held at the first seam. Pete has found another leak nearby. The repair saved the bunks once; the pipe still needs work.",
+      "buckets": "The buckets you ordered are full. The mattresses below are still wet. Pete needs a repair decision, not another place to put a bucket."
+    },
+    "choices": [
+      {
+        "id": "patch",
+        "label": "Patch the new seam (protects from the flood)",
+        "cost": {
+          "materials": 2
+        },
+        "hope": 1,
+        "flag": "leak_patched"
+      },
+      {
+        "id": "move",
+        "label": "Move the bunks away from the drip",
+        "discontent": 2,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "toll",
+    "title": "A chain across the tunnel",
+    "major": true,
+    "min_week": 7,
+    "weight": 3,
+    "cooldown": 99,
+    "follow": "toll_next",
+    "who": "Jonah",
+    "text": "Captain Rhee's Directorate guards have chained off the Jay Street route. The Iron Directorate controls junctions with armed patrols. It now wants payment from your handcars. Pay, bargain, or find a route its soldiers do not own.",
+    "choices": [
+      {
+        "id": "pay",
+        "label": "Pay the toll",
+        "cost": {
+          "tokens": 8
+        },
+        "opinion_directorate": 2
+      },
+      {
+        "id": "goods",
+        "label": "Pay in cable and bolts",
+        "cost": {
+          "materials": 5
+        },
+        "opinion_directorate": 2,
+        "discontent": 1
+      },
+      {
+        "id": "detour",
+        "label": "Send the handcars the long way",
+        "opinion_directorate": -4,
+        "influence": -1,
+        "hope": 1
+      }
+    ]
+  },
+  {
+    "id": "toll_next",
+    "title": "Rhee brings a ledger",
+    "banner": "toll",
+    "chain_only": true,
+    "weight": 1,
+    "follow": "toll_last",
+    "who": "Jonah",
+    "text": "Rhee returns after the confrontation at the chain. He wants a regular payment recorded against your station. A single concession is becoming a permanent toll.",
+    "by": {
+      "pay": "Rhee says your first toll payment was an installment. He now wants the station to accept a regular charge. Paying once did not settle how often he could ask.",
+      "goods": "Rhee accepted the cable you offered. Now he wants a regular delivery. He has written the demand down without waiting for your agreement.",
+      "detour": "Rhee's patrol has found the detour your handcars used. He can now block that route too. You need a new answer to the original toll demand."
+    },
+    "choices": [
+      {
+        "id": "sign",
+        "label": "Sign the ledger",
+        "cost": {
+          "tokens": 10
+        },
+        "opinion_directorate": 4,
+        "discontent": 1
+      },
+      {
+        "id": "route",
+        "label": "Give him Fran's route instead",
+        "opinion_directorate": 8,
+        "opinion_exchange": -4,
+        "hope": -1
+      },
+      {
+        "id": "bar",
+        "label": "Bar the gate",
+        "opinion_directorate": -8,
+        "hope": 1,
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "toll_last",
+    "title": "Boots on the platform",
+    "banner": "toll",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Jonah",
+    "text": "Rhee has brought his squad onto your platform to enforce the toll. Your residents are watching armed strangers stand beside their bunks. The next answer decides whether the dispute stays a negotiation.",
+    "by": {
+      "sign": "After you signed the toll agreement, Rhee returned early claiming arrears. He brought six guards. Your station must decide whether this is still a debt negotiation.",
+      "route": "Rhee's guards found Fran's bypass and used it to reach your gate. That route no longer protects your supplies. The soldiers are asking for an answer on the platform.",
+      "bar": "You barred the gate against Rhee's demand. His squad has now reached the platform. Your residents are behind you, and the guards are waiting for your response."
+    },
+    "choices": [
+      {
+        "id": "settle",
+        "label": "Pay what he asks",
+        "cost": {
+          "tokens": 14
+        },
+        "opinion_directorate": 8,
+        "hope": -2
+      },
+      {
+        "id": "lin",
+        "label": "Ask Broker Lin to stand with you",
+        "cost": {
+          "influence": 3
+        },
+        "opinion_exchange": 4,
+        "opinion_directorate": -4
+      },
+      {
+        "id": "guard",
+        "label": "Put the platform guard at the gate",
+        "opinion_directorate": -8,
+        "hope": 2,
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "knock",
+    "title": "Knocking behind the rock",
+    "sasha": true,
+    "major": false,
+    "min_week": 8,
+    "weight": 2,
+    "cooldown": 99,
+    "requires": "digging",
+    "follow": "knock_next",
+    "who": "Leo",
+    "text": "Leo's crew hears knocks through the rock. Three slow, three fast, then silence when the crew stops. Someone may be trapped behind the cut. Opening it could save a life or expose the station to whatever is beyond.",
+    "choices": [
+      {
+        "id": "answer",
+        "label": "Knock back",
+        "hope": 1
+      },
+      {
+        "id": "cut",
+        "label": "Cut toward the sound",
+        "cost": {
+          "materials": 3
+        },
+        "trait_absent": {
+          "Claustrophobic": 2
+        }
+      },
+      {
+        "id": "fill",
+        "label": "Fill the cut and keep quiet",
+        "hope": -1,
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "knock_next",
+    "title": "A hand through the gap",
+    "banner": "knock",
+    "chain_only": true,
+    "weight": 1,
+    "follow": "knock_last",
+    "who": "Leo",
+    "text": "A starving woman has emerged from Leo's cut. She says she escaped the Floor, the administration sealed inside City Hall. Before you decide whether to trust her, she needs water and somewhere to sit.",
+    "by": {
+      "answer": "Your crew answered the knocks. After a week, the rock opened and a starving woman crawled through. She says she escaped City Hall's sealed administration, the Floor.",
+      "cut": "Leo's crew opened the cut into a dry pocket. A woman was sheltering there. She says she fled the Floor, the administration inside City Hall, and needs help reaching a safe station.",
+      "fill": "The fill you ordered was dug through from the other side. A starving woman has crawled out. She says she escaped City Hall's administration and will not go back."
+    },
+    "choices": [
+      {
+        "id": "feed",
+        "label": "Feed her and write down what she says",
+        "cost": {
+          "food": 3
+        },
+        "papers": 1,
+        "hope": 1
+      },
+      {
+        "id": "chapel",
+        "label": "Send her to the Synod's chapel",
+        "synod": 3,
+        "trait_hope": {
+          "Devout": 1
+        }
+      },
+      {
+        "id": "back",
+        "label": "Send her back down and seal it",
+        "materials": -2,
+        "hope": -2
+      }
+    ]
+  },
+  {
+    "id": "knock_last",
+    "title": "The woman from below",
+    "banner": "knock_last",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Paul",
+    "text": "The woman rescued from the cut is ready to explain why she fled City Hall. Her account could help you reach the Floor. Sheltering her could also draw the attention of the people she escaped.",
+    "by": {
+      "feed": "After three days of food, the rescued woman has drawn a route to the Floor. She says City Hall has power it is not sharing. Paul recognizes the first junction. The rest remains unverified.",
+      "chapel": "The Synod has sent the rescued woman back with a route map. Its attendants could not read it, but Paul recognizes the first junction. You must decide whether to act on her account.",
+      "back": "The woman you sent back has forced her way through the seal again. Her hands are torn, and she has a map. She refuses to return below. You must answer her request for shelter again."
+    },
+    "choices": [
+      {
+        "id": "stay",
+        "label": "Give her a bunk",
+        "people": 1,
+        "hope": 1
+      },
+      {
+        "id": "route",
+        "label": "Send Paul's crew down her route",
+        "cost": {
+          "materials": 6
+        },
+        "papers": 1,
+        "influence": 1
+      },
+      {
+        "id": "gate",
+        "label": "Walk her to the gate",
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "loan",
+    "title": "Broker Lin's advance",
+    "major": false,
+    "min_week": 5,
+    "weight": 2,
+    "cooldown": 99,
+    "follow": "loan_next",
+    "who": "Benny",
+    "text": "Broker Lin of the Free Exchange offers an advance through Benny. You get tokens now and owe more later. The paper states the debt clearly. Lin wants your answer before the handcar leaves.",
+    "choices": [
+      {
+        "id": "borrow",
+        "label": "Take the advance",
+        "tokens": 14,
+        "opinion_exchange": 2
+      },
+      {
+        "id": "decline",
+        "label": "Thank her and decline",
+        "opinion_exchange": -2
+      }
+    ]
+  },
+  {
+    "id": "loan_next",
+    "title": "Lin's collector",
+    "banner": "loan",
+    "chain_only": true,
+    "weight": 1,
+    "who": "Benny",
+    "text": "Lin's collector has arrived about the advance you discussed. Benny brings the original agreement so nobody can pretend to remember different terms. Decide how the station will settle it.",
+    "by": {
+      "borrow": "Lin's collector brings the advance agreement you signed. The repayment includes the interest stated at the time. Decide how to settle a debt your station accepted.",
+      "decline": "Lin's collector visits even though you refused the advance. You owe no loan principal. The Exchange is asking for goodwill, not collecting money it lent you."
+    },
+    "choices": [
+      {
+        "id": "repay",
+        "label": "Pay Lin in full",
+        "cost": {
+          "tokens": 18
+        },
+        "opinion_exchange": 4
+      },
+      {
+        "id": "stall",
+        "label": "Pay in cable and ask for time",
+        "cost": {
+          "materials": 6
+        },
+        "opinion_exchange": -2
+      },
+      {
+        "id": "default",
+        "label": "Tell him the yard is dry",
+        "opinion_exchange": -8,
+        "discontent": 1
+      }
+    ]
+  },
+  {
+    "id": "stores_turn",
+    "banner": "stores_turn",
+    "tag": "hunger",
+    "title": {
+      "en": "The stores are sweating",
+      "ru": "Склад потеет"
+    },
+    "sasha": true,
+    "major": false,
+    "min_week": 4,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Bait",
+    "text": {
+      "en": "Bait opens the food store and finds warm, damp sacks. The top row is spoiling. Use or move what can be saved now, or lose it before the next ration count.",
+      "ru": "Наживка открыл склад и обнаружил тёплые влажные мешки. Верхний ряд портится. Ещё можно спасти часть еды. К следующему пересчёту будет поздно."
+    },
+    "choices": [
+      {
+        "id": "feast",
+        "label": {
+          "en": "Cook all of it tonight",
+          "ru": "Сварить всё сегодня же"
+        },
+        "food": -6,
+        "hope": 2,
+        "discontent": -1
+      },
+      {
+        "id": "pick",
+        "label": {
+          "en": "Sort it by hand and eat the edges",
+          "ru": "Перебрать руками, подпорченное доесть"
+        },
+        "food": -3,
+        "sick": 1
+      },
+      {
+        "id": "salt",
+        "label": {
+          "en": "Buy salt off the Exchange",
+          "ru": "Купить соль у Биржи"
+        },
+        "cost": {
+          "tokens": 4
+        },
+        "opinion_exchange": 2
+      }
+    ]
+  },
+  {
+    "id": "diesel",
+    "banner": "dark",
+    "tag": "dark",
+    "title": {
+      "en": "The last drum rings hollow",
+      "ru": "Последняя бочка звенит пусто"
+    },
+    "sasha": true,
+    "major": false,
+    "min_week": 6,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Salty Maggie",
+    "text": {
+      "en": "Salty Maggie checks the last fuel drum. The generator can run tonight, but not at full output. She needs to know which work can wait before the lights start dropping.",
+      "ru": "Солёная Мэгги проверила последнюю бочку топлива. На ночь хватит, но на полной мощности генератор не вытянет. Нужно решить, какую работу отложить, пока свет не начал гаснуть."
+    },
+    "choices": [
+      {
+        "id": "scrap",
+        "label": {
+          "en": "Feed it workshop scrap",
+          "ru": "Скормить ему лом из мастерской"
+        },
+        "cost": {
+          "materials": 6
+        }
+      },
+      {
+        "id": "drum",
+        "label": {
+          "en": "Buy a drum off the Exchange",
+          "ru": "Купить бочку у Биржи"
+        },
+        "cost": {
+          "tokens": 8
+        },
+        "opinion_exchange": 2
+      },
+      {
+        "id": "dim",
+        "label": {
+          "en": "Run it at half and dim the lamps",
+          "ru": "Пустить вполсилы и притушить свет"
+        },
+        "gen_down": true,
+        "discontent": 1,
+        "hope": -1
+      }
+    ]
+  },
+  {
+    "id": "ration_coat",
+    "banner": "ration_coat",
+    "tag": "cough",
+    "title": {
+      "en": "A ration in Barnum's coat",
+      "ru": "Паёк за пазухой у Барнума"
+    },
+    "sasha": true,
+    "major": false,
+    "min_week": 4,
+    "weight": 2,
+    "cooldown": 8,
+    "who": "Old Man Coney",
+    "text": {
+      "en": "Old Man Coney catches Barnum carrying a ration out of the kitchen. Barnum says it is for Sylvia, too sick to queue. Everyone saw him take it. Decide whether need excuses breaking the ration rules.",
+      "ru": "Старик Кони поймал Барнума с пайком из кухни. Барнум говорит, что несёт его больной Сильвии, которая не может стоять в очереди. Кражу видели все. Решите, оправдывает ли нужда нарушение правил."
+    },
+    "choices": [
+      {
+        "id": "dock",
+        "label": {
+          "en": "Dock Barnum's share for a week",
+          "ru": "Урезать Барнуму паёк на неделю"
+        },
+        "discontent": -1,
+        "hope": -1
+      },
+      {
+        "id": "feed",
+        "label": {
+          "en": "Let it go and bring Sylvia her bowl",
+          "ru": "Простить, а Сильвии отнести миску"
+        },
+        "cost": {
+          "food": 2
+        },
+        "hope": 1,
+        "discontent": 1
+      },
+      {
+        "id": "vote",
+        "label": {
+          "en": "Let the platform decide",
+          "ru": "Пусть решает платформа"
+        },
+        "cost": {
+          "influence": 2
+        },
+        "discontent": -2
+      }
+    ]
+  },
+  {
+    "id": "armband",
+    "title": "The man without an armband",
+    "major": false,
+    "min_week": 9,
+    "weight": 2,
+    "cooldown": 99,
+    "who": "Owen",
+    "text": "Owen finds a Directorate soldier sleeping behind the generator. The man has removed his armband and asks for shelter. Returning him may satisfy Rhee. Keeping him means explaining to your people why he deserves protection.",
+    "choices": [
+      {
+        "id": "hide",
+        "label": "Give him a bunk and a new name",
+        "people": 1,
+        "opinion_directorate": -4,
+        "hope": 1
+      },
+      {
+        "id": "return",
+        "label": "Walk him back to the chain",
+        "opinion_directorate": 4,
+        "hope": -2
+      },
+      {
+        "id": "north",
+        "label": "Feed him and point him north",
+        "cost": {
+          "food": 2
+        },
+        "opinion_directorate": -2
+      }
+    ]
+  },
+  {
+    "id": "two_portions",
+    "banner": "two_portions",
+    "tag": "hunger",
+    "title": {
+      "en": "Two portions short",
+      "ru": "Не хватает двух порций"
+    },
+    "who": "Bait",
+    "text": {
+      "en": "Bait counts two meals fewer than the queue needs. You can protect full portions, share the shortage, or send him to salvage food at the flooded Dead Pier. Someone will bear the cost tonight.",
+      "ru": "Наживка насчитал на две порции меньше, чем нужно очереди. Можно сохранить полные пайки, разделить нехватку между всеми или отправить его за едой на затопленный Мёртвый пирс. Сегодня придётся заплатить за это решение."
+    },
+    "major": true,
+    "weight": 0,
+    "chain_only": false,
+    "trigger": {
+      "food_weeks_lt": 1
+    },
+    "choices": [
+      {
+        "id": "workers",
+        "label": {
+          "en": "Feed the workers first",
+          "ru": "Сначала накормить рабочих"
+        }
+      },
+      {
+        "id": "share",
+        "label": {
+          "en": "Share equally",
+          "ru": "Делить поровну"
+        }
+      },
+      {
+        "id": "pier",
+        "label": {
+          "en": "Send Bait to the Dead Pier",
+          "ru": "Послать Наживку на Мёртвый пирс"
+        },
+        "map": true
+      }
+    ]
+  },
+  {
+    "id": "breathers_price",
+    "banner": "breathers_price",
+    "tag": "dark",
+    "title": {
+      "en": "The Breathers' price",
+      "ru": "Цена Дышащих"
+    },
+    "text": {
+      "en": "The Breathers are the Bowling Green crews who maintain air equipment. They can help your station, but want tokens or labor in return. Your filters need relief before the next shift.",
+      "ru": "Дышащие из Боулинг Грин обслуживают воздушное оборудование. Они могут помочь вашей станции, но требуют жетоны или рабочих. Вашим фильтрам нужна передышка до следующей смены."
+    },
+    "major": true,
+    "weight": 0,
+    "chain_only": false,
+    "trigger": {
+      "air_weeks_lt": 1,
+      "station_known": "bowling"
+    },
+    "choices": [
+      {
+        "id": "lend",
+        "label": {
+          "en": "Lend two residents for four weeks",
+          "ru": "Отдать двоих жителей на четыре недели"
+        }
+      },
+      {
+        "id": "pay",
+        "label": {
+          "en": "Pay in tokens",
+          "ru": "Заплатить жетонами"
+        }
+      },
+      {
+        "id": "night",
+        "label": {
+          "en": "Take it at night",
+          "ru": "Взять ночью"
+        },
+        "map": true
+      }
+    ]
+  },
+  {
+    "id": "the_list",
+    "banner": "the_list",
+    "tag": "cough",
+    "title": {
+      "en": "The list",
+      "ru": "Список"
+    },
+    "who": "Ruth",
+    "text": {
+      "en": "The sick count is rising. Your medics want space and fewer contacts. The Slowwalkers, a Synod care community in Flushing, may take three patients. Isolation, treatment here, or transfer will each hurt someone.",
+      "ru": "Больных становится больше. Медикам нужны места и меньше контактов. Медленные ходоки, лечебная община Синода во Флашинге, могут принять троих. Изоляция, лечение здесь и перевозка одинаково потребуют жертв."
+    },
+    "major": true,
+    "weight": 0,
+    "chain_only": false,
+    "trigger": {
+      "season": "cough",
+      "sick_gte": 3
+    },
+    "choices": [
+      {
+        "id": "seal",
+        "label": {
+          "en": "Seal the lower level",
+          "ru": "Запечатать нижний ярус"
+        }
+      },
+      {
+        "id": "open",
+        "label": {
+          "en": "Open the infirmary to all",
+          "ru": "Открыть медпункт для всех"
+        }
+      },
+      {
+        "id": "flushing",
+        "label": {
+          "en": "Send three sick to Flushing",
+          "ru": "Отправить троих больных во Флашинг"
+        },
+        "map": true
+      }
+    ]
+  }
 ]

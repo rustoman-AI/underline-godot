@@ -7,18 +7,18 @@
         "ru": "Порядок"
       },
       "text": {
-        "en": "By the fortieth week the lists hold. Lionel Abelard's ledger covers every platform from Grand Central to the Coney yard, and the lights stay on because the numbers say they must. Nobody asks what the Floor said, or what was burned at Stillwell. The people who are fed do not ask. The ones who are not are no longer on the list.",
-        "ru": "К сороковой неделе списки держатся. Ведомость Лайонела Абеларда охватывает каждую платформу от Гранд-Сентрала до двора Кони, и свет горит, потому что так велят цифры. Никто не спрашивает, что сказал Этаж и что сожгли на Стиллвелле. Те, кого кормят, не спрашивают. Тех, кого нет, уже нет в списке."
+        "en": "You accept the Directorate's terms. Its officers will help keep this shelter supplied, and they will decide whose names belong on its rolls. The people you protected still need you. So do the people this agreement leaves unprotected.",
+        "ru": "Вы принимаете условия Дирекции. Её офицеры помогут снабжать убежище. Они же решат, чьи имена останутся в списках. Защищённым вами людям вы по-прежнему нужны. Тем, кого соглашение не защитило, тоже."
       }
     },
     "exodus": {
       "title": {
-        "en": "The Count",
-        "ru": "Счёт"
+        "en": "Toward the surface",
+        "ru": "Путь наверх"
       },
       "text": {
-        "en": "The pipe taps forty-one and goes quiet. Dr. Reed was right: the weeks were counted, and the count is done. On the forty-first morning the door of the Observatory opens, and the first thirty of your people climb the stairs with lamps they will not need. The wind is real. So is the sound under it, small and regular, like someone counting down.",
-        "ru": "Труба стучит сорок один и замолкает. Доктор Рид был прав: недели и правда считали, и счёт закончен. На сорок первое утро дверь Обсерватории открывается, и первые тридцать твоих людей поднимаются по лестнице с лампами, которые им не понадобятся. Ветер настоящий. Как и звук под ним, тихий и ровный, словно кто-то ведёт обратный отсчёт."
+        "en": "You commit the station to the Observatory's route. The evidence is strong enough to act on, not strong enough to promise everyone a safe sky. Your people pack what they can carry. This time, those choosing who leaves must answer to the people at the gate.",
+        "ru": "Вы выбираете путь Обсерватории. Доказательств достаточно, чтобы действовать. Но обещать всем безопасное небо вы не можете. Люди собирают то, что способны унести. На этот раз выбирающим, кто выйдет, придётся отвечать перед теми, кто стоит у ворот."
       }
     },
     "open_door": {
@@ -27,8 +27,8 @@
         "ru": "Открытая дверь"
       },
       "text": {
-        "en": "You read it on every wire in the network, in your own voice: the order, the ledger, the recording, the minutes. For one night the stations are silent. Then they are not. The Depot goes for the gates, the Synod prays, the Exchange sets a price on what is left, and the Directorate asks that the lists be burned. Nothing is the same, and everyone knows why.",
-        "ru": "Ты читаешь это по каждому проводу сети своим голосом: приказ, ведомость, запись, протокол. На одну ночь станции молчат. Потом нет. Депо идёт к воротам, Синод молится, Биржа назначает цену на то, что осталось, а Дирекция просит сжечь списки. Прежним не осталось ничего, и все знают почему."
+        "en": "You transmit the evidence to the stations that can hear you. The gate order, the advance supplies and the hidden records can no longer be dismissed as one survivor's rumor. People demand answers from the powers that kept them. Broadcasting the truth has not repaired the tunnels. It has made secrecy harder to enforce.",
+        "ru": "Вы передаёте доказательства станциям, которые ещё слышат. Приказ о воротах, заранее закупленные припасы и скрытые записи больше не назовёшь выдумкой одного выжившего. Люди требуют ответа от тех, кто всё это прятал. Правда не починила тоннели. Но скрывать её теперь труднее."
       }
     },
     "winter": {
@@ -37,8 +37,8 @@
         "ru": "Зима держится"
       },
       "text": {
-        "en": "Week forty. The lights are on and your people are alive, and no one can tell you why the surface went quiet or what the tapping in the pipe is counting. Someone says: one more week. Nobody knows what they mean.",
-        "ru": "Сороковая неделя. Свет горит, твои люди живы, и никто не может сказать тебе, почему замолчала поверхность и что отсчитывает стук в трубе. Кто-то говорит: ещё одну неделю. Никто не знает, что он имеет в виду."
+        "en": "The station has reached the end of this watch. What survived, and who paid for it, is recorded below. You have not secured a final answer about the surface. Tomorrow still needs air, food and somebody willing to take the next shift.",
+        "ru": "Эта вахта закончена. Ниже записано, что удалось сохранить и какой ценой. Окончательного ответа о поверхности у вас нет. Завтра по-прежнему понадобятся воздух, еда и человек, готовый принять смену."
       }
     },
     "collapse": {
@@ -47,8 +47,8 @@
         "ru": "Крах"
       },
       "text": {
-        "en": "The station could not carry its own weight. By the end the lamps are out on every platform, and the last of your people walk the tunnel toward whoever will take them.",
-        "ru": "Станция не выдержала собственной тяжести. К концу лампы погасли на каждой платформе, и последние твои люди идут по тоннелю к тем, кто их примет."
+        "en": "The station can no longer support the people left inside it. Work stops and the remaining supplies are gathered for departure. Those who can still travel must ask another gate for shelter. Your decisions will go with them.",
+        "ru": "Станция больше не может содержать оставшихся людей. Работу останавливают, последние припасы готовят к уходу. Те, кто ещё способен идти, будут просить убежища у других ворот. Они запомнят ваши решения."
       }
     },
     "hope": {
@@ -57,8 +57,8 @@
         "ru": "Надежды нет"
       },
       "text": {
-        "en": "Nobody tells the story anymore. Nobody sits up to listen to the pipe. The lights still burn, and the platform is empty of voices.",
-        "ru": "Больше никто не рассказывает историй. Никто не сидит ночью, прислушиваясь к трубе. Свет ещё горит, а на платформе не слышно голосов."
+        "en": "Your people no longer believe you can lead them to a future worth the next sacrifice. Some keep working, some stop listening. You have lost their trust before you found a way forward. The station must find another voice to follow.",
+        "ru": "Люди больше не верят, что под вашим руководством следующая жертва принесёт будущее. Одни ещё работают, другие перестали слушать. Вы потеряли доверие раньше, чем нашли выход. Теперь станции нужен другой руководитель."
       }
     },
     "revolt": {
@@ -67,8 +67,8 @@
         "ru": "Платформа восстаёт"
       },
       "text": {
-        "en": "They come down the stairs at night, all of them, with the lamps turned up. They do not shout. They put the keys on the table and wait for you to leave.",
-        "ru": "Они спускаются по лестнице ночью, все, выкрутив лампы на полную. Они не кричат. Они кладут ключи на стол и ждут, когда ты уйдёшь."
+        "en": "Residents and crew representatives come for the station keys. They are done accepting your decisions as the price of survival. You can leave them the records of what you tried. They will decide what to keep.",
+        "ru": "Жители и представители бригад пришли за ключами станции. Они больше не готовы принимать ваши решения как цену выживания. Вам остаётся передать записи о сделанном. Что сохранить, они решат сами."
       }
     },
     "capital": {
@@ -77,115 +77,115 @@
         "ru": "Столица пала"
       },
       "text": {
-        "en": "Coney Island is no longer yours. Strangers sleep under the lamps you hung.",
-        "ru": "Кони-Айленд больше не твой. Чужие люди спят под лампами, которые ты повесил."
+        "en": "You have lost control of the home station. The shelter you tried to build is now in other hands. Its people still need food, air and protection. They will have to seek them without your authority.",
+        "ru": "Вы потеряли контроль над родной станцией. Убежищем, которое вы строили, распоряжаются другие. Людям всё ещё нужны еда, воздух и защита. Теперь они будут искать их без вашего руководства."
       }
     }
   },
   "leaders": {
     "depot": {
       "accepted": {
-        "en": "He burned the copy with you, and the Depot kept its crew whole. The yard still does not say what was in the stove.",
-        "ru": "Он сжёг копию вместе с тобой, и Депо сохранило бригаду целой. В депо до сих пор не говорят, что было в печи."
+        "en": "You agreed to suppress the Stillwell order. Bernie owes you workshop support, and both of you carry responsibility for the bargain.",
+        "ru": "Вы согласились скрыть приказ со Стиллвелла. Берни обязан помочь мастерской. За сделку отвечаете вы оба."
       },
       "refused": {
-        "en": "He never asked again. The yard kept its parts for itself, and the switch at the platform stayed dark through the winter.",
-        "ru": "Он больше не просил. Депо оставило детали себе, и стрелка на платформе всю зиму оставалась тёмной."
+        "en": "You refused to destroy the evidence for Bernie. The disagreement remained between your station and the Depot.",
+        "ru": "Вы отказались уничтожать доказательства ради Берни. Этот спор остался между станцией и Депо."
       },
       "helped": {
-        "en": "He kept the tea hot on the platform bench. Whatever you carried to his yard, he remembered.",
-        "ru": "Он держал чай горячим на платформенной скамье. Что бы ты ни приносил в его депо, он запомнил."
+        "en": "You supplied the Depot crews. Bernie knew your station had contributed to keeping the lines working.",
+        "ru": "Вы снабжали ремонтников Депо. Берни знал, что станция помогала поддерживать линии."
       },
       "none": {
-        "en": "He never came to your platform. The Depot ran the line without you.",
-        "ru": "Он так и не пришёл на твою платформу. Депо вело линию без тебя."
+        "en": "You made no lasting arrangement with Bernie. The Depot's place in your station's future remained unsettled.",
+        "ru": "Прочного соглашения с Берни не получилось. Место Депо в будущем станции осталось неопределённым."
       }
     },
     "directorate": {
       "accepted": {
-        "en": "He filed the name you gave him and signed under it. He did not thank you. He did not need to.",
-        "ru": "Он подшил имя, которое ты ему дал, и расписался под ним. Он не поблагодарил. Ему не требовалось."
+        "en": "You gave the Directorate a resident's name. Its promised protection could not return the person you surrendered.",
+        "ru": "Вы выдали Дирекции имя жителя. Обещанная защита не могла вернуть того, кого вы отдали."
       },
       "refused": {
-        "en": "He recorded your refusal and said it would be struck next quarter. It never was.",
-        "ru": "Он внёс твой отказ и сказал, что вычеркнет его в следующем квартале. Не вычеркнул."
+        "en": "You refused Abelard's demand. The Directorate knew there were limits to what your station would surrender.",
+        "ru": "Вы отказали Абеларду. Дирекция узнала, что станция готова отдать не всё."
       },
       "helped": {
-        "en": "He filed your reports as reliable. It is the kindest word he has ever written.",
-        "ru": "Он подшил твои отчёты как надёжные. Это самое доброе слово, какое он когда-либо написал."
+        "en": "You contributed to the Directorate's work. Abelard recorded your station as a useful partner, with obligations still to negotiate.",
+        "ru": "Вы помогали Дирекции. Абелард считал станцию полезным партнёром. О дальнейших обязательствах ещё предстояло договариваться."
       },
       "none": {
-        "en": "The Directorate counted your station in its ledger without ever having met you.",
-        "ru": "Дирекция занесла твою станцию в ведомость, ни разу тебя не встретив."
+        "en": "You reached no lasting agreement with Abelard. His patrols remained a power your station had to consider.",
+        "ru": "Прочного соглашения с Абелардом не было. Станции всё равно приходилось считаться с его патрулями."
       }
     },
     "synod": {
       "accepted": {
-        "en": "She kept the surface quiet for your people. They sleep well. She does not.",
-        "ru": "Ради твоих людей она молчала о поверхности. Они спят спокойно. Она — нет."
+        "en": "You backed Dorothy's call to stay below. The people who still wanted the surface had to live with that decision.",
+        "ru": "Вы поддержали призыв Дороти оставаться внизу. Тем, кто хотел вернуться наверх, пришлось жить с этим решением."
       },
       "refused": {
-        "en": "She kept a list of your people who ate at the Synod kitchens. She still has it.",
-        "ru": "Она вела список твоих людей, которые ели на кухнях Синода. Он у неё до сих пор."
+        "en": "You refused to close off hope of the surface. Dorothy could disagree without answering the questions for you.",
+        "ru": "Вы отказались отнимать надежду на поверхность. Дороти могла спорить с вами, но не могла ответить за вас на все вопросы."
       },
       "helped": {
-        "en": "She remembered the bread. When your people were sick, the quiet room was open to them.",
-        "ru": "Она запомнила хлеб. Когда твои люди болели, тихая комната была для них открыта."
+        "en": "Your food supported the Synod kitchens. Whatever you believed, that help reached people who needed a meal.",
+        "ru": "Ваша еда поддержала кухни Синода. Какими бы ни были ваши убеждения, помощь досталась голодным."
       },
       "none": {
-        "en": "The quiet room stayed a story you heard from other stations.",
-        "ru": "Тихая комната так и осталась историей, которую ты слышал от других станций."
+        "en": "You made no lasting arrangement with Dorothy. The Synod remained a possible refuge, not a promise you had secured.",
+        "ru": "Прочного соглашения с Дороти не было. Синод оставался возможным убежищем, но не гарантированным вам местом."
       }
     },
     "exchange": {
       "accepted": {
-        "en": "He read your books once and returned them. He never sold what he learned. He never said he would not.",
-        "ru": "Он прочёл твои тетради один раз и вернул. Он не продал того, что узнал. Он ни разу не сказал, что не продаст."
+        "en": "You let Marcel read your accounts. The grain was useful. So was the knowledge you gave him, and the bargain did not guarantee its secrecy.",
+        "ru": "Вы дали Марселю прочесть счета. Зерно пригодилось. Сведения тоже оказались полезны ему. Сделка не гарантировала их тайны."
       },
       "refused": {
-        "en": "A boy with a note still comes to your gate for a loaf from two months back.",
-        "ru": "Мальчик с запиской всё ещё приходит к твоим воротам за буханкой двухмесячной давности."
+        "en": "You kept your accounts from Marcel. That preserved information your station might otherwise have traded for food.",
+        "ru": "Вы не открыли Марселю счета. Станция сохранила сведения, которые могла бы обменять на еду."
       },
       "helped": {
-        "en": "He rubbed your name off his arm. It is the only one he ever rubbed out.",
-        "ru": "Он стёр твоё имя со своей руки. Больше он не стёр ни одного."
+        "en": "You helped finance Exchange deliveries. Your station became part of a trade network that still charged for risk.",
+        "ru": "Вы поддерживали поставки Биржи. Станция стала частью торговой сети, которая по-прежнему брала плату за риск."
       },
       "none": {
-        "en": "He priced your station without ever visiting it.",
-        "ru": "Он назначил цену твоей станции, ни разу её не посетив."
+        "en": "You made no lasting agreement with Marcel. His market could still name a price without your consent.",
+        "ru": "Прочного соглашения с Марселем не было. Его рынок всё равно мог назначать цену без вашего согласия."
       }
     },
     "black_flag": {
       "accepted": {
-        "en": "Her lamps pass through your station on the nights you do not look. Someone leaves a stone on the sill.",
-        "ru": "Её лампы проходят через твою станцию в те ночи, когда ты не смотришь. Кто-то оставляет камень на подоконнике."
+        "en": "You paid Niki for guided passage. The arrangement recognized the work of people who risked the dark for others.",
+        "ru": "Вы заплатили Ники за проводников. Сделка признавала труд тех, кто рисковал в темноте ради других."
       },
       "refused": {
-        "en": "Her people no longer come through your tunnel. The dark there has a different weight.",
-        "ru": "Её люди больше не ходят по твоему тоннелю. У темноты там другой вес."
+        "en": "You declined Niki's terms. Your station had to face the unguarded routes without that agreement.",
+        "ru": "Вы отказались от условий Ники. Незащищённые маршруты пришлось осваивать без этого соглашения."
       },
       "helped": {
-        "en": "She left water at your gate. It was the last thing anyone expected from the dark.",
-        "ru": "Она оставила воду у твоих ворот. Этого меньше всего ждали от темноты."
+        "en": "You fed the Lamplighter guides. Niki knew your station had helped keep their journeys possible.",
+        "ru": "Вы кормили проводников Фонарщиков. Ники знала, что станция помогала им продолжать переходы."
       },
       "none": {
-        "en": "You never met the Lamplighters. You only heard the tapping on the pipes.",
-        "ru": "Ты так и не встретил Фонарщиков. Ты слышал только стук по трубам."
+        "en": "You secured no lasting arrangement with the Lamplighters. What lay between stations remained another part of the risk.",
+        "ru": "Прочного соглашения с Фонарщиками не было. Путь между станциями оставался ещё одним риском."
       }
     }
   },
   "truth": {
     "none": {
-      "en": "You never learned what happened, and you never learned what was hidden.",
-      "ru": "Ты так и не узнал, что случилось, и не узнал, что скрыли."
+      "en": "You finished without verified evidence explaining the preparations before the Silence.",
+      "ru": "Вы закончили без проверенных доказательств о приготовлениях перед Тишиной."
     },
     "some": {
-      "en": "You learned some of it, but nobody could be shown the pages.",
-      "ru": "Ты узнал часть, но никому нельзя было показать страницы."
+      "en": "You gathered leads and testimony. Some claims still lacked independent proof.",
+      "ru": "У вас были зацепки и свидетельства. Часть утверждений осталась без независимого подтверждения."
     },
     "proof": {
-      "en": "You learned it with proof. Whatever you did with it, you did not do it blind.",
-      "ru": "Ты узнал это с доказательствами. Что бы ты с этим ни сделал, ты сделал это не вслепую."
+      "en": "You secured evidence strong enough for others to examine. What you did with it was your decision.",
+      "ru": "Вы добыли доказательства, которые могли проверить другие. Как ими распорядиться, решали вы."
     }
   }
 }
