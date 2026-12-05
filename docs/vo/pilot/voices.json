@@ -43,5 +43,32 @@
    "ltzgfsGHppWm55iyTmeH",
    "RdHhV0bOF0Tpg2j6KoHj"
   ]
+ },
+ "leaders_ru": {
+  "directorate": {
+   "id": "HcaxAsrhw4ByUo4CBCBN",
+   "name": "Maxim - Calm & Neutral"
+  },
+  "synod": {
+   "id": "ymDCYd8puC7gYjxIamPt",
+   "name": "Marina - Soft, Clear and Warm"
+  },
+  "exchange": {
+   "id": "VlCYpQzyafIQIhmvxR2w",
+   "name": "Pavel - Warm Conversational Narrator"
+  },
+  "black_flag": {
+   "id": "Fy6bUBXCIVErEtK9FN5d",
+   "name": "Liubava - Low, mature female"
+  },
+  "depot": {
+   "id": "WZiD0HVgPFDVy6v2JfPH",
+   "name": "Voice Design: Depot RU",
+   "previews": [
+    "WZiD0HVgPFDVy6v2JfPH",
+    "DUGoyJimc092dXDS8MQL",
+    "5BisgoqkfwjLdqGGYWeC"
+   ]
+  }
  }
 }

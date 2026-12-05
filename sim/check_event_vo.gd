@@ -49,6 +49,11 @@ func _initialize() -> void:
 			if not (ResourceLoader.load(path) is AudioStream):
 				bad.append("%s %s: audio does not load (%s)" % [row.id, lang, path])
 				continue
+			## A template with {placeholders} cannot be read as written: its take says voice_<lang>, which has none.
+			if str(row.get(lang, "")).contains("{"):
+				var said := str(row.get("voice_" + lang, ""))
+				if said == "" or said.contains("{"):
+					bad.append("%s %s: template recorded without a voice-only line (voice_%s)" % [row.id, lang, lang])
 			if quiet:
 				continue
 			var hit := Voice.event_show(str(row.kind), str(row.event), str(row.part), shown)

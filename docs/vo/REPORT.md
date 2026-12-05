@@ -105,3 +105,16 @@ Proposals for the bot (test harness, not game balance), for you to pick:
 - [REPORT.md](REPORT.md) (this file), [flagged.md](flagged.md), [flagged_reel.mp3](flagged_reel.mp3), [full_run.tsv](full_run.tsv)
 - [pilot/picks.md](pilot/picks.md), [pilot/reel.mp3](pilot/reel.mp3)
 - Temporary worktrees: `C:\Users\V\Desktop\ul_vo_full` (vo-full) and `C:\Users\V\AppData\Local\Temp\ul_bal_master` (balance runs on master, holds two zz_ diagnostic scripts, not committed anywhere).
+
+## Update: fixes, 2026-12-05
+
+Budget for this step: 10,000 characters. **Real spend 5,091** (read from the account balance before, inside and after every batch; 54,161 before the step). 66 lines: **65 passed, 1 flagged**.
+
+- **Stories:** Vic and Chris RU re-voiced and pass. Vic no longer stale (both languages pass). Benny RU dropped its last sentence again, on the first take and on the retry (read paragraph by paragraph); it keeps the old file and stays stale.
+- **Template lines:** the four named rows now have voice-only lines without placeholders, recorded in EN (new) and RU. The on-screen text is unchanged. The match with the card still uses the template; `Voice.spoken()` gives the subtitle the voice-only line; check_event_vo now fails any template row recorded without one. EN event takes that play: 119 to 123.
+- **Leaders:** added to casting.md. EN keeps the current voices (all 55 pass, pitch spread 3.2 to 4.8 semitones). RU re-voiced with native voices: Maxim (Directorate), Marina (Synod), Pavel (Exchange), Liubava (Black Flag), and a designed voice for Bernie Shaw (Depot); 55 of 55 pass. The Depot voice has a wide pitch spread (8.4 semitones, loud delivery); worth a listen. Four leader files sat 0.6 to 0.9 dB over the loudness gate and were corrected; all 110 now sit at -23 ± 0.5 LUFS, true peak -3.3 dBFS or lower.
+- **Left as decided:** Jay St rumor (Whisper false alarm), Fran (paragraph pause).
+
+Flagged now: 3 lines, [flagged.md](flagged.md), [flagged_reel.mp3](flagged_reel.mp3). Log of this step: [fix_run.tsv](fix_run.tsv).
+
+Checks after the fixes: check_event_vo OK (EN 123, RU 149 of 151 play), check_leader_vo OK, check_slice OK.

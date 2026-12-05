@@ -21,6 +21,20 @@
 | Житель: пожилая | Пожилые жительницы. | **Carol - Relatable, Real, Likeable Grandma**<br>`5u41aNhyCU6hXOcjPPv0` · [превью](https://storage.googleapis.com/eleven-public-prod/database/user/user_0801kdv521s4fe0s61ww7j0apae0/voices/5u41aNhyCU6hXOcjPPv0/uiFOGdNpWUK1TMPqu6iM.mp3) | **Babushka Valya - Grandma Storyteller**<br>`ZgfahluxUmUzBjjL81NN` · [превью](https://storage.googleapis.com/eleven-public-prod/database/workspace/662eb620ad7c4ca68d1c9899f152fb86/voices/ZgfahluxUmUzBjjL81NN/xy1oGEg26PBkTl6mJlKl.mp3) | Natural (0.5) |
 | Житель: молодой | Подростки и молодые жители (Лео и т.п.). | **Josh - Warm, Smooth and Steady**<br>`ZoiZ8fuDWInAcwPXaVeq` · [превью](https://storage.googleapis.com/eleven-public-prod/database/user/FRG9eBYz8ogKLVm7y3tLhgw1gv13/voices/ZoiZ8fuDWInAcwPXaVeq/9EwzECjtvTDxjoH3F7fg.mp3) | **Max- Alive and Emotional**<br>`Uv3rf12Omd9Asyv54Bqw` · [превью](https://storage.googleapis.com/eleven-public-prod/database/workspace/7f346b89d1364b71beffb74f58b4cac0/voices/Uv3rf12Omd9Asyv54Bqw/7BQ3QBkwIzD6X50kyhmI.mp3) | Natural (0.5) |
 
+## Лидеры фракций
+
+Добавлено 5 декабря 2026. EN остаются на голосах прежних записей: все 55 строк прошли проверку (Whisper без пропусков, высота голоса 3,2–4,8 полутона, темп 2,7–3,2 слова в секунду). RU переозвучены носителями русского. Настройки как у персонажей: Creative (0.0), один тег.
+
+| Лидер | Характер | Голос EN | Голос RU | Тег |
+|---|---|---|---|---|
+| Берни Шоу, Депо | 58 лет, полуглухой от грохота депо, говорит слишком громко, «пожалуйста» не говорит | Matthew Schmitz `Q4oILuo4P8VeXtE6FMLI` | **Voice Design: Depot RU** (громкого хриплого бригадира среди русских голосов нет) | [gruff] |
+| Лайонел Абеляр, Дирекция | 58 лет, никогда не повышает голос, говорит языком учётной книги | Ian Cartwell `e5WNhrdI30aXpS2RSGm1` | **Maxim - Calm & Neutral** `HcaxAsrhw4ByUo4CBCBN` | [calmly] |
+| Дороти Чен, Синод | 55 лет, мягко и медленно, держит паузы нарочно | Karina `BcIZ7kngidiArTkRyUAp` | **Marina - Soft, Clear and Warm** `ymDCYd8puC7gYjxIamPt` | [softly] |
+| Марсель Туссен, Биржа | 48 лет, тёплый и напористый, смеётся над собой | Ryan T `KrzS8SPOhDLAQ1kPsDxL` | **Pavel - Warm Conversational Narrator** `VlCYpQzyafIQIhmvxR2w` | [warmly] |
+| Ники Ортега «Фонарь», Чёрный флаг | 35 лет, тихая, считает шаги вслух | Hope `zGjIP4SZlMnY9m93k97r` | **Liubava - Low, mature female** `Fy6bUBXCIVErEtK9FN5d` | [quietly] |
+
+Описание для Voice Design (Депо, RU): «Мужчина под шестьдесят, бригадир путейцев, полуглухой от грохота депо. Говорит слишком громко, хрипло и прямо, с грубоватым юмором, никогда не говорит „пожалуйста“. Русский язык, без акцента.» Сохранён первый из трёх вариантов, остальные в pilot/design/. Новые RU-записи лидеров: 55 из 55 прошли проверку; у Депо разброс высоты 8,4 полутона (громкая подача), стоит послушать.
+
 ## Voice Design: русские голоса, которых нет в библиотеке
 
 Создаются через Voice Design (модель eleven_ttv_v3) по описанию. Сохраняется только тот вариант, который ты выберешь.

@@ -99,6 +99,13 @@ static func text(row: Dictionary) -> String:
 	return out
 
 
+## What the recording actually says. A template row (en/ru with {name} or {room}) keeps the template for the match
+## with the card and carries a voice-only line without placeholders in voice_en / voice_ru; subtitles use that.
+static func spoken(row: Dictionary) -> String:
+	var out := str(row.get("voice_ru" if Copy.ru() else "voice_en", ""))
+	return out if out != "" else text(row)
+
+
 ## Audio file for the current language, or "" when it has not been recorded.
 ## The VO index spreadsheet names event files <id>_resolve_resolve_<lang>.ogg, so that spelling is accepted too.
 static func audio(row: Dictionary) -> String:
@@ -148,7 +155,7 @@ static func play(row: Dictionary, caption: String, delay := 0.0) -> float:
 	now_id = str(row.get("id", ""))
 	now_kind = kind
 	now_caption = caption
-	now_text = text(row)
+	now_text = spoken(row)
 	now_length = length
 	now_started = Time.get_ticks_msec() + int(delay * 1000.0)
 	return length
