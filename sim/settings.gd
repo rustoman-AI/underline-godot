@@ -127,8 +127,17 @@ static func shaking() -> bool:
 	return shake and not reduce_motion
 
 
-static func apply_display(win: Window) -> void:
+static func apply_display(win: Window, picked: bool = false) -> void:
 	load_file()
+	if OS.has_feature("web"):
+		# The browser page owns the canvas size: setting it here leaves the game drawn in a corner with input off.
+		# Fullscreen needs a click in the browser, so only the Settings button (picked) may enter it.
+		if fullscreen and picked:
+			win.mode = Window.MODE_FULLSCREEN
+		elif not fullscreen and win.mode == Window.MODE_FULLSCREEN:
+			win.mode = Window.MODE_WINDOWED
+		apply_scale(win)
+		return
 	if fullscreen:
 		win.mode = Window.MODE_FULLSCREEN
 	else:

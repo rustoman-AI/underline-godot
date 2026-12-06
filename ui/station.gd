@@ -17785,7 +17785,7 @@ func _pick_window(full: bool) -> void:
 	Settings.fullscreen = full
 	Settings.save()
 	if not shot_mode:
-		Settings.apply_display(get_window())
+		Settings.apply_display(get_window(), true)
 		_apply_cursors()
 	_fill_settings()
 
