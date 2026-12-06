@@ -550,6 +550,116 @@
         "en": "The hymnal is held together with wire. The people don't have to be.",
         "ru": "Псалтырь держится на проволоке. С людьми так обходиться не надо."
       }
+    },
+    "ann": {
+      "nostalgia": {
+        "en": "Saturday mornings smelled of oranges and wet cardboard. Benny shouted the prices and I kept the change honest.",
+        "ru": "По субботам пахло апельсинами и мокрым картоном. Бенни выкрикивал цены, а я следила, чтобы сдача была честной."
+      },
+      "regret": {
+        "en": "I gave my seat on the last truck to an old woman. I never asked her name. Some nights that is all I think about.",
+        "ru": "Я уступила место в последнем грузовике старушке. Даже имени её не спросила. Бывают ночи, когда я думаю только об этом."
+      },
+      "pride": {
+        "en": "Low ceilings still close my throat. I fixed the pump in the crawlway anyway.",
+        "ru": "От низких потолков у меня до сих пор перехватывает горло. Насос в лазе я всё равно починила."
+      },
+      "other": {
+        "en": "If you send me somewhere tight, give me a lamp and a reason. I will go.",
+        "ru": "Если посылаешь меня в тесноту, дай лампу и причину. Я пойду."
+      },
+      "anecdote": {
+        "en": "I keep dried orange peel in a paper bag. People think it is medicine. I let them.",
+        "ru": "Я храню сушёные апельсиновые корки в бумажном пакете. Все думают, что это лекарство. Я не спорю."
+      }
+    },
+    "chris": {
+      "nostalgia": {
+        "en": "The parade ground at six, fog off the river, forty recruits pretending they were awake.",
+        "ru": "Плац в шесть утра, туман с реки и сорок новобранцев, которые делают вид, что проснулись."
+      },
+      "regret": {
+        "en": "I taught kids to march in step. Nobody taught me what to tell their mothers.",
+        "ru": "Я учил мальчишек ходить в ногу. Никто не научил меня, что говорить их матерям."
+      },
+      "pride": {
+        "en": "I check every bunk on this platform at dawn. Nobody has frozen in one yet.",
+        "ru": "Каждую койку на платформе я проверяю на рассвете. Пока никто в них не замёрз."
+      },
+      "other": {
+        "en": "Give me an order I can repeat to the line. If I cannot repeat it, they will not follow it.",
+        "ru": "Дай мне приказ, который я смогу повторить строю. Если я не могу его повторить, его не выполнят."
+      },
+      "anecdote": {
+        "en": "I kept the mouthpiece from my bugle. No bugle. I just like knowing I could still call everyone in.",
+        "ru": "Мундштук от горна я сохранил. Самого горна нет. Просто приятно знать, что я ещё мог бы всех созвать."
+      }
+    },
+    "drew": {
+      "nostalgia": {
+        "en": "Streetball on 18th after a double shift. Some nights I lost on purpose so the little kids kept playing.",
+        "ru": "Стритбол на 18-й после двойной смены. Иногда я поддавался, чтобы малышня не бросала игру."
+      },
+      "regret": {
+        "en": "I told her I would be back before dark. I was three stations away when the dark came and stayed.",
+        "ru": "Я сказал ей, что вернусь до темноты. Темнота застала меня в трёх станциях от дома и так и не ушла."
+      },
+      "pride": {
+        "en": "Nobody gets a message across the tunnels faster. I still run every route twice in my head.",
+        "ru": "Никто не донесёт весть через туннели быстрее меня. Каждый маршрут я по-прежнему пробегаю в голове дважды."
+      },
+      "other": {
+        "en": "If it goes bad at the door, put me there. Just do not ask me to talk to them.",
+        "ru": "Если у двери станет жарко, ставь туда меня. Только не проси с ними разговаривать."
+      },
+      "anecdote": {
+        "en": "These shoes have no grip left. I have slipped on every stair in this station and I am still not throwing them out.",
+        "ru": "На этих кроссовках не осталось протектора. Я поскользнулся на каждой лестнице станции и всё равно их не выброшу."
+      }
+    },
+    "kim": {
+      "nostalgia": {
+        "en": "A full cistern hums. On night shifts I used to fall asleep to that sound.",
+        "ru": "Полная цистерна гудит. На ночных сменах я засыпала под этот звук."
+      },
+      "regret": {
+        "en": "I learned every valve so my brother would be proud. He left before I could show him.",
+        "ru": "Я выучила каждый вентиль, чтобы брат мной гордился. Он ушёл раньше, чем я успела ему показать."
+      },
+      "pride": {
+        "en": "I boil, I filter, I patch. Half the coughing on this platform stops at my tap.",
+        "ru": "Кипячу, фильтрую, латаю. Половина кашля на этой платформе заканчивается у моего крана."
+      },
+      "other": {
+        "en": "Tell people to wash their hands. They listen to you. They roll their eyes at me.",
+        "ru": "Скажи людям мыть руки. Тебя они слушают, а на меня только закатывают глаза."
+      },
+      "anecdote": {
+        "en": "I carry a brass valve key everywhere. Twice it opened a stuck door. Once I tapped it on a pipe and the shouting next door went quiet.",
+        "ru": "Латунный ключ от вентиля всегда при мне. Дважды он открыл заклинившую дверь. А однажды я постучала им по трубе, и ругань за стенкой сразу стихла."
+      }
+    },
+    "mina": {
+      "nostalgia": {
+        "en": "My grandmother's plot smelled of tomato leaves. Rub one between your fingers and summer stays on your hands.",
+        "ru": "Бабушкин огород пах листьями помидоров. Потрёшь лист пальцами, и лето остаётся на руках."
+      },
+      "regret": {
+        "en": "I ate the last apple we kept for seed. I was hungry for one evening. We could have had trees.",
+        "ru": "Я съела последнее яблоко, отложенное на семена. Голодна была всего один вечер. А могли бы вырасти деревья."
+      },
+      "pride": {
+        "en": "The first bean that sprouted under our lamps is in this can. I wired those lamps myself.",
+        "ru": "Первая фасоль, проросшая под нашими лампами, лежит в этой банке. Лампы я подключала сама."
+      },
+      "other": {
+        "en": "Light, water, patience. Give me two of them and I will fake the third.",
+        "ru": "Свет, вода, терпение. Дай мне два из трёх, а третье я как-нибудь изображу."
+      },
+      "anecdote": {
+        "en": "I talk to the seedlings. A neighbour laughed at me until his row came up last.",
+        "ru": "Я разговариваю с рассадой. Один сосед смеялся надо мной, пока его грядка не взошла последней."
+      }
     }
   }
 }

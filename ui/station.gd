@@ -14125,8 +14125,8 @@ func _show_person(person_id: String) -> void:
 		_section("Keepsake", game.life_line(person, "keepsake"))
 	_memory_block(person)
 	_journal_block(person)
-	if bool(person.get("core", false)) or not _story(person_id).is_empty():
-		var lore_id := game.cast_id_of(person)
+	var lore_id := Lore.key_for(game, person)
+	if bool(person.get("core", false)) or not _story(person_id).is_empty() or lore_id != "":
 		var caption := Copy.t("Dossier")
 		if Lore.has(lore_id):
 			caption = Copy.t("Dossier  ·  read %d/%d") % [Lore.read_count(lore_id), Lore.sections(lore_id).size()]
@@ -14431,8 +14431,8 @@ func _show_dossier(person_id: String) -> void:
 		card_body.add_child(_label(title, 16))
 	card_body.add_child(_label(_check_line(person), 15))
 	_story_buttons(person_id)
-	var lore_id := game.cast_id_of(person)
-	var has_lore := Lore.has(lore_id)
+	var lore_id := Lore.key_for(game, person)
+	var has_lore := lore_id != "" and Lore.has(lore_id)
 	if not has_lore:
 		_story_text(person_id)
 	if has_lore:

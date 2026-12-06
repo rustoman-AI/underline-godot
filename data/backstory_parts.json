@@ -1,0 +1,130 @@
+{
+  "_note": "Parts for generated newcomers' backstories (Lore.generated). Each section takes one line from the person's role (their best skill) or the general pool, chosen by a stable hash of the person id; no two newcomers share the same set. A trait adds its line to 'other'. RU: [m|f] picks the form by the person's sex. Texts are interim, for Sasha's review.",
+  "roles": {
+    "labor": {
+      "nostalgia": [
+        {"en": "I loaded trucks at the Hunts Point market. Five in the morning, steam off the coffee, everyone shouting.", "ru": "Я [грузил|грузила] фуры на рынке Хантс-Пойнт. Пять утра, пар от кофе, и все кричат."},
+        {"en": "Saturdays I helped my uncle move furniture. He paid in pizza and terrible advice.", "ru": "По субботам я [помогал|помогала] дяде перевозить мебель. Платил он пиццей и ужасными советами."},
+        {"en": "I miss the ache after a long shift that ended with a hot shower.", "ru": "Скучаю по усталости после длинной смены, которая заканчивалась горячим душем."}
+      ],
+      "regret": [
+        {"en": "I carried everything for everyone. I never once carried my own mother's groceries.", "ru": "Я [таскал|таскала] тяжести за всех. Ни разу не [донёс|донесла] сумки собственной матери."},
+        {"en": "I quit a job the week before the Flash. My crew went down together. I was home asleep.", "ru": "Я [ушёл|ушла] с работы за неделю до Вспышки. Бригада спустилась вниз вместе. А я [спал|спала] дома."},
+        {"en": "I left a friend's toolbox on a platform. He came back for it and did not come back again.", "ru": "Я [оставил|оставила] на платформе ящик с инструментами друга. Он вернулся за ним и больше не вернулся."}
+      ],
+      "pride": [
+        {"en": "Half the bracing in the east wall went up on my back.", "ru": "Половину креплений восточной стены я [поставил|поставила] на собственной спине."},
+        {"en": "I can clear a collapse faster than anyone here, and I count the props twice.", "ru": "Завал я разбираю быстрее всех здесь и подпорки пересчитываю дважды."},
+        {"en": "Nobody has dropped a crate on my watch. Not once.", "ru": "При мне никто не уронил ни одного ящика. Ни разу."}
+      ]
+    },
+    "tech": {
+      "nostalgia": [
+        {"en": "I fixed phones in a booth on Canal Street. The radio played salsa all day.", "ru": "Я [чинил|чинила] телефоны в будке на Канал-стрит. Радио весь день играло сальсу."},
+        {"en": "My father let me take the toaster apart once. I never put it back together, and he never minded.", "ru": "Отец однажды разрешил мне разобрать тостер. Обратно я его так и не [собрал|собрала], а он не сердился."},
+        {"en": "I miss soldering with a window open and the street noise coming in.", "ru": "Скучаю по пайке у открытого окна, когда с улицы тянет шумом."}
+      ],
+      "regret": [
+        {"en": "I said the backup generator would hold. It held for six hours.", "ru": "Я [сказал|сказала], что резервный генератор выдержит. Он выдержал шесть часов."},
+        {"en": "I could have wired the warning siren on our block. I put it off until Monday.", "ru": "Я мог[|ла] подключить сирену на нашем квартале. Отложил[|а] до понедельника."},
+        {"en": "I spent the last good year staring at screens instead of people.", "ru": "Последний хороший год я [просидел|просидела], уставившись в экраны, а не в людей."}
+      ],
+      "pride": [
+        {"en": "The lamp over your bunk runs on a line I spliced in the dark.", "ru": "Лампа над твоей койкой горит от провода, который я [срастил|срастила] в темноте."},
+        {"en": "I can hear a relay going bad before it sparks.", "ru": "Я слышу, как реле начинает сдавать, ещё до первой искры."},
+        {"en": "Three broken radios became one that works. That was me.", "ru": "Из трёх сломанных раций получилась одна рабочая. Это я [постарался|постаралась]."}
+      ]
+    },
+    "care": {
+      "nostalgia": [
+        {"en": "I worked nights at a clinic in Flatbush. The vending machine knew my name.", "ru": "Я [работал|работала] ночами в клинике во Флэтбуше. Автомат с газировкой знал меня в лицо."},
+        {"en": "My grandmother made soup for the whole floor whenever anyone was sick.", "ru": "Бабушка варила суп на весь этаж, стоило кому-то заболеть."},
+        {"en": "I miss clean sheets that smelled of nothing at all.", "ru": "Скучаю по чистым простыням, которые ничем не пахли."}
+      ],
+      "regret": [
+        {"en": "I told a boy his fever would break by morning. I was wrong, and I was the one who had to tell his mother.", "ru": "Я [сказал|сказала] мальчику, что к утру жар спадёт. Я [ошибся|ошиблась], и сообщать матери пришлось мне."},
+        {"en": "I ran out of bandages on the first night and started choosing who got them.", "ru": "В первую же ночь у меня кончились бинты, и я [начал|начала] выбирать, кому их отдать."},
+        {"en": "I stopped visiting my father in the home because it was hard. Then it was too late.", "ru": "Я [перестал|перестала] навещать отца в доме престарелых, потому что было тяжело. А потом стало поздно."}
+      ],
+      "pride": [
+        {"en": "Nobody on this platform has lost a wound to rot since I started boiling the rags.", "ru": "С тех пор как я кипячу тряпки, ни у кого на платформе не загноилась рана."},
+        {"en": "I can calm a panic with a cup of warm water and a steady voice.", "ru": "Панику я гашу кружкой тёплой воды и ровным голосом."},
+        {"en": "I delivered a baby by lamplight. She is asleep two bunks from you.", "ru": "Я [принял|приняла] роды при свете лампы. Девочка спит через две койки от тебя."}
+      ]
+    },
+    "talk": {
+      "nostalgia": [
+        {"en": "I sold insurance door to door. I learned every doorman's name in Midtown.", "ru": "Я [продавал|продавала] страховки по квартирам. Знал[|а] по имени каждого консьержа в Мидтауне."},
+        {"en": "Friday nights we argued in a diner on Atlantic until they turned the lights off.", "ru": "По пятницам мы спорили в закусочной на Атлантик, пока не гасили свет."},
+        {"en": "I miss phone calls that went on for an hour about nothing.", "ru": "Скучаю по телефонным разговорам на час ни о чём."}
+      ],
+      "regret": [
+        {"en": "I talked my brother out of leaving the city. I was very convincing.", "ru": "Я [отговорил|отговорила] брата уезжать из города. Я [был|была] очень [убедителен|убедительна]."},
+        {"en": "The last thing I said to my best friend was a joke at her expense.", "ru": "Последнее, что я [сказал|сказала] лучшей подруге, была шутка над ней."},
+        {"en": "I promised a family a place on our platform. The council said no, and I let them hear it from a guard.", "ru": "Я [пообещал|пообещала] семье место на нашей платформе. Совет отказал, и я [позволил|позволила] им услышать это от караульного."}
+      ],
+      "pride": [
+        {"en": "I have talked two armed men out of the same doorway in one night.", "ru": "За одну ночь я [уговорил|уговорила] двух вооружённых уйти из одного и того же прохода."},
+        {"en": "Traders give me a better price. I never tell anyone how.", "ru": "Торговцы уступают мне в цене. Как, я не рассказываю никому."},
+        {"en": "When a quarrel starts, people send for me before they send for a guard.", "ru": "Когда начинается ссора, за мной посылают раньше, чем за караульным."}
+      ]
+    },
+    "fight": {
+      "nostalgia": [
+        {"en": "I boxed at a gym on Fulton. The trainer smoked cigars and hated everyone equally.", "ru": "Я [боксировал|боксировала] в зале на Фултон. Тренер курил сигары и одинаково ненавидел всех."},
+        {"en": "I worked the door at a club in Bushwick. Most nights the hardest part was the music.", "ru": "Я [стоял|стояла] на входе в клубе в Бушвике. Чаще всего труднее всего было вытерпеть музыку."},
+        {"en": "I miss running in the park at dawn with nothing chasing me.", "ru": "Скучаю по пробежкам в парке на рассвете, когда за мной никто не гнался."}
+      ],
+      "regret": [
+        {"en": "I froze the first time a raider came through the gate. Someone else did not.", "ru": "Когда через ворота впервые полез налётчик, я [застыл|застыла]. А кто-то другой нет."},
+        {"en": "I hit a man harder than I needed to. I think about his face more than I want to.", "ru": "Я [ударил|ударила] человека сильнее, чем было нужно. Вспоминаю его лицо чаще, чем хотелось бы."},
+        {"en": "I signed up to protect people and spent my first years guarding parked cars.", "ru": "Я [пошёл|пошла] служить, чтобы защищать людей, а первые годы [сторожил|сторожила] стоянку."}
+      ],
+      "pride": [
+        {"en": "Nobody has come through my gate uninvited. Nobody.", "ru": "Через мои ворота без приглашения не прошёл никто. Никто."},
+        {"en": "I taught the kids to fall without breaking a wrist. That counts for something.", "ru": "Я [научил|научила] детей падать, не ломая запястий. Это тоже чего-то стоит."},
+        {"en": "I can stand a whole night at the door and still hear a whisper at dawn.", "ru": "Я могу простоять у двери всю ночь и на рассвете всё ещё расслышать шёпот."}
+      ]
+    }
+  },
+  "general": {
+    "nostalgia": [
+      {"en": "The smell of roasted nuts from a street cart in December. I would trade a week of rations for it.", "ru": "Запах жареных орешков с уличной тележки в декабре. Отдал[|а] бы за него недельный паёк."},
+      {"en": "I used to ride the ferry for no reason, just to see the water.", "ru": "Я [катался|каталась] на пароме просто так, чтобы посмотреть на воду."},
+      {"en": "Rain on a fire escape. I could listen to that for hours.", "ru": "Дождь по пожарной лестнице. Могу слушать это часами."},
+      {"en": "Sunday mornings the whole building smelled of somebody's pancakes.", "ru": "По воскресеньям весь дом пах чьими-то блинчиками."}
+    ],
+    "regret": [
+      {"en": "I never learned to swim. Now I dream about the beach every week.", "ru": "Я так и не [научился|научилась] плавать. Теперь каждую неделю мне снится пляж."},
+      {"en": "I kept meaning to call my sister back.", "ru": "Я всё собирал[ся|ась] перезвонить сестре."},
+      {"en": "I walked past a man asking for help on the stairs. I tell myself someone else stopped.", "ru": "Я [прошёл|прошла] мимо человека, который просил помощи на лестнице. Говорю себе, что кто-то другой остановился."},
+      {"en": "I threw away every letter I ever got. I would give a lot to read one now.", "ru": "Я [выбросил|выбросила] все письма, что мне писали. Многое бы отдал[|а], чтобы прочитать хоть одно."}
+    ],
+    "pride": [
+      {"en": "I walked here from Queens through the tunnels with a broken lamp and a full canteen.", "ru": "Я [дошёл|дошла] сюда из Квинса по туннелям со сломанным фонарём и полной флягой."},
+      {"en": "I have not missed a single shift since I got here.", "ru": "С тех пор как я здесь, я не [пропустил|пропустила] ни одной смены."},
+      {"en": "I shared my last tin with a stranger. She is a friend now.", "ru": "Я [поделился|поделилась] последней банкой с незнакомкой. Теперь она мне подруга."},
+      {"en": "I kept my head when the lights went out on the stairs. Others followed my voice.", "ru": "Когда на лестнице погас свет, я не [растерялся|растерялась]. Остальные шли на мой голос."}
+    ],
+    "other": [
+      {"en": "Give me work with my hands and I will stop asking questions.", "ru": "Дай мне работу для рук, и я перестану задавать вопросы."},
+      {"en": "If you need me, knock twice. Once means the wind.", "ru": "Если я нужен[|а], стучи дважды. Один стук это просто ветер."},
+      {"en": "Tell me the plan once, clearly. I will remember it.", "ru": "Объясни план один раз и внятно. Я запомню."},
+      {"en": "I do not need a bunk by the generator. Give it to someone older.", "ru": "Мне не нужна койка у генератора. Отдай её кому-нибудь постарше."}
+    ],
+    "anecdote": [
+      {"en": "I once traded a harmonica for three potatoes. Best deal of my life, and I miss the harmonica.", "ru": "Однажды я [выменял|выменяла] губную гармошку на три картофелины. Лучшая сделка в жизни, а гармошки всё равно жаль."},
+      {"en": "I named the station rat Mr. Abernathy. He has outlived two traps and a cat.", "ru": "Я [назвал|назвала] станционную крысу мистером Абернети. Он пережил две мышеловки и одну кошку."},
+      {"en": "I tried to bake bread on a radiator. It was a brick, but a warm one.", "ru": "Я [пытался|пыталась] испечь хлеб на батарее. Вышел кирпич, зато тёплый."},
+      {"en": "I sang in the shower every morning. The pipes here carry it to the whole platform, I am told.", "ru": "Каждое утро я пою в душе. Говорят, трубы разносят это на всю платформу."}
+    ]
+  },
+  "traits": {
+    "Claustrophobic": {"en": "Low ceilings close my throat. Put me where I can see the far end of the tunnel.", "ru": "От низких потолков у меня перехватывает горло. Ставь меня туда, где видно конец туннеля."},
+    "Devout": {"en": "I pray before every shift. I will pray for you too, whether you ask or not.", "ru": "Перед каждой сменой я молюсь. Помолюсь и за тебя, просишь ты или нет."},
+    "Black marketeer": {"en": "If you need something nobody has, ask me quietly and do not ask where it came from.", "ru": "Если нужно то, чего ни у кого нет, спроси меня тихо и не спрашивай, откуда оно."},
+    "Veteran": {"en": "I have seen worse than this. Not much worse, but worse.", "ru": "Я [видел|видела] и похуже. Ненамного, но похуже."},
+    "Insomniac": {"en": "I do not sleep much. Put me on the night watch and I will not complain.", "ru": "Сплю я мало. Ставь меня в ночной дозор, жаловаться не буду."},
+    "Ex-driver": {"en": "I drove the B41 for eleven years. I still know every stop by heart.", "ru": "Одиннадцать лет я [водил|водила] автобус B41. До сих пор помню все остановки наизусть."}
+  }
+}

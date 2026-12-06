@@ -4,6 +4,9 @@ extends RefCounted
 ## Resident backstories from data/backstories.json. Read marks live in user://lore.cfg so they carry across saves.
 
 const DATA := "res://data/backstories.json"
+## Parts for newcomers (generated residents): role lines, general lines, trait lines.
+const PARTS := "res://data/backstory_parts.json"
+const ROLE_ORDER := ["labor", "tech", "care", "talk", "fight"]
 const PROGRESS := "user://lore.cfg"
 const SECTIONS := ["nostalgia", "regret", "pride", "other", "anecdote"]
 const TITLES := {
@@ -19,6 +22,11 @@ static var read := {}
 static var loaded := false
 ## Shot runs read pages without touching the player's progress file.
 static var dry := false
+## Newcomer backstories built from PARTS, keyed "gen/<id>/<name>" so a new game's n3 is not the last game's n3.
+## Display only: nothing is written to the game state or the save.
+static var generated := {}
+static var generated_combos := {}
+static var parts := {}
 
 
 static func load_all() -> void:
@@ -38,13 +46,13 @@ static func load_all() -> void:
 
 static func has(id: String) -> bool:
 	load_all()
-	return entries.has(id)
+	return entries.has(id) or generated.has(id)
 
 
 static func sections(id: String) -> Array:
 	load_all()
 	var out: Array = []
-	var entry: Dictionary = entries.get(id, {})
+	var entry: Dictionary = _entry(id)
 	for section in SECTIONS:
 		if entry.has(section):
 			out.append(section)
@@ -53,7 +61,7 @@ static func sections(id: String) -> Array:
 
 static func text(id: String, section: String) -> String:
 	load_all()
-	var pack = entries.get(id, {}).get(section, "")
+	var pack = _entry(id).get(section, "")
 	if pack is Dictionary:
 		var lang := "ru" if Copy.ru() else "en"
 		if str(pack.get(lang, "")) != "":
@@ -69,7 +77,7 @@ static func is_read(id: String, section: String) -> bool:
 
 static func mark(id: String, section: String) -> void:
 	load_all()
-	if not entries.get(id, {}).has(section) or is_read(id, section):
+	if not _entry(id).has(section) or is_read(id, section):
 		return
 	read[_key(id, section)] = true
 	if dry:
@@ -106,3 +114,120 @@ static func read_total() -> int:
 
 static func _key(id: String, section: String) -> String:
 	return "%s/%s" % [id, section]
+
+
+static func _entry(id: String) -> Dictionary:
+	if entries.has(id):
+		return entries[id]
+	return generated.get(id, {})
+
+
+## The backstory key for a person: their own authored entry (cast or core resident), else a generated one for an
+## adult newcomer, else "" when they have none. Newcomers are built in id order, so two never share a set of lines.
+static func key_for(game, person: Dictionary) -> String:
+	load_all()
+	var own := str(game.cast_id_of(person))
+	if entries.has(own):
+		return own
+	if not _is_newcomer(person):
+		return ""
+	var key := _gen_key(person)
+	if not generated.has(key):
+		_generate_newcomers(game)
+	return key if generated.has(key) else ""
+
+
+static func _is_newcomer(person: Dictionary) -> bool:
+	var id := str(person.get("id", ""))
+	return id.begins_with("n") and id.substr(1).is_valid_int() and not bool(person.get("child", false))
+
+
+static func _gen_key(person: Dictionary) -> String:
+	return "gen/%s/%s" % [str(person.get("id", "")), str(person.get("name", ""))]
+
+
+static func _generate_newcomers(game) -> void:
+	if parts.is_empty():
+		var f := FileAccess.open(PARTS, FileAccess.READ)
+		if f == null:
+			return
+		var data = JSON.parse_string(f.get_as_text())
+		if not data is Dictionary:
+			return
+		parts = data
+	var rows: Array = []
+	for person in game.residents:
+		if _is_newcomer(person) and not generated.has(_gen_key(person)):
+			rows.append(person)
+	rows.sort_custom(func(a, b): return int(str(a.id).substr(1)) < int(str(b.id).substr(1)))
+	for person in rows:
+		generated[_gen_key(person)] = _build(person, str(game.sex_of(person)))
+
+
+## One line per section (nostalgia and pride from the role's lines, the rest from role and shared lines), picked by a hash of id and name, then stepped until no
+## earlier newcomer has the same set. A trait adds its line to Other.
+static func _build(person: Dictionary, sex: String) -> Dictionary:
+	var role := _role(person)
+	var pools := {}
+	var sizes: Array = []
+	for section in SECTIONS:
+		var pool: Array = []
+		pool.append_array(parts.get("roles", {}).get(role, {}).get(section, []))
+		# Nostalgia and pride always speak from the role; the rest also draw on the shared lines.
+		if pool.is_empty() or not section in ["nostalgia", "pride"]:
+			pool.append_array(parts.get("general", {}).get(section, []))
+		pools[section] = pool
+		sizes.append(maxi(pool.size(), 1))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(_gen_key(person))
+	var pick: Array = []
+	for n in sizes:
+		pick.append(rng.randi() % int(n))
+	var combo := role + ":" + ",".join(pick.map(func(v): return str(v)))
+	var guard := 0
+	while generated_combos.has(combo) and guard < 5000:
+		guard += 1
+		var i := guard % pick.size()
+		pick[i] = (int(pick[i]) + 1) % int(sizes[i])
+		combo = role + ":" + ",".join(pick.map(func(v): return str(v)))
+	generated_combos[combo] = true
+	var entry := {}
+	for k in SECTIONS.size():
+		var section: String = SECTIONS[k]
+		var pool: Array = pools[section]
+		if pool.is_empty():
+			continue
+		var line: Dictionary = (pool[int(pick[k])] as Dictionary).duplicate()
+		if section == "other":
+			for t in person.get("traits", []):
+				var extra = parts.get("traits", {}).get(str(t), null)
+				if extra is Dictionary:
+					line = {"en": str(line.get("en", "")) + " " + str(extra.get("en", "")), "ru": str(line.get("ru", "")) + " " + str(extra.get("ru", ""))}
+					break
+		line["ru"] = _sexed(str(line.get("ru", "")), sex)
+		entry[section] = line
+	return entry
+
+
+## The person's best skill; ties go to the earlier role in ROLE_ORDER.
+static func _role(person: Dictionary) -> String:
+	var skills: Dictionary = person.get("skills", {})
+	var best := "labor"
+	var top := -1
+	for role in ROLE_ORDER:
+		var v := int(skills.get(role, 0))
+		if v > top:
+			top = v
+			best = role
+	return best
+
+
+## "[m|f]" in RU text: the first form for a man, the second for a woman.
+static func _sexed(text: String, sex: String) -> String:
+	var re := RegEx.new()
+	re.compile("\\[([^\\]|]*)\\|([^\\]]*)\\]")
+	var out := text
+	for m in re.search_all(text):
+		out = out.replace(m.get_string(0), m.get_string(2) if sex == "f" else m.get_string(1))
+	return out
+
