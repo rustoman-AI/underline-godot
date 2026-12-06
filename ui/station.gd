@@ -3846,7 +3846,8 @@ func _sync_waiting() -> void:
 	end_button.add_theme_stylebox_override("hover_pressed", _brass_style(true))
 	end_button.add_theme_stylebox_override("focus", _brass_focus(ready))
 	var card_up := dim != null and dim.visible and game.pending.size() > 0
-	var armed := waiting or card_up
+	# Under the main menu or the Begin splash the yard is out of sight: the cover sits where Begin is drawn.
+	var armed := (waiting or card_up) and not _screen_covered()
 	if end_cover != null:
 		end_cover.mouse_filter = Control.MOUSE_FILTER_STOP if armed else Control.MOUSE_FILTER_IGNORE
 		## Above the full-screen dim (z 20). Tree order alone leaves the dim, which is built later, on top.
@@ -3922,6 +3923,20 @@ func _offer_pending() -> void:
 	if deck.top_token() == "dawn":
 		return
 	_show_dawn()
+
+
+## The main menu or the station picture (Begin, Station view) fills the screen.
+func _screen_covered() -> bool:
+	return (menu_layer != null and menu_layer.visible) or (hub_layer != null and hub_layer.visible)
+
+
+## A full-screen layer is shown: make it last in the tree too. Godot gives a click to the last control under
+## the pointer, whatever its z_index, so a panel built later would take clicks while drawn underneath.
+func _bring_layer_up(layer: Control) -> void:
+	if layer != null and layer.get_parent() == self:
+		move_child(layer, get_child_count() - 1)
+	if end_cover != null:
+		end_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func _end_cover_input(event: InputEvent) -> void:
@@ -14609,6 +14624,7 @@ func _show_start() -> void:
 	hub_begin.visible = true
 	hub_back.visible = false
 	hub_layer.visible = true
+	_bring_layer_up(hub_layer)
 	Sound.bed("hub")
 
 
@@ -14627,6 +14643,7 @@ func _show_hub_view() -> void:
 	hub_begin.visible = false
 	hub_back.visible = true
 	hub_layer.visible = true
+	_bring_layer_up(hub_layer)
 	Sound.bed("hub")
 
 
@@ -16038,6 +16055,7 @@ func _show_main_menu() -> void:
 	Voice.stop()
 	_hide_radio()
 	_close_card()
+	_close_notice()
 	_ensure_menu()
 	_fill_menu_root()
 	menu_root.visible = true
@@ -16046,6 +16064,7 @@ func _show_main_menu() -> void:
 	menu_picture.visible = true
 	menu_dim.visible = false
 	menu_layer.visible = true
+	_bring_layer_up(menu_layer)
 	Sound.bed("hub")
 
 
