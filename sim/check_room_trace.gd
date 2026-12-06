@@ -7,7 +7,7 @@ extends SceneTree
 
 const KEYS := [
 	"trace.infirmary", "trace.quarters", "trace.radio.up", "trace.radio.blown",
-	"trace.workshop", "trace.yard", "trace.first", "trace.tip",
+	"trace.workshop", "trace.yard", "trace.yard_one", "trace.first", "trace.tip",
 ]
 const LATER := ["hydroponics", "air_filter", "generator", "meeting_hall", "platform", "listening_post"]
 const SCRATCH := "user://check_room_trace"
@@ -91,7 +91,7 @@ func _check_strings() -> bool:
 		_bad("pack soft dawn")
 		return false
 	var rows: Dictionary = pack.get("by_key", {})
-	if rows.size() != 8:
+	if rows.size() != KEYS.size():
 		_bad("pack key count %d" % rows.size())
 		return false
 	if rows.has("trace.radio.down"):
@@ -129,6 +129,9 @@ func _check_strings() -> bool:
 	Copy.set_lang("en")
 	if Copy.fill("trace.infirmary", {"n": 2}) != "2 on the cots.":
 		_bad("en cots fill")
+		return false
+	if Copy.fill("trace.yard_one", {"n": 1}) != "1 pile still in the yard.":
+		_bad("en yard one")
 		return false
 	if Copy.fill("trace.yard", {"n": 3}) != "3 piles still in the yard.":
 		_bad("en yard fill")

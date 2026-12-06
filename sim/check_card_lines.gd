@@ -183,7 +183,7 @@ func _law_lines(st, lang: String) -> void:
 			continue
 		if text.find("law.") == 0:
 			continue
-		if text == Copy.t("law.need_hall") or text == Copy.t("law.creed_locked_week") or text == Copy.t("law.locked_path"):
+		if text == Copy.t("law.need_hall") or text == Copy.t("law.build_hall") or text == Copy.t("law.creed_locked_week") or text == Copy.t("law.locked_path"):
 			found = true
 			_readable(lab, "%s law '%s'" % [lang, text.left(48)])
 	if not found:

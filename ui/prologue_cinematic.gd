@@ -661,7 +661,8 @@ func _build_choice_cards(choices: Array, ru: bool) -> void:
 				return
 			Sound.play("confirm")
 			live._chosen_haul = cid
-			live._show_scene(3, true)
+			# Deferred: the next scene frees this button, which must not happen while it emits pressed.
+			live._show_scene.call_deferred(3, true)
 		)
 		row.add_child(btn)
 

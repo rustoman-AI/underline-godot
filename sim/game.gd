@@ -1709,7 +1709,8 @@ func enact_reason(law_id: String) -> String:
 	if tree != "":
 		return tree
 	if not _room_ready("meeting_hall"):
-		return Copy.t("law.need_hall")
+		# No hall at all (From One Room starts without one): say how to get it, not only that it is missing.
+		return Copy.t("law.build_hall") if room_count("meeting_hall") == 0 else Copy.t("law.need_hall")
 	if law_lock > 0:
 		return Copy.fill("law.cooldown", {"n": law_lock})
 	if bool(defin.get("line", false)) and int(stock.influence) < int(defin.get("influence", 10)):
@@ -2704,6 +2705,8 @@ func forecasts() -> Array:
 		var hint := _supply_hint(_supply_type(key))
 		var name := Copy.res(key)
 		var when := "is gone" if left <= 0 else "runs out in %s" % _week_span(left)
+		if key == "materials":
+			when = "are gone" if left <= 0 else "run out in %s" % _week_span(left)
 		var shown := left
 		# The meals count measures stores against the whole week's eating, the HUD shows the net after the harvest.
 		# While the harvest keeps the net slow, say the meals count is what is left if it fails.
@@ -3197,6 +3200,9 @@ func _supply_hint(type: String) -> Dictionary:
 	var line := Copy.t("Build a %s on a dug cell (%s, %s).") % [_line_name(str(defin.name), true), Words.count(cost, "material"), _week_span(turns)]
 	if type != "generator":
 		line = Copy.t("Build %s on a dug cell (%s, %s).") % [_line_name(str(defin.name), false), Words.count(cost, "material"), _week_span(turns)]
+	# Short of the cost: say where materials come from, or the advice asks for what the player cannot pay.
+	if int(stock.get("materials", 0)) < cost and pile_count() > 0:
+		line += " " + Copy.t("Short of materials: clear a pile in the yard (two people, 4 to 9 materials).")
 	return {"hint": "build:%s" % type, "text": line, "level": int(spot.level), "cell": int(spot.cell)}
 
 

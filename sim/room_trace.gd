@@ -222,7 +222,7 @@ static func yard_line(game) -> String:
 	var n := yard_count(game)
 	if n <= 0:
 		return ""
-	return Copy.fill("trace.yard", {"n": n})
+	return Copy.fill("trace.yard_one" if n == 1 else "trace.yard", {"n": n})
 
 
 static func shows_any(game) -> bool:

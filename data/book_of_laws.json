@@ -556,8 +556,8 @@
       "ru": "За что мы стоим"
     },
     "law.week6_body": {
-      "en": "Week six. The meeting hall is full. Adaptation has kept us alive. Now the platform wants a creed — or none, and the Engineers' Charter holds the root.",
-      "ru": "Шестая неделя. Зал собраний полон. Приспособление нас продержало. Теперь платформа хочет кредо — или никакого, и корень останется за Уставом инженеров."
+      "en": "Week six. Adaptation has kept us alive. Now the platform wants a creed, or none, and the Engineers' Charter holds the root. Laws pass in a staffed meeting hall.",
+      "ru": "Шестая неделя. Приспособление нас продержало. Теперь платформа хочет кредо или никакого, и корень останется за Уставом инженеров. Законы принимает зал собраний, если в нём есть люди."
     },
     "law.line_confirm": {
       "en": "This line is permanent. Enact?",
@@ -574,6 +574,10 @@
     "law.cooldown": {
       "en": "Meeting hall cooling down — {n} weeks.",
       "ru": "Зал собраний остывает — {n} нед."
+    },
+    "law.build_hall": {
+      "en": "Needs a meeting hall. Build one on a dug cell, then staff it.",
+      "ru": "Нужен зал собраний. Построй его на выкопанной клетке и поставь туда людей."
     },
     "law.need_hall": {
       "en": "Needs a staffed meeting hall.",

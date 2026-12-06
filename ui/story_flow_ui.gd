@@ -59,6 +59,9 @@ static func launch_prologue(station) -> PrologueCinematic:
 		if not bool(st.shot_mode):
 			st._autosave()
 		st._refresh()
+		# The prologue is still in the tree while it emits finished, so the goal strip stayed hidden until the
+		# player's first action. Refresh again once it has gone.
+		st._refresh.call_deferred()
 	)
 	return cine
 

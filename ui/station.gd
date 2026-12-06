@@ -3144,7 +3144,8 @@ func _refresh() -> void:
 		narrative_goal.text = StoryFlowUI.goal_text(game)
 		_fit_goal()
 	if narrative_goal != null:
-		narrative_goal.visible = NarrativeDirector.enabled(game) and not at_menu and get_node_or_null("PrologueCinematic") == null
+		var cine = get_node_or_null("PrologueCinematic")
+		narrative_goal.visible = NarrativeDirector.enabled(game) and not at_menu and (cine == null or cine.is_queued_for_deletion())
 	_retire_early_guide()
 	var notes: PackedStringArray = []
 	_sync_rail_noise()
@@ -9347,8 +9348,9 @@ func _undo_toast(text: String, undo: Callable, commit: Callable = Callable()) ->
 	fade.tween_callback(_expire_undo_toast.bind(undo_toast))
 
 
-func _expire_undo_toast(which: PanelContainer) -> void:
-	if which != undo_toast:
+## Untyped: the toast may already be freed when the fade ends, and a freed object fails a typed argument.
+func _expire_undo_toast(which) -> void:
+	if not is_instance_valid(which) or which != undo_toast:
 		return
 	var commit: Callable = which.get_meta("commit_cb", Callable()) if which != null else Callable()
 	_hide_undo_toast()
@@ -10405,6 +10407,13 @@ func _paint_dawn() -> void:
 		if game.choice_locked(choice) or why != "":
 			pick.disabled = true
 			pick.tooltip_text = why
+			# Say why on the card too: a greyed choice with its reason only in a tooltip reads as broken.
+			if why != "":
+				var lock := _effect_line(why)
+				lock.add_theme_color_override("font_color", ALERT_INK)
+				lock.set_meta("effect_line", false)
+				lock.set_meta("lock_line", true)
+				card_body.add_child(lock)
 	var after_n: int = game.pending.size() - 1
 	if event_mode == "dawn":
 		after_n = game.pending.size() - game.small_pending() - 1

@@ -41,6 +41,10 @@
       "en": "{n} piles still in the yard.",
       "ru": "Во дворе ещё куч: {n}."
     },
+    "trace.yard_one": {
+      "en": "1 pile still in the yard.",
+      "ru": "Во дворе ещё одна куча."
+    },
     "trace.first": {
       "en": "The rooms say how they are.",
       "ru": "Комнаты сами говорят, как они."

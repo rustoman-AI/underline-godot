@@ -78,7 +78,7 @@ func _strings() -> bool:
 		"law.tab_creed": ["Creed", "Кредо"],
 		"law.week6": ["The platform asks what we stand for.", "Платформа спрашивает, за что мы стоим."],
 		"law.week6_title": ["What we stand for", "За что мы стоим"],
-		"law.week6_body": ["Week six. The meeting hall is full. Adaptation has kept us alive. Now the platform wants a creed — or none, and the Engineers' Charter holds the root.", "Шестая неделя. Зал собраний полон. Приспособление нас продержало. Теперь платформа хочет кредо — или никакого, и корень останется за Уставом инженеров."],
+		"law.week6_body": ["Week six. Adaptation has kept us alive. Now the platform wants a creed, or none, and the Engineers' Charter holds the root. Laws pass in a staffed meeting hall.", "Шестая неделя. Приспособление нас продержало. Теперь платформа хочет кредо или никакого, и корень останется за Уставом инженеров. Законы принимает зал собраний, если в нём есть люди."],
 		"law.week6_open": ["Open the Creed", "Открыть кредо"],
 		"law.week6_later": ["Later", "Позже"],
 		"law.line_confirm_title": ["Permanent line", "Постоянная линия"],
@@ -194,7 +194,8 @@ func _adaptation(catalog: Catalog) -> bool:
 	if not game.laws_on.has("engineers_charter"):
 		print("adapt charter not in force")
 		return false
-	if game.enact_reason("rationing") != Copy.t("law.need_hall"):
+	var hall_key := "law.build_hall" if game.room_count("meeting_hall") == 0 else "law.need_hall"
+	if game.enact_reason("rationing") != Copy.t(hall_key):
 		print("adapt hall %s" % game.enact_reason("rationing"))
 		return false
 	_staff(game)
