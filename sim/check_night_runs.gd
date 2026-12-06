@@ -85,13 +85,13 @@ func _init() -> void:
 	var pct := 100.0 * float(lost) / 60.0
 	var lever := " capture-only" if NightRuns.CAPTURE_ONLY else ""
 	print("careful %d/60 (%.0f%%)%s" % [lost, pct, lever])
-	# P87 integrated baseline is 20/60. Careful does not send night runs.
+	# P87 integrated baseline is 18/60 on this repo. Careful does not send night runs.
 	# Preserve exact legacy parity while retaining the separate 35% safety ceiling.
 	if lost > 21:
 		print("FAIL careful %d/60 above 35%% — set NightRuns.CAPTURE_ONLY and re-sim" % lost)
 		failed = true
 	elif lost != BalanceTargets.LEGACY_P87_CAREFUL_LOSSES:
-		print("FAIL careful %d/60 moved off the preserved P87 20/60 band" % lost)
+		print("FAIL careful %d/60 moved off the preserved P87 %d/60 band" % [lost, BalanceTargets.LEGACY_P87_CAREFUL_LOSSES])
 		failed = true
 	if lost < 9 or lost > 21:
 		print("NOTE spec names 15-35 percent of 60. Measured %d/60 (%.0f percent). Left as-is; careful does not send.%s" % [lost, pct, lever])

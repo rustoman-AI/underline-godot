@@ -48,6 +48,9 @@ func _run() -> void:
 	await _station()
 
 	_wipe(ProjectSettings.globalize_path(SCRATCH))
+	# Let the station's queued free run before quitting; under load it was still pending and showed as a leak.
+	for i in 4:
+		await process_frame
 	if bad.is_empty():
 		print("PLAYTEST CHECK OK")
 		quit(0)

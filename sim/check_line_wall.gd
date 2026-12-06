@@ -4,7 +4,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_line_wall.gd
 ## Plates hang from P72 / P73 / P67 / P68-weight events only. First plate hope +1 once.
 ## Mandate miss is not a fail plate. Epilogue can read every plate. Soft dawn is not joined.
-## Careful loss over seeds 1–60 stays on the preserved integrated P87 baseline (20/60).
+## Careful loss over seeds 1–60 stays on the preserved integrated P87 baseline (18/60).
 
 var failed := false
 
@@ -39,7 +39,7 @@ func _init() -> void:
 	if Game.WALL_HOPE_ONCE == 0:
 		print("First hope: disabled; preserving the integrated P87 baseline")
 	if lost != BalanceTargets.LEGACY_P87_CAREFUL_LOSSES:
-		_bad("careful loss %d/60 moved off the preserved P87 20/60 band" % lost)
+		_bad("careful loss %d/60 moved off the preserved P87 %d/60 band" % [lost, BalanceTargets.LEGACY_P87_CAREFUL_LOSSES])
 	if lost < 9 or lost > 21:
 		print("NOTE spec names 15-35 percent of 60. Measured %d/60 (%.1f percent). Left as-is." % [lost, pct])
 	if Game.WALL_HOPE_ONCE > 0 and int(band.hope) <= 0:

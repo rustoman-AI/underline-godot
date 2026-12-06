@@ -1,10 +1,28 @@
 param(
     [string[]]$Checks = @('check_story_flow', 'check_narrative', 'check_save_ui', 'check_save', 'check_release_rfix', 'check_music', 'check_marks_kit', 'check_fun_upgrade'),
     [switch]$All,
-    [int]$TimeoutSeconds = 7200,
+    # 0 uses the per-check limits below; a number applies that limit to every check.
+    [int]$TimeoutSeconds = 0,
     [ValidateRange(1, 8)][int]$Jobs = 3
 )
 $ErrorActionPreference = 'Stop'
+# Per-check time limits in seconds. A check that runs past its limit is killed and reported TIMEOUT, so one
+# stuck check cannot hold the whole suite. Limits are about three times the usual run on this machine.
+$DefaultTimeout = 600
+$CheckTimeouts = @{
+    'bot_run' = 1800
+    'check_balance' = 900
+    'check_book_of_laws' = 900
+    'check_feel' = 1200
+    'check_living' = 1200
+    'check_room_trace' = 600
+    'check_save' = 600
+}
+function Get-CheckTimeout([string]$name) {
+    if ($TimeoutSeconds -gt 0) { return $TimeoutSeconds }
+    if ($CheckTimeouts.ContainsKey($name)) { return $CheckTimeouts[$name] }
+    return $DefaultTimeout
+}
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $projectRoot
 $engine = $env:GODOT
@@ -21,6 +39,18 @@ foreach ($check in $Checks) {
     if ($check -notmatch '^(check_[a-z_]+|bot_run)$' -or -not (Test-Path -LiteralPath "sim/$check.gd")) {
         throw "Unknown check: $check"
     }
+}
+# results.json is rewritten after every check. Write a temp file and move it into place, retrying while
+# another process (a viewer, a watcher script) has the file open, so reading it never stops the suite.
+function Save-Results($rows) {
+    $target = Join-Path $runRoot 'results.json'
+    $temp = "$target.tmp"
+    @($rows) | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $temp -Encoding UTF8
+    for ($try = 0; $try -lt 20; $try++) {
+        try { Move-Item -LiteralPath $temp -Destination $target -Force -ErrorAction Stop; return }
+        catch { Start-Sleep -Milliseconds 250 }
+    }
+    Write-Warning "results.json is locked; latest results are in $temp"
 }
 $runRoot = Join-Path $projectRoot ('build/checks/' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + $PID)
 New-Item -ItemType Directory -Force $runRoot | Out-Null
@@ -50,11 +80,11 @@ try {
         $process = Start-Process -FilePath $engine -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
         # Retain the native handle so Windows PowerShell keeps the exit code after exit.
         $null = $process.Handle
-        $running += [PSCustomObject]@{ Check=$check; Process=$process; Out=$stdout; Err=$stderr; Started=[DateTime]::UtcNow }
+        $running += [PSCustomObject]@{ Check=$check; Process=$process; Out=$stdout; Err=$stderr; Started=[DateTime]::UtcNow; Limit=(Get-CheckTimeout $check) }
       }
       foreach ($job in @($running)) {
         $process = $job.Process
-        $timedOut = ([DateTime]::UtcNow - $job.Started).TotalSeconds -gt $TimeoutSeconds
+        $timedOut = ([DateTime]::UtcNow - $job.Started).TotalSeconds -gt $job.Limit
         if (-not $process.HasExited -and -not $timedOut) { continue }
         if ($timedOut -and -not $process.HasExited) {
             # This is the engine process itself, not the console launcher.
@@ -71,9 +101,9 @@ try {
         $leaks = [bool]($text -match 'RID.*leaked|ObjectDB instances were leaked|resources still in use|Leaked instance:|Tween.*invalid|Tween.*started with no Tweeners|Lambda capture.*freed')
         $bad = $bad -or $leaks
         $status = if ($timedOut) { 'TIMEOUT' } elseif ($bad) { 'FAIL' } else { 'PASS' }
-        $results += [PSCustomObject]@{ Check = $check; Status = $status; ExitCode = $process.ExitCode; Diagnostics = [bool]($text -match '(?m)^ERROR:|^WARNING:'); Leaks = $leaks; Seconds = [Math]::Round(([DateTime]::UtcNow - $job.Started).TotalSeconds, 2); Log = $stdout }
-        Write-Output "$check $status"
-        $results | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $runRoot 'results.json') -Encoding UTF8
+        $results += [PSCustomObject]@{ Check = $check; Status = $status; ExitCode = $process.ExitCode; Diagnostics = [bool]($text -match '(?m)^ERROR:|^WARNING:'); Leaks = $leaks; Seconds = [Math]::Round(([DateTime]::UtcNow - $job.Started).TotalSeconds, 2); Limit = $job.Limit; Log = $stdout }
+        if ($timedOut) { Write-Output "$check $status after $($job.Limit) s" } else { Write-Output "$check $status" }
+        Save-Results $results
         $running = @($running | Where-Object { $_ -ne $job })
         $process.Dispose()
       }
@@ -81,7 +111,7 @@ try {
     }
 } finally {
     $env:APPDATA = $originalAppData
-    $results | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $runRoot 'results.json') -Encoding UTF8
+    Save-Results $results
 }
 Write-Output "Logs: $runRoot"
 Write-Output ('Summary: {0} passed, {1} failed, {2} timed out, {3} with leak diagnostics' -f @($results | Where-Object Status -eq 'PASS').Count, @($results | Where-Object Status -eq 'FAIL').Count, @($results | Where-Object Status -eq 'TIMEOUT').Count, @($results | Where-Object Leaks).Count)

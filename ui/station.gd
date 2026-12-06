@@ -17427,10 +17427,11 @@ func _howto_parts(text: String) -> PackedStringArray:
 
 
 ## Smaller how-to lines, a step at a time, until the card fits the window height.
-func _fit_notice(panel: Control, tries: int = 0) -> void:
+## Untyped: the notice can be freed before the next frame, and a freed object fails a typed argument.
+func _fit_notice(panel, tries: int = 0) -> void:
 	if not is_instance_valid(panel) or tries > 8:
 		return
-	var tall := panel.get_combined_minimum_size().y
+	var tall: float = (panel as Control).get_combined_minimum_size().y
 	if tall < 1.0:
 		get_tree().process_frame.connect(_fit_notice.bind(panel, tries + 1), CONNECT_ONE_SHOT)
 		return

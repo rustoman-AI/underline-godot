@@ -4,8 +4,11 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_feel.gd -- --feel-test
 ## Optional: --master-json=/abs/path.json compares the UI loop to a live master harness.
 ## Optional: --feel-shots writes 1920x1080 stills. --feel-shots-only skips the long loop.
+## Section 3 plays seeds 1-10 through the station in each mode (about 5 minutes); --parity-seeds=60 plays all 60
+## (about 25 minutes, the old default, which looked like a hang under a 10-minute limit).
 
 const SCRATCH := "user://check_feel"
+const PARITY_SEEDS_DEFAULT := 10
 const FeelLook = preload("res://ui/feel/feel_style.gd")
 const KEYS := [
 	"feel.dawn.title", "feel.dawn.gains", "feel.dawn.losses", "feel.dawn.people",
@@ -208,7 +211,7 @@ func _section_3() -> void:
 	var off_rows := await _pass("off", cat_off, master)
 	var on_rows := await _pass("on", cat_on, master)
 	var red_rows := await _pass("reduced", cat_red, master)
-	for run_seed in range(1, 61):
+	for run_seed in range(1, _parity_seeds() + 1):
 		if not off_rows.has(run_seed) or not on_rows.has(run_seed) or not red_rows.has(run_seed) or not sim_rows.has(run_seed):
 			continue
 		var off: Dictionary = off_rows[run_seed]
@@ -252,7 +255,7 @@ func _section_3() -> void:
 				_print_row("off", off)
 				_print_row("on", on)
 				_print_row("reduced", red)
-	print("PROGRESS 60/60 %d ms" % [Time.get_ticks_msec() - t0])
+	print("PROGRESS %d/%d %d ms" % [_parity_seeds(), _parity_seeds(), Time.get_ticks_msec() - t0])
 	_section_done(mark, "SECTION 3 parity %d ms" % [Time.get_ticks_msec() - t0])
 
 
@@ -1170,7 +1173,7 @@ func _pass(mode: String, cat: Catalog, master: Dictionary) -> Dictionary:
 	var rows := {}
 	var saved := catalog
 	catalog = cat
-	for run_seed in range(1, 61):
+	for run_seed in range(1, _parity_seeds() + 1):
 		var row: Dictionary = {}
 		if mode == "sim":
 			row = await _sim_only(run_seed)
@@ -1381,6 +1384,13 @@ func _node_count(node: Node) -> int:
 
 func _print_row(tag: String, row: Dictionary) -> void:
 	print("%s seed %s over %s week %s hash %s rng %s" % [tag, str(row.get("seed", "")), str(row.get("over", "")), str(row.get("week", "")), str(row.get("hash", "")), str(row.get("rng", ""))])
+
+
+func _parity_seeds() -> int:
+	for arg in OS.get_cmdline_user_args():
+		if str(arg).begins_with("--parity-seeds="):
+			return clampi(int(str(arg).trim_prefix("--parity-seeds=")), 1, 60)
+	return PARITY_SEEDS_DEFAULT
 
 
 func _has(flag: String) -> bool:

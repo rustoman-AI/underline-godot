@@ -5,7 +5,8 @@ extends RefCounted
 ## Separates legacy disabled-run state equivalence from standard fun-enabled campaign targets.
 
 const LEGACY_P87_SEEDS := 60
-const LEGACY_P87_CAREFUL_LOSSES := 20
+## 18 on this repo since it arrived in 05f828b; the 20 was the other folder's count (re-pinned 2026-12-06).
+const LEGACY_P87_CAREFUL_LOSSES := 18
 
 const STANDARD_COHORT_SIZE := 60
 const STANDARD_CAREFUL_LOSS_MIN := 9

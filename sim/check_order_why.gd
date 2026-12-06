@@ -679,25 +679,25 @@ func _yard_card() -> void:
 	var open := _beside(game, true)
 	if open.x < 0:
 		_bad("Yard: no dig cell")
-		st.queue_free()
+		st.free()
 		return
 	game.stock.materials = 0
 	st._tap_cell(open.x, open.y)
 	if not _has_line(st.card_body, Copy.t("why.materials")):
 		_bad("Yard dig card missed why.materials")
-		st.queue_free()
+		st.free()
 		return
 	var long := str(game.dig_preview(open.x, open.y).reason)
 	if _has_line(st.card_body, long):
 		_bad("Yard dig card still shows the long formula")
-		st.queue_free()
+		st.free()
 		return
 	st._close_card()
 	game.stock.materials = 40
 	st._tap_cell(open.x, open.y)
 	if _has_line(st.card_body, Copy.t("why.materials")) or _has_line(st.card_body, Copy.t("why.workers")):
 		_bad("Enabled dig card gained a why tip")
-		st.queue_free()
+		st.free()
 		return
 	st._close_card()
 	var floor := _floor(game)
@@ -705,14 +705,14 @@ func _yard_card() -> void:
 	st._confirm_build("workshop", floor.x, floor.y)
 	if not _has_line(st.card_body, Copy.t("why.materials")):
 		_bad("Yard build card missed why.materials")
-		st.queue_free()
+		st.free()
 		return
 	var build_long := str(game.build_preview("workshop", floor.x, floor.y).reason)
 	if _has_line(st.card_body, build_long):
 		_bad("Yard build card still shows the long formula")
-		st.queue_free()
+		st.free()
 		return
-	st.queue_free()
+	st.free()
 	_ok("Yard card")
 
 

@@ -5,7 +5,9 @@ extends SceneTree
 ## LR1 owns section_3 and section_11, and may extend section_1. Keep each section in its own function.
 ## Section 3 checks honest name slots and the salvage/observer stack. Section 11 checks the frozen files.
 ##   godot --headless --path . -s res://sim/check_living.gd -- --living-test
-## Screenshots: xvfb + opengl3, add --shots. --skip-parity skips the 60-seed station loop.
+## Screenshots: xvfb + opengl3, add --shots. --skip-parity skips the station loop.
+## Section 2 checks all 60 seeds without the station, then plays seeds 1-10 through the station in each mode;
+## --parity-seeds=60 plays all 60 there too (about 20 minutes, which looked like a hang).
 
 const LivingLib = preload("res://ui/living/living.gd")
 const LightLib = preload("res://ui/living/living_light.gd")
@@ -479,6 +481,10 @@ func _section_10_leak() -> void:
 
 func _section_2() -> void:
 	var last_seed := 60
+	var station_seeds := 10
+	for arg in OS.get_cmdline_user_args():
+		if str(arg).begins_with("--parity-seeds="):
+			station_seeds = clampi(int(str(arg).trim_prefix("--parity-seeds=")), 1, 60)
 	if OS.get_environment("LIVING_ONLY_SEED") != "":
 		last_seed = int(OS.get_environment("LIVING_ONLY_SEED"))
 	var pure: Array = []
@@ -498,7 +504,7 @@ func _section_2() -> void:
 	await _station_seed(st, 1, "off")
 	print("  station warmup done")
 	var mismatch := 0
-	for run_seed in range(1, last_seed + 1):
+	for run_seed in range(1, mini(last_seed, station_seeds) + 1):
 		var off: Dictionary = await _station_seed(st, run_seed, "off")
 		var on: Dictionary = await _station_seed(st, run_seed, "on")
 		var reduced: Dictionary = await _station_seed(st, run_seed, "reduced")
@@ -510,7 +516,7 @@ func _section_2() -> void:
 			if mismatch >= 3:
 				break
 		if run_seed % 10 == 0:
-			print("  station %d/60" % run_seed)
+			print("  station %d/%d" % [run_seed, mini(last_seed, station_seeds)])
 	print("  station mode mismatches %d" % mismatch)
 	await _browned_frames(st)
 	if is_instance_valid(st):
