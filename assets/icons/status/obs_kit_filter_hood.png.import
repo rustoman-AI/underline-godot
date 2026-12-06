@@ -15,6 +15,7 @@ dest_files=["res://.godot/imported/obs_kit_filter_hood.png-efa80f4f2b4a58671e9b8
 
 [params]
 
+
 compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7

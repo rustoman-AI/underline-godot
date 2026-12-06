@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://46badbb2a7a7"
+uid="uid://46a9dbb19697"
 path="res://.godot/imported/obs_kit_free_mask_48.png-46a9dbb196974bbe6a9007a37258aec7.ctex"
 metadata={
 "vram_texture": false
@@ -14,6 +14,7 @@ source_file="res://assets/icons/status/obs_kit_free_mask_48.png"
 dest_files=["res://.godot/imported/obs_kit_free_mask_48.png-46a9dbb196974bbe6a9007a37258aec7.ctex"]
 
 [params]
+
 
 compress/mode=0
 compress/high_quality=false

@@ -15,6 +15,7 @@ dest_files=["res://.godot/imported/obs_kit_whistle.png-4ae218f2b46b899481685f49e
 
 [params]
 
+
 compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7

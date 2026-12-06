@@ -15,6 +15,7 @@ dest_files=["res://.godot/imported/obs_kit_carbide.png-210fc4e04f4b232cef54031ff
 
 [params]
 
+
 compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7

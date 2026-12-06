@@ -15,6 +15,7 @@ dest_files=["res://.godot/imported/obs_kit_headset_64.png-7c4ecf4e6cee01ecb6af79
 
 [params]
 
+
 compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7

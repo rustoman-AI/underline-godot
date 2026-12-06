@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e6aaceae3e6a"
+uid="uid://e589ceae3e6a"
 path="res://.godot/imported/obs_mark_raid_tally.png-e589ceae3e6a33815d8ce525da29cf46.ctex"
 metadata={
 "vram_texture": false
@@ -14,6 +14,7 @@ source_file="res://assets/icons/status/obs_mark_raid_tally.png"
 dest_files=["res://.godot/imported/obs_mark_raid_tally.png-e589ceae3e6a33815d8ce525da29cf46.ctex"]
 
 [params]
+
 
 compress/mode=0
 compress/high_quality=false
