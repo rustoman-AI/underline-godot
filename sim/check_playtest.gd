@@ -303,7 +303,14 @@ func _station() -> void:
 	if not _shows(st, "Playtest log: on") or not _shows(st, "Open log folder") or not _shows(st, "Copy report") or not _shows(st, "Version " + str(BuildInfo.info().version)):
 		bad.append("main menu lacks the log row or the version")
 
+	# A story game (both starts) opens with its own onboarding, so the how-to card waits for the menu.
 	st._begin_new_game(false)
+	await process_frame
+	if st.howto_count != 0:
+		bad.append("story new game also opened the how-to card (%d)" % st.howto_count)
+	st._close_notice()
+	# The card itself: once per plain new game until Do not show again.
+	st._begin_new_game(false, false)
 	await process_frame
 	if st.howto_count != 1 or st.notice_layer == null or not _shows(st, "How to hold a station"):
 		bad.append("new game: how-to shown %d times" % st.howto_count)
@@ -318,7 +325,7 @@ func _station() -> void:
 	await process_frame
 	if st.howto_count != 1:
 		bad.append("how-to shown again on weeks or Continue (%d)" % st.howto_count)
-	st._begin_new_game(false)
+	st._begin_new_game(false, false)
 	await process_frame
 	if st.howto_count != 2:
 		bad.append("second new game without Do not show again: how-to %d" % st.howto_count)
@@ -326,7 +333,7 @@ func _station() -> void:
 	st._close_howto()
 	if not Settings.howto_hidden:
 		bad.append("Do not show again not kept")
-	st._begin_new_game(false)
+	st._begin_new_game(false, false)
 	await process_frame
 	if st.howto_count != 2:
 		bad.append("how-to shown after Do not show again")
@@ -338,7 +345,7 @@ func _station() -> void:
 	var weeks := PlaytestLog.records.filter(func(r): return str(r.event) == "week_start")
 	if weeks.size() < 4:
 		bad.append("station logged %d week starts" % weeks.size())
-	print("Station: consent first, how-to %d times over three new games and one menu open, %d week rows" % [st.howto_count, weeks.size()])
+	print("Station: consent first, how-to %d times over three plain new games and one menu open, none in a story game, %d week rows" % [st.howto_count, weeks.size()])
 	st._end_log()
 	st.queue_free()
 	await process_frame
