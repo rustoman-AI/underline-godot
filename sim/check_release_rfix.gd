@@ -45,6 +45,13 @@ func _run() -> void:
 	await _map(st)
 	await _round2(st)
 	_round3(st)
+	if is_instance_valid(st):
+		st._close_card()
+		st.free()
+	ArtPack.release_runtime_caches()
+	for _frame in 10:
+		await process_frame
+	await create_timer(0.12, true, false, true).timeout
 	_wipe(ProjectSettings.globalize_path(SCRATCH))
 	if bad.is_empty():
 		print("RELEASE RFIX OK")
@@ -64,7 +71,7 @@ func _static() -> void:
 	## #70 asserted schema 14, the schema of its base. P90 raised the tip to schema 21.
 	## P94 raised the tip to schema 25 (scars). P96 added schema 26 (shiftword_state).
 	## P97 added schema 27 (receipt_seq). This branch keeps both. sdays stays 20. carry stays 21.
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("SAVE_SCHEMA is %s" % str(Game.SAVE_SCHEMA))
 	var delay := float(ProjectSettings.get_setting("gui/timers/tooltip_delay_sec"))
 	if not is_equal_approx(delay, 0.35):

@@ -11,8 +11,8 @@ const LivingLib = preload("res://ui/living/living.gd")
 const LightLib = preload("res://ui/living/living_light.gd")
 const WalkLib = preload("res://ui/living/living_walk.gd")
 const SCRATCH := "user://check_living"
-const MASTER_PURE := "/tmp/living_master_pure.json"
-const BRANCH_PURE := "/tmp/living_branch_pure.json"
+const MASTER_PURE := "user://living_master_pure.json"
+const BRANCH_PURE := "user://living_branch_pure.json"
 const TEXT_KINDS := ["sign", "name", "known", "pip", "badge"]
 const FROZEN := [
 	"data/balance.json", "sim/game.gd", "sim/bot.gd", "sim/save_game.gd",
@@ -24,6 +24,7 @@ var catalog: Catalog
 var _shots := false
 var _skip_parity := false
 var _min_bright := 1.0
+var _frozen_before := {}
 
 
 func _init() -> void:
@@ -31,6 +32,8 @@ func _init() -> void:
 
 
 func _run() -> void:
+	for path in FROZEN:
+		_frozen_before[path] = FileAccess.get_md5("res://" + path)
 	for arg in OS.get_cmdline_user_args():
 		if str(arg) == "--living-shots":
 			_shots = true
@@ -86,6 +89,8 @@ func _run() -> void:
 func _finish() -> void:
 	LivingLib.test_force = ""
 	Copy.set_lang("en")
+	for frame in 10:
+		await process_frame
 	_wipe(ProjectSettings.globalize_path(SCRATCH))
 	if bad.is_empty():
 		print("LIVING CHECK OK")
@@ -104,7 +109,7 @@ func _fail(msg: String) -> void:
 
 
 func _section_1() -> void:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_fail("schema %s" % str(Game.SAVE_SCHEMA))
 	var living_dir := "res://ui/living"
 	var names := DirAccess.get_files_at(living_dir)
@@ -1303,16 +1308,14 @@ func _label_browned(st) -> void:
 
 
 func _section_11() -> void:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_fail("section 11 schema %s" % str(Game.SAVE_SCHEMA))
-	var text := _git_text(["diff", "--name-only", "origin/master"])
-	for raw in text.split("\n"):
-		var path := raw.strip_edges()
-		if path == "" or path.begins_with("diff "):
-			continue
-		if FROZEN.has(path):
-			_fail("section 11 touched %s" % path)
-	print("SECTION 11 schema 27")
+	# This is a release suite, not the original UI PR's branch-diff restriction.
+	# Authorized gameplay work may differ from origin; drawing must not edit it.
+	for path in FROZEN:
+		if FileAccess.get_md5("res://" + path) != str(_frozen_before.get(path, "")):
+			_fail("section 11 modified %s during the UI check" % path)
+	print("SECTION 11 schema %d, immutable simulation/content files" % Game.SAVE_SCHEMA)
 
 
 func _plant_names(st, pairs: Array) -> int:

@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b393c6aeff7d"
+uid="uid://b4a3c6aeff7d"
 path="res://.godot/imported/obs_kit_filter_hood_48.png-b393c6aeff7d1ceb6d15af9a8ddcda3d.ctex"
 metadata={
 "vram_texture": false
@@ -14,7 +14,6 @@ source_file="res://assets/icons/status/obs_kit_filter_hood_48.png"
 dest_files=["res://.godot/imported/obs_kit_filter_hood_48.png-b393c6aeff7d1ceb6d15af9a8ddcda3d.ctex"]
 
 [params]
-
 
 compress/mode=0
 compress/high_quality=false

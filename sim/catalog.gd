@@ -43,6 +43,10 @@ var communities_en: Dictionary = {}
 var geo: Dictionary = {}
 ## P73 charges, promises, mandates, and ticker strings (data/charges.json).
 var charges_pack: Dictionary = {}
+var fun_balance: Dictionary = {}
+var fun_opening: Dictionary = {}
+var fun_emergencies: Dictionary = {}
+var narrative: Dictionary = {}
 var error: String = ""
 
 
@@ -60,6 +64,9 @@ func load_all() -> bool:
 	pool_ru = add_events(_obj("events_pool.json"), base_ru)
 	leader_ru = add_events(_obj("events_leaders.json"), base_ru)
 	story_ru = add_events(_obj("events_story.json"), base_ru)
+	narrative = _obj("narrative_campaign.json")
+	for ev in narrative.get("events", []):
+		events.append(ev)
 	_install_station_life()
 	truth = _index(_obj("truth.json").get("fragments", []), "id")
 	endings = _obj("endings.json")
@@ -87,6 +94,10 @@ func load_all() -> bool:
 	_install_tunnel_life()
 	_install_deep_life()
 	charges_pack = _obj("charges.json")
+	fun_balance = _obj("fun_balance.json")
+	fun_opening = _obj("fun_opening.json")
+	fun_emergencies = _obj("fun_emergencies.json")
+	_validate_fun_packs()
 	var bad_goods := goods_problems()
 	if error == "" and not bad_goods.is_empty():
 		error = "station goods: " + "; ".join(bad_goods)
@@ -694,6 +705,49 @@ func _deep_life_quote(id: String, cid: String, words: String) -> String:
 	if close <= open:
 		return ""
 	return words.substr(open + 1, close - open - 1)
+
+
+func _validate_fun_packs() -> void:
+	if error != "":
+		return
+	var open_events = fun_opening.get("events", null)
+	if not (open_events is Array) or (open_events as Array).is_empty():
+		error = "fun_opening.json missing events"
+		return
+	for row in open_events:
+		if not (row is Dictionary) or str(row.get("id", "")) == "" or not (row.get("choices", null) is Array) or (row.choices as Array).is_empty():
+			error = "fun_opening.json malformed event"
+			return
+		for key in ["title", "text"]:
+			var pack = row.get(key, {})
+			if not (pack is Dictionary) or str(pack.get("en", "")).strip_edges() == "" or str(pack.get("ru", "")).strip_edges() == "":
+				error = "fun_opening.json %s.%s missing en/ru" % [str(row.id), key]
+				return
+			for lang in ["en", "ru"]:
+				if _has_dash(str(pack[lang])):
+					error = "fun_opening.json %s.%s.%s has dash" % [str(row.id), key, lang]
+					return
+	var levers = fun_emergencies.get("levers", null)
+	if not (levers is Array) or (levers as Array).size() != 3:
+		error = "fun_emergencies.json expected 3 levers"
+		return
+	for lev in levers:
+		if not (lev is Dictionary) or str(lev.get("id", "")) == "":
+			error = "fun_emergencies.json malformed lever"
+			return
+		for key in ["title", "relief", "bill"]:
+			var pack = lev.get(key, {})
+			if not (pack is Dictionary) or str(pack.get("en", "")).strip_edges() == "" or str(pack.get("ru", "")).strip_edges() == "":
+				error = "fun_emergencies.json %s.%s missing en/ru" % [str(lev.id), key]
+				return
+			for lang in ["en", "ru"]:
+				if _has_dash(str(pack[lang])):
+					error = "fun_emergencies.json %s.%s.%s has dash" % [str(lev.id), key, lang]
+					return
+
+
+func _has_dash(text: String) -> bool:
+	return text.contains("-") or text.contains("\u2014") or text.contains("\u2013") or text.contains("\u2212") or text.contains("\u00ad")
 
 
 func _index(rows: Array, key: String) -> Dictionary:

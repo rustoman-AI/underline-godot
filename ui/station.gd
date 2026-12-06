@@ -174,7 +174,11 @@ var ticker_week := -1
 var hud_lang := ""
 var drawer_open := false
 var tray: HBoxContainer
+var narrative_goal: Label
+var narrative_tools_active := false
 var people_button: Button
+var emergency_button: Button
+var tactile := TactileFX.new()
 var on_paper := false
 var turn_clear := false
 var card_fit_queued := false
@@ -517,6 +521,7 @@ func _ready() -> void:
 		if not deep_shots and not tunnel_shots and not _want_hub() and not _want_polish() and not _want_network() and not _want_checks() and not _want_ux() and not _want_visual() and not _want_lore() and not _want_drawer() and not _want_rooms() and not _want_rp_shots() and not _want_people_chips() and not _want_named() and not _want_epilogue() and not _want_laws() and not _want_p73() and not _want_night() and not _want_wall():
 			_show_dawn()
 	elif Settings.resume and game != null and SaveGame.load_latest(game):
+		VoiceoverManager.sync_loaded_game(game)
 		Settings.resume = false
 		at_menu = false
 		_loaded_hints()
@@ -1696,6 +1701,7 @@ func _process(_delta: float) -> void:
 	_try_scar_float()
 	_sync_yard_notice_cover()
 	_sync_chatter_cover()
+	StoryFlowUI.guard_against_empty_modal(self)
 	if end_button == null:
 		return
 	if _choice_shelved():
@@ -1756,6 +1762,10 @@ func _build() -> void:
 	pump_button = _tool("pump", "Pump", _ask_pump)
 	quarantine_button = _tool("quarantine", "Quarantine", _ask_quarantine)
 	burn_button = _tool("burn", "Burn", _ask_burn)
+	emergency_button = _tool("lever_overtime", "fun.lever.button", _show_emergencies)
+	emergency_button.tooltip_text = Copy.t("fun.lever.panel_title")
+	emergency_button.set_meta("tip_key", "fun.lever.panel_title")
+	emergency_button.visible = false
 	power_button = _tool("power", "Power", _show_power)
 	_style_option_chrome(power_button)
 	people_button = _tool("people", "People", _toggle_drawer)
@@ -1788,7 +1798,7 @@ func _build() -> void:
 	journal_button.tooltip_text = Copy.t("Journal") + "  (J)"
 	journal_button.set_meta("tip_key", "journal_hotkey")
 	observer_button.set_meta("tip_key", "obs.hint")
-	for button in [pump_button, quarantine_button, burn_button, power_button, people_button, charges_button, salvage_button, journal_button, observer_button, pending_button]:
+	for button in [pump_button, quarantine_button, burn_button, emergency_button, power_button, people_button, charges_button, salvage_button, journal_button, observer_button, pending_button]:
 		tray.add_child(button)
 
 	night_button = _button("run.panel_title", open_night_panel)
@@ -1876,11 +1886,16 @@ func _build() -> void:
 
 
 func _build_feel() -> void:
+	tactile.station = self
 	var node := FeelFXScript.new()
 	node.name = "Feel"
 	node.station = self
 	feel = node
 	add_child(node)
+
+
+func _show_emergencies() -> void:
+	FunUI.show_emergencies(self)
 
 
 func _feel_fly_landed(key: String, lab: Node) -> void:
@@ -1891,8 +1906,25 @@ func _feel_fly_landed(key: String, lab: Node) -> void:
 
 
 func _exit_tree() -> void:
+	# Release callbacks while their HUD targets and audio owner still exist.
+	for tween in [obs_float_tween, regular_float_tween, sday_float_tween, carry_float_tween,
+		echo_float_tween, rival_float_tween, caller_float_tween, scar_float_tween,
+		trace_float_tween, card_pulse, toast_fade, home_float_tween, away_float_fade,
+		sick_float_fade, rail_fade, modal_tween, drawer_tween, radio_tween, night_tween]:
+		if tween != null and tween.is_valid():
+			tween.kill()
+	if tactile != null:
+		tactile.cleanup()
+	if dis_pulse != null and dis_pulse.is_valid():
+		dis_pulse.kill()
+		dis_pulse = null
 	if feel != null:
 		feel.reset()
+	Sound.shutdown_host(self)
+	Cursors.reset()
+	ArtPack.release_runtime_caches()
+	if get_tree() != null and get_tree().root != null:
+		get_tree().root.theme = null
 
 
 func _tool(kind: String, caption: String, cb: Callable) -> Button:
@@ -2399,6 +2431,22 @@ func _show_crowd() -> void:
 	_fit_card()
 
 
+## The act and task line under the HUD: as wide as its text, wrapping to a second line past the yard's width.
+func _fit_goal() -> void:
+	if narrative_goal == null:
+		return
+	var hud_h := 90.0 if _guide_names() else 72.0
+	var hud_bottom := maxf(hud_h, hud.size.y) if hud != null else hud_h
+	var max_w := maxf(200.0, size.x - 96.0)
+	var font := narrative_goal.get_theme_font("font")
+	var font_size := narrative_goal.get_theme_font_size("font_size")
+	var text_w := font.get_string_size(narrative_goal.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 22.0
+	var w := minf(text_w, max_w)
+	narrative_goal.custom_minimum_size = Vector2(w, 0)
+	narrative_goal.position = Vector2(16, hud_bottom + 6.0)
+	narrative_goal.size = Vector2(w, 0)
+
+
 func _layout() -> void:
 	_place_chrome()
 	_place_source()
@@ -2434,6 +2482,8 @@ func _place_chrome() -> void:
 	var end_h := maxf(48.0 if short else 58.0, 44.0)
 	end_button.add_theme_font_size_override("font_size", 20 if short else 26)
 	var hud_h := 90.0 if _guide_names() else 72.0
+	if NarrativeDirector.enabled(game):
+		hud_h += 26.0
 	if ticker != null and ticker.visible:
 		hud_h += 28.0
 	if hud != null:
@@ -2447,6 +2497,7 @@ func _place_chrome() -> void:
 		hud.offset_right = 0.0
 		hud.offset_top = 0.0
 		hud.offset_bottom = hud_h
+	_fit_goal()
 	chrome_bottom = margin + tool_h + 4.0
 	if night_button != null:
 		## The People rail's round mark sits on the right edge, in the yard and on the map.
@@ -2559,6 +2610,15 @@ func _place_chrome() -> void:
 		yard.on_resize()
 	_sync_away_badge()
 	_sync_sick_badge()
+	_sync_narrative_tools()
+
+
+func _sync_narrative_tools() -> void:
+	StoryFlowUI.sync_tools(self)
+
+
+func _narrative_locked(until_week: int) -> bool:
+	return StoryFlowUI.is_tool_locked(self, until_week)
 
 
 func _show_ahead(show: bool) -> void:
@@ -2580,6 +2640,12 @@ func _show_ahead(show: bool) -> void:
 
 func _fill_ahead() -> void:
 	_wipe(ahead_box)
+	var phase_tag := StoryFlowUI.ahead_phase_line(game)
+	if phase_tag != "":
+		var goal_line := _label(phase_tag, 15, true, false)
+		goal_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		goal_line.add_theme_color_override("font_color", Color("e2a63a"))
+		ahead_box.add_child(goal_line)
 	var was := on_paper
 	on_paper = true
 	var title := _label("After this week", 22, true)
@@ -2609,18 +2675,23 @@ func _fill_ahead() -> void:
 func _place_ahead() -> void:
 	if ahead == null or not ahead.visible:
 		return
+	ahead.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var w := 248.0
-	var h := 248.0
+	var h := 236.0
+	if NarrativeDirector.enabled(game):
+		h += 26.0
 	if week_tip_n > 0:
-		h += 18.0 * float(week_tip_n)
+		h += 20.0 * float(week_tip_n)
 	ahead.anchor_left = 0.0
 	ahead.anchor_top = 0.0
 	ahead.anchor_right = 0.0
 	ahead.anchor_bottom = 0.0
 	ahead.offset_left = size.x - 16.0 - w
 	ahead.offset_right = size.x - 16.0
+	ahead.reset_size()
+	var real_h := maxf(h, ahead.get_combined_minimum_size().y)
 	ahead.offset_bottom = size.y - chrome_bottom - 8.0
-	ahead.offset_top = ahead.offset_bottom - h
+	ahead.offset_top = maxf(80.0, ahead.offset_bottom - real_h)
 
 
 func _place_drawer() -> void:
@@ -3040,6 +3111,29 @@ func _pad_power_tail() -> void:
 func _refresh() -> void:
 	if game == null:
 		return
+	if NarrativeDirector.enabled(game):
+		if narrative_goal == null:
+			narrative_goal = _label("", 15, false, false)
+			narrative_goal.z_index = 11
+			narrative_goal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			narrative_goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			narrative_goal.add_theme_color_override("font_color", Color("f0c878"))
+			## A paper plate under the act and task line: on the bare skyline the text was hard to read.
+			var plate := StyleBoxFlat.new()
+			plate.bg_color = Color(PAPER.r, PAPER.g, PAPER.b, 0.92)
+			plate.border_color = Color(PAPER_EDGE.r, PAPER_EDGE.g, PAPER_EDGE.b, 0.75)
+			plate.set_border_width_all(1)
+			plate.set_corner_radius_all(3)
+			plate.content_margin_left = 10.0
+			plate.content_margin_right = 10.0
+			plate.content_margin_top = 4.0
+			plate.content_margin_bottom = 5.0
+			narrative_goal.add_theme_stylebox_override("normal", plate)
+			add_child(narrative_goal)
+		narrative_goal.text = StoryFlowUI.goal_text(game)
+		_fit_goal()
+	if narrative_goal != null:
+		narrative_goal.visible = NarrativeDirector.enabled(game) and not at_menu and get_node_or_null("PrologueCinematic") == null
 	_retire_early_guide()
 	var notes: PackedStringArray = []
 	_sync_rail_noise()
@@ -3129,8 +3223,14 @@ func _refresh() -> void:
 		if bar == null:
 			continue
 		var weeks: int = game._weeks_until_empty(str(key))
-		(bar as ColorRect).anchor_right = clampf(float(weeks) / 6.0, 0.0, 1.0)
+		var target_right := clampf(float(weeks) / 6.0, 0.0, 1.0)
+		var prev_right := (bar as ColorRect).anchor_right
+		(bar as ColorRect).anchor_right = target_right
 		(bar as ColorRect).color = STOCK_RED if weeks <= 1 else (STOCK_AMBER if weeks <= 3 else Color("7dba6a"))
+		if tactile != null and absf(target_right - prev_right) > 0.05:
+			tactile.pulse_bar(bar as Control, weeks <= 1)
+	if emergency_button != null:
+		emergency_button.visible = game.fun_enabled()
 	hope_label.get_parent().tooltip_text = _meter_rule("hope")
 	dis_label.get_parent().tooltip_text = _meter_rule("discontent")
 	_sync_address()
@@ -3169,7 +3269,7 @@ func _refresh() -> void:
 		footer.visible = false
 	_hide_terms_plate()
 	if pending_button != null:
-		pending_button.visible = game.over == "" and not game.white_pending.is_empty()
+		pending_button.visible = game.over == "" and (not game.white_pending.is_empty() or _choice_shelved())
 	_sync_waiting()
 	_offer_pending()
 	_sync_away_badge()
@@ -3340,8 +3440,14 @@ func _release_small() -> void:
 
 
 func _toggle_network() -> void:
+	if _narrative_locked(4):
+		return
 	showing_network = not showing_network
 	if showing_network:
+		if observer_panel != null and observer_panel.visible:
+			_close_observer()
+		else:
+			deck.remove_token("observer")
 		_queue_release()
 	if network_view != null:
 		network_view.visible = showing_network
@@ -3830,6 +3936,7 @@ func _end_cover_input(event: InputEvent) -> void:
 				_toast(Copy.t(WAITING), 1.8)
 				Sound.play("error")
 			if game != null and not game.pending.is_empty():
+				event_mode = "one"
 				_show_dawn()
 		if end_cover != null:
 			end_cover.accept_event()
@@ -3903,8 +4010,8 @@ func _end_turn_now() -> void:
 		home_hold_float = false
 		_show_raid_share()
 		return
-	if game.over == "" and not shot_mode:
-		SaveGame.write_auto(game)
+	if not shot_mode:
+		_autosave()
 	home_hold_float = true
 	_refresh()
 	home_hold_float = false
@@ -5455,7 +5562,11 @@ func _blueprint_chip() -> Control:
 	pill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	pill.add_child(chip)
-	chips["blueprints"] = {"box": chip, "value": value, "delta": _label("", 11), "icon": icon, "name": name, "pill": pill}
+	var delta := _label("", 11)
+	delta.visible = false
+	delta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.add_child(delta)
+	chips["blueprints"] = {"box": chip, "value": value, "delta": delta, "icon": icon, "name": name, "pill": pill}
 	return pill
 
 
@@ -5769,6 +5880,8 @@ func _wall_kind_flat(kind: String) -> Color:
 
 
 func _show_salvage() -> void:
+	if _narrative_locked(3):
+		return
 	if game == null:
 		return
 	if not _claim(ModalDeck.AMBIENT, "salvage", _show_salvage):
@@ -6058,13 +6171,15 @@ func _yard_float(text: String, uid: String) -> void:
 	if yard != null and uid != "":
 		yard.fitted_flash[uid] = Time.get_ticks_msec() + UPGRADE_FLASH_MS
 		yard.flash[uid] = Time.get_ticks_msec() + UPGRADE_FLASH_MS
-	var tw := create_tween()
+	var tw := row.create_tween()
 	tw.tween_property(row, "position:y", row.position.y - 42.0, 1.5)
 	tw.parallel().tween_property(row, "modulate:a", 0.0, 0.7).set_delay(0.9)
+	var row_ref: WeakRef = weakref(row)
 	tw.finished.connect(func() -> void:
-		if is_instance_valid(row):
-			row.queue_free()
-		if salvage_float == row:
+		var current = row_ref.get_ref()
+		if current != null:
+			current.queue_free()
+		if salvage_float == current:
 			salvage_float = null
 	)
 
@@ -6671,6 +6786,7 @@ func _room_push(uid: String) -> void:
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(button)
 	card_body.add_child(row)
+	FunUI.decorate_room_push(self, uid)
 
 
 func _ask_push(uid: String) -> void:
@@ -8051,6 +8167,8 @@ func _threat() -> float:
 
 
 func _play_radio(item: Dictionary) -> void:
+	if NarrativeDirector.enabled(game) and not game.flags.has("narrative_factions"):
+		return
 	if item.is_empty():
 		return
 	var lead := Sound.radio_static()
@@ -8079,6 +8197,7 @@ func _tick_voice() -> void:
 		if _dossier_open():
 			_show_dossier(person_id)
 	_drain_cues()
+	FunUI.tick_voice(self)
 	if radio_bars != null:
 		radio_bars.get_parent().visible = Voice.playing() and Voice.now_kind == "radio"
 		radio_bars.queue_redraw()
@@ -8088,7 +8207,7 @@ func _tick_voice() -> void:
 		if not spoken and not shown:
 			return
 		_build_vo_pill()
-	if not spoken and not shown:
+	if (not spoken and not shown) or get_node_or_null("PrologueCinematic") != null:
 		vo_pill.visible = false
 		return
 	var sub := vo_text
@@ -8163,7 +8282,7 @@ func _drain_cues() -> void:
 	game.vo_cues.clear()
 	if vo_queue.is_empty() or Voice.playing() or Time.get_ticks_msec() < vo_text_until:
 		return
-	if (dim != null and dim.visible) or guide_step >= 0 or (hub_layer != null and hub_layer.visible):
+	if (dim != null and dim.visible) or guide_step >= 0 or (hub_layer != null and hub_layer.visible) or get_node_or_null("PrologueCinematic") != null:
 		return
 	_say(vo_queue.pop_front(), Copy.t("Station"))
 
@@ -8318,6 +8437,8 @@ func _check_voice(event_id: String, choice_id: String) -> bool:
 
 ## A confirmed action can have a system line named "<kind>_<id>" (law_rationing) or just "<kind>" (rally).
 func _action_voice(kind: String, id: String) -> void:
+	if Voice.playing() and Voice.now_kind in ["story", "leader", "event_show", "event", "fun_cue"]:
+		return
 	var row := Voice.condition("%s_%s" % [kind, id]) if id != "" else {}
 	if row.is_empty():
 		row = Voice.condition(kind)
@@ -8615,8 +8736,8 @@ func _journal_line(row: Dictionary) -> String:
 			return Copy.t("Handed %s to the Directorate.") % given
 		"papers_burned":
 			if bool(row.get("destroyed", false)):
-				return Copy.t("Burned the papers. One Papers clue is gone.")
-			return Copy.t("Burned the papers before any clue was found.")
+				return Copy.t("Destroyed one Papers clue under the Stillwell agreement.")
+			return Copy.t("Agreed to suppress the Stillwell account. No paper clue was removed.")
 		"false_way":
 			return Copy.t("%s took the lantern toll and gave nothing back.") % _leader_text(game.leader_name("black_flag", "leader"))
 		"regard":
@@ -8838,6 +8959,9 @@ const PROOF_INK := {"honest": Color("2f5a2c"), "dirty": Color("8a2f22"), "found"
 
 ## The journal's Truth page: the five fragments as paper slips, then the artifact counts and the Words source.
 func _truth_page() -> void:
+	if NarrativeDirector.enabled(game) and not game.flags.has("narrative_done_st1_first_paper"):
+		_body(game.text_pack(game.catalog.narrative.get("messages", {}).get("truth_locked", {})))
+		return
 	var known := 0
 	for id in Game.FRAGMENTS:
 		if game.fragment_known(str(id)):
@@ -9135,6 +9259,8 @@ func _drain_obs_toast() -> void:
 
 
 func _show_observer() -> void:
+	if _narrative_locked(4):
+		return
 	if game == null or game.over != "":
 		return
 	if showing_network:
@@ -9152,8 +9278,7 @@ func _show_observer() -> void:
 
 
 func _close_observer() -> void:
-	if deck.top_token() == "observer":
-		deck.pop()
+	deck.remove_token("observer")
 	if observer_panel != null:
 		observer_panel.dismiss()
 	_sync_obs_block()
@@ -9841,6 +9966,8 @@ func _show_dawn() -> void:
 
 
 func open_night_panel() -> void:
+	if _narrative_locked(4):
+		return
 	if game == null or game.over != "" or night_panel == null:
 		return
 	if modal_open:
@@ -9906,6 +10033,7 @@ func _paint_night_resolve(ev: Dictionary) -> void:
 	else:
 		for choice in ev.choices:
 			card_body.add_child(_event_choice_button(ev, choice))
+	FunUI.decorate_night_resolve(self, ev)
 
 
 func _night_shots() -> void:
@@ -10005,6 +10133,8 @@ func _paint_dawn() -> void:
 	checkpick_shown = false
 	var lines := _morning_lines()
 	var show_event: bool = not game.pending.is_empty() and (event_mode != "dawn" or game.event_is_big(game.front_event()))
+	if show_event and StoryFlowUI.should_defer_dawn_event(self, game.front_event()):
+		show_event = false
 	if show_event:
 		var front: Dictionary = game.front_event()
 		var cm := str(front.get("cm", ""))
@@ -10027,7 +10157,7 @@ func _paint_dawn() -> void:
 			dawn_heard = dawn_key
 			Sound.play("new_week")
 		_open_card(Copy.t("Dawn of week %d") % game.week)
-		_choice_tally()
+		StoryFlowUI.append_ledger_strip(self, true)
 		var urgent: PackedStringArray = []
 		var rest: PackedStringArray = []
 		for line in lines:
@@ -10046,6 +10176,7 @@ func _paint_dawn() -> void:
 			_body(Copy.t("%s will come up during the week.") % Words.count(later_n, "smaller matter", "smaller matters"))
 		else:
 			_body("No one is waiting on a decision.")
+		FunUI.append_dawn_report_rows(self)
 		card_body.add_child(_button("To the platform", _close_card))
 		_week_strip()
 		return
@@ -10067,12 +10198,14 @@ func _paint_dawn() -> void:
 	_who_row(str(ev.get("who", "")))
 	_body(game.line_of(ev, "text"))
 	_event_voice(ev)
+	StoryFlowUI.on_event_card_shown(self, ev)
+	FunUI.on_event_shown(self, ev)
 	if check_flash:
 		var rolled := _check_result_line()
 		if rolled != "":
 			_body(rolled)
 			check_flash = false
-	_choice_tally()
+	StoryFlowUI.append_ledger_strip(self, false)
 	var urgent: PackedStringArray = []
 	var folded: PackedStringArray = []
 	for line in lines:
@@ -10178,6 +10311,7 @@ func _show_raid_share() -> void:
 	card_body.add_child(_choice_button("raid_share.stockpile", {}, _pick_raid_share.bind("stockpile")))
 	card_body.add_child(_choice_button("raid_share.yard", {}, _pick_raid_share.bind("yard")))
 	card_body.add_child(_choice_button("raid_share.tribute", {}, _pick_raid_share.bind("tribute")))
+	FunUI.on_raid_share_shown(self)
 
 
 func _pick_raid_share(choice_id: String) -> void:
@@ -10200,10 +10334,12 @@ func _pick_raid_share(choice_id: String) -> void:
 		return
 	if game.over == "":
 		if not shot_mode:
-			SaveGame.write_auto(game)
+			_autosave()
 		_show_dawn()
 		_play_night()
 	else:
+		if not shot_mode:
+			_autosave()
 		_show_ending()
 	_try_home_float()
 
@@ -10279,6 +10415,7 @@ func _show_battle_report(row: Dictionary) -> void:
 		_body_ready("%s: %d" % [Copy.t("Loyalty"), int(row.loyalty)])
 	if str(row.get("opinion_line", "")) != "":
 		_body_ready(str(row.opinion_line))
+	FunUI.decorate_battle_report(self, row)
 	card_body.add_child(_button("Continue", _next_order_report))
 
 
@@ -10296,6 +10433,8 @@ func _open_combat_confirm(kind: String, sid: String) -> void:
 	var win_line := _label("", 20, true)
 	win_line.text = "%s  %d%%" % [Copy.t("combat.win_chance"), int(preview.get("win_pct", 0))]
 	card_body.add_child(win_line)
+	if tactile != null:
+		card_body.add_child(tactile.build_risk_bar(int(preview.get("win_pct", 0)), true, 8.0))
 	var chips := HBoxContainer.new()
 	chips.add_theme_constant_override("separation", 6)
 	for mod in preview.get("mods", []):
@@ -10330,10 +10469,12 @@ func _open_combat_confirm(kind: String, sid: String) -> void:
 func _send_combat(kind: String, sid: String) -> void:
 	if game == null:
 		return
+	var preview: Dictionary = game.battle_preview(kind, sid)
 	if not game.queue_order({"kind": "order", "order": kind, "dest": sid}):
 		Sound.play("error")
 		_toast(game.order_block(kind, sid))
 		return
+	FunUI.on_combat_sent(self, kind, sid, preview)
 	var toast := Copy.t("combat.toast_sent")
 	if network_view != null and network_view.has_method("_order_queue_toast"):
 		toast = network_view._order_queue_toast(kind, sid, {})
@@ -10456,6 +10597,7 @@ func _breach_craft_card() -> void:
 	var cost := _label("", 16, false, false)
 	cost.text = Copy.t("breach.cost") % game.breach_stock()
 	_hold_label(cost, 16)
+	cost.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card_body.add_child(cost)
 	if game.breach_stock() >= 1:
 		_body("breach.held")
@@ -10655,15 +10797,15 @@ func _leader_face(row: Dictionary, px: int) -> Control:
 
 const BAND_NAMES := {"hostile": "Hostile", "cold": "Cold", "wary": "Wary", "useful": "Useful", "pact": "Pact"}
 const DEAL_NAMES := {
-	"burn_papers": "Burn the papers", "the_list": "The list", "stay_down": "Stay below",
-	"open_books": "Open books", "lantern_toll": "Lantern toll",
+	"burn_papers": "Hide the Stillwell evidence", "the_list": "Surrender a resident", "stay_down": "Give up the surface plan",
+	"open_books": "Open the station accounts", "lantern_toll": "Pay the tunnel guides",
 }
 const MARK_NAMES := {
 	"collaborator": "collaborator", "buried_papers": "buried papers", "stayed_down": "stayed down",
 	"open_books": "open books", "lantern_toll": "lantern toll",
 }
 const DEED_LINES := {
-	"burn_papers": "You burned the papers.", "stay_down": "You agreed to stay below.",
+	"burn_papers": "You agreed to suppress the Stillwell evidence.", "stay_down": "You agreed to stay below.",
 	"open_books": "You let the Exchange into your books.", "lantern_toll": "You paid the lantern toll.",
 	"refused": "You turned them away.", "silence": "You left them waiting.", "helped": "You brought help.",
 }
@@ -10739,6 +10881,7 @@ func _show_audience() -> void:
 		_body(opening)
 		var opening_key: String = game.audience_opening_key(fid)
 		_leader_voice(fid, opening_key, "%s:%s" % [audience_key, opening_key])
+	StoryFlowUI.note_audience_shown(self, fid, not audience_heard and not game.audience_last.has(fid))
 	var memory: Array = game.standing_memory.get(fid, [])
 	if not memory.is_empty():
 		var remembered := VBoxContainer.new()
@@ -10952,9 +11095,14 @@ func _leader_voice(fid: String, key: String, token: String) -> void:
 	if token == leader_voiced:
 		return
 	leader_voiced = token
-	if Voice.now_kind == "leader":
-		Voice.stop()
-	Voice.play(Voice.leader_row(fid, key), "")
+	# The rewritten dialogue has not been rerecorded. Keep existing files intact
+	# without letting an old take contradict the words now shown on the card.
+	if bool(game.catalog.lines.get("recordings_stale", false)):
+		return
+	var row := Voice.leader_row(fid, key)
+	if not Voice.has_audio(row):
+		return
+	Voice.play(row, "")
 
 
 ## "Name: «line»" in Russian, "Name: “line”" in English; "" when there is no line.
@@ -11028,6 +11176,8 @@ func _alert_chips(urgent: PackedStringArray, news: int) -> void:
 		flow.add_child(_chip(caption, false, _toggle_news))
 	if flow.get_child_count() > 0:
 		card_body.add_child(flow)
+	else:
+		flow.free()
 
 
 func _alert_text(line: String) -> String:
@@ -11452,6 +11602,8 @@ func _finish_pick(before: String, changes: Dictionary, title: String, event_id: 
 		_note_terms(offered, choice)
 	if not _check_voice(event_id, choice_id):
 		_say(Voice.event_line(event_id, choice_id), title)
+	FunUI.on_event_choice_applied(self, offered, choice_id)
+	StoryFlowUI.on_event_resolved(self, offered)
 	if event_id == "law_week6" and choice_id == "open":
 		laws_open_after = true
 	_advance_dawn(before)
@@ -11471,8 +11623,12 @@ func _saved_focus() -> Control:
 
 func _restore_pick_focus(prior: Control) -> void:
 	var target := _pick_focus_target(prior)
-	if target != null:
-		target.grab_focus.call_deferred()
+	if target != null and target.is_inside_tree():
+		var wref: WeakRef = weakref(target)
+		(func() -> void:
+			var ctrl = wref.get_ref()
+			if ctrl is Control and (ctrl as Control).is_inside_tree() and _focus_alive(ctrl as Control):
+				(ctrl as Control).grab_focus()).call_deferred()
 
 
 func _pick_focus_target(prior: Control) -> Control:
@@ -12158,6 +12314,10 @@ func _check_result_line() -> String:
 
 
 func _show_pending() -> void:
+	if game != null and not game.pending.is_empty():
+		event_mode = "one"
+		_show_dawn()
+		return
 	if not _claim(ModalDeck.AMBIENT, "pending", _show_pending):
 		return
 	_open_card("Pending")
@@ -12207,12 +12367,17 @@ func _advance_dawn(before: String) -> void:
 		if mode == "dawn":
 			_maybe_guide()
 		return
+	if StoryFlowUI.should_defer_dawn_event(self, game.front_event()):
+		StoryFlowUI.route_secondary_to_tray(self)
+		_maybe_guide()
+		return
 	_show_dawn()
 
 
 func _show_ending() -> void:
 	if not _claim(ModalDeck.NARRATIVE, "ending", _show_ending):
 		return
+	FunUI.on_ending_shown(self)
 	_show_life_epilogue()
 
 
@@ -12436,6 +12601,15 @@ func _choice_words(fx: Dictionary) -> String:
 		bits.append("%s %s" % [Copy.t("Sick people"), _signed(int(fx.sick))])
 	if int(fx.papers) != 0:
 		bits.append("%s %s" % [Copy.t("Papers"), _signed(int(fx.papers))])
+	for key in fx.get("artifacts", {}):
+		if int(fx.artifacts[key]) != 0:
+			bits.append("%s %s" % [Copy.t(str(Game.ARTIFACT_TEXT.get(str(key), str(key)))), _signed(int(fx.artifacts[key]))])
+	if str(fx.get("fragment", "")) != "":
+		bits.append(Copy.t("Evidence: %s") % game._fragment_name(str(fx.fragment)))
+	if int(fx.get("proof", 0)) > 0:
+		bits.append("%s %s" % [Copy.t("Proof"), _signed(int(fx.proof))])
+	if str(fx.get("ending", "")) != "":
+		bits.append(Copy.t("Ends the campaign"))
 	bits.append_array(_regard_words(fx.standing))
 	if bool(fx.check):
 		bits.append(Copy.t("The rest depends on the check"))
@@ -12523,6 +12697,7 @@ func _do_confirm(action: Dictionary) -> void:
 	if pulled != "":
 		_toast(Copy.fill("station.toast_demolish", {"room": pulled}))
 	_action_voice(kind, str(action.get("law", "")))
+	FunUI.on_action_confirmed(self, action)
 
 
 func _claim(priority: int, token: String, restore: Callable) -> bool:
@@ -12567,6 +12742,8 @@ func _open_card(heading: String, with_close: bool = true, tag: String = "") -> v
 	_fit_card()
 	_fit_card.call_deferred()
 	_reveal_modal()
+	if tactile != null and card != null:
+		tactile.card_pop_in(card)
 	_sync_waiting()
 
 
@@ -12689,8 +12866,6 @@ func _close_card() -> void:
 		yard.place_lock = false
 		yard.clear_place()
 	_clear_block_glow()
-	if Voice.now_kind == "leader":
-		Voice.stop()
 	var token := deck.top_token()
 	if token == "dawn":
 		if event_mode == "one" and game != null and not game.pending.is_empty():
@@ -12700,12 +12875,14 @@ func _close_card() -> void:
 		shelved_event = str(game.front_event().get("id", ""))
 	deck.pop()
 	if deck.top_priority() == ModalDeck.AMBIENT and ambient_restore.is_valid():
+		on_paper = false
 		ambient_restore.call()
-		_sync_waiting()
-		return
+		if on_paper and card_body != null and card_body.get_child_count() > 0:
+			_sync_waiting()
+			return
+		deck.pop()
 	on_paper = false
 	_hide_modal()
-	_wipe(card_body)
 	_sync_waiting()
 	if room_open != "":
 		room_open = ""
@@ -12888,6 +13065,8 @@ func _card_press(button: Button, cb: Callable) -> void:
 func _ui_pressed(button: Button) -> void:
 	if button.disabled:
 		return
+	if tactile != null:
+		tactile.press_recoil(button)
 	Sound.play(str(button.get_meta("ui_sound", "click")))
 
 
@@ -13168,6 +13347,8 @@ func _catch_toast(host: Control, text: String) -> void:
 		var click := event as InputEventMouseButton
 		if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
 			return
+		if tactile != null:
+			tactile.reject_shake(host)
 		_toast(text)
 		Sound.play("error")
 		catcher.accept_event()
@@ -14947,6 +15128,8 @@ func _hide_modal() -> void:
 	modal_open = false
 	if modal_tween != null:
 		modal_tween.kill()
+	if tactile != null and card != null:
+		tactile.kill_target(card)
 	if _motion_off() or dim == null or not dim.visible:
 		if dim != null:
 			dim.visible = false
@@ -14954,6 +15137,8 @@ func _hide_modal() -> void:
 		if card != null:
 			card.scale = Vector2.ONE
 			card.modulate.a = 1.0
+		if card_body != null:
+			_wipe(card_body)
 		_place_terms_plate()
 		_park_map_under_card()
 		return
@@ -14972,6 +15157,8 @@ func _finish_hide_modal() -> void:
 	if card != null:
 		card.scale = Vector2.ONE
 		card.modulate.a = 1.0
+	if card_body != null:
+		_wipe(card_body)
 	_place_terms_plate()
 	_park_map_under_card()
 
@@ -15844,20 +16031,20 @@ func _show_main_menu() -> void:
 	Sound.bed("hub")
 
 
-func _begin_new_game(intro: bool) -> void:
+func _begin_new_game(intro: bool, narrative: bool = true) -> void:
 	_cutplan_reset()
 	at_menu = false
 	if menu_layer != null:
 		menu_layer.visible = false
 	if game != null and game.catalog != null:
 		var cat: Catalog = game.catalog
-		game = Game.new()
-		game.setup(cat, 1, 40)
+		StoryFlowUI.setup_new_game(self, cat, narrative)
+		VoiceoverManager.reset_session()
 	if yard != null:
 		yard.station = self
 		living.attach(self)
 		living.reset()
-	hold_dawn = false
+	hold_dawn = intro and OriginCampaign.is_from_one(game) and not shot_mode
 	stock_week = 0
 	stock_shown = {}
 	if feel != null:
@@ -15866,8 +16053,12 @@ func _begin_new_game(intro: bool) -> void:
 	_hide_hint()
 	_refresh()
 	if not shot_mode:
-		SaveGame.write_auto(game)
-		_show_howto(true)
+		_autosave()
+		if not NarrativeDirector.enabled(game):
+			_show_howto(true)
+	if intro and OriginCampaign.is_from_one(game) and not shot_mode:
+		StoryFlowUI.launch_prologue(self)
+		return
 	if intro and _hub_texture() != null:
 		_show_start()
 		return
@@ -15881,6 +16072,7 @@ func _continue_game() -> void:
 	if game == null or not SaveGame.load_latest(game):
 		Sound.play("error")
 		return
+	VoiceoverManager.sync_loaded_game(game)
 	at_menu = false
 	if menu_layer != null:
 		menu_layer.visible = false
@@ -15908,7 +16100,7 @@ func _manual_save() -> void:
 		Sound.play("confirm")
 		_toast(Copy.t("Saved."), 1.8)
 	else:
-		Sound.play("error")
+		_save_failed()
 	_close_card()
 
 
@@ -15930,10 +16122,24 @@ func _manual_load() -> void:
 
 
 func _back_to_menu() -> void:
-	_close_card()
 	if not shot_mode:
-		SaveGame.write_auto(game)
+		if not _autosave():
+			return
+	_close_card()
 	_show_main_menu()
+
+
+## Keep the current run available when disk writes fail.
+func _save_failed() -> void:
+	Sound.play("error")
+	_toast(Copy.t("Could not save. Your game is still open. Check free disk space and try again."), 8.0)
+
+
+func _autosave() -> bool:
+	if SaveGame.write_auto(game):
+		return true
+	_save_failed()
+	return false
 
 
 func _open_settings(from_game: bool) -> void:
@@ -16127,6 +16333,7 @@ func _fill_menu_root() -> void:
 		continue_button.tooltip_text = Copy.t("No saved game.")
 	menu_root.add_child(continue_button)
 	menu_root.add_child(_menu_choice("New game", _begin_new_game.bind(true), true))
+	menu_root.add_child(StoryFlowUI.build_menu_mode_toggle(self))
 	menu_root.add_child(_menu_choice("How to play", _show_howto.bind(false), false))
 	menu_root.add_child(_menu_choice("Intro", _play_intro, false))
 	menu_root.add_child(_menu_choice("Settings", _open_settings.bind(false), false))
@@ -16700,6 +16907,14 @@ func _end_log() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if tactile != null and tactile.has_skippable():
+		var skip_press := false
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			skip_press = true
+		elif event is InputEventKey and event.pressed and not event.echo and (event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_select") or event.is_action_pressed("ui_cancel")):
+			skip_press = true
+		if skip_press:
+			tactile.skip_active()
 	if _life_epilogue_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -17116,6 +17331,9 @@ func _local_rect(node: Control) -> Rect2:
 func _tick_hints() -> void:
 	if game == null:
 		return
+	if get_node_or_null("PrologueCinematic") != null or (OriginCampaign.is_from_one(game) and OriginCampaign.phase(game) <= 4):
+		_hide_hint()
+		return
 	if hint_id != "":
 		var row := _hint_by_id(hint_id)
 		if _hint_progress(hint_id) != hint_mark:
@@ -17284,6 +17502,15 @@ func _fill_settings() -> void:
 	box.add_child(scales)
 	var motion := Copy.t("Reduce motion") + ": " + Copy.t("On" if Settings.reduce_motion else "Off")
 	box.add_child(_pick_button(motion, Settings.reduce_motion, _toggle_motion, minf(420.0, inner)))
+	var fun_label := Copy.t("Pressure and emergencies") + ": " + Copy.t("On" if Settings.fun_mode else "Off")
+	var fun_toggle := _pick_button(fun_label, Settings.fun_mode, _toggle_fun_mode, minf(420.0, inner))
+	fun_toggle.set_meta("fun_mode_toggle", true)
+	box.add_child(fun_toggle)
+	var fun_hint := _label("Emergency levers, unpaid bills, pressure moments and deep runs. Applies to new games.", 14)
+	fun_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	fun_hint.custom_minimum_size = Vector2(minf(460.0, inner), 0)
+	fun_hint.add_theme_color_override("font_color", PAPER_MUTED)
+	box.add_child(fun_hint)
 	var hint_row := HBoxContainer.new()
 	hint_row.add_theme_constant_override("separation", 8)
 	var hints := Copy.t("Hints") + ": " + Copy.t("On" if Settings.hints_on else "Off")
@@ -17504,12 +17731,13 @@ func _pick_radio(weeks: int) -> void:
 func _pick_lang(code: String) -> void:
 	if Copy.lang == code:
 		return
+	if not at_menu and game != null:
+		if not _autosave():
+			return
+		Settings.resume = true
 	Settings.language = code
 	Settings.save()
 	PlaytestLog.event("settings", {"language": code})
-	if not at_menu and game != null:
-		SaveGame.write_auto(game)
-		Settings.resume = true
 	Settings.reopen = "settings"
 	pending_lang_focus = code
 	Copy.set_lang(code)
@@ -17574,6 +17802,12 @@ func _apply_cursors() -> void:
 
 func _toggle_motion() -> void:
 	Settings.reduce_motion = not Settings.reduce_motion
+	Settings.save()
+	_fill_settings()
+
+
+func _toggle_fun_mode() -> void:
+	Settings.fun_mode = not Settings.fun_mode
 	Settings.save()
 	_fill_settings()
 
@@ -17981,6 +18215,9 @@ class Yard extends Control:
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		# Warm the brownout status icon with the other art so its first load
+		# cannot stall a live lighting frame.
+		ArtPack.icon_texture("unpowered", 24.0)
 		for type in ART:
 			var tex := ArtPack.load_texture(str(ART[type]))
 			if tex == null:
@@ -18670,6 +18907,7 @@ class Yard extends Control:
 			else:
 				_paint_rock(rect, level * 6 + cell)
 			_draw_dug_props(rect, level * 6 + cell, str(spot.get("pile", "")) != "")
+			StoryFlowUI.draw_origin_yard_overlay(self, spot, rect, kind, level, cell)
 		else:
 			draw_rect(rect, Color(0.08, 0.07, 0.06))
 			var tier_tex: Texture2D = tier_art(room_type, int(room.upgrade)) if room != null else null
@@ -19883,7 +20121,8 @@ class Yard extends Control:
 		var shown := mini(crew.size(), mini(spots.size(), 3))
 		var own: Array = room_figs.get(str(room.type), [])
 		var looks := _figs_for_group(own if not own.is_empty() else body_figs, crew.slice(0, shown))
-		var animated := _anim_ready("work")
+		var kind: String = ROOM_ANIM.get(str(room.type), "work")
+		var animated := _anim_ready(kind)
 		var room_salt := int(_id_hash(str(room.uid)))
 		for i in shown:
 			var spot: Dictionary = spots[i]
@@ -19893,7 +20132,17 @@ class Yard extends Control:
 			if animated:
 				var body: String = ANIM_BODIES[(room_salt + i) % ANIM_BODIES.size()]
 				var h := floor.size.y * 0.58
-				_draw_anim("work", body, x, floor.position.y + floor.size.y - 2.0, h, id, flip, _anim_frame("work", id))
+				if kind == "carry" and not station._motion_off():
+					## Carriers walk back and forth across the room; the step speed matches the frame rate so the feet do not slide.
+					var fps := float(ANIM_KINDS[kind][1])
+					var speed := WALK_STRIDE * h * fps / float(ANIM_KINDS[kind][0])
+					var span := floor.size.x * 0.28
+					var leg := span / speed
+					var phase := fmod(life_t / (2.0 * leg) + fmod(_id_hash(id) / 97.0, 1.0), 1.0)
+					var tri := 1.0 - absf(2.0 * phase - 1.0)
+					x = clampf(x + (tri - 0.5) * span, floor.position.x + h * 0.2, floor.end.x - h * 0.2)
+					flip = phase >= 0.5
+				_draw_anim(kind, body, x, floor.position.y + floor.size.y - 2.0, h, id, flip, _anim_frame(kind, id))
 				continue
 			var sprite: Texture2D = looks[i]
 			if not own.is_empty():
@@ -19952,9 +20201,11 @@ class Yard extends Control:
 	const ANIM_DIR := "res://assets/figures/anim/"
 	const ANIM_BODIES := ["body03", "body01", "body07", "body11"]
 	## kind: [frames, frames a second]
-	const ANIM_KINDS := {"walk": [8, 6.0], "stand": [4, 3.0], "work": [6, 5.0], "dig": [6, 6.0], "build": [6, 6.0]}
-	## Where the body stands across its cell: dig and build cells are wider to hold the swing, body on the left.
-	const ANIM_BODY_X := {"dig": 0.4, "build": 0.4}
+	const ANIM_KINDS := {"walk": [8, 6.0], "stand": [4, 3.0], "work": [6, 5.0], "dig": [6, 6.0], "build": [6, 6.0], "wrench": [6, 3.0], "water": [6, 3.0], "carry": [6, 2.5]}
+	## Where the body stands across its cell: dig, build and the set 3 jobs have wider cells, body on the left.
+	const ANIM_BODY_X := {"dig": 0.4, "build": 0.4, "wrench": 0.4, "water": 0.4, "carry": 0.4}
+	## The room crew's job animation (docs/briefs/art_anim_set3.txt); rooms not listed keep the set 1 work frames.
+	const ROOM_ANIM := {"generator": "wrench", "air_filter": "wrench", "hydroponics": "water", "workshop": "carry"}
 	## The strike frame of dig and build, when dust and chips fly.
 	const ANIM_STRIKE := 2
 	const WALK_FLOOR := 488.0

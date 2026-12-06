@@ -39,10 +39,15 @@ static func room_yield(game, room: Dictionary, key: String, dark: Dictionary = {
 	var skills: Array = []
 	for id in room.staff:
 		var person: Dictionary = game.people[id]
-		if int(person.sick) > 0 or int(person.absent) > 0 or skill == "":
+		if game._is_child(person) or int(person.sick) > 0 or int(person.absent) > 0 or skill == "":
 			skills.append(0)
 		else:
-			skills.append(int(person.skills.get(skill, 1)))
+			var projected := int(person.skills.get(skill, 1))
+			# The night trains a healthy worker before calculating that room's output.
+			var weeks := int(person.get("staff_weeks", 0)) if str(person.get("staff_room", "")) == str(room.uid) else 0
+			if weeks + 1 >= Game.SKILL_WEEKS and projected < Game.SKILL_CAP:
+				projected += 1
+			skills.append(projected)
 	var factor: float = game._output_factor(room, defin)
 	if factor <= 0.0:
 		out.zero = "unstaffed"
@@ -62,10 +67,17 @@ static func room_yield(game, room: Dictionary, key: String, dark: Dictionary = {
 		n = int(round(float(n) * float(room.efficiency)))
 		if float(room.efficiency) < 0.999:
 			out.steps.append(["wear", float(room.efficiency)])
+	var law_mult := 1.0
 	if game._law_on("double_shifts"):
-		var mult := float(game.catalog.laws.double_shifts.prod_mult)
-		n = int(round(float(n) * mult))
-		out.steps.append(["double_shifts", mult])
+		law_mult = float(game.catalog.laws.double_shifts.prod_mult)
+		out.steps.append(["double_shifts", law_mult])
+	if game._law_on("chapel_shift"):
+		law_mult *= float(game.catalog.laws.chapel_shift.get("output_mult", 0.95))
+	if game._law_on("quarantine") and game.sick_count() >= int(game.catalog.laws.quarantine.get("sick_at", 3)):
+		law_mult *= float(game.catalog.laws.quarantine.get("output_mult", 0.9))
+	n = int(round(float(n) * law_mult))
+	if game._law_on("night_shift") and game._staff_trait(room, str(game.catalog.laws.night_shift.get("trait", "Insomniac"))):
+		n = int(round(float(n) * float(game.catalog.laws.night_shift.get("room_mult", 1.15))))
 	if game.belt_down and str(room.type) == "hydroponics" and key == "food":
 		n = int(n / 2.0)
 		out.steps.append(["event", 0.5])
@@ -79,6 +91,10 @@ static func room_yield(game, room: Dictionary, key: String, dark: Dictionary = {
 		out.zero = "mold"
 		return out
 	n += int(game.crew_extra(skills, room, n))
+	if key == "food" and str(room.type) == "hydroponics":
+		n += int(game._effect_int("food_room_bonus"))
+	if key == "power" and str(room.type) == "generator":
+		n = int(round(float(n) * float(game._generator_mult())))
 	if key == "food":
 		n += int(game.mushroom_food(room, at_tier))
 	if game.room_pushed(room):
@@ -107,6 +123,7 @@ static func week(game) -> Dictionary:
 	var dark := dark_rooms(game)
 	var made := {}
 	var lines := {}
+	var room_amounts := {}
 	for key in KEYS:
 		made[key] = 0
 		lines[key] = []
@@ -116,8 +133,24 @@ static func week(game) -> Dictionary:
 			if not game.catalog.rooms[room.type].get("base", {}).has(key):
 				continue
 			made[key] += int(info.amount)
+			room_amounts[str(room.uid) + "|" + key] = int(info.amount)
 			if int(info.amount) != 0:
 				lines[key].append({"what": str(game.catalog.rooms[room.type].name), "room": str(room.uid), "amount": int(info.amount)})
+	var merge_bonus := float(game.bal.get("merge_bonus", 0.0))
+	if merge_bonus > 0.0:
+		for group in game._merge_groups():
+			if group.size() < 2:
+				continue
+			for key in game.catalog.rooms[str(group[0].type)].base:
+				if not made.has(key):
+					continue
+				var total := 0
+				for room in group:
+					total += int(room_amounts.get(str(room.uid) + "|" + str(key), 0))
+				var bonus := int(round(float(total) * merge_bonus * float(group.size() - 1)))
+				made[key] += bonus
+				if bonus != 0:
+					lines[key].append({"what": str(game.catalog.rooms[str(group[0].type)].name), "amount": bonus})
 	if game.quarantine:
 		for key in KEYS:
 			var cut := int(made[key]) - int(round(float(made[key]) * QUARANTINE_CUT))
@@ -186,6 +219,20 @@ static func _night(game, made: Dictionary, room_lines: Dictionary, dark: Diction
 			if gain > 0:
 				stock[key] += gain
 				_give(rows[key], "outposts", gain)
+	# Match deterministic station perks and goods delivered before storage/spoilage.
+	for pair in [["power", "power_week"], ["tokens", "token_week"], ["influence", "influence_week"]]:
+		if not stock.has(pair[0]):
+			continue
+		var gain := int(game._effect_int(str(pair[1])))
+		if gain != 0:
+			stock[pair[0]] += gain
+			_give(rows[pair[0]], "outposts", gain)
+	for good in game.flowing_goods():
+		for pair in [["food", "food_week"], ["materials", "materials_week"], ["air", "air_week"]]:
+			var gain := int(good.effects.get(pair[1], 0))
+			if gain != 0:
+				stock[pair[0]] += gain
+				_give(rows[pair[0]], "outposts", gain)
 	if game._season_is("flood") and not game.pumped and not game.flood_guard:
 		var lvl: int = game._lowest_open_level()
 		var stored := 0
@@ -206,7 +253,7 @@ static func _night(game, made: Dictionary, room_lines: Dictionary, dark: Diction
 		var line := int(float(cap_food) * float(game.bal.spoil_line))
 		var excess := int(stock.food) - line
 		if excess > 0:
-			var spoil := int(round(float(excess) * float(game.bal.spoil_rate)))
+			var spoil := int(round(float(excess) * float(game.bal.spoil_rate) * float(game._spoil_mult())))
 			if spoil > 0:
 				var left := maxi(0, int(stock.food) - spoil)
 				_take(rows.food, "spoil", int(stock.food) - left)
@@ -281,7 +328,12 @@ static func _cap_tonight(game, key: String) -> int:
 		if bool(room.offline) or game._flood_silences(room) or disabled > 0:
 			continue
 		n += int(game._room_store(room, key))
-	return n
+	return OriginCampaign.effective_storage_cap(game, key, n)
+
+
+## Read-only breakdown of permanent vs temporary floor-bed and crate capacity + Phase 4 expiry preview.
+static func capacity_sources(game) -> Dictionary:
+	return OriginCampaign.transfer_preview(game)
 
 
 static func _take(rows: Array, what: String, amount: int) -> void:

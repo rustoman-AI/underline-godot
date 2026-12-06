@@ -77,7 +77,7 @@ func _run() -> void:
 		quit(1)
 		return
 	var balance := FileAccess.get_file_as_string("res://data/balance.json")
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema %s" % str(Game.SAVE_SCHEMA))
 	if Game.DAWN_SOFT_STACK != ["rumor", "border.dawn_new", "rail", "homecoming"]:
 		_bad("soft dawn stack changed")
@@ -522,18 +522,18 @@ func _save(catalog: Catalog) -> bool:
 		_bad("schema 23 accepted a list")
 		return false
 	var future := game.export_state()
-	future["schema"] = 28
+	future["schema"] = Game.SAVE_SCHEMA + 1
 	var ahead := Game.new()
 	ahead.catalog = catalog
 	if ahead.import_state(future):
-		_bad("schema 28 loaded")
+		_bad("future schema loaded")
 		return false
 	return true
 
 
 func _bounds() -> bool:
 	var src := FileAccess.get_file_as_string("res://sim/game.gd")
-	if src.find("const SAVE_SCHEMA := 27") < 0 or src.find("V19_ADDED") < 0 or src.find("V20_ADDED") < 0 or src.find("V21_ADDED") < 0 or src.find("V22_ADDED") < 0 or src.find("V23_ADDED") < 0:
+	if src.find("const SAVE_SCHEMA := 28") < 0 or src.find("V19_ADDED") < 0 or src.find("V20_ADDED") < 0 or src.find("V21_ADDED") < 0 or src.find("V22_ADDED") < 0 or src.find("V23_ADDED") < 0:
 		_bad("schema source")
 		return false
 	if src.find("const SAVE_SCHEMA := 22") >= 0 or src.find("const SAVE_SCHEMA := 23") >= 0:
@@ -620,6 +620,7 @@ func _ui(catalog: Catalog) -> bool:
 	var host := Host.new()
 	host.game = game
 	var sink := Sink.new()
+	host.add_child(sink)
 	host.network_view = sink
 	root.add_child(host)
 	var panel := ObserverPanel.new()

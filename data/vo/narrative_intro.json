@@ -1,0 +1,175 @@
+{
+  "version": 2,
+  "lines": [
+    {
+      "id": "prologue_s1_surface",
+      "type": "narrative_cue",
+      "trigger": "prologue.scene1",
+      "speaker": "station_narrator",
+      "en": "At twenty to four in the morning a blinding white flash tore across the upper sky over New York. Earth's weakened magnetic shield failed for eleven seconds, and every substation from Manhattan to the Coney boardwalk blew at once. Harbor refineries ignited along the bay. Freezing chemical smog and black ash rolled down the avenues until three breaths on the street burned human lungs raw. Broken water mains flooded the stairwells as tens of thousands fled into the Brooklyn subway tunnels. Nobody who climbed back up to look ever returned.",
+      "ru": "Без двадцати четыре утра ослепительная белая вспышка распорола небо над Нью Йорком. Ослабленный магнитный щит Земли рухнул на одиннадцать секунд, и все подстанции от Манхэттена до побережья Кони сгорели в один миг. Вдоль залива вспыхнули нефтехранилища. Ледяной ядовитый смог и чёрный пепел накрыли проспекты так плотно, что три вдоха на улице выжигали лёгкие до крови. Прорванные магистрали хлынули на лестницы, когда десятки тысяч людей бросились вниз, в тоннели бруклинского метро. Никто из поднявшихся наверх на разведку больше не вернулся.",
+      "audio_en": "res://audio/vo/en/prologue_s1_surface.ogg",
+      "audio_ru": "res://audio/vo/ru/prologue_s1_surface.ogg"
+    },
+    {
+      "id": "prologue_s2_stillwell",
+      "type": "narrative_cue",
+      "trigger": "prologue.scene2",
+      "speaker": "watch_captain",
+      "en": "Main hub Stillwell Avenue was meant to shelter everyone, until guards produced a stamped gate order printed months before the Flash while rumors spread of a stocked bunker under City Hall called the Floor. Underground Brooklyn fractured overnight. Lionel Abelard's Iron Directorate seized northern junctions at gunpoint. Dorothy Chen's Synod turned platforms into sickrooms preaching never to climb up, while the independent Sisters of the Garden walled off lamp farms to grow greens. Bernie Shaw's Depot crews burned that gate order in shame, Marcel Toussaint's Free Exchange priced every crate, and Niki Ortega's Lamplighters took the dark tracks. When shots reached our spur, our ten retreated here and welded the steel bulkhead shut.",
+      "ru": "Главный узел Стиллуэлл должен был вместить всех, пока охрана не предъявила казённый приказ о закрытии ворот, отпечатанный задолго до Вспышки, а по путям пополз слух о забитом припасами бункере под мэрией по прозвищу Этаж. Подземный Бруклин раскололся в считаные дни. Железная Дирекция Лайонела Абеларда заняла северные развилки с оружием. Синод Дороти Чен открыл лазареты и объявил подъём наверх грехом, а отдельная община Сестёр Сада отгородила теплицы под лампами. Стрелочники Депо Берни Шоу сожгли позорный приказ Стиллуэлла, Свободная Биржа Марселя Туссена назначила цену каждому ящику, а Фонарщики Ники Ортеги ушли в тёмные перегоны. Когда стрельба дошла до нашей ветки, мы увели десятерых в техузел и наглухо заварили шлюз.",
+      "audio_en": "res://audio/vo/en/prologue_s2_stillwell.ogg",
+      "audio_ru": "res://audio/vo/ru/prologue_s2_stillwell.ogg"
+    },
+    {
+      "id": "prologue_s3_survivors",
+      "type": "narrative_cue",
+      "trigger": "prologue.scene3",
+      "speaker": "medic",
+      "en": "You were the senior night shift engineer on this spur. Now ten cold, exhausted survivors sit around our single roaring generator waiting for your call: mechanic Mara Quill, veteran Jonah Peck, medic Ruth Adel, wire tech Nora Kim, myself, and five Coney neighbors pulled from the stairs. Seconds before the welding torch sealed the last gap in the steel doors, there was room to drag one final heavy load out of the smoke. What did you order the crew to save?",
+      "ru": "До катастрофы вы были старшим сменным инженером этого участка. Теперь десять продрогших людей сидят у единственного гудящего генератора и ждут вашего слова: механик Мара Куилл, ветеран Джона Пек, фельдшер Рут Адель, связистка Нора Ким, я и пятеро соседей с лестницы Кони. За секунду до того, как горелка наглухо заварила последнюю щель гермоворот, из дыма можно было втащить внутрь только один тяжёлый груз. Что вы приказали спасти?",
+      "audio_en": "res://audio/vo/en/prologue_s3_survivors.ogg",
+      "audio_ru": "res://audio/vo/ru/prologue_s3_survivors.ogg"
+    },
+    {
+      "id": "prologue_s4_generator",
+      "type": "narrative_cue",
+      "trigger": "prologue.scene4",
+      "speaker": "engineer",
+      "en": "Listen to me, boss! Surface ash just choked the upper shaft, and our diesel exhaust has nowhere left to vent! Portable canisters hold twelve air, barely a few days of breathing. Click an open bay on Level One right now, spend ten materials on an Air Filter, and assign someone to the fans before week's end, or we suffocate in our sleep before food ever runs out!",
+      "ru": "Слышишь меня, командир?! Пепел сверху намертво забил вытяжку, и выхлопу дизеля некуда уходить! В переносных баллонах двенадцать единиц воздуха, от силы на пару суток. Сейчас же выбери свободный отсек первого яруса, вложи десять материалов в воздушный фильтр и поставь человека к вентиляторам до конца недели, иначе задохнёмся во сне раньше, чем кончится еда!",
+      "audio_en": "res://audio/vo/en/prologue_s4_generator.ogg",
+      "audio_ru": "res://audio/vo/ru/prologue_s4_generator.ogg"
+    },
+    {
+      "id": "fun_intro_world",
+      "type": "narrative_cue",
+      "trigger": "opening.premise",
+      "speaker": "station_narrator",
+      "en": "Eleven seconds of fire killed the streets above Brooklyn. Behind this welded gate, ten lives look to you.",
+      "ru": "Одиннадцать секунд огня убили улицы над Бруклином. За этим заваренным шлюзом десять жизней смотрят на вас.",
+      "audio_en": "res://audio/vo/en/fun_intro_world.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_world.ogg"
+    },
+    {
+      "id": "fun_intro_purpose",
+      "type": "narrative_cue",
+      "trigger": "opening.purpose",
+      "speaker": "watch_captain",
+      "en": "Brooklyn tore apart after Stillwell locked its gates. Hear every envoy out, boss, and guard our own.",
+      "ru": "После закрытия Стиллуэлла Бруклин раскололся. Выслушай каждого посла, командир, но береги своих.",
+      "audio_en": "res://audio/vo/en/fun_intro_purpose.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_purpose.ogg"
+    },
+    {
+      "id": "fun_intro_depot",
+      "type": "narrative_cue",
+      "trigger": "faction.depot.intro",
+      "speaker": "station_narrator",
+      "en": "The Depot repairs the lines. Bernie wants your help, and your silence about Stillwell.",
+      "ru": "Депо ремонтирует линии. Берни нужна ваша помощь. И ваше молчание о Стиллвелле.",
+      "audio_en": "res://audio/vo/en/fun_intro_depot.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_depot.ogg"
+    },
+    {
+      "id": "fun_intro_directorate",
+      "type": "narrative_cue",
+      "trigger": "faction.directorate.intro",
+      "speaker": "station_narrator",
+      "en": "The Iron Directorate holds the junctions. Abelard offers support, but he expects obedience.",
+      "ru": "Железная Дирекция держит узлы. Абелард предлагает помощь, но рассчитывает на подчинение.",
+      "audio_en": "res://audio/vo/en/fun_intro_directorate.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_directorate.ogg"
+    },
+    {
+      "id": "fun_intro_synod",
+      "type": "narrative_cue",
+      "trigger": "faction.synod.intro",
+      "speaker": "station_narrator",
+      "en": "The Synod feeds the sick. Dorothy asks you to stop promising people the surface.",
+      "ru": "Синод кормит больных. Дороти просит больше не обещать людям возвращение наверх.",
+      "audio_en": "res://audio/vo/en/fun_intro_synod.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_synod.ogg"
+    },
+    {
+      "id": "fun_intro_exchange",
+      "type": "narrative_cue",
+      "trigger": "faction.exchange.intro",
+      "speaker": "station_narrator",
+      "en": "The Free Exchange keeps supplies moving. Marcel wants to know everything your station can pay.",
+      "ru": "Свободная Биржа возит припасы. Марсель хочет знать всё, чем ваша станция может расплатиться.",
+      "audio_en": "res://audio/vo/en/fun_intro_exchange.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_exchange.ogg"
+    },
+    {
+      "id": "fun_intro_lamplighters",
+      "type": "narrative_cue",
+      "trigger": "faction.lamplighters.intro",
+      "speaker": "station_narrator",
+      "en": "The Lamplighters guide people through unguarded tunnels. Niki charges for the risk her people take.",
+      "ru": "Фонарщики ведут людей по тоннелям без охраны. Ники берёт плату за риск своих проводников.",
+      "audio_en": "res://audio/vo/en/fun_intro_lamplighters.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_lamplighters.ogg"
+    },
+    {
+      "id": "fun_intro_sisters",
+      "type": "narrative_cue",
+      "trigger": "faction.sisters.intro",
+      "speaker": "station_narrator",
+      "en": "The Sisters of the Garden grow food and share seeds. They are a growers' community, separate from the Synod.",
+      "ru": "Сёстры Сада выращивают еду и делятся семенами. Это самостоятельная община огородников, а не Синод.",
+      "audio_en": "res://audio/vo/en/fun_intro_sisters.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_sisters.ogg"
+    },
+    {
+      "id": "fun_intro_gate",
+      "type": "narrative_cue",
+      "trigger": "story.gate_call",
+      "speaker": "tunnel_scout",
+      "en": "Current is live behind Stillwell's inner gate! Families are standing in freezing water waiting for our answer!",
+      "ru": "За внутренней решёткой Стиллуэлла есть ток! Семьи стоят в ледяной воде и ждут нашего ответа!",
+      "audio_en": "res://audio/vo/en/fun_intro_gate.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_intro_gate.ogg"
+    },
+    {
+      "id": "fun_origin_p2",
+      "type": "narrative_cue",
+      "trigger": "origin.phase2",
+      "speaker": "engineer",
+      "en": "Clean air is finally flowing, boss! Now let us raise Hydroponics and real bunks off this cold stone.",
+      "ru": "По залу наконец пошёл чистый воздух, командир! Теперь поднимем ферму и настоящие койки над холодным бетоном.",
+      "audio_en": "res://audio/vo/en/fun_origin_p2.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_origin_p2.ogg"
+    },
+    {
+      "id": "fun_origin_p3",
+      "type": "narrative_cue",
+      "trigger": "origin.phase3",
+      "speaker": "watch_captain",
+      "en": "Look at the date on this sealed Stillwell folder. Build the Workshop first, then read what they hid.",
+      "ru": "Взгляни на дату штампа этой папки Стиллуэлла. Сперва заложи мастерскую, а следом прочти, что они прятали.",
+      "audio_en": "res://audio/vo/en/fun_origin_p3.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_origin_p3.ogg"
+    },
+    {
+      "id": "fun_origin_p4",
+      "type": "narrative_cue",
+      "trigger": "origin.phase4",
+      "speaker": "medic",
+      "en": "The main platform is open and carrier hum is on the wire. Build a Radio Room so Coney can answer.",
+      "ru": "Главная платформа открыта, в кабеле гудит частота. Построй радиорубку, пора станции Кони ответить линиям.",
+      "audio_en": "res://audio/vo/en/fun_origin_p4.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_origin_p4.ogg"
+    },
+    {
+      "id": "fun_story_paper",
+      "type": "narrative_cue",
+      "trigger": "story.first_paper",
+      "speaker": "watch_captain",
+      "en": "Somebody stocked private bunkers three months before the Flash. Decide whether we read this aloud or burn it.",
+      "ru": "Кто то набивал закрытые бункеры за три месяца до Вспышки. Решай, прочтём это при всех или сожжём.",
+      "audio_en": "res://audio/vo/en/fun_story_paper.ogg",
+      "audio_ru": "res://audio/vo/ru/fun_story_paper.ogg"
+    }
+  ]
+}

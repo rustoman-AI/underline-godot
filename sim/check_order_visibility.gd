@@ -18,11 +18,15 @@ class HostStub extends Node:
 	var game
 
 
+var _owned_nodes: Array[Node] = []
+
+
 func _init() -> void:
 	var failed := false
 	var catalog := Catalog.new()
 	if not catalog.load_all():
 		print("Catalog: FAIL ", catalog.error)
+		_cleanup_owned()
 		quit(1)
 		return
 	if not _check_strings():
@@ -46,9 +50,11 @@ func _init() -> void:
 			failed = true
 	if failed:
 		print("ORDER VISIBILITY FAIL")
+		_cleanup_owned()
 		quit(1)
 		return
 	print("ORDER VISIBILITY OK")
+	_cleanup_owned()
 	quit(0)
 
 
@@ -61,7 +67,9 @@ func _named(game: Game, want: String) -> String:
 
 func _view(game: Game) -> NetworkView:
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	var stub := HostStub.new()
+	_owned_nodes.append(stub)
 	stub.game = game
 	view.host = stub
 	return view
@@ -265,6 +273,7 @@ func _check_marks(game: Game, view: NetworkView, canal: String) -> bool:
 
 func _check_reports(game: Game) -> bool:
 	var st = load("res://ui/station.gd").new()
+	_owned_nodes.append(st)
 	st.game = game
 	if st._order_report_body({"text": "already rich", "ok": true, "before_sympathy": 1, "after_sympathy": 2, "gain": 1}) != "already rich":
 		print("Report: FAIL preferred text")
@@ -302,6 +311,7 @@ func _check_reports(game: Game) -> bool:
 
 func _check_plate() -> bool:
 	var st = load("res://ui/station.gd").new()
+	_owned_nodes.append(st)
 	var motion := Settings.reduce_motion
 	Settings.reduce_motion = true
 	st.showing_network = true
@@ -336,3 +346,10 @@ func _check_plate() -> bool:
 	st.queue_free()
 	print("Plate: ok")
 	return true
+
+
+func _cleanup_owned() -> void:
+	for node in _owned_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_owned_nodes.clear()

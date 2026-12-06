@@ -1,0 +1,3522 @@
+{
+  "coney": {
+    "bait": {
+      "bio": {
+        "en": "A storm took his crew and left him. Speaks in a whisper, keeps checking the tension on his line. Hates the tunnels, sticks to the open platforms.",
+        "ru": "Его команду забрал шторм, а он остался. Говорит шёпотом, всё время проверяет натяжение троса. Ненавидит тоннели, держится открытых платформ."
+      },
+      "hook": {
+        "en": "Hired muscle: best Grit on the station, zero Senses.",
+        "ru": "Наёмник: лучшая Закалка на станции, нулевое Чутьё."
+      }
+    },
+    "barnum": {
+      "bio": {
+        "en": "Former taxidermist, or maybe a museum thief. Collects skulls, rats in jars and strange fungi from all over the tunnels. Thinks the end of the world is the best thing that ever happened to New York biology.",
+        "ru": "Бывший таксидермист, а может, музейный воришка. Собирает черепа, заспиртованных крыс и странные грибы со всей подземки. Считает, что конец света лучшее, что случалось с биологией Нью-Йорка."
+      },
+      "hook": {
+        "en": "Figures out the purple mold, gives a bonus to Wits checks against disease.",
+        "ru": "Разгадывает фиолетовую плесень, даёт бонус к проверкам Смекалки против болезней."
+      }
+    },
+    "old_man_coney": {
+      "bio": {
+        "en": "Gone strange from years alone by the ocean. Talks to the Ferris wheel as if she were alive. Coughs constantly and hunts for 'artifacts': old movie tickets, records.",
+        "ru": "Одичал от одиночества у океана. Разговаривает с колесом обозрения как с живой женщиной. Кашляет и вечно ищет «артефакты»: старые билеты в кино, пластинки."
+      },
+      "hook": {
+        "en": "Gives absurd surface errands, pays in blueprints.",
+        "ru": "Даёт абсурдные поручения на поверхности, платит чертежами."
+      }
+    },
+    "salty_maggie": {
+      "bio": {
+        "en": "Hard and cynical. Runs the salt pans by the end of the line. Believes a person is worth exactly as much salt as you could boil out of them.",
+        "ru": "Циничная и жёсткая. Держит выпарку соли из океанской воды у конечной. Считает, что человек стоит ровно столько, сколько из него можно выварить соли."
+      },
+      "hook": {
+        "en": "Tough trade partner. Her preservatives slow food rot.",
+        "ru": "Тяжёлый торговый партнёр. Консерванты замедляют порчу еды."
+      }
+    },
+    "sylvia": {
+      "bio": {
+        "en": "Preacher of the Great Tide. Her voice holds a crowd even through a crackling megaphone. Promises the ocean will heal and carry the faithful to a paradise above.",
+        "ru": "Проповедница Культа Великого Прилива. Голос завораживает даже через хрипящий мегафон. Обещает, что океан очистится и заберёт верных в наземный рай."
+      },
+      "hook": {
+        "en": "Lures residents away from other stations. Fail a Voice check against her and some of your workers follow her to the Surf.",
+        "ru": "Переманивает жителей с чужих станций. Проваленная проверка Голоса при встрече: часть рабочих уходит за ней к Прибою."
+      }
+    }
+  },
+  "events": {
+    "armband": {
+      "choices": {
+        "hide": {
+          "label": "Give him a bunk and a new name"
+        },
+        "north": {
+          "label": "Feed him and point him north"
+        },
+        "return": {
+          "label": "Walk him back to the chain"
+        }
+      },
+      "text": "Owen found a Directorate man asleep behind the generator. He took his armband off before he lay down. He asks not to be sent back to Rhee.",
+      "title": "The man without an armband"
+    },
+    "bait_throw": {
+      "choices": {
+        "leave": {
+          "label": "Leave it to the water"
+        },
+        "rope": {
+          "label": "Send a rope crew instead"
+        },
+        "throw": {
+          "label": "Let him throw the harpoon"
+        }
+      },
+      "text": "Something has drifted into the flooded pit under the platform: a crate on a tether, or a body. Bait stands at the edge with a harpoon and says he can reach it in one throw. He does not say what he is afraid it is.",
+      "title": "He never misses"
+    },
+    "barnum_cabinet": {
+      "choices": {
+        "charge": {
+          "label": "Let him charge for a look"
+        },
+        "close": {
+          "label": "Close the cabinet"
+        },
+        "free": {
+          "label": "Let him show it for nothing"
+        }
+      },
+      "text": "Barnum has opened his cabinet in the stairwell and a queue has formed: a dodo skeleton, a two-headed calf, a jar nobody wants to look at. He asks if he may charge for a look. People need to be frightened by something small, he says.",
+      "title": "The curiosity cabinet"
+    },
+    "belt_squeal": {
+      "choices": {
+        "oil": {
+          "label": {
+            "en": "Oil it and keep the clock",
+            "ru": "Смазать — и дальше засекать"
+          }
+        },
+        "replace": {
+          "label": {
+            "en": "Swap the belt from scrap",
+            "ru": "Сменить ремень из утиля"
+          }
+        },
+        "watch": {
+          "label": {
+            "en": "Post someone at that hour",
+            "ru": "Поставить кого-то на этот час"
+          }
+        }
+      },
+      "text": {
+        "en": "Pete says the generator belt starts to squeal at the same hour every night. Same note. Same length. He has timed it twice.",
+        "ru": "Пит говорит, что ремень генератора начинает визжать в один и тот же час каждую ночь. Та же нота. Так же долго. Он засекал дважды."
+      },
+      "title": {
+        "en": "Belt that knows the hour",
+        "ru": "Ремень, который знает час"
+      }
+    },
+    "birth": {
+      "choices": {
+        "naming": {
+          "label": "Hold a naming on the platform"
+        },
+        "quiet": {
+          "label": "Leave the family in peace"
+        },
+        "ration": {
+          "label": "Set aside a ration for the baby"
+        }
+      },
+      "text": "A girl is born in quarters, the first child since the Silence. People bring what little they have: a cup, a scarf, a sliver of soap. Someone asks whether there will be a naming on the platform.",
+      "title": "The first child since the Silence"
+    },
+    "breathers_price": {
+      "choices": {
+        "lend": {
+          "label": {
+            "en": "Lend two residents for four weeks",
+            "ru": "Отдать двоих жителей на четыре недели"
+          }
+        },
+        "night": {
+          "label": {
+            "en": "Take it at night",
+            "ru": "Взять ночью"
+          }
+        },
+        "pay": {
+          "label": {
+            "en": "Pay in tokens",
+            "ru": "Заплатить жетонами"
+          }
+        }
+      },
+      "text": {
+        "en": "Bowling Green will sell air, but not for kindness. They want hands, tokens, or a night you will not admit to.",
+        "ru": "Боулинг-Грин продаст воздух, но не из доброты. Им нужны руки, жетоны — или ночь, о которой лучше молчать."
+      },
+      "title": {
+        "en": "The Breathers' price",
+        "ru": "Цена Дышащих"
+      }
+    },
+    "bunks": {
+      "choices": {
+        "hang": {
+          "label": "Hang a curtain"
+        },
+        "no": {
+          "label": "Refuse: the cloth is needed for the filters"
+        }
+      },
+      "text": "Ada asks for a curtain between the bunks. It is a small thing, and everyone is waiting to see how you answer.",
+      "title": "Ada wants a curtain"
+    },
+    "chalk_marks": {
+      "choices": {
+        "copy": {
+          "label": {
+            "en": "Copy the marks into the log",
+            "ru": "Срисовать метки в журнал"
+          }
+        },
+        "leave": {
+          "label": {
+            "en": "Leave them. Watch who looks twice",
+            "ru": "Оставить. Смотреть, кто глянет дважды"
+          }
+        },
+        "scrub": {
+          "label": {
+            "en": "Scrub the pillar clean",
+            "ru": "Стереть столб начисто"
+          }
+        }
+      },
+      "text": {
+        "en": "Fran found fresh chalk marks on the platform pillar. Three hashes and a curve. Nobody claims them. They were not there at dawn count.",
+        "ru": "Фрэн нашла на столбе платформы свежие меловые метки. Три черты и дуга — своими никто не зовёт. На утреннем пересчёте их ещё не было."
+      },
+      "title": {
+        "en": "Chalk on the pillar",
+        "ru": "Мел на столбе"
+      }
+    },
+    "clog": {
+      "choices": {
+        "clean": {
+          "label": "Stop one filter and clean it"
+        },
+        "run": {
+          "label": "Leave it running dirty (the filters work worse)"
+        }
+      },
+      "text": "Mara says the charcoal in the air filters is clogged and dust is getting into the passages. To clean it, one filter has to stop for a while.",
+      "title": "The filters are clogged"
+    },
+    "clog_next": {
+      "by": {
+        "clean": "Mara's crew still talks about the shift they stopped the filter to clean it. The dust is back.",
+        "run": "Mara still tastes the dust from the week she left the filter running."
+      },
+      "choices": {
+        "clean": {
+          "label": "Clean it properly this time"
+        },
+        "live": {
+          "label": "Live with the dust"
+        }
+      },
+      "text": "Mara is back at the charcoal.",
+      "title": "Mara opens the stacks again"
+    },
+    "cold_rail": {
+      "choices": {
+        "bundle": {
+          "label": {
+            "en": "Double the blankets and cut the night shift",
+            "ru": "Удвоить одеяла и снять ночную вахту"
+          }
+        },
+        "burn_scrap": {
+          "label": {
+            "en": "Burn workshop scrap in the drum stove",
+            "ru": "Сжечь лом из мастерской в бочке"
+          }
+        },
+        "trade_coal": {
+          "label": {
+            "en": "Trade tokens for a sack of coal dust",
+            "ru": "Обменять жетоны на мешок угольной пыли"
+          }
+        }
+      },
+      "text": {
+        "en": "Owen put his glove on the third rail by the south stair. It is cold. The platform has been running on borrowed heat from the generator room, and tonight even that is thin.",
+        "ru": "Оуэн коснулся перчаткой третьего рельса у южной лестницы. Холодный. Платформа жила заёмным теплом из генераторной, и сегодня даже его почти нет."
+      },
+      "title": {
+        "en": "The third rail is cold",
+        "ru": "Третий рельс холодный"
+      }
+    },
+    "coney_errand": {
+      "choices": {
+        "alone": {
+          "label": "Let him go up alone, at night"
+        },
+        "forbid": {
+          "label": "Forbid it: nobody goes up"
+        },
+        "mend": {
+          "label": "Give him the old ticket punch to mend instead"
+        }
+      },
+      "text": "Old Man Coney takes the plush tiger head off his hair and holds it like a hat. The Wheel is cold, he says, and it wants a record: the one with the blue label, from the booth by the Cyclone. Someone has to go up and fetch it. Nobody who went up has come back, and he knows that better than anyone.",
+      "title": "The Wheel wants a record"
+    },
+    "cough": {
+      "choices": {
+        "beds": {
+          "label": "Put them to bed and lose their shift"
+        },
+        "work": {
+          "label": "Make them work through it"
+        }
+      },
+      "text": "Ruth and two others on the platform are coughing into their sleeves. Put them to bed and the cough may stop with them. Keep them working and it will spread.",
+      "title": "A wet cough"
+    },
+    "cough_next": {
+      "by": {
+        "beds": "The beds you cleared held Ruth. The cough is in the next bunk now.",
+        "work": "Ruth worked through it, like you asked. Two more people are coughing."
+      },
+      "choices": {
+        "beds": {
+          "label": "Put the sick to bed again"
+        },
+        "push": {
+          "label": "Keep everyone on shift"
+        }
+      },
+      "text": "Ruth's cough is in another room.",
+      "title": "Ruth's cough moves"
+    },
+    "count_short": {
+      "choices": {
+        "buy": {
+          "label": {
+            "en": "Buy replacements off the Exchange",
+            "ru": "Купить замену у Биржи"
+          }
+        },
+        "lock": {
+          "label": {
+            "en": "Lock the shop and write a duty rota",
+            "ru": "Запереть мастерскую и поставить дежурства"
+          }
+        },
+        "search": {
+          "label": {
+            "en": "Search the bunks at lights-out",
+            "ru": "Обыскать койки при отбое"
+          }
+        }
+      },
+      "text": {
+        "en": "Hal's evening count is short one wrench and a coil of copper. Nobody signed them out. The workshop door was not locked.",
+        "ru": "Вечерний подсчёт Хэла: не хватает одного ключа и мотка меди. Никто не брал под роспись. Дверь мастерской не запирали."
+      },
+      "title": {
+        "en": "The wrench count is short",
+        "ru": "Не хватает ключа"
+      }
+    },
+    "crate_blank": {
+      "choices": {
+        "keep": {
+          "label": {
+            "en": "Take the rice and burn the note",
+            "ru": "Забрать рис и сжечь записку"
+          }
+        },
+        "open_quiet": {
+          "label": {
+            "en": "Open it in the workshop with Hal",
+            "ru": "Вскрыть в мастерской с Хэлом"
+          }
+        },
+        "return": {
+          "label": {
+            "en": "Send it back stamped as found",
+            "ru": "Вернуть со штампом «найдено»"
+          }
+        }
+      },
+      "text": {
+        "en": "Benny's handcar brought a sealed crate with the Exchange stamp scraped off. Inside: dry rice and a folded note with no signature. Lin's people do not answer the radio.",
+        "ru": "Дрезина Бенни привезла запечатанный ящик — штамп Биржи соскоблен. Внутри сухой рис и сложенная записка без подписи. Люди Лин по рации не отвечают."
+      },
+      "title": {
+        "en": "A crate with no mark",
+        "ru": "Ящик без метки"
+      }
+    },
+    "desertion": {
+      "choices": {
+        "let": {
+          "label": "Let them go"
+        },
+        "search": {
+          "label": "Send a crew after them"
+        }
+      },
+      "text": "In the night two residents walked off into the tunnel toward the river. They left their name tags on their bunks. A crew could still catch them.",
+      "title": "Two bunks are empty"
+    },
+    "desertion_next": {
+      "by": {
+        "let": "Someone left a tag on the gate. It belongs to one of the two you let go.",
+        "search": "The crew you sent comes back with one tag and no person. The other bunk is still empty."
+      },
+      "choices": {
+        "box": {
+          "label": "Put it away in a box"
+        },
+        "hang": {
+          "label": "Hang the tag in the hall for all to see"
+        }
+      },
+      "text": "One of the name tags from the empty bunks has turned up at the station.",
+      "title": "A tag comes back"
+    },
+    "diesel": {
+      "choices": {
+        "dim": {
+          "label": {
+            "en": "Run it at half and dim the lamps",
+            "ru": "Пустить вполсилы и притушить свет"
+          }
+        },
+        "drum": {
+          "label": {
+            "en": "Buy a drum off the Exchange",
+            "ru": "Купить бочку у Биржи"
+          }
+        },
+        "scrap": {
+          "label": {
+            "en": "Feed it workshop scrap",
+            "ru": "Скормить ему лом из мастерской"
+          }
+        }
+      },
+      "text": {
+        "en": "Salty Maggie knocks on the last fuel drum and it rings high. The generator will run tonight, but not at full.",
+        "ru": "Солёная Мэгги стучит по последней бочке с соляркой, и та звенит высоко. Генератор сегодня поработает, но не в полную силу."
+      },
+      "title": {
+        "en": "The last drum rings hollow",
+        "ru": "Последняя бочка звенит пусто"
+      }
+    },
+    "drill": {
+      "choices": {
+        "map": {
+          "label": "Send him with a lamp and a partner"
+        },
+        "stay": {
+          "label": "Keep him at the station"
+        }
+      },
+      "text": "Paul swears he can still drive a handcar to the ferry by his old route. That tunnel is not on your map. If he gets through, more stations will hear of you.",
+      "title": "Paul's old route"
+    },
+    "fever_lamp": {
+      "choices": {
+        "cut_hydro": {
+          "label": {
+            "en": "Dim the hydro bay an hour at dawn",
+            "ru": "Притушить гидро на час на рассвете"
+          }
+        },
+        "keep_on": {
+          "label": {
+            "en": "Keep the lamp on for Ruth",
+            "ru": "Оставить лампу для Рут"
+          }
+        },
+        "share_shift": {
+          "label": {
+            "en": "Rotate a sit-up watch with no lamp",
+            "ru": "Дежурить по очереди без лампы"
+          }
+        }
+      },
+      "text": {
+        "en": "Ruth wants one lamp left on all night over the sick bunk. The generator is already thin. Hal says if that lamp stays, the hydro beds lose an hour at dawn.",
+        "ru": "Рут хочет оставить одну лампу на всю ночь над больной койкой. Генератор и так тянет слабо. Хэл говорит: если лампа останется, гидрогрядки потеряют час на рассвете."
+      },
+      "title": {
+        "en": "A lamp for the fever bunk",
+        "ru": "Лампа у койки с горячкой"
+      }
+    },
+    "filter_mesh": {
+      "choices": {
+        "live": {
+          "label": {
+            "en": "Leave it and rotate the filters early",
+            "ru": "Оставить и сменить фильтры раньше срока"
+          }
+        },
+        "replace": {
+          "label": {
+            "en": "Replace the mesh from stores",
+            "ru": "Поставить сетку со склада"
+          }
+        },
+        "shame": {
+          "label": {
+            "en": "Name it on the platform and take the blanket back",
+            "ru": "Назвать виновного на платформе и забрать одеяло"
+          }
+        }
+      },
+      "text": {
+        "en": "Mara found a square cut out of the top air-filter mesh. Someone used it for a blanket on the cold rail. The stack still pulls, but dust is getting past.",
+        "ru": "Мара нашла вырезанный квадрат в верхней сетке воздушного фильтра. Кто-то сделал из него одеяло у холодного рельса. Фильтр ещё тянет, но пыль уже проходит."
+      },
+      "title": {
+        "en": "Mesh cut from the stack",
+        "ru": "Сетка с фильтра"
+      }
+    },
+    "fran_crate": {
+      "choices": {
+        "name": {
+          "label": "Give her name"
+        },
+        "no": {
+          "label": "Say you know no such woman"
+        },
+        "warn": {
+          "label": "Warn Fran and take a cut"
+        }
+      },
+      "text": "A Directorate clerk politely asks whether you know a woman who sells goods without stamps. Fran Doyle has never been caught. The clerk's form has an empty space for a name.",
+      "title": "The woman who sells without stamps"
+    },
+    "frost_glass": {
+      "choices": {
+        "heat": {
+          "label": {
+            "en": "Run the stove harder tonight",
+            "ru": "Сильнее топить печь этой ночью"
+          }
+        },
+        "ignore": {
+          "label": {
+            "en": "Wipe it and log the hour",
+            "ru": "Стереть и записать час"
+          }
+        },
+        "seal": {
+          "label": {
+            "en": "Check the pressure seals again",
+            "ru": "Ещё раз проверить уплотнения"
+          }
+        }
+      },
+      "text": {
+        "en": "Paul wiped the platform glass and his glove came away white. Frost on the inside. The tunnel air outside is no colder than yesterday.",
+        "ru": "Пол протёр стекло платформы — перчатка стала белой. Иней изнутри. Снаружи в тоннеле не холоднее, чем вчера."
+      },
+      "title": {
+        "en": "Frost on the inside",
+        "ru": "Иней изнутри"
+      }
+    },
+    "graves": {
+      "choices": {
+        "room": {
+          "label": "Dig a burial room"
+        },
+        "seal": {
+          "label": "Wall them up in the old tunnel"
+        },
+        "synod": {
+          "label": "Ask the Synod to take them"
+        }
+      },
+      "text": "Three dead this month. The bottom level is damp and its walls are soft, so they cannot stay there. People quietly ask where the dead will go, and then stop asking.",
+      "title": "Where the dead go"
+    },
+    "hymn": {
+      "choices": {
+        "join": {
+          "label": "Let her finish"
+        },
+        "quiet": {
+          "label": "Ask for quiet on the platform"
+        }
+      },
+      "text": "Tess starts a hymn in the passage. It is not a Synod hymn. People join in anyway.",
+      "title": "Tess starts a hymn"
+    },
+    "inez_count": {
+      "choices": {
+        "away": {
+          "label": "Send the patrol away"
+        },
+        "count": {
+          "label": "Give the true count"
+        },
+        "talk": {
+          "label": "Let Inez handle them"
+        }
+      },
+      "text": "A Directorate patrol at the gate wants a head count of your people. Inez Calder offers to talk them down to a smaller number. She does not say what it will cost her.",
+      "title": "Inez talks the count down"
+    },
+    "knock": {
+      "choices": {
+        "answer": {
+          "label": "Knock back"
+        },
+        "cut": {
+          "label": "Cut toward the sound"
+        },
+        "fill": {
+          "label": "Fill the cut and keep quiet"
+        }
+      },
+      "text": "Leo's crew hears knocking behind the rock face. Three slow, three fast. When they stop, it stops.",
+      "title": "Knocking behind the rock"
+    },
+    "knock_last": {
+      "by": {
+        "back": "The seal broke from below. The same woman came through again, her hands torn on the rock. She has a map, and she will not go back down.",
+        "chapel": "The Synod sent her back with a blessing and a map they could not read. Paul can. Your devout are already calling her a sign.",
+        "feed": "She has eaten three days running and drawn a map on the back of a ration card. She says the Floor has power, and it is not sharing. Paul knows the first turn on it."
+      },
+      "choices": {
+        "gate": {
+          "label": "Walk her to the gate"
+        },
+        "route": {
+          "label": "Send Paul's crew down her route"
+        },
+        "stay": {
+          "label": "Give her a bunk"
+        }
+      },
+      "text": "The woman from the Floor is back in the yard.",
+      "title": "The woman from below"
+    },
+    "knock_next": {
+      "by": {
+        "answer": "The knocking answered for a week. Then the rock gave, and a woman crawled through. She is thin to the bone, and she says she came up from the Floor.",
+        "cut": "Leo's cut broke into a dry pocket. A woman was sitting in it with her lamp turned low. She says she came up from the Floor.",
+        "fill": "The fill did not hold. Someone dug through it from the other side. A woman, thin to the bone, says she came up from the Floor."
+      },
+      "choices": {
+        "back": {
+          "label": "Send her back down and seal it"
+        },
+        "chapel": {
+          "label": "Send her to the Synod's chapel"
+        },
+        "feed": {
+          "label": "Feed her and write down what she says"
+        }
+      },
+      "text": "A woman has come through the rock in Leo's cut.",
+      "title": "A hand through the gap"
+    },
+    "lamps": {
+      "choices": {
+        "fix": {
+          "label": "Take the belt off a workshop machine"
+        },
+        "lose": {
+          "label": "Let this crop die"
+        }
+      },
+      "text": "The drive belt on the hydroponic lamps has snapped. Without light the beds will die this week. The only spare belt is on a workshop machine.",
+      "title": "A belt snaps on the grow lamps"
+    },
+    "lamps_next": {
+      "by": {
+        "fix": "The new belt holds. The beds are back, and the crew knows who climbed in for it.",
+        "lose": "The lost crop is still talked about at meals. The next belt looks worn too."
+      },
+      "choices": {
+        "move": {
+          "label": "Get back to work"
+        },
+        "thank": {
+          "label": "Thank the crew in front of everyone"
+        }
+      },
+      "text": "The hydroponic beds still have not recovered.",
+      "title": "The beds remember the belt"
+    },
+    "lc2_depot_accepted": {
+      "choices": {
+        "burn": {
+          "label": "Burn it with him"
+        },
+        "families": {
+          "label": "Read the names to the families"
+        },
+        "keep": {
+          "label": "Keep it in your own drawer (Papers +1)"
+        }
+      },
+      "text": "Bernie comes himself, at night. Under the copy you burned there was a second page: the list of people left outside the gate at 03:40. He wants that one in the stove too. He does not sit down.",
+      "title": "The second page"
+    },
+    "lc2_depot_refused": {
+      "choices": {
+        "drivers": {
+          "label": "Send your own people to push the carts"
+        },
+        "pay": {
+          "label": "Pay the crew for their \"safety check\""
+        },
+        "wait": {
+          "label": "Wait them out"
+        }
+      },
+      "text": "Bernie's crew has stopped the night carts at the Coney switch. Nothing reaches your platform until you ask him properly. The driver calls it a safety check.",
+      "title": "The Depot stops the night carts"
+    },
+    "lc2_directorate_accepted": {
+      "choices": {
+        "close": {
+          "label": "Slam the ledger shut in his hands"
+        },
+        "coin": {
+          "label": "Pay him to forget your page"
+        },
+        "give": {
+          "label": "Give him another name"
+        }
+      },
+      "text": "The clerk with the tape is back. He opens the ledger at your station's page and turns it towards you. There is room for one more line, he says, and the Comptroller would be grateful.",
+      "title": "Room for one more line"
+    },
+    "lc2_directorate_refused": {
+      "choices": {
+        "dark": {
+          "label": "Go round through the dark tunnel"
+        },
+        "exchange": {
+          "label": "Complain to the Exchange"
+        },
+        "pay": {
+          "label": "Pay the toll"
+        }
+      },
+      "text": "Directorate guards have set a table across the junction north of you. Everything that passes pays, and your carts pay double. The sergeant says the order came from above.",
+      "title": "A toll at the junction"
+    },
+    "lc2_exchange_accepted": {
+      "choices": {
+        "buy": {
+          "label": "Buy the copy back from Marcel"
+        },
+        "false": {
+          "label": "Leak a fake ledger to the market"
+        },
+        "shrug": {
+          "label": "Let them know (the Directorate takes its share)"
+        }
+      },
+      "text": "A Directorate courier knows to the sack how much grain you hold. Marcel did not lie to you. He simply sold the copy he made while your books were open on his desk.",
+      "title": "Your books, for sale"
+    },
+    "lc2_exchange_refused": {
+      "choices": {
+        "grow": {
+          "label": "Grow it yourselves, slowly"
+        },
+        "pay": {
+          "label": "Pay the other price"
+        },
+        "synod": {
+          "label": "Buy from the Synod kitchens"
+        }
+      },
+      "text": "The market still sells to your people, but at the other price: the one written small, for stations that turned Marcel down. The bakers say nothing. They point at the board.",
+      "title": "Bread at the other price"
+    },
+    "lc2_lamp_accepted": {
+      "choices": {
+        "carry": {
+          "label": "Lend two of your people to carry lamps"
+        },
+        "food": {
+          "label": "Pay it off in food"
+        },
+        "refuse": {
+          "label": "Break the stick"
+        }
+      },
+      "text": "Niki sends a boy with a tally stick. Last month your people walked her tunnels on credit, he says, and credit in the dark has a price. The stick has more notches than you remember.",
+      "title": "The toll becomes a debt"
+    },
+    "lc2_lamp_refused": {
+      "choices": {
+        "offer": {
+          "label": "Send Niki food as a peace offer"
+        },
+        "own": {
+          "label": "Hang your own lamps at the tunnel mouth"
+        },
+        "pass": {
+          "label": "Let them walk past"
+        }
+      },
+      "text": "The Lamplighters lead people past your station now, not to it. Families who would have stopped here walk on to the Directorate. Your platform watches the lamps go by.",
+      "title": "Lamps going past"
+    },
+    "lc2_synod_accepted": {
+      "choices": {
+        "cut": {
+          "label": "Cut the grate open again"
+        },
+        "pipe": {
+          "label": "Leave a pipe through it to listen"
+        },
+        "thank": {
+          "label": "Thank the Synod"
+        }
+      },
+      "text": "Synod orderlies came at dawn and welded the grate shut, \"for your peace\", they said. Most people slept through it. The woman from hydroponics did not, and she is standing under the grate now.",
+      "title": "The grate is welded"
+    },
+    "lc2_synod_refused": {
+      "choices": {
+        "bread": {
+          "label": "Feed them yourselves and bring them home"
+        },
+        "let": {
+          "label": "Let them eat at the Synod"
+        },
+        "visit": {
+          "label": "Let them go, but visit every week"
+        }
+      },
+      "text": "Dorothy's list has your families on it now. She offers to take three of them into the Synod kitchens for the season. She says she only feeds people. Their neighbours say she also keeps them.",
+      "title": "The list of the hungry"
+    },
+    "lc_depot_accepted": {
+      "choices": {
+        "bernie": {
+          "label": "Send her to ask Bernie"
+        },
+        "copy": {
+          "label": "Say it was just an old copy"
+        },
+        "truth": {
+          "label": "Tell her the truth"
+        }
+      },
+      "text": "You burned the Stillwell copy, as Bernie asked. Now a Depot apprentice has found a scorched corner of it in the workshop ash and asks what it was. The whole crew is listening. Bernie is not in the room.",
+      "title": "Ash in the stove"
+    },
+    "lc_depot_refused": {
+      "choices": {
+        "ask": {
+          "label": "Ask Bernie and pay for the part"
+        },
+        "dark": {
+          "label": "Leave the platform dark"
+        },
+        "strip": {
+          "label": "Take the part from your own workshop"
+        }
+      },
+      "text": "The relay for the platform lamps has burned out. Since you turned Bernie down, his crew lends you nothing. A Depot driver waits at the gate to see whether you will ask.",
+      "title": "No parts from the Depot"
+    },
+    "lc_directorate_accepted": {
+      "choices": {
+        "necessary": {
+          "label": "Say it had to be done"
+        },
+        "nothing": {
+          "label": "Say nothing"
+        },
+        "silence": {
+          "label": "Hold a minute of silence"
+        }
+      },
+      "text": "The person you gave to the Directorate is gone. Their bunk is still made, and someone has left a spoon on it. In quarters people whisper: does the Directorate count people the way it counts wagons?",
+      "title": "The bunk that stayed made"
+    },
+    "lc_directorate_refused": {
+      "choices": {
+        "coin": {
+          "label": "Bribe him to write down a smaller number"
+        },
+        "count": {
+          "label": "Let him count"
+        },
+        "refuse": {
+          "label": "Throw him out"
+        }
+      },
+      "text": "You refused Abelard. Now a Directorate clerk arrives with a measuring tape and a clipboard to count your beds \"for the ledger\". He is polite. He counts everything twice.",
+      "title": "The clerk with the tape"
+    },
+    "lc_exchange_accepted": {
+      "choices": {
+        "accept": {
+          "label": "Accept the price list"
+        },
+        "haggle": {
+          "label": "Haggle over every line"
+        },
+        "tear": {
+          "label": "Tear it up"
+        }
+      },
+      "text": "Marcel has read your books. Now his clerks bring a printed price list made just for your station: bread, kerosene, bandages. The prices are uncomfortably exact. They know what you eat.",
+      "title": "The price list"
+    },
+    "lc_exchange_refused": {
+      "choices": {
+        "pay": {
+          "label": "Pay the debt"
+        },
+        "refuse": {
+          "label": "Refuse to pay"
+        },
+        "work": {
+          "label": "Let the debtor work it off at the market"
+        }
+      },
+      "text": "Since you turned Marcel down, his market remembers everything. A boy brings a note: someone from your station has owed the market for a loaf for two months. Marcel writes debts on his arm, the note says, and he does not forget.",
+      "title": "A two-month-old debt for a loaf"
+    },
+    "lc_lamp_accepted": {
+      "choices": {
+        "give": {
+          "label": "Give water and bread"
+        },
+        "look": {
+          "label": "Look the other way"
+        },
+        "toll": {
+          "label": "Charge them for passing through"
+        }
+      },
+      "text": "You paid Niki's lantern toll. At night you hear it: tapping on the pipes, small lights moving in the tunnel. The Lamplighters are leading a family through your station. A child asks for water.",
+      "title": "Lamps at night"
+    },
+    "lc_lamp_refused": {
+      "choices": {
+        "choice": {
+          "label": "Say it was their own choice"
+        },
+        "food": {
+          "label": "Send food to the Lamplighters' camp"
+        },
+        "search": {
+          "label": "Send a search party"
+        }
+      },
+      "text": "You would not pay Niki's toll. A group tried the dark tunnel without a Lamplighter. Two came back. One did not. Niki's people say nothing. Your people say plenty.",
+      "title": "The tunnel without a lamp"
+    },
+    "lc_synod_accepted": {
+      "choices": {
+        "dorothy": {
+          "label": "Send her to Dorothy"
+        },
+        "forbid": {
+          "label": "Forbid it"
+        },
+        "let": {
+          "label": "Let her go and listen"
+        }
+      },
+      "text": "Since you told your people there is nothing up there worth climbing for, they sleep without dreams. A woman from hydroponics asks to go to the grate, only to listen. She is not asking to climb.",
+      "title": "Someone wants to listen"
+    },
+    "lc_synod_refused": {
+      "choices": {
+        "go": {
+          "label": "Let them eat there"
+        },
+        "soup": {
+          "label": "Cook a soup as good as theirs"
+        }
+      },
+      "text": "Since you turned Dorothy down, half the seats at your supper are empty. Some of your people now eat in the Synod kitchens, where the soup is hot and the talk is short. Dorothy sends word that she keeps a list, and that it is only a list of who is hungry.",
+      "title": "Empty seats at supper"
+    },
+    "leak": {
+      "choices": {
+        "buckets": {
+          "label": "Put out buckets and move on"
+        },
+        "patch": {
+          "label": "Patch it with workshop cloth (protects from the flood)"
+        }
+      },
+      "text": "Pete finds water dripping over the bunks. Left alone it will get worse, and when the flood comes the water will reach the rooms.",
+      "title": "A drip over the bunks"
+    },
+    "leak_next": {
+      "by": {
+        "buckets": "The buckets Pete set are full. The bunks under them are not dry.",
+        "patch": "The cloth held the first seam. Pete found one more, smaller."
+      },
+      "choices": {
+        "move": {
+          "label": "Move the bunks away from the drip"
+        },
+        "patch": {
+          "label": "Patch the new seam (protects from the flood)"
+        }
+      },
+      "text": "Pete is under the same pipe.",
+      "title": "Pete's drip is back"
+    },
+    "leo_torch": {
+      "choices": {
+        "bed": {
+          "label": "Send him to bed and wait for an adult welder"
+        },
+        "leo": {
+          "label": "Let Leo do it"
+        },
+        "watch": {
+          "label": "Let Leo weld with Samira watching"
+        }
+      },
+      "text": "A bracket on the hydroponic racks needs welding in a gap only a thirteen-year-old can fit into. Leo Marsh has already put on the mask. Samira Holt says nothing and holds the door.",
+      "title": "A boy with a torch"
+    },
+    "loan": {
+      "choices": {
+        "borrow": {
+          "label": "Take the advance"
+        },
+        "decline": {
+          "label": "Thank her and decline"
+        }
+      },
+      "text": "Benny brings a note from Broker Lin. The Exchange will advance the yard tokens now. In a few weeks it wants them back, with a cut on top.",
+      "title": "Broker Lin's advance"
+    },
+    "loan_next": {
+      "by": {
+        "borrow": "Lin's collector is at the handcar with the note you signed. The cut is on top, as promised.",
+        "decline": "Lin's collector stops by anyway. The Exchange remembers who turned its money down, and wants a show of goodwill."
+      },
+      "choices": {
+        "default": {
+          "label": "Tell him the yard is dry"
+        },
+        "repay": {
+          "label": "Pay Lin in full"
+        },
+        "stall": {
+          "label": "Pay in cable and ask for time"
+        }
+      },
+      "text": "The Exchange's collector is at the handcar.",
+      "title": "Lin's collector"
+    },
+    "maggie_salt": {
+      "choices": {
+        "labour": {
+          "label": "Pay in work: two of your people do shifts at her pans"
+        },
+        "pay": {
+          "label": "Pay in tokens"
+        },
+        "refuse": {
+          "label": "Turn her down"
+        }
+      },
+      "text": "Salty Maggie puts her ladle on your table like a judge's gavel. Her pans are full and her crew is half what it should be. A person, she says, is worth exactly as much salt as you can boil out of them. She offers salted food for your stores, and will take payment in tokens or in work.",
+      "title": "Salt by the share"
+    },
+    "market_food": {
+      "choices": {
+        "buy": {
+          "label": "Buy the sacks"
+        },
+        "pass": {
+          "label": "Let them through without a toll"
+        }
+      },
+      "text": "Benny waves in a handcar from the Exchange side. The sacks of food are real, but the price is steep.",
+      "title": "Traders with sacks"
+    },
+    "market_next": {
+      "by": {
+        "buy": "Benny's traders are back with more sacks, because you paid last time.",
+        "pass": "Benny's traders are back. They remember that you let them pass, and the price has not improved."
+      },
+      "choices": {
+        "buy": {
+          "label": "Buy a smaller load"
+        },
+        "wave": {
+          "label": "Wave them through"
+        }
+      },
+      "text": "Benny's traders are at the handcar again.",
+      "title": "Benny's traders come back"
+    },
+    "mold_cart": {
+      "choices": {
+        "boil": {
+          "label": {
+            "en": "Boil the mesh by the generator",
+            "ru": "Прокипятить сетку у генератора"
+          }
+        },
+        "replace": {
+          "label": {
+            "en": "Swap the cartridge from stores",
+            "ru": "Поставить кассету со склада"
+          }
+        },
+        "scrape": {
+          "label": {
+            "en": "Scrape it and run another week",
+            "ru": "Соскоблить и протянуть ещё неделю"
+          }
+        }
+      },
+      "text": {
+        "en": "Ada pulled the air-filter cartridge and found green mold along the fold. The stack still draws, but the air tastes sweet in the wrong way.",
+        "ru": "Ада вытащила кассету воздушного фильтра и нашла зелёную плесень по сгибу. Фильтр ещё тянет, но воздух сладковат — не так, как надо."
+      },
+      "title": {
+        "en": "Mold in the cartridge",
+        "ru": "Плесень в кассете"
+      }
+    },
+    "name_scrubbed": {
+      "choices": {
+        "blank": {
+          "label": {
+            "en": "Leave the blank. Fill it at dawn",
+            "ru": "Оставить пустое. Заполнить на рассвете"
+          }
+        },
+        "rewrite": {
+          "label": {
+            "en": "Rewrite the name. Ask who held the chalk",
+            "ru": "Вписать имя снова. Спросить, у кого был мел"
+          }
+        },
+        "talk": {
+          "label": {
+            "en": "Pull the named person aside quietly",
+            "ru": "Тихо отозвать того, чьё имя стёрли"
+          }
+        }
+      },
+      "text": {
+        "en": "Benny checked the duty board at shift change. One name had been scratched off clean. The chalk dust still on the floor. No one claims the rag.",
+        "ru": "Бенни сверил доску нарядов при смене. Одно имя соскоблили начисто. Меловая пыль ещё на полу. Тряпку никто на себя не берёт."
+      },
+      "title": {
+        "en": "Name off the duty board",
+        "ru": "Имя стёрто с доски"
+      }
+    },
+    "nightshift": {
+      "choices": {
+        "bench": {
+          "label": "Put him on night watch"
+        },
+        "order": {
+          "label": "Order him to bed"
+        }
+      },
+      "text": "Hal can't sleep and walks the platform all night. The night shift says he is a danger at the machines and wants him kept away from the tools.",
+      "title": "Hal will not sleep"
+    },
+    "old_diary": {
+      "choices": {
+        "file": {
+          "label": "File it with the papers and say nothing (Papers +1)"
+        },
+        "read": {
+          "label": "Read the strange pages to everyone (Papers +1)"
+        },
+        "sell": {
+          "label": "Sell it to the Exchange"
+        }
+      },
+      "text": "Behind a loose tile in the workshop wall: a diary kept by a station clerk in the last six weeks before the Silence. Most pages are shopping lists. A few are not.",
+      "title": "A diary behind the tiles"
+    },
+    "overtime": {
+      "choices": {
+        "keep": {
+          "label": "Let him finish the run"
+        },
+        "relief": {
+          "label": "Send him off to eat"
+        }
+      },
+      "text": "Rob has worked two shifts in a row and will not leave his machine. The next shift is standing behind him with nothing to do.",
+      "title": "Rob won't leave his machine"
+    },
+    "pickle_stamp": {
+      "choices": {
+        "eat": {
+          "label": {
+            "en": "Share the jar at evening ration",
+            "ru": "Разделить банку на вечерней пайке"
+          }
+        },
+        "hide": {
+          "label": {
+            "en": "Hide it for a lean week",
+            "ru": "Спрятать на голодную неделю"
+          }
+        },
+        "return": {
+          "label": {
+            "en": "Send it back stamped as found",
+            "ru": "Вернуть со штампом «найдено»"
+          }
+        }
+      },
+      "text": {
+        "en": "Samira opened a sealed jar of pickles behind the hydroponics racks. The lid still carries a Directorate stamp. No one admits who brought it in.",
+        "ru": "Самира открыла запечатанную банку солений за стеллажами гидропоники. На крышке ещё штамп Дирекции. Кто принёс — никто на себя не берёт."
+      },
+      "title": {
+        "en": "Pickles with a stamp",
+        "ru": "Соленья со штампом"
+      }
+    },
+    "preacher": {
+      "choices": {
+        "allow": {
+          "label": "Let Ellis preach (the Synod gains followers)"
+        },
+        "stop": {
+          "label": "Break it up"
+        }
+      },
+      "text": "Ellis is preaching the Synod's teaching by the filter room, and a few of your people have stopped to listen. Let it go on, and the Synod takes root on your station.",
+      "title": "A sermon in the passage"
+    },
+    "preacher_next": {
+      "by": {
+        "allow": "Ellis says the sermon you allowed needs a room now, not a passage.",
+        "stop": "Ellis is quieter, and the people you pulled away from the sermon have not forgotten."
+      },
+      "choices": {
+        "corner": {
+          "label": "Give Ellis a corner of the meeting hall"
+        },
+        "no": {
+          "label": "Keep the hall for everyone"
+        }
+      },
+      "text": "Ellis wants a room for the talking.",
+      "title": "Ellis asks for a room"
+    },
+    "quarrel": {
+      "choices": {
+        "hear": {
+          "label": "Hear them both out"
+        },
+        "shut": {
+          "label": "Send them both back to work"
+        }
+      },
+      "text": "Jonah and Owen are shouting across the platform about who ate the extra rations. Everyone has stopped work to watch.",
+      "title": "A quarrel on the platform"
+    },
+    "quarrel_next": {
+      "by": {
+        "hear": "Jonah and Owen kept the peace you made, until the bowls came up short again.",
+        "shut": "Jonah and Owen are louder than last time. Sending them back to work did not settle it."
+      },
+      "choices": {
+        "split": {
+          "label": "Put them on different shifts"
+        },
+        "table": {
+          "label": "Sit them down to eat at one table"
+        }
+      },
+      "text": "Jonah and Owen are not finished.",
+      "title": "Jonah and Owen again"
+    },
+    "quiet_letter": {
+      "choices": {
+        "burn": {
+          "label": "Burn it before anyone else sees it"
+        },
+        "keep": {
+          "label": "Quietly keep it with the testimonies (Words +1)"
+        },
+        "read": {
+          "label": "Read it aloud, then keep it (Words +1)"
+        }
+      },
+      "text": "A boy brings a letter that was pushed under the gate in the night. It is from a station that stopped answering the wire a month ago. It is written in pencil and it says only what they ate and who is still well.",
+      "title": "A letter from a quiet station"
+    },
+    "ration": {
+      "choices": {
+        "hold": {
+          "label": "Someone goes without, promise more tomorrow"
+        },
+        "share": {
+          "label": "Split what there is between everyone"
+        }
+      },
+      "text": "Owen counts the bowls twice: tonight there is one meal too few. Either everyone eats a little less, or someone goes hungry until tomorrow.",
+      "title": "Owen counts the bowls"
+    },
+    "ration_card": {
+      "choices": {
+        "blind": {
+          "label": "Pretend not to see"
+        },
+        "cut": {
+          "label": "Cut his ration for a week"
+        },
+        "work": {
+          "label": "Make him work a double shift"
+        }
+      },
+      "text": "A man has made himself a second ration card, in careful handwriting, with a stamp carved from a boot heel. The whole queue saw it. They are waiting to see what you do.",
+      "title": "Two cards for one name"
+    },
+    "ration_coat": {
+      "choices": {
+        "dock": {
+          "label": {
+            "en": "Dock Barnum's share for a week",
+            "ru": "Урезать Барнуму паёк на неделю"
+          }
+        },
+        "feed": {
+          "label": {
+            "en": "Let it go and bring Sylvia her bowl",
+            "ru": "Простить, а Сильвии отнести миску"
+          }
+        },
+        "vote": {
+          "label": {
+            "en": "Let the platform decide",
+            "ru": "Пусть решает платформа"
+          }
+        }
+      },
+      "text": {
+        "en": "Old Man Coney caught Barnum leaving the kitchen with a ration inside his coat. Barnum says it was for Sylvia, who has been too sick to stand in line for two days. The whole platform saw it.",
+        "ru": "Старик Кони поймал Барнума на выходе из кухни с пайком за пазухой. Барнум говорит, что нёс его Сильвии: она второй день не может выстоять очередь. Это видела вся платформа."
+      },
+      "title": {
+        "en": "A ration in Barnum's coat",
+        "ru": "Паёк за пазухой у Барнума"
+      }
+    },
+    "refugees": {
+      "choices": {
+        "take": {
+          "label": "Let them in"
+        },
+        "turn": {
+          "label": "Keep the gate shut"
+        }
+      },
+      "text": "Five people are at the gate. Their tunnel north of Atlantic Av collapsed and they have nowhere else to go. Five more mouths, and five more pairs of hands.",
+      "title": "People at the gate"
+    },
+    "refugees_next": {
+      "by": {
+        "take": "One of the people you took in has family still outside. They ask if the yard can stand one more.",
+        "turn": "The people you turned away left a mark on the gate. A child keeps calling their names."
+      },
+      "choices": {
+        "names": {
+          "label": "Write down the names and promise nothing"
+        },
+        "open": {
+          "label": "Promise to let their people in later"
+        }
+      },
+      "text": "Someone from that crowd is back at the gate.",
+      "title": "Back at the gate"
+    },
+    "rumble": {
+      "choices": {
+        "push": {
+          "label": "Keep digging without props"
+        },
+        "shore": {
+          "label": "Put in props"
+        }
+      },
+      "text": "Lila's dig crew has broken into a hollow and dust is pouring into the lower level. Props will cost materials. Dig on without them and someone will breathe that dust and fall sick.",
+      "title": "A rumble under the platform"
+    },
+    "rumble_next": {
+      "by": {
+        "push": "Lila remembers being told to keep digging. She will not take the ladder.",
+        "shore": "Lila says the shore you built held. She still will not be the first one down."
+      },
+      "choices": {
+        "pair": {
+          "label": "Send her down with a partner"
+        },
+        "up": {
+          "label": "Keep her on the upper level"
+        }
+      },
+      "text": "Lila stands on the platform and will not go near the ladder.",
+      "title": "Lila will not go back down"
+    },
+    "rust_water": {
+      "choices": {
+        "boil": {
+          "label": {
+            "en": "Boil a day's water by the generator",
+            "ru": "Прокипятить дневную норму у генератора"
+          }
+        },
+        "filter": {
+          "label": {
+            "en": "Rig a cloth filter from stores",
+            "ru": "Сделать тряпичный фильтр со склада"
+          }
+        },
+        "scrape": {
+          "label": {
+            "en": "Scrape the barrel and hope",
+            "ru": "Выскоблить бочку — и надеяться"
+          }
+        }
+      },
+      "text": {
+        "en": "Inez dipped the ladle into the drinking barrel and brought up orange flakes. The water still runs clear after a minute. Nobody wants to be first to drink.",
+        "ru": "Инес зачерпнула ковшиком из питьевой бочки — в ковше оранжевые хлопья. Через минуту вода снова прозрачная. Первым пить никто не хочет."
+      },
+      "title": {
+        "en": "Rust in the barrel",
+        "ru": "Ржавчина в бочке"
+      }
+    },
+    "salt": {
+      "choices": {
+        "note": {
+          "label": "Write it down and leave it"
+        },
+        "seal": {
+          "label": "Seal the crack"
+        }
+      },
+      "text": "Nora tastes salt in the air by the east wall. There is a crack there, and the river is closer than the map says.",
+      "title": "Nora tastes salt in the air"
+    },
+    "scrap": {
+      "choices": {
+        "leave": {
+          "label": "Leave it with Vic"
+        },
+        "shop": {
+          "label": "Take it for the workshop anyway"
+        }
+      },
+      "text": "Vic has gathered a pile of scrap. The workshop could use it, but Vic says it is his, and taking it will cause bad blood.",
+      "title": "Vic's scrap pile"
+    },
+    "shelf_feud": {
+      "choices": {
+        "ignore": {
+          "label": {
+            "en": "Tell them to settle it themselves",
+            "ru": "Пусть разбираются сами"
+          }
+        },
+        "move_one": {
+          "label": {
+            "en": "Move Vic to the far end",
+            "ru": "Переселить Вика на дальний конец"
+          }
+        },
+        "split": {
+          "label": {
+            "en": "Split the shelf and nail a second board",
+            "ru": "Разделить полку и прибить вторую доску"
+          }
+        }
+      },
+      "text": {
+        "en": "Tess and Vic have not spoken in three days. The quarrel is over a shelf: whose tin, whose lamp oil, whose right to the nail in the wall. The platform is quiet around them on purpose.",
+        "ru": "Тесс и Вик три дня не разговаривают. Ссора из-за полки: чья банка, чьё ламповое масло, чьё право на гвоздь в стене. Платформа вокруг них нарочно молчит."
+      },
+      "title": {
+        "en": "The shelf between bunks",
+        "ru": "Полка между койками"
+      }
+    },
+    "shift_trade": {
+      "choices": {
+        "ban": {
+          "label": {
+            "en": "Ban the trade. Name them on the platform",
+            "ru": "Запретить торг. Назвать их на платформе"
+          }
+        },
+        "cover": {
+          "label": {
+            "en": "Pay them to stay awake from stores",
+            "ru": "Доплатить из запасов — пусть не спят"
+          }
+        },
+        "tax": {
+          "label": {
+            "en": "Take a cut for the yard chest",
+            "ru": "Взять долю в сундук двора"
+          }
+        }
+      },
+      "text": {
+        "en": "Vic says two on night watch have been selling their sleep shifts for tokens. The posts stay filled on paper. The eyes on them do not.",
+        "ru": "Вик говорит, что двое с ночной вахты продают свои смены за жетоны. На бумаге посты заняты. А глаз на постах нет."
+      },
+      "title": {
+        "en": "Sleep sold for tokens",
+        "ru": "Сон за жетоны"
+      }
+    },
+    "shoe_gate": {
+      "choices": {
+        "bring": {
+          "label": {
+            "en": "Bring it in. Ask at dawn count",
+            "ru": "Внести внутрь. Спросить на утреннем пересчёте"
+          }
+        },
+        "burn": {
+          "label": {
+            "en": "Burn it with the trash oil",
+            "ru": "Сжечь с отработанным маслом"
+          }
+        },
+        "leave": {
+          "label": {
+            "en": "Leave it. Watch the gate another night",
+            "ru": "Оставить. Ещё ночь смотреть на ворота"
+          }
+        }
+      },
+      "text": {
+        "en": "June found a child's shoe left outside the gate. No child. No footprints in the grit that match. The lace is still tied.",
+        "ru": "Джун нашла детский ботинок снаружи у ворот. Ребёнка нет. В пыли нет подходящих следов. Шнурок всё ещё завязан."
+      },
+      "title": {
+        "en": "A shoe at the gate",
+        "ru": "Ботинок у ворот"
+      }
+    },
+    "side_door": {
+      "choices": {
+        "refuse": {
+          "label": {
+            "en": "Refuse. Send them to the main gate",
+            "ru": "Отказать. Отправить к главным воротам"
+          }
+        },
+        "take": {
+          "label": {
+            "en": "Take the tins. Open the door once",
+            "ru": "Взять банки. Открыть дверь один раз"
+          }
+        },
+        "watch": {
+          "label": {
+            "en": "Open it with two watching from the dark",
+            "ru": "Открыть — двое смотрят из темноты"
+          }
+        }
+      },
+      "text": {
+        "en": "Jonah says an Exchange runner asked for a quiet side door past the toll chalk. No crest shown. Payment offered in sealed tins.",
+        "ru": "Джона говорит, что гонец Биржи просил тихую боковую дверь мимо пошлинного мела. Герба не показал. Плату предложил запечатанными банками."
+      },
+      "title": {
+        "en": "A quiet side door",
+        "ru": "Тихая боковая дверь"
+      }
+    },
+    "silent_car": {
+      "choices": {
+        "bar": {
+          "label": {
+            "en": "Bar that spur for the night",
+            "ru": "Перекрыть этот отвод на ночь"
+          }
+        },
+        "follow": {
+          "label": {
+            "en": "Send two along the warm track",
+            "ru": "Послать двоих по тёплому следу"
+          }
+        },
+        "ignore": {
+          "label": {
+            "en": "Log it and keep digging",
+            "ru": "Записать и копать дальше"
+          }
+        }
+      },
+      "text": {
+        "en": "Leo's dig crew heard a handcar roll past the cut — no crest, no lamp. The rider did not answer the call. Tracks still warm.",
+        "ru": "Бригада Лео слышала дрезину мимо забоя — без герба и без фонаря. На оклик не ответили. Рельсы ещё тёплые."
+      },
+      "title": {
+        "en": "A handcar with no crest",
+        "ru": "Дрезина без герба"
+      }
+    },
+    "smuggler": {
+      "choices": {
+        "refuse": {
+          "label": "Send it back (the Exchange takes offence)"
+        },
+        "take": {
+          "label": "Take the crate"
+        }
+      },
+      "text": "Fran has a crate brought in through Bowling Green. No stamp, no receipt, and it is worth good tokens. The Exchange traders will take a refusal badly.",
+      "title": "A crate with no stamp"
+    },
+    "smuggler_next": {
+      "by": {
+        "refuse": "Fran tells the line you sent her crate back. The next offer is smaller, and colder.",
+        "take": "Fran says the crate you took opened a route. She can run it again, for a cut."
+      },
+      "choices": {
+        "cut": {
+          "label": "Take your cut and say nothing"
+        },
+        "end": {
+          "label": "Stop dealing with Fran (the Exchange takes offence)"
+        }
+      },
+      "text": "Fran is back with another offer.",
+      "title": "Fran has another crate"
+    },
+    "st1_child": {
+      "choices": {
+        "dorothy": {
+          "label": "Tell her the Synod has a quiet room for questions like that"
+        },
+        "lie": {
+          "label": "Tell her yes, soon"
+        },
+        "truth": {
+          "label": "Tell her you do not know"
+        }
+      },
+      "text": "At the water point, a nine-year-old girl asks you whether the surface will come back. She asks it the way she would ask for a cup. The adults pretend not to listen.",
+      "title": "A child's question"
+    },
+    "st1_counting": {
+      "choices": {
+        "forbid": {
+          "label": "Tell people it is only the metal"
+        },
+        "listen": {
+          "label": "Stay up and listen"
+        },
+        "trace": {
+          "label": "Send someone to follow the pipe (Iron +1)"
+        }
+      },
+      "text": "At night the old pipe along the platform taps. Always the same: forty-one taps, a pause, forty-one again. The engineer says it is only the metal cooling. The old man in quarters says metal cannot count.",
+      "title": "Someone is counting"
+    },
+    "st1_dosimeter": {
+      "choices": {
+        "carry": {
+          "label": "Carry them out and clean them (Iron +2)"
+        },
+        "leave": {
+          "label": "Leave them hanging where they are"
+        },
+        "sell": {
+          "label": "Sell the lot to the Exchange"
+        }
+      },
+      "text": "The dig crew breaks into a flooded service room. On a rack above the waterline hang eleven dosimeters, every needle stuck on the same number. Someone left them here in a hurry. Or hung them up like that on purpose.",
+      "title": "The dosimeter in the mud"
+    },
+    "st1_first_paper": {
+      "choices": {
+        "burn": {
+          "label": "Burn it in the stove"
+        },
+        "keep": {
+          "label": "File it quietly in the workshop (Papers +1)"
+        },
+        "read": {
+          "label": "Read it aloud on the platform (Papers +1)"
+        }
+      },
+      "text": "Scavengers bring a damp folder up from the ruins. Inside is a memo from three months before the Silence, headed \"reserve procurement\". The amounts are far too large for a station this size. Someone was stocking up in advance.",
+      "title": "The first paper"
+    },
+    "st1_floor_rumor": {
+      "choices": {
+        "ignore": {
+          "label": "Write it off as a tall tale"
+        },
+        "send": {
+          "label": "Pay a scout to go and look (Papers +1)"
+        }
+      },
+      "text": "A courier from the north swears the lights are still on in City Hall. The people inside argue over the minutes day and night, and nobody has ever seen the door open. They call themselves the Floor.",
+      "title": "A meeting that never ended"
+    },
+    "st1_names": {
+      "choices": {
+        "no": {
+          "label": "Say now is not the time"
+        },
+        "private": {
+          "label": "Let her read them to herself"
+        },
+        "read": {
+          "label": "Read the names aloud"
+        }
+      },
+      "text": "A woman from the hydroponics crew has a list of the people who went up on the first day. Eleven names. She asks for someone to read it out on the platform, in front of everyone, just once.",
+      "title": "Those who went up"
+    },
+    "st1_story_night": {
+      "choices": {
+        "listen": {
+          "label": "Gather the platform and listen (Words +1)"
+        },
+        "short": {
+          "label": "Give them five minutes"
+        },
+        "skip": {
+          "label": "Ask them to wait until the work is done"
+        }
+      },
+      "text": "After the shift, a resident asks to tell what happened to them on the first day. Not for anyone in particular. Just so it is said once, out loud, here.",
+      "title": "Story night"
+    },
+    "st1_substation": {
+      "choices": {
+        "no": {
+          "label": "Mark it on the map and stay away"
+        },
+        "scout": {
+          "label": "Send one scout to look and come back (Iron +1)"
+        },
+        "strip": {
+          "label": "Send a crew to strip it (Iron +2)"
+        }
+      },
+      "text": "A scout reports a substation two stops north, its doors rusted open. Relays, copper bus bars, and one cabinet still sealed. It is also exactly the kind of place where scouts go missing.",
+      "title": "The dead substation"
+    },
+    "st2_depot_dirty": {
+      "choices": {
+        "let": {
+          "label": "Let it fade"
+        },
+        "write": {
+          "label": "Write down what you remember (truth fragment)"
+        }
+      },
+      "text": "The copy is ashes, but you read it before it burned. At night the first line comes back on its own: lock the gates, let no one into the tunnel. There is no paper left to show anyone. Only your memory.",
+      "title": "What you remember of the copy"
+    },
+    "st2_depot_honest": {
+      "choices": {
+        "refuse": {
+          "label": "Tell him to keep it"
+        },
+        "take": {
+          "label": "Take the scrap and ask his price (truth fragment)"
+        }
+      },
+      "text": "Bernie Shaw asks you into the stove room and shuts the door. From his boot he takes a burnt corner of paper, all that is left of the order the Depot burned at Stillwell. \"Only the first line survived,\" he says. \"Lock the gates. Let no one into the tunnel.\" He does not look up.",
+      "title": "The scrap Bernie kept"
+    },
+    "st2_dir_dirty": {
+      "choices": {
+        "copy": {
+          "label": "Copy the figures before anyone comes back (truth fragment)"
+        },
+        "return": {
+          "label": "Return the page unread"
+        }
+      },
+      "text": "The Directorate clerk has gone, but one page is still lying on your table. Rations for four thousand. A date three months before the Silence. A signature you know. He did not forget it. Clerks do not forget pages.",
+      "title": "A page left behind"
+    },
+    "st2_dir_honest": {
+      "choices": {
+        "close": {
+          "label": "Close the ledger unread"
+        },
+        "read": {
+          "label": "Read it to the end (truth fragment)"
+        }
+      },
+      "text": "Lionel Abelard slides a ledger across the table, open at one page. Rations for four thousand, dated three months before the Silence. The signature at the bottom is his. \"I would like someone to read it,\" he says, \"who is not me.\"",
+      "title": "The page with his name"
+    },
+    "st2_exchange_dirty": {
+      "choices": {
+        "keep": {
+          "label": "Keep the packet (truth fragment)"
+        },
+        "return": {
+          "label": "Give it back and ask what he wants"
+        }
+      },
+      "text": "Marcel returns your books in a neat stack. Between two pages is a sealed packet that is not yours. The note says: bought twice, a gift, for later. He has read everything you know. Now you know what he knows.",
+      "title": "A folded packet in your books"
+    },
+    "st2_exchange_honest": {
+      "choices": {
+        "buy": {
+          "label": "Buy the packet (truth fragment)"
+        },
+        "haggle": {
+          "label": "Haggle him down and take only a transcript (truth fragment)"
+        },
+        "no": {
+          "label": "Decline"
+        }
+      },
+      "text": "Marcel Toussaint sets a sealed packet on the table between you. \"Bought it from the Floor,\" he says. \"Bought it again from the Directorate. A fair price both times. I would like a third party to hold it while I decide who gets to pay for it.\"",
+      "title": "A packet at a fair price"
+    },
+    "st2_lamp_dirty": {
+      "choices": {
+        "sketch": {
+          "label": "Copy the marks (truth fragment)"
+        },
+        "wipe": {
+          "label": "Rub them out"
+        }
+      },
+      "text": "Where the Lamplighters led a family through your station, someone has left chalk marks on the tunnel wall: a line, a knot of water, a door. They did not mean for you to read them. They did not hide them either.",
+      "title": "The chalk on the wall"
+    },
+    "st2_lamp_honest": {
+      "choices": {
+        "follow": {
+          "label": "Go all the way with her and mark the route (truth fragment, Iron +1)"
+        },
+        "turn": {
+          "label": "Turn back before the door"
+        }
+      },
+      "text": "Niki Ortega leads you into the flooded tunnel with a single lamp. She counts her steps out loud, and you count with her. Where the water ends there is a steel door, still wet. She knocks twice. Nobody answers.",
+      "title": "A door at the end of the water"
+    },
+    "st2_scrap_iron": {
+      "choices": {
+        "buy": {
+          "label": "Buy all of it (Iron +2)"
+        },
+        "half": {
+          "label": "Buy half (Iron +1)"
+        },
+        "pass": {
+          "label": "Let him pass"
+        }
+      },
+      "text": "A peddler drags a sled of pipe sections and old instrument casings through your tunnel. He will not say where he got them. The price is fixed, he says, no matter who you are.",
+      "title": "A peddler with a sled"
+    },
+    "st2_synod_dirty": {
+      "choices": {
+        "hush": {
+          "label": "Tell her not to repeat it"
+        },
+        "write": {
+          "label": "Write down exactly what she says (truth fragment)"
+        }
+      },
+      "text": "The woman from hydroponics who asked to listen at the grate comes back to the platform and sits down. \"There is wind,\" she says. \"And at the end, a click. Regular. Like someone counting.\" She says it only once, to you.",
+      "title": "The woman who listened"
+    },
+    "st2_synod_honest": {
+      "choices": {
+        "destroy": {
+          "label": "Ask her to destroy it"
+        },
+        "listen": {
+          "label": "Ask to hear it again (truth fragment)"
+        }
+      },
+      "text": "In the quiet room, with the door closed and the lamp turned low, Dorothy Chen plays you the recording. Wind, only wind. Then, at the very end, a click, steady and evenly spaced. She switches it off. \"Someone is counting,\" she says. \"I did not want to be the one who said so.\"",
+      "title": "The end of the recording"
+    },
+    "st3_decision": {
+      "choices": {
+        "climb": {
+          "label": "Prepare the climb for week forty-one (ending)"
+        },
+        "door": {
+          "label": "Open the door: send everything down every wire (ending)"
+        },
+        "hold": {
+          "label": "Hold on one more week"
+        },
+        "order": {
+          "label": "Close the ledger: the Directorate keeps the lists, the rest stays hidden (ending)"
+        }
+      },
+      "text": "The pipe taps forty-one. Your people no longer ask what is up there. They ask when. What you have found is enough for one decision, and that decision ends the story. The leaders are waiting on the platform, and nobody will speak first.",
+      "title": "The end of the line"
+    },
+    "st3_floor": {
+      "choices": {
+        "deal": {
+          "label": "Keep quiet in exchange for a place on their list"
+        },
+        "hand": {
+          "label": "Hand the Floor over to the Directorate"
+        },
+        "leave": {
+          "label": "Leave without a word"
+        },
+        "publish": {
+          "label": "Have the minutes read out to every station (proof)"
+        }
+      },
+      "text": "The door of City Hall is open. Inside, forty people sit around a long table and nobody looks up. Helena Brook checks the quorum and asks who speaks for Coney Island. Then she asks what you have come to change in the minutes.",
+      "title": "The meeting that never ended"
+    },
+    "st3_observatory": {
+      "choices": {
+        "instruments": {
+          "label": "Take his instruments (Iron +3)"
+        },
+        "shelter": {
+          "label": "Offer your station as a shelter for his people"
+        },
+        "testimony": {
+          "label": "Give him your people's testimonies (Words -2, proof)"
+        }
+      },
+      "text": "Dr. Theodor Reed has not slept with the lights off for forty weeks. He shows you his log: a click every few seconds, in groups of forty-one. By his count the surface will be safe to walk on in week forty-one. He has kept count since the first day. All he asks is whether anyone is listening.",
+      "title": "The count"
+    },
+    "st3_quarantine": {
+      "choices": {
+        "force": {
+          "label": "Break the door open with iron tools"
+        },
+        "leave": {
+          "label": "Leave them behind their door"
+        },
+        "order": {
+          "label": "Show him the order the Depot burned (proof, they come out)"
+        }
+      },
+      "text": "On this side the steel door is dry. Captain Ray Dawson answers through a slot. His orders are not to open, and there is no one left who can cancel them. Behind him his soldiers stand at attention in a corridor with nothing to guard.",
+      "title": "The door that no one opens"
+    },
+    "static": {
+      "choices": {
+        "ignore": {
+          "label": "Tell her to ignore it"
+        },
+        "log": {
+          "label": "Have her write down every word"
+        }
+      },
+      "text": "In the static on June's radio, or in a pipe that sounds like one, a voice says one word twice: \"Floor\". June asks whether she should write down what she hears.",
+      "title": "A voice in the static"
+    },
+    "static_next": {
+      "by": {
+        "ignore": "June heard it again, after you told her to ignore it. She wrote it down anyway.",
+        "log": "June brings the page you told her to keep. The voice said Floor a second time."
+      },
+      "choices": {
+        "keep": {
+          "label": "Add it to the papers"
+        },
+        "stop": {
+          "label": "Take her off the radio"
+        }
+      },
+      "text": "June has the word again.",
+      "title": "June hears it twice"
+    },
+    "stores_turn": {
+      "choices": {
+        "feast": {
+          "label": {
+            "en": "Cook all of it tonight",
+            "ru": "Сварить всё сегодня же"
+          }
+        },
+        "pick": {
+          "label": {
+            "en": "Sort it by hand and eat the edges",
+            "ru": "Перебрать руками, подпорченное доесть"
+          }
+        },
+        "salt": {
+          "label": {
+            "en": "Buy salt off the Exchange",
+            "ru": "Купить соль у Биржи"
+          }
+        }
+      },
+      "text": {
+        "en": "Bait opens the food store and the air inside is warm and sweet. The top row of sacks is turning. It will not keep another week.",
+        "ru": "Наживка открывает продсклад, а оттуда тянет тёплым и сладким. Верхний ряд мешков пошёл. Ещё неделю не пролежит."
+      },
+      "title": {
+        "en": "The stores are sweating",
+        "ru": "Склад потеет"
+      }
+    },
+    "sylvia_tide": {
+      "choices": {
+        "nightly": {
+          "label": "Let her sing every night (the guests will need feeding)"
+        },
+        "stop": {
+          "label": "Ask her to stop: the patrols can hear"
+        },
+        "worst": {
+          "label": "Save it for the worst weeks"
+        }
+      },
+      "text": "After the last shift Sylvia sings at the grate, and people from the next station come to stand in the tunnel and listen. She says she is not singing for them. She sings for the families she left on the pier.",
+      "title": "The Tide at the grate"
+    },
+    "synod_sheet": {
+      "choices": {
+        "burn": {
+          "label": {
+            "en": "Burn it at the stove. Say nothing",
+            "ru": "Сжечь у печки. Никому не говорить"
+          }
+        },
+        "log": {
+          "label": {
+            "en": "Log it and ask who slept there",
+            "ru": "Записать и спросить, кто там спал"
+          }
+        },
+        "read": {
+          "label": {
+            "en": "Read it aloud at evening ration",
+            "ru": "Прочитать вслух на вечерней пайке"
+          }
+        }
+      },
+      "text": {
+        "en": "Lila turned a bunk mattress and found a Synod leaflet folded flat. Soft paper. Fresh ink. No name on the bunk chalk.",
+        "ru": "Лила перевернула матрас на нарах и нашла листовку Синода, сложенную вчетверо. Мягкая бумага. Свежие чернила. Имени на мелу у нар нет."
+      },
+      "title": {
+        "en": "Leaflet under the mattress",
+        "ru": "Листовка под матрасом"
+      }
+    },
+    "the_list": {
+      "choices": {
+        "flushing": {
+          "label": {
+            "en": "Send three sick to Flushing",
+            "ru": "Отправить троих больных во Флашинг"
+          }
+        },
+        "open": {
+          "label": {
+            "en": "Open the infirmary to all",
+            "ru": "Открыть медпункт для всех"
+          }
+        },
+        "seal": {
+          "label": {
+            "en": "Seal the lower level",
+            "ru": "Запечатать нижний ярус"
+          }
+        }
+      },
+      "text": {
+        "en": "The cough has a list now. Seal them below, open every bed, or send three sick to the Slowwalkers at Flushing and hope the Synod still answers.",
+        "ru": "У кашля теперь есть список. Запечатать их внизу, открыть все койки — или отправить троих больных к Медленным ходокам во Флашинг и надеяться, что Синод ещё отвечает."
+      },
+      "title": {
+        "en": "The list",
+        "ru": "Список"
+      }
+    },
+    "toll": {
+      "choices": {
+        "detour": {
+          "label": "Send the handcars the long way"
+        },
+        "goods": {
+          "label": "Pay in cable and bolts"
+        },
+        "pay": {
+          "label": "Pay the toll"
+        }
+      },
+      "text": "Captain Rhee's men have strung a chain across the tunnel on the Jay St side. Every handcar through now pays the Directorate. Jonah says they asked for the yard by name.",
+      "title": "A chain across the tunnel"
+    },
+    "toll_last": {
+      "by": {
+        "bar": "Rhee's squad is on the platform. They did not knock.",
+        "route": "Fran's route is shut. Rhee's men used it to walk straight to your gate. Fran has not said a word to anyone since.",
+        "sign": "Rhee is back early. The ledger says the yard is behind, and he brought six men to read it aloud."
+      },
+      "choices": {
+        "guard": {
+          "label": "Put the platform guard at the gate"
+        },
+        "lin": {
+          "label": "Ask Broker Lin to stand with you"
+        },
+        "settle": {
+          "label": "Pay what he asks"
+        }
+      },
+      "text": "Rhee's squad is on the platform.",
+      "title": "Boots on the platform"
+    },
+    "toll_next": {
+      "by": {
+        "detour": "Rhee's patrol walked the long way your handcars took. Now he knows where it goes.",
+        "goods": "Rhee liked the cable. He wants it every month now, and he has already written it down.",
+        "pay": "Rhee says the toll you paid was only the first instalment. The ledger now has the yard on a monthly line."
+      },
+      "choices": {
+        "bar": {
+          "label": "Bar the gate"
+        },
+        "route": {
+          "label": "Give him Fran's route instead"
+        },
+        "sign": {
+          "label": "Sign the ledger"
+        }
+      },
+      "text": "Captain Rhee is at the gate with a ledger.",
+      "title": "Rhee brings a ledger"
+    },
+    "tools": {
+      "choices": {
+        "ask": {
+          "label": "Go room to room and ask"
+        },
+        "drop": {
+          "label": "Let it go"
+        }
+      },
+      "text": "Samira's drill is gone from its peg in the workshop. Someone borrowed it and never brought it back.",
+      "title": "Samira's drill walks off"
+    },
+    "twin_marks": {
+      "choices": {
+        "copy": {
+          "label": {
+            "en": "Copy both into the Listening log",
+            "ru": "Срисовать обе в журнал Поста прослушки"
+          }
+        },
+        "leave": {
+          "label": {
+            "en": "Leave them. Widen the night watch",
+            "ru": "Оставить. Расширить ночную вахту"
+          }
+        },
+        "scrub": {
+          "label": {
+            "en": "Scrub both. Pretend the brick is blank",
+            "ru": "Стереть обе. Сделать вид, что кирпич пустой"
+          }
+        }
+      },
+      "text": {
+        "en": "Tess found two factions' paint marks on the same tunnel brick past the spur. Fresh over dry. Neither mark alone would mean much. Together they do.",
+        "ru": "Тесс нашла метки двух фракций на одном кирпиче тоннеля за отводом. Свежая поверх сухой. По отдельности мало что значат. Вместе — уже значат."
+      },
+      "title": {
+        "en": "Two paints on one brick",
+        "ru": "Две краски на одном кирпиче"
+      }
+    },
+    "two_portions": {
+      "choices": {
+        "pier": {
+          "label": {
+            "en": "Send Bait to the Dead Pier",
+            "ru": "Послать Наживку на Мёртвый пирс"
+          }
+        },
+        "share": {
+          "label": {
+            "en": "Share equally",
+            "ru": "Делить поровну"
+          }
+        },
+        "workers": {
+          "label": {
+            "en": "Feed the workers first",
+            "ru": "Сначала накормить рабочих"
+          }
+        }
+      },
+      "text": {
+        "en": "The bowls will not reach the end of the line. Someone eats full, or everyone eats less, or Bait goes to the Dead Pier for what the sea still holds.",
+        "ru": "Мисок не хватит до конца очереди. Кто-то поест досыта, или все поедят меньше, или Наживка пойдёт на Мёртвый пирс за тем, что море ещё отдаёт."
+      },
+      "title": {
+        "en": "Two portions short",
+        "ru": "Не хватает двух порций"
+      }
+    },
+    "vent_prayer": {
+      "choices": {
+        "listen": {
+          "label": {
+            "en": "Let them listen",
+            "ru": "Пусть слушают"
+          }
+        },
+        "seal_vent": {
+          "label": {
+            "en": "Stuff the vent and keep the night quiet",
+            "ru": "Заткнуть вентканал — пусть ночь будет тихой"
+          }
+        },
+        "trace": {
+          "label": {
+            "en": "Send someone east along the duct",
+            "ru": "Послать кого-то на восток по коробу"
+          }
+        }
+      },
+      "text": {
+        "en": "Ellis says a Synod prayer is traveling the vents at night. Not from the chapel — from somewhere east of the filters. A few of yours are answering under their breath.",
+        "ru": "Эллис говорит, что ночью по вентканалам идёт молитва Синода. Не из часовни — откуда-то к востоку от фильтров. Некоторые из ваших отвечают себе под нос."
+      },
+      "title": {
+        "en": "A prayer in the vent",
+        "ru": "Молитва в вентканале"
+      }
+    },
+    "warm_smell": {
+      "choices": {
+        "bar": {
+          "label": {
+            "en": "Bar that mouth until dawn",
+            "ru": "Закрыть этот проход до рассвета"
+          }
+        },
+        "ignore": {
+          "label": {
+            "en": "Log the smell. Keep walking",
+            "ru": "Записать запах. Идти дальше"
+          }
+        },
+        "send": {
+          "label": {
+            "en": "Send two with a lamp and a rope",
+            "ru": "Послать двоих с фонарём и верёвкой"
+          }
+        }
+      },
+      "text": {
+        "en": "Mara caught a warm meal smell from a dark side tunnel. Onion and fat. No lamp. No voices. The smell held for three breaths and went.",
+        "ru": "Мара уловила запах тёплой еды из тёмного бокового тоннеля. Лук и жир. Ни фонаря. Ни голосов. Запах держался три вдоха и пропал."
+      },
+      "title": {
+        "en": "Warm meal in the dark",
+        "ru": "Тёплый запах в темноте"
+      }
+    },
+    "wet_boots": {
+      "choices": {
+        "issue": {
+          "label": "Issue spare boots from the stores"
+        },
+        "rotate": {
+          "label": "Pass the dry pairs from shift to shift"
+        },
+        "wait": {
+          "label": "Wait for the water to go down"
+        }
+      },
+      "text": "The tunnel floor has been ankle deep for three weeks. Boots never dry. People wrap their feet in sacks and complain less than they should.",
+      "title": "Wet boots"
+    },
+    "wet_bunk": {
+      "choices": {
+        "move": {
+          "label": {
+            "en": "Move the three bunks and live with it",
+            "ru": "Переставить три койки — и жить с этим"
+          }
+        },
+        "patch": {
+          "label": {
+            "en": "Patch the joint tonight",
+            "ru": "Залатать стык этой ночью"
+          }
+        },
+        "ration_dry": {
+          "label": {
+            "en": "Hang the bedding by the generator",
+            "ru": "Сушить постели у генератора"
+          }
+        }
+      },
+      "text": {
+        "en": "Nora found a slow drip above the bunks. Three mattresses are wet through. The pipe sweats when the pumps kick, and nobody marked which joint failed.",
+        "ru": "Нора нашла над койками тихую капель. Три матраса промокли насквозь. Труба потеет, когда включаются насосы, и никто не пометил, какой стык сдался."
+      },
+      "title": {
+        "en": "Water on the bunks",
+        "ru": "Вода на койках"
+      }
+    },
+    "wire": {
+      "choices": {
+        "reel": {
+          "label": "Take it to the workshop"
+        },
+        "trade": {
+          "label": "Sell it to passing traders"
+        }
+      },
+      "text": "Mara's crew finds a spool of cable in a sealed locker: old Depot stock nobody remembers. Use it yourselves, or sell it.",
+      "title": "Spare cable"
+    }
+  },
+  "lines": {
+    "_note": "Source of truth for leader names and dialogue (v2, written by the project lead). Faction ids stay as they are (black_flag is an internal id; display name is Lamplighters / Фонарщики). Lines are dialogue only: they promise nothing. Terms and numbers come from Game.audience_effects(). Band keys match opinion_bands in faction_leaders.json.",
+    "factions": {
+      "black_flag": {
+        "accepted": {
+          "en": "Done. At night you'll hear the lamps. Don't go out. It's only people walking.",
+          "ru": "Договорились. Ночью услышишь лампы. Не выходи. Это просто люди идут."
+        },
+        "bands": {
+          "cold": {
+            "en": "People don't want to travel with you. I didn't talk them out of it. They counted.",
+            "ru": "Люди не хотят идти с тобой. Я их не отговаривала. Они сами посчитали."
+          },
+          "hostile": {
+            "en": "You didn't pay and you went around. Where you walk, the lamps won't light. That's not a threat. That's the route.",
+            "ru": "Ты не заплатил и обошёл. Там, где ты идёшь, лампы не зажгутся. Это не угроза. Это маршрут."
+          },
+          "pact": {
+            "en": "For you, a path without a toll. Once. Don't tell anyone where it is.",
+            "ru": "Для тебя тропа без платы. Один раз. Не говори никому, где она."
+          },
+          "useful": {
+            "en": "Your station knows: whoever walks with a lamp isn't alone. I value that.",
+            "ru": "Твоя станция знает: кто идёт с лампой, тот не один. Я это ценю."
+          },
+          "wary": {
+            "en": "I'll come if you need me. But you pay first. I'm tired of counting the dead.",
+            "ru": "Приду, если понадоблюсь. Но платишь вперёд. Я устала считать мёртвых."
+          }
+        },
+        "declined": {
+          "en": "Then they walk without light. I'll remember you chose that.",
+          "ru": "Тогда они пойдут без света. Я запомню, что ты это выбрал."
+        },
+        "first_contact": {
+          "en": "If you can see me, you already have a light. The question is whose.",
+          "ru": "Если ты меня видишь, свет у тебя уже есть. Вопрос в том, чей."
+        },
+        "help": {
+          "offer": {
+            "en": "Leave water and bread at the stone",
+            "ru": "Оставить воду и хлеб на камне"
+          },
+          "reply": {
+            "en": "Someone will drink it tonight. They will not know your name. I will.",
+            "ru": "Сегодня ночью кто-то это выпьет. Он не узнает твоего имени. Я узнаю."
+          }
+        },
+        "leader": {
+          "en": "Niki Ortega, \"Lamp\"",
+          "ru": "Ники Ортега, «Лампа»"
+        },
+        "leader_id": "niki_ortega",
+        "name": {
+          "en": "The Lamplighters",
+          "ru": "Фонарщики"
+        },
+        "pitch": {
+          "en": "The tunnels are bad this season. I can lead your people through them, but my path isn't free. Put some food on my stone. I won't leave anyone in the dark. The ones who can't pay I lead too. Slower.",
+          "ru": "Тоннели в этот сезон плохие. Я могу провести твоих людей, но моя тропа не бесплатна. Положи немного еды на мой камень. Я никого не оставлю в темноте. Тех, кто не может заплатить, я тоже поведу. Медленнее."
+        },
+        "territory": {
+          "en": "You're standing on my path. The light here is mine. Step back and nobody will notice.",
+          "ru": "Ты стоишь на моей тропе. Свет здесь мой. Шагни назад, и никто не заметит."
+        },
+        "title": {
+          "en": "Head of Lamps",
+          "ru": "Старшая по фонарям"
+        },
+        "trade": {
+          "en": "Tunnel maps for food. I don't haggle. There's a line behind you.",
+          "ru": "Карты тоннелей за еду. Я не торгуюсь. За тобой очередь."
+        },
+        "voice_note": "35, quiet, counts steps out loud, never sits with her back to the door, speaks of the dead in the first person plural"
+      },
+      "depot": {
+        "accepted": {
+          "en": "Stove's hot. You saw nothing, I asked for nothing.",
+          "ru": "Печка горячая. Ты ничего не видел, я ничего не просил."
+        },
+        "bands": {
+          "cold": {
+            "en": "I see little work from you and plenty of talk. I'm on shift.",
+            "ru": "Работы от тебя вижу мало, слов много. У меня смена."
+          },
+          "hostile": {
+            "en": "You sat on my line and never carried a tie. The next switch won't throw your way.",
+            "ru": "Ты сел на мою ветку и ни одной шпалы не принёс. Следующая стрелка уйдёт не в твою сторону."
+          },
+          "pact": {
+            "en": "I'd walk a tunnel with you without a lamp. Don't tell anyone I said so.",
+            "ru": "С тобой я бы вошёл в перегон без фонаря. Не говори никому, что я это сказал."
+          },
+          "useful": {
+            "en": "Your crews keep their rail joints tight. I don't forget that. Sit. I'll pour tea.",
+            "ru": "Твои люди держат стыки. Я это помню. Садись, налью чаю."
+          },
+          "wary": {
+            "en": "Your lights are on. That's something. Keep it short.",
+            "ru": "Свет у тебя горит. Это уже что-то. Говори коротко."
+          }
+        },
+        "declined": {
+          "en": "Your call. Don't complain when the signature comes up.",
+          "ru": "Твоё дело. Только не жалуйся, когда подпись всплывёт."
+        },
+        "first_contact": {
+          "en": "Every switch from Stillwell to Twenty-fifth is mine. You're standing on my line. While it holds, we talk.",
+          "ru": "Все стрелки от Стиллвелла до Двадцать пятой мои. Ты стоишь на моей линии. Пока она держит, мы разговариваем."
+        },
+        "help": {
+          "offer": {
+            "en": "Bring parts for the yard",
+            "ru": "Принести детали для депо"
+          },
+          "reply": {
+            "en": "Put it on the bench. I don't write it down. I remember.",
+            "ru": "Положи на верстак. Записывать не буду. Запомню."
+          }
+        },
+        "leader": {
+          "en": "Bernie Shaw",
+          "ru": "Берни Шоу"
+        },
+        "leader_id": "berni_shaw",
+        "name": {
+          "en": "The Depot",
+          "ru": "Депо"
+        },
+        "pitch": {
+          "en": "One of your papers is a copy of the order we burned at Stillwell. The original went into the stove so my crew wouldn't tear itself apart. Burn the copy too. I'm not asking you to forget. I'm asking you not to print it. My workshop will give yours a step up.",
+          "ru": "Одна из твоих бумаг: копия приказа, который мы сожгли на Стиллвелле. Оригинал ушёл в печь, чтобы моя бригада не перегрызла сама себя. Сожги и копию. Я не прошу забыть. Я прошу не печатать. Моя мастерская подтянет твою на ступень."
+        },
+        "territory": {
+          "en": "Those are my switches. Want to cross them, ask. Nobody asks, I throw them to a dead end.",
+          "ru": "Это мои стрелки. Хочешь проехать, спроси. Не спросил, переведу в тупик."
+        },
+        "title": {
+          "en": "Head Switchman",
+          "ru": "Старший стрелочник"
+        },
+        "trade": {
+          "en": "Bread and kerosene from you, metal and repairs from me. We count in shifts, not words.",
+          "ru": "Хлеб и керосин от тебя, металл и ремонт от меня. Считаем по сменам, а не по словам."
+        },
+        "voice_note": "58, grizzled beard under a flat cap, half-deaf from the yard, speaks too loud, calls people by their job, never says please"
+      },
+      "directorate": {
+        "accepted": {
+          "en": "Thank you. Sign here. Nothing needs to be said.",
+          "ru": "Благодарю. Подпишите здесь. Говорить ничего не нужно."
+        },
+        "bands": {
+          "cold": {
+            "en": "Your numbers don't reconcile. I'll note it politely. Once.",
+            "ru": "Ваши цифры не сходятся. Я отмечу это вежливо. Один раз."
+          },
+          "hostile": {
+            "en": "You are no longer a line in our ledger. You are a line in another column.",
+            "ru": "Вы больше не строка в нашей ведомости. Вы строка в другой графе."
+          },
+          "pact": {
+            "en": "A line in reserve has been found for you. Don't thank me. It's also arithmetic.",
+            "ru": "Для вас нашлась строка в резерве. Не благодарите. Это тоже арифметика."
+          },
+          "useful": {
+            "en": "Your reports arrive on time. That's rare. Please, sit.",
+            "ru": "Ваши отчёты приходят вовремя. Это редкость. Прошу, садитесь."
+          },
+          "wary": {
+            "en": "You are listed as pending. That is better than most.",
+            "ru": "Вы у нас пока в графе «на рассмотрении». Это лучше, чем у многих."
+          }
+        },
+        "declined": {
+          "en": "Refusal noted. I can strike it from the ledger next quarter.",
+          "ru": "Отказ внесён. Вычеркнуть его я смогу в следующем квартале."
+        },
+        "first_contact": {
+          "en": "Your station is carried on our books. That is not a threat. That is accounting.",
+          "ru": "Ваша станция числится у нас в ведомости. Это не угроза. Это бухгалтерия."
+        },
+        "help": {
+          "offer": {
+            "en": "Hand over a clean report",
+            "ru": "Передать чистый отчёт"
+          },
+          "reply": {
+            "en": "Received. It will be filed as reliable. That is rarer than you think.",
+            "ru": "Принято. Будет подшито как надёжное. Это встречается реже, чем вы думаете."
+          }
+        },
+        "leader": {
+          "en": "Lionel Abelard",
+          "ru": "Лайонел Абелард"
+        },
+        "leader_id": "lionel_abelard",
+        "name": {
+          "en": "Iron Directorate",
+          "ru": "Железная Дирекция"
+        },
+        "pitch": {
+          "en": "I need one line. Someone from your roll, not your council, not someone who will be looked for. The name is already chosen from your own figures. In return: a curfew, and a step up for your air filter. You will breathe easier. Not calmer.",
+          "ru": "Мне нужна одна строка. Человек из вашего списка, не из совета, не тот, кого станут искать. Имя уже выбрано по вашим же данным. Взамен комендантский час и ступень вашему воздушному фильтру. Дышать станет легче. Спокойнее нет."
+        },
+        "territory": {
+          "en": "These runs are on our timetable. Cross them without clearance and you go on my timetable. You will not enjoy it.",
+          "ru": "Эти перегоны стоят в нашем расписании. Пройдёте без допуска, и встанете в моё расписание. Вам не понравится."
+        },
+        "title": {
+          "en": "Comptroller",
+          "ru": "Главный контролёр"
+        },
+        "trade": {
+          "en": "Filters and order for grain and quiet. I will draw it up on two pages.",
+          "ru": "Фильтры и порядок за зерно и тишину. Я оформлю на двух страницах."
+        },
+        "voice_note": "58, gaunt and pale, never raises his voice, writes while he talks, speaks in ledger terms, politeness as armor"
+      },
+      "exchange": {
+        "accepted": {
+          "en": "Good. The sacks are at your gate. Don't count them in front of me. It hurts my feelings.",
+          "ru": "Хорошо. Мешки у твоих ворот. Не считай их при мне, я обижаюсь."
+        },
+        "bands": {
+          "cold": {
+            "en": "You're in the red column. Not the end of the world. Just interest.",
+            "ru": "Ты у меня в красной графе. Это не конец света. Это просто процент."
+          },
+          "hostile": {
+            "en": "You went around my scales. Fine. The scales will come to you. They always do.",
+            "ru": "Ты пошёл в обход моих весов. Ладно. Весы придут к тебе сами. Они всегда приходят."
+          },
+          "pact": {
+            "en": "For you, I don't write it down. People have died for that kind of compliment. Don't abuse it.",
+            "ru": "Для тебя без записи. Из-за такого комплимента у нас убивали. Не злоупотребляй."
+          },
+          "useful": {
+            "en": "You're easy to deal with. You pay on time and you don't lie about taste. Sit.",
+            "ru": "С тобой удобно. Платишь вовремя и не врёшь про вкус. Садись."
+          },
+          "wary": {
+            "en": "I wrote you down in pencil. Pencil erases. Be useful.",
+            "ru": "Я записал тебя карандашом. Карандаш стирается. Будь полезен."
+          }
+        },
+        "declined": {
+          "en": "Suit yourself. The store isn't going anywhere. Neither is the price.",
+          "ru": "Как знаешь. Склад никуда не денется. Цена тоже."
+        },
+        "first_contact": {
+          "en": "Eat first. Nobody bargains well hungry, and I don't like being overpaid.",
+          "ru": "Сначала ешь. Голодный торгуется плохо, а я не люблю, когда мне переплачивают."
+        },
+        "help": {
+          "offer": {
+            "en": "Settle an old tab",
+            "ru": "Закрыть старый долг"
+          },
+          "reply": {
+            "en": "Good. One number fewer on my arm.",
+            "ru": "Хорошо. Одним числом на руке меньше."
+          }
+        },
+        "leader": {
+          "en": "Marcel Toussaint",
+          "ru": "Марсель Туссен"
+        },
+        "leader_id": "marcel_toussaint",
+        "name": {
+          "en": "Free Exchange",
+          "ru": "Свободная Биржа"
+        },
+        "pitch": {
+          "en": "Forty sacks of grain today, from my own store. In return, your books. Who eats how much, what's hidden where, what you've found. I read them and give them back. I won't sell them to the Directorate. I won't promise I won't sell them to anyone.",
+          "ru": "Сорок мешков зерна сегодня, из моего склада. Взамен твои тетради. Кто сколько ест, что где припрятано, что вы нашли. Я прочту и верну. Дирекции не продам. Что не продам никому, не обещаю."
+        },
+        "territory": {
+          "en": "You're in my markets without a tag. A tag costs food. Come buy one while I'm kind.",
+          "ru": "Ты на моих рынках без бирки. Бирка стоит еды. Подойди и купи, пока я добрый."
+        },
+        "title": {
+          "en": "Speaker of the Rate",
+          "ru": "Голос Курса"
+        },
+        "trade": {
+          "en": "Kerosene for bread, bread for plasters. I'll write it on my arm. Debts don't get lost there.",
+          "ru": "Керосин на хлеб, хлеб на пластыри. Запишу себе на руке. Там долг не потеряется."
+        },
+        "voice_note": "48, warm and relentless, feeds you first, writes debts on his own forearm in marker, laughs at himself and never at the debtor"
+      },
+      "synod": {
+        "accepted": {
+          "en": "Peace. They will sleep tonight without fear. I know what it costs.",
+          "ru": "Мир вам. Сегодня они уснут без страха. Я знаю, чего это стоит."
+        },
+        "bands": {
+          "cold": {
+            "en": "Your people have stopped coming to listen. That is their right. I'm only sorry.",
+            "ru": "Ваши люди перестали приходить слушать. Это их право. Мне просто жаль."
+          },
+          "hostile": {
+            "en": "You shut the door on my sick. I'm not angry. I wrote down the names.",
+            "ru": "Вы закрыли дверь перед моими больными. Я не злюсь. Я записала имена."
+          },
+          "pact": {
+            "en": "My room is open to you. No knock. Even at night.",
+            "ru": "Моя комната для вас открыта. Без стука. Даже ночью."
+          },
+          "useful": {
+            "en": "Your bread reached the quiet room. People remember. Thank you.",
+            "ru": "Ваш хлеб дошёл до тихой комнаты. Люди помнят. Спасибо."
+          },
+          "wary": {
+            "en": "You may be silent here. I'll be nearby if you want to talk.",
+            "ru": "Здесь можно молчать. Я буду рядом, если захотите говорить."
+          }
+        },
+        "declined": {
+          "en": "Then let them ask for themselves. Only don't promise what you don't have.",
+          "ru": "Тогда пусть спрашивают сами. Только не обещайте того, чего у вас нет."
+        },
+        "first_contact": {
+          "en": "Don't stand, your hands are shaking. Drink some water. Then I'll tell you why I came.",
+          "ru": "Не вставайте, у вас дрожат руки. Выпейте воды. Потом я скажу, зачем пришла."
+        },
+        "help": {
+          "offer": {
+            "en": "Bring bread for the quiet room",
+            "ru": "Принести хлеб для тихой комнаты"
+          },
+          "reply": {
+            "en": "Thank you. I will not say whose it was. Someone ate it. That is enough.",
+            "ru": "Спасибо. Я не скажу, чей он был. Его съели. Этого достаточно."
+          }
+        },
+        "leader": {
+          "en": "Dorothy Chen",
+          "ru": "Дороти Чен"
+        },
+        "leader_id": "dorothy_chen",
+        "name": {
+          "en": "Synod of the Tunnel",
+          "ru": "Синод тоннеля"
+        },
+        "pitch": {
+          "en": "Your people ask what is up there. Tell them there is nothing worth climbing for. It is almost true. I have heard the recording of the wind. There are no voices in it. Don't promise them the sky. Fear is kinder than hope right now. Say it, and your people will breathe out.",
+          "ru": "Ваши люди спрашивают, что там, наверху. Скажите им: ничего, ради чего стоило бы подниматься. Это почти правда. Я слышала запись ветра. В ней нет голосов. Не обещайте им небо. Сейчас страх милосерднее надежды. Скажите это, и ваши люди выдохнут."
+        },
+        "territory": {
+          "en": "Our sick are down here. Pass through if you must. Quietly. Dim your lamps.",
+          "ru": "Здесь лежат наши больные. Проходите, если нужно. Тихо. Приглушите лампы."
+        },
+        "title": {
+          "en": "Keeper of the Quiet Room",
+          "ru": "Хранительница тихой комнаты"
+        },
+        "trade": {
+          "en": "Medicine and bandages for bread and candles. No interest. I only write it down.",
+          "ru": "Лекарства и бинты за хлеб и свечи. Без процента. Я только записываю."
+        },
+        "voice_note": "55, soft and slow, speaks at your eye level, names everyone, uses silence on purpose, always washing her hands"
+      }
+    }
+  },
+  "purpose": "Historical text-only input for pre-rewrite full-state regression hashes",
+  "schema_version": 1,
+  "checks": {
+    "queens_expedition": {
+      "title": {
+        "ru": "Экспедиция в Квинс",
+        "en": "Expedition to Queens"
+      },
+      "intro": {
+        "ru": "Разведчики остановились у ржавого гермозатвора на заброшенной ветке в Квинс. Пахнет сыростью, машинным маслом и чем-то приторно-сладким. За дверью довоенный склад медикаментов. Вокруг слишком тихо.",
+        "en": "The scouts stop at a rusted blast door on the dead Queens branch. It smells of damp, machine oil and something sickly sweet. Behind the door is a pre-war medical store. The tunnel around it is far too quiet."
+      },
+      "options": {
+        "force": {
+          "text": {
+            "ru": "Выбить заклинивший засов плечом. Если не поддастся, на шум кто-нибудь придёт.",
+            "en": "Force the jammed bolt with your shoulders. If it holds, the noise draws something."
+          }
+        },
+        "scout": {
+          "text": {
+            "ru": "Пригасить фонари и высмотреть засаду сквозь щели. Если их заметят, раненых будет много.",
+            "en": "Dim the headlamps and check for an ambush through the gaps. If they are spotted, people get badly hurt."
+          }
+        }
+      }
+    },
+    "garden_mold": {
+      "title": {
+        "ru": "Плесень на грядках",
+        "en": "Mold in the beds"
+      },
+      "intro": {
+        "ru": "На грядках гидропоники пошла фиолетовая плесень. Она быстро съедает урожай, и если ничего не сделать, станция перейдёт на сушёные крысиные хвосты. Огородники в панике колотят по трубам.",
+        "en": "Purple mold has broken out in the hydroponic beds. It is eating the crop fast, and if nothing is done the station will be living on dried rat tails. The growers are banging on the pipes in panic."
+      },
+      "options": {
+        "order": {
+          "text": {
+            "ru": "Приказать огородникам вырезать больные грядки руками. Если откажутся, пропадёт треть урожая.",
+            "en": "Order the growers to cut out the infected beds by hand. If they refuse, a third of the crop is lost."
+          }
+        },
+        "burn": {
+          "text": {
+            "ru": "Рассчитать смесь аккумуляторной кислоты и солярки, чтобы выжечь плесень и не отравить воду. Ошибёшься в расчёте, и стойка загорится.",
+            "en": "Work out a mix of battery acid and diesel to burn it off without poisoning the water. If the sums are wrong, the rack catches fire."
+          }
+        }
+      }
+    },
+    "moles_vents": {
+      "title": {
+        "ru": "Кроты в вентиляции",
+        "en": "Moles in the Vents"
+      },
+      "intro": {
+        "ru": "В шахтах верхнего яруса скребут лопаты и бормочут голоса. Кроты забивают воздушные фильтры землёй: они верят, что воздух сверху оскверняет их святую тьму. Станция начинает задыхаться.",
+        "en": "Shovels scrape and voices mutter in the upper shafts. The Moles are packing the air filters with earth: they believe surface air defiles their holy dark. The station is starting to choke."
+      },
+      "options": {
+        "preach": {
+          "text": {
+            "ru": "Докричаться через решётку до их вожака и воззвать к подземному братству. Если не убедишь, ответит дымом.",
+            "en": "Shout through the grate to their leader about the brotherhood of the deep. If he is not convinced, he answers with smoke."
+          }
+        },
+        "cut": {
+          "text": {
+            "ru": "Пролезть по соседней трубе и перерезать тросы их люлек. Это решит дело навсегда, и люди будут шептаться.",
+            "en": "Crawl through the next pipe and cut the ropes of their cradles. It ends it for good, and people will talk."
+          }
+        }
+      }
+    },
+    "generator_sabotage": {
+      "title": {
+        "ru": "Саботаж генератора",
+        "en": "Generator Sabotage"
+      },
+      "intro": {
+        "ru": "Главный дизель захлебнулся и встал: кто-то загнал в шестерни стальной лом. Свет гаснет, воют сирены, фильтры остывают. Чинить надо быстро и как получится.",
+        "en": "The main diesel chokes and dies: someone has jammed a steel crowbar into the gears. The lights go out, the sirens wail and the filters start to cool. This needs a fast, rough fix."
+      },
+      "options": {
+        "bypass": {
+          "text": {
+            "ru": "Перекинуть топливную линию в обход вала из старых тормозных шлангов. Если шланги лопнут, ремонт затянется вдвое.",
+            "en": "Rebuild the fuel line around the shaft from old brake hoses. If they burst, the repair takes twice as long."
+          }
+        },
+        "hammer": {
+          "text": {
+            "ru": "Выбить лом из шестерён кувалдой. Один неверный удар, и генератор встанет на две недели.",
+            "en": "Knock the crowbar out of the gears with a sledgehammer. One bad swing and the generator is out for two weeks."
+          }
+        }
+      }
+    },
+    "showtime_betting": {
+      "title": {
+        "ru": "Крысиные бега «Шоутайма»",
+        "en": "Showtime rat races"
+      },
+      "intro": {
+        "ru": "На станцию просочились ловкачи из «Шоутайма» в неоновых жилетах. Под полами у них контрабандный сироп «Дольче» и ящик беговых крыс. Предлагают устроить ночь ставок, чтобы рабочие повеселели.",
+        "en": "Smooth talkers in neon vests from Showtime have slipped onto the station. Under their coats: contraband Dolce syrup and a crate of racing rats. They offer to run a betting night to lift the workers' spirits."
+      },
+      "options": {
+        "bet": {
+          "text": {
+            "ru": "Присмотреться к крысам, выбрать фаворита по шрамам и дыханию и поставить 6 жетонов. Проиграет, и жетоны пропали.",
+            "en": "Study the rats, pick the favourite by its scars and breathing, and bet 6 tokens. If it loses, the tokens are gone."
+          }
+        },
+        "tax": {
+          "text": {
+            "ru": "Зажать контрабандистов в угол и вежливо объяснить, что половина выручки идёт станции. Если поднимут на смех, уйдут и уведут одного из твоих.",
+            "en": "Corner the smugglers and explain politely that half the take goes to the station. If they laugh it off, they leave and take one of your people."
+          }
+        }
+      }
+    }
+  },
+  "epilogues": {
+    "_note": "P68 Epilogue. Cite EPILOGUE_SPEC.md. Soft dawn: does NOT join. Content verdicts/judgments/fates/chronicle locked cite — do not redefine EN. Chrome by_key added 2026-10-26 for Code paste.",
+    "_roadmap": "P68",
+    "_owners": "Texts; Code _show_ending / check_epilogue.gd; UIUX 3-page end card; Art optional never blocks",
+    "_status": "Designer APPROVED / Code-ready — P68 chrome expand stamped 2026-10-26 (epilogue.score / chronicle_empty / next|back|close / page_verdict|page_chronicle|page_fates). Content 20/12/30/16 unchanged. Soft dawn does not join. Prefer Code after P67; stub fates OK. Merge Temur; evening grit 2026-10-26 (RU judgment papers). Late grit 2026-10-26 (RU verdicts). | Dawn grit 2026-10-27 (RU)",
+    "by_key": {
+      "epilogue.score": {
+        "en": "Score {n} · Best {best}",
+        "ru": "Счёт {n} · Лучший {best}"
+      },
+      "epilogue.chronicle_empty": {
+        "en": "Nothing the yard kept.",
+        "ru": "Двор ничего не сохранил."
+      },
+      "epilogue.next": {
+        "en": "Next",
+        "ru": "Дальше"
+      },
+      "epilogue.back": {
+        "en": "Back",
+        "ru": "Назад"
+      },
+      "epilogue.close": {
+        "en": "Close",
+        "ru": "Закрыть"
+      },
+      "epilogue.page_verdict": {
+        "en": "Verdict",
+        "ru": "Приговор"
+      },
+      "epilogue.page_chronicle": {
+        "en": "Chronicle",
+        "ru": "Летопись"
+      },
+      "epilogue.page_fates": {
+        "en": "Fates",
+        "ru": "Судьбы"
+      }
+    },
+    "verdicts": {
+      "time": {
+        "watch": {
+          "en": "Forty weeks on the Timetable. The yard held.",
+          "ru": "Сорок недель по Расписанию. Двор устоял."
+        },
+        "chapel": {
+          "en": "Forty weeks under the Covenant. The lamps stayed lit.",
+          "ru": "Сорок недель под Заветом. Лампы не гасли."
+        },
+        "market": {
+          "en": "Forty weeks, and every debt was paid. The yard stayed open.",
+          "ru": "Сорок недель, и все долги закрыты. Двор остался открыт."
+        },
+        "none": {
+          "en": "Forty weeks. The Depot kept its own counsel.",
+          "ru": "Сорок недель. Депо держало свои мысли при себе."
+        }
+      },
+      "revolt": {
+        "watch": {
+          "en": "The platform turned on the Timetable.",
+          "ru": "Платформа повернулась против Расписания."
+        },
+        "chapel": {
+          "en": "The platform turned on the Covenant.",
+          "ru": "Платформа повернулась против Завета."
+        },
+        "market": {
+          "en": "The platform turned on the price.",
+          "ru": "Платформа повернулась против цены."
+        },
+        "none": {
+          "en": "The platform turned on the yard.",
+          "ru": "Платформа повернулась против двора."
+        }
+      },
+      "hope": {
+        "watch": {
+          "en": "Hope ran out under the Watch.",
+          "ru": "Надежда кончилась под Стражей."
+        },
+        "chapel": {
+          "en": "Hope ran out in the Chapel.",
+          "ru": "Надежда кончилась в Часовне."
+        },
+        "market": {
+          "en": "Hope ran out at the Rate.",
+          "ru": "Надежда кончилась у Курса."
+        },
+        "none": {
+          "en": "Hope ran out. The work stopped.",
+          "ru": "Надежда кончилась. Работа встала."
+        }
+      },
+      "collapse": {
+        "watch": {
+          "en": "The yard emptied under the Watch.",
+          "ru": "Двор опустел под Стражей."
+        },
+        "chapel": {
+          "en": "The yard emptied under the Covenant.",
+          "ru": "Двор опустел под Заветом."
+        },
+        "market": {
+          "en": "The yard emptied when the Rate closed.",
+          "ru": "Двор опустел, когда Курс закрылся."
+        },
+        "none": {
+          "en": "The yard emptied. Fewer than eight stayed.",
+          "ru": "Двор опустел. Меньше восьми осталось."
+        }
+      },
+      "capital": {
+        "watch": {
+          "en": "The capital was lost. The Timetable had no answer.",
+          "ru": "Столица потеряна. У Расписания не нашлось ответа."
+        },
+        "chapel": {
+          "en": "The capital was lost. The Covenant did not hold the gate.",
+          "ru": "Столица потеряна. Завет не удержал ворота."
+        },
+        "market": {
+          "en": "The capital was lost. No price bought it back.",
+          "ru": "Столица потеряна. Цена её не вернула."
+        },
+        "none": {
+          "en": "The capital was lost. The Depot had nowhere left to stand.",
+          "ru": "Столица потеряна. Депо некуда было встать."
+        }
+      }
+    },
+    "judgments": [
+      {
+        "id": "sent_down",
+        "en": "Twelve went down the line so the rest could stay. Was the yard worth it?",
+        "ru": "Двенадцать ушли вниз по линии, чтобы остальные остались. Стоил ли двор этого?"
+      },
+      {
+        "id": "sealed_sick",
+        "en": "You sealed the sick below and kept the air. Was that mercy, or accounting?",
+        "ru": "Вы запечатали больных внизу и сохранили воздух. Это была милость или учёт?"
+      },
+      {
+        "id": "turned_away",
+        "en": "You turned people from the gate. The tags they left are still on the post. Who were you saving?",
+        "ru": "Вы не пустили людей у ворот. Их номерки всё ещё на столбе. Кого вы спасали?"
+      },
+      {
+        "id": "sold_route",
+        "en": "You sold Fran's route to keep Rhee quiet. Did the tokens buy silence, or only time?",
+        "ru": "Вы сдали маршрут Фрэн, чтобы Ри замолчал. Жетоны купили тишину — или только время?"
+      },
+      {
+        "id": "ledger_dead",
+        "en": "The Ledger took the names. The materials came back. What did you bury?",
+        "ru": "Гроссбух забрал имена. Материалы вернулись. Что вы похоронили?"
+      },
+      {
+        "id": "timetable",
+        "en": "The Timetable kept the revolt at bay. Someone still went down the line each week. Did order save you?",
+        "ru": "Расписание держало бунт на расстоянии. Кто-то всё равно уходил вниз каждую неделю. Спас ли вас порядок?"
+      },
+      {
+        "id": "covenant",
+        "en": "You kept the Covenant and the hope floor. The Ex-drivers never forgave it. Whose faith was it?",
+        "ru": "Вы держали Завет и порог надежды. Бывшие водители так и не простили. Чья это была вера?"
+      },
+      {
+        "id": "price",
+        "en": "Everything had a price. You sold a bunk and bought a week. Who set the Rate?",
+        "ru": "У всего была цена. Вы продали койку и купили неделю. Кто выставил Курс?"
+      },
+      {
+        "id": "cough_list",
+        "en": "Three sick went to Flushing and did not all come back. Was the list kinder than the seal?",
+        "ru": "Трое больных ушли во Флашинг — и вернулись не все. Был ли список мягче печати?"
+      },
+      {
+        "id": "held_stations",
+        "en": "You held five stations and lost the people who took them. What did the pins cost?",
+        "ru": "Вы держали пять станций и потеряли тех, кто их брал. Сколько стоили метки?"
+      },
+      {
+        "id": "floor_papers",
+        "en": "You chased the Floor and the papers. The bunkers did not give them freely. What did you leave behind?",
+        "ru": "Вы гнались за Этажом и бумагами. Бункеры отдавали их недаром. Что вы оставили позади?"
+      },
+      {
+        "id": "quiet_survive",
+        "en": "No creed. No line. Forty weeks of work and quiet losses. Was keeping your hands clean enough?",
+        "ru": "Без кредо. Без черты. Сорок недель работы и тихих потерь. Хватило ли держать руки чистыми?"
+      }
+    ],
+    "fates": [
+      {
+        "id": "survived_40",
+        "en": "{name} was still on the platform at week 40.",
+        "ru": "{name} всё ещё стоял{a} на платформе на 40-й неделе."
+      },
+      {
+        "id": "kept_room",
+        "en": "{name} kept the {room} until the end.",
+        "ru": "{name} держал{a} участок до конца: {room}."
+      },
+      {
+        "id": "kept_room_left",
+        "en": "{name} kept the {room} until week {week}, then walked to {place}.",
+        "ru": "{name} держал{a} участок до {week}-й недели ({room}), потом ушёл{a} на {place}."
+      },
+      {
+        "id": "walked_place",
+        "en": "{name} walked to {place} in week {week}.",
+        "ru": "{name} ушёл{a} на станцию {place} на {week}-й неделе."
+      },
+      {
+        "id": "walked_dilemma",
+        "en": "{name} walked after the choice at week {week}. The gate still remembers.",
+        "ru": "{name} ушёл{a} после выбора на {week}-й неделе. Ворота всё ещё помнят."
+      },
+      {
+        "id": "died_sick",
+        "en": "{name} died of sickness in week {week}.",
+        "ru": "{name} умер{a} от болезни на {week}-й неделе."
+      },
+      {
+        "id": "died_cough",
+        "en": "{name} died in the cough in week {week}.",
+        "ru": "{name} умер{a} от кашля на {week}-й неделе."
+      },
+      {
+        "id": "died_food",
+        "en": "{name} died in the food shortage in week {week}.",
+        "ru": "{name} умер{a} от голода на {week}-й неделе."
+      },
+      {
+        "id": "died_air",
+        "en": "{name} died when the air ran out in week {week}.",
+        "ru": "{name} умер{a}, когда кончился воздух, на {week}-й неделе."
+      },
+      {
+        "id": "died_battle",
+        "en": "{name} fell in the fight for {place} in week {week}.",
+        "ru": "{name} пал{a} в бою за станцию {place} на {week}-й неделе."
+      },
+      {
+        "id": "died_sealed",
+        "en": "{name} was below when the level was sealed in week {week}.",
+        "ru": "{name} был{a} внизу, когда ярус запечатали на {week}-й неделе."
+      },
+      {
+        "id": "died_accident",
+        "en": "{name} died in the {room} in week {week}. The tools were still warm.",
+        "ru": "{name} погиб{a} на работе ({room}) на {week}-й неделе. Инструменты ещё были тёплыми."
+      },
+      {
+        "id": "buried",
+        "en": "{name} was buried in week {week}. The hall was quiet.",
+        "ru": "{name} похоронили на {week}-й неделе. В зале было тихо."
+      },
+      {
+        "id": "ledger",
+        "en": "{name}'s name went into the Ledger in week {week}.",
+        "ru": "Имя {name} ушло в Гроссбух на {week}-й неделе."
+      },
+      {
+        "id": "council_held",
+        "en": "{name} held the {seat} seat through week 40.",
+        "ru": "{name} до 40-й недели держал{a} пост: {seat}."
+      },
+      {
+        "id": "council_broke",
+        "en": "{name} broke under the {seat} orders in week {week}.",
+        "ru": "{name} не выдержал{a} приказов {seat} на {week}-й неделе."
+      },
+      {
+        "id": "council_replaced",
+        "en": "{name} left the {seat} seat in week {week}. Someone else took the chair.",
+        "ru": "{name} покинул{a} пост {seat} на {week}-й неделе. Кресло занял другой."
+      },
+      {
+        "id": "known_lost",
+        "en": "{name} was Known. Losing them cost more than a bunk.",
+        "ru": "{name} был{a} из Известных. Потеря стоила больше койки."
+      },
+      {
+        "id": "night_runner",
+        "en": "{name} ran the night routes until week {week}.",
+        "ru": "{name} ходил{a} ночными маршрутами до {week}-й недели."
+      },
+      {
+        "id": "check_hero",
+        "en": "{name} passed the hard checks. The yard still says the name.",
+        "ru": "{name} проходил{a} тяжёлые проверки. На дворе всё ещё говорят это имя."
+      },
+      {
+        "id": "stayed_sick",
+        "en": "{name} worked sick through week {week}. The cough took them after.",
+        "ru": "{name} работал{a} с болезнью до {week}-й недели. Потом забрал кашель."
+      },
+      {
+        "id": "refuge_taken",
+        "en": "{name} came in at the gate and stayed until the end.",
+        "ru": "{name} пришёл{a} к воротам и пробыл{a} до конца."
+      },
+      {
+        "id": "child_grew",
+        "en": "{name} grew up in the yard. Week {week} was the first shift.",
+        "ru": "{name} вырос{a} во дворе. {week}-я неделя — первая смена."
+      },
+      {
+        "id": "left_conviction",
+        "en": "{name} left for a {lean} station when the laws turned against them.",
+        "ru": "{name} ушёл{a} на станцию {lean}, когда законы пошли против него{ee}."
+      },
+      {
+        "id": "bond_grief",
+        "en": "{name} never recovered after losing {other}.",
+        "ru": "{name} так и не пришёл{a} в себя после потери {other}."
+      },
+      {
+        "id": "inspired",
+        "en": "{name} stayed Inspired through the worst weeks.",
+        "ru": "{name} и в худшие недели не терял{a} Воодушевления."
+      },
+      {
+        "id": "seasoned",
+        "en": "{name} became Seasoned in the {room}.",
+        "ru": "{name} вошёл{a} в число Бывалых ({room})."
+      },
+      {
+        "id": "sent_line",
+        "en": "{name} was sent down the line in week {week}. The Timetable required it.",
+        "ru": "{name} отправили вниз по линии на {week}-й неделе. Так требовало Расписание."
+      },
+      {
+        "id": "sold_exchange",
+        "en": "{name} was sold to the Exchange in week {week}. The Rate was paid.",
+        "ru": "{name} продали Бирже на {week}-й неделе. Курс был оплачен."
+      },
+      {
+        "id": "quiet_end",
+        "en": "{name} made it. No story. Just a bunk that stayed filled.",
+        "ru": "{name} дошёл{a}. Без истории. Просто койка, которая осталась занятой."
+      }
+    ],
+    "chronicle": [
+      {
+        "kind": "named_death",
+        "en": "Week {week}: {name} died — {cause}.",
+        "ru": "Неделя {week}: {name} умер{a} — {cause}."
+      },
+      {
+        "kind": "creed_line",
+        "en": "Week {week}: you crossed the line — {law}.",
+        "ru": "Неделя {week}: вы перешли черту — {law}."
+      },
+      {
+        "kind": "station_taken",
+        "en": "Week {week}: took {place}.",
+        "ru": "Неделя {week}: взяли станцию {place}."
+      },
+      {
+        "kind": "station_lost",
+        "en": "Week {week}: lost {place}.",
+        "ru": "Неделя {week}: потеряли {place}."
+      },
+      {
+        "kind": "dilemma",
+        "en": "Week {week}: {title}. You chose {choice}.",
+        "ru": "Неделя {week}: {title}. Вы выбрали: {choice}."
+      },
+      {
+        "kind": "season",
+        "en": "Week {week}: survived the {season}.",
+        "ru": "Неделя {week}: пережили {season}."
+      },
+      {
+        "kind": "crunch",
+        "en": "Week {week}: the three bills came due. You covered two.",
+        "ru": "Неделя {week}: пришли три счёта. Закрыли два."
+      },
+      {
+        "kind": "creed_chosen",
+        "en": "Week {week}: the platform chose the {creed}.",
+        "ru": "Неделя {week}: платформа выбрала {creed}."
+      },
+      {
+        "kind": "refugees",
+        "en": "Week {week}: {n} at the gate. You {choice}.",
+        "ru": "Неделя {week}: у ворот {n}. Вы {choice}."
+      },
+      {
+        "kind": "battle",
+        "en": "Week {week}: fought at {place}. {result}.",
+        "ru": "Неделя {week}: бой у станции {place}. {result}."
+      },
+      {
+        "kind": "mandate",
+        "en": "Week {week}: took the Mandate — {mandate}.",
+        "ru": "Неделя {week}: взяли Мандат — {mandate}."
+      },
+      {
+        "kind": "floor",
+        "en": "Week {week}: papers reached {n}. The Floor answered.",
+        "ru": "Неделя {week}: страниц стало {n}. Этаж ответил."
+      },
+      {
+        "kind": "promise_kept",
+        "en": "Week {week}: kept a promise to the platform.",
+        "ru": "Неделя {week}: сдержали обещание платформе."
+      },
+      {
+        "kind": "promise_broke",
+        "en": "Week {week}: broke a promise. The platform remembered.",
+        "ru": "Неделя {week}: нарушили обещание. Платформа запомнила."
+      },
+      {
+        "kind": "known_lost",
+        "en": "Week {week}: lost {name}. They were Known.",
+        "ru": "Неделя {week}: потеряли {name}. Он{a} был{a} из Известных."
+      },
+      {
+        "kind": "birth",
+        "en": "Week {week}: {name} was born in the yard.",
+        "ru": "Неделя {week}: {name} впервые подал{a} голос во дворе."
+      }
+    ]
+  },
+  "endings": {
+    "_note": "Endings and epilogue lines (docs/STORY.md), written by the project lead. The epilogue screen shows: the ending title and text, one line per leader by answer (accepted, refused, helped, none), one truth line by proofs, and station stats from the game state. Failure endings use the same screen.",
+    "endings": {
+      "order": {
+        "title": {
+          "en": "Order",
+          "ru": "Порядок"
+        },
+        "text": {
+          "en": "By the fortieth week the lists hold. Lionel Abelard's ledger covers every platform from Grand Central to the Coney yard, and the lights stay on because the numbers say they must. Nobody asks what the Floor said, or what was burned at Stillwell. The people who are fed do not ask. The ones who are not are no longer on the list.",
+          "ru": "К сороковой неделе списки держатся. Ведомость Лайонела Абеларда охватывает каждую платформу от Гранд-Сентрала до двора Кони, и свет горит, потому что так велят цифры. Никто не спрашивает, что сказал Этаж и что сожгли на Стиллвелле. Те, кого кормят, не спрашивают. Тех, кого нет, уже нет в списке."
+        }
+      },
+      "exodus": {
+        "title": {
+          "en": "The Count",
+          "ru": "Счёт"
+        },
+        "text": {
+          "en": "The pipe taps forty-one and goes quiet. Dr. Reed was right: the weeks were counted, and the count is done. On the forty-first morning the door of the Observatory opens, and the first thirty of your people climb the stairs with lamps they will not need. The wind is real. So is the sound under it, small and regular, like someone counting down.",
+          "ru": "Труба стучит сорок один и замолкает. Доктор Рид был прав: недели и правда считали, и счёт закончен. На сорок первое утро дверь Обсерватории открывается, и первые тридцать твоих людей поднимаются по лестнице с лампами, которые им не понадобятся. Ветер настоящий. Как и звук под ним, тихий и ровный, словно кто-то ведёт обратный отсчёт."
+        }
+      },
+      "open_door": {
+        "title": {
+          "en": "The Open Door",
+          "ru": "Открытая дверь"
+        },
+        "text": {
+          "en": "You read it on every wire in the network, in your own voice: the order, the ledger, the recording, the minutes. For one night the stations are silent. Then they are not. The Depot goes for the gates, the Synod prays, the Exchange sets a price on what is left, and the Directorate asks that the lists be burned. Nothing is the same, and everyone knows why.",
+          "ru": "Ты читаешь это по каждому проводу сети своим голосом: приказ, ведомость, запись, протокол. На одну ночь станции молчат. Потом нет. Депо идёт к воротам, Синод молится, Биржа назначает цену на то, что осталось, а Дирекция просит сжечь списки. Прежним не осталось ничего, и все знают почему."
+        }
+      },
+      "winter": {
+        "title": {
+          "en": "The Winter Holds",
+          "ru": "Зима держится"
+        },
+        "text": {
+          "en": "Week forty. The lights are on and your people are alive, and no one can tell you why the surface went quiet or what the tapping in the pipe is counting. Someone says: one more week. Nobody knows what they mean.",
+          "ru": "Сороковая неделя. Свет горит, твои люди живы, и никто не может сказать тебе, почему замолчала поверхность и что отсчитывает стук в трубе. Кто-то говорит: ещё одну неделю. Никто не знает, что он имеет в виду."
+        }
+      },
+      "collapse": {
+        "title": {
+          "en": "Collapse",
+          "ru": "Крах"
+        },
+        "text": {
+          "en": "The station could not carry its own weight. By the end the lamps are out on every platform, and the last of your people walk the tunnel toward whoever will take them.",
+          "ru": "Станция не выдержала собственной тяжести. К концу лампы погасли на каждой платформе, и последние твои люди идут по тоннелю к тем, кто их примет."
+        }
+      },
+      "hope": {
+        "title": {
+          "en": "No More Hope",
+          "ru": "Надежды нет"
+        },
+        "text": {
+          "en": "Nobody tells the story anymore. Nobody sits up to listen to the pipe. The lights still burn, and the platform is empty of voices.",
+          "ru": "Больше никто не рассказывает историй. Никто не сидит ночью, прислушиваясь к трубе. Свет ещё горит, а на платформе не слышно голосов."
+        }
+      },
+      "revolt": {
+        "title": {
+          "en": "The Platform Rises",
+          "ru": "Платформа восстаёт"
+        },
+        "text": {
+          "en": "They come down the stairs at night, all of them, with the lamps turned up. They do not shout. They put the keys on the table and wait for you to leave.",
+          "ru": "Они спускаются по лестнице ночью, все, выкрутив лампы на полную. Они не кричат. Они кладут ключи на стол и ждут, когда ты уйдёшь."
+        }
+      },
+      "capital": {
+        "title": {
+          "en": "The Capital Falls",
+          "ru": "Столица пала"
+        },
+        "text": {
+          "en": "Coney Island is no longer yours. Strangers sleep under the lamps you hung.",
+          "ru": "Кони-Айленд больше не твой. Чужие люди спят под лампами, которые ты повесил."
+        }
+      }
+    },
+    "leaders": {
+      "depot": {
+        "accepted": {
+          "en": "He burned the copy with you, and the Depot kept its crew whole. The yard still does not say what was in the stove.",
+          "ru": "Он сжёг копию вместе с тобой, и Депо сохранило бригаду целой. В депо до сих пор не говорят, что было в печи."
+        },
+        "refused": {
+          "en": "He never asked again. The yard kept its parts for itself, and the switch at the platform stayed dark through the winter.",
+          "ru": "Он больше не просил. Депо оставило детали себе, и стрелка на платформе всю зиму оставалась тёмной."
+        },
+        "helped": {
+          "en": "He kept the tea hot on the platform bench. Whatever you carried to his yard, he remembered.",
+          "ru": "Он держал чай горячим на платформенной скамье. Что бы ты ни приносил в его депо, он запомнил."
+        },
+        "none": {
+          "en": "He never came to your platform. The Depot ran the line without you.",
+          "ru": "Он так и не пришёл на твою платформу. Депо вело линию без тебя."
+        }
+      },
+      "directorate": {
+        "accepted": {
+          "en": "He filed the name you gave him and signed under it. He did not thank you. He did not need to.",
+          "ru": "Он подшил имя, которое ты ему дал, и расписался под ним. Он не поблагодарил. Ему не требовалось."
+        },
+        "refused": {
+          "en": "He recorded your refusal and said it would be struck next quarter. It never was.",
+          "ru": "Он внёс твой отказ и сказал, что вычеркнет его в следующем квартале. Не вычеркнул."
+        },
+        "helped": {
+          "en": "He filed your reports as reliable. It is the kindest word he has ever written.",
+          "ru": "Он подшил твои отчёты как надёжные. Это самое доброе слово, какое он когда-либо написал."
+        },
+        "none": {
+          "en": "The Directorate counted your station in its ledger without ever having met you.",
+          "ru": "Дирекция занесла твою станцию в ведомость, ни разу тебя не встретив."
+        }
+      },
+      "synod": {
+        "accepted": {
+          "en": "She kept the surface quiet for your people. They sleep well. She does not.",
+          "ru": "Ради твоих людей она молчала о поверхности. Они спят спокойно. Она не спит."
+        },
+        "refused": {
+          "en": "She kept a list of your people who ate at the Synod kitchens. She still has it.",
+          "ru": "Она вела список твоих людей, которые ели на кухнях Синода. Он у неё до сих пор."
+        },
+        "helped": {
+          "en": "She remembered the bread. When your people were sick, the quiet room was open to them.",
+          "ru": "Она запомнила хлеб. Когда твои люди болели, тихая комната была для них открыта."
+        },
+        "none": {
+          "en": "The quiet room stayed a story you heard from other stations.",
+          "ru": "Тихая комната так и осталась историей, которую ты слышал от других станций."
+        }
+      },
+      "exchange": {
+        "accepted": {
+          "en": "He read your books once and returned them. He never sold what he learned. He never said he would not.",
+          "ru": "Он прочёл твои тетради один раз и вернул. Он не продал того, что узнал. Он ни разу не сказал, что не продаст."
+        },
+        "refused": {
+          "en": "A boy with a note still comes to your gate for a loaf from two months back.",
+          "ru": "Мальчик с запиской всё ещё приходит к твоим воротам за буханкой двухмесячной давности."
+        },
+        "helped": {
+          "en": "He rubbed your name off his arm. It is the only one he ever rubbed out.",
+          "ru": "Он стёр твоё имя со своей руки. Больше он не стёр ни одного."
+        },
+        "none": {
+          "en": "He priced your station without ever visiting it.",
+          "ru": "Он назначил цену твоей станции, ни разу её не посетив."
+        }
+      },
+      "black_flag": {
+        "accepted": {
+          "en": "Her lamps pass through your station on the nights you do not look. Someone leaves a stone on the sill.",
+          "ru": "Её лампы проходят через твою станцию в те ночи, когда ты не смотришь. Кто-то оставляет камень на подоконнике."
+        },
+        "refused": {
+          "en": "Her people no longer come through your tunnel. The dark there has a different weight.",
+          "ru": "Её люди больше не ходят по твоему тоннелю. У темноты там другой вес."
+        },
+        "helped": {
+          "en": "She left water at your gate. It was the last thing anyone expected from the dark.",
+          "ru": "Она оставила воду у твоих ворот. Этого меньше всего ждали от темноты."
+        },
+        "none": {
+          "en": "You never met the Lamplighters. You only heard the tapping on the pipes.",
+          "ru": "Ты так и не встретил Фонарщиков. Ты слышал только стук по трубам."
+        }
+      }
+    },
+    "truth": {
+      "none": {
+        "en": "You never learned what happened, and you never learned what was hidden.",
+        "ru": "Ты так и не узнал, что случилось, и не узнал, что скрыли."
+      },
+      "some": {
+        "en": "You learned some of it, but nobody could be shown the pages.",
+        "ru": "Ты узнал часть, но никому нельзя было показать страницы."
+      },
+      "proof": {
+        "en": "You learned it with proof. Whatever you did with it, you did not do it blind.",
+        "ru": "Ты узнал это с доказательствами. Что бы ты с этим ни сделал, ты сделал это не вслепую."
+      }
+    }
+  },
+  "truth": {
+    "depot_order": {
+      "id": "depot_order",
+      "title": {
+        "en": "The Stillwell order",
+        "ru": "Приказ Стиллвелла"
+      },
+      "hint": {
+        "en": "Bernie Shaw's crew burned something at Stillwell on the first morning.",
+        "ru": "Бригада Берни Шоу сожгла что-то на Стиллвелле в первое утро."
+      },
+      "text": {
+        "en": "At 03:40 on the first day an order came down the line: lock the gates and let no one into the tunnel. Whoever wrote it knew the platforms above would not be safe. Bernie's crew burned the original and walked the trains out by lantern.",
+        "ru": "В 03:40 в первый день по линии пришёл приказ: закрыть решётки и никого не пускать в тоннель. Тот, кто его написал, знал, что наверху платформы небезопасны. Бригада Берни сожгла оригинал и вывела поезда по сигнальному фонарю."
+      }
+    },
+    "directorate_ledger": {
+      "id": "directorate_ledger",
+      "title": {
+        "en": "The reserve ledger",
+        "ru": "Резервная ведомость"
+      },
+      "hint": {
+        "en": "Lionel Abelard keeps a ledger from before the Silence. He does not show it.",
+        "ru": "Лайонел Абелард хранит ведомость со времён до Тишины. Он её не показывает."
+      },
+      "text": {
+        "en": "Three months before the Silence, the terminal office bought rations for four thousand people. The terminal had three hundred staff. Lionel saw the figures and signed. His name is on the page.",
+        "ru": "За три месяца до Тишины контора терминала закупила пайки на четыре тысячи человек. В терминале работало триста. Лайонел увидел цифры и подписал. Его имя стоит на странице."
+      }
+    },
+    "synod_recording": {
+      "id": "synod_recording",
+      "title": {
+        "en": "The wind recording",
+        "ru": "Запись ветра"
+      },
+      "hint": {
+        "en": "Dorothy Chen has a recording from the surface. She lets no one hear it.",
+        "ru": "У Дороти Чен есть запись с поверхности. Она никому не даёт её слушать."
+      },
+      "text": {
+        "en": "A surface microphone, the third day. There are no voices, only wind. At the very end, a click, steady, evenly spaced. Someone is counting. Dorothy buried it because the last expedition that followed such a signal did not come back.",
+        "ru": "Микрофон на поверхности, третий день. Голосов нет, только ветер. В самом конце тихий ровный щелчок через равные промежутки. Кто-то ведёт счёт. Дороти спрятала запись, потому что последняя вылазка, шедшая на такой сигнал, не вернулась."
+      }
+    },
+    "exchange_papers": {
+      "id": "exchange_papers",
+      "title": {
+        "en": "Papers bought twice",
+        "ru": "Бумаги, купленные дважды"
+      },
+      "hint": {
+        "en": "Marcel Toussaint has bought the same secret twice. He will not say from whom.",
+        "ru": "Марсель Туссен купил один и тот же секрет дважды. От кого, он не говорит."
+      },
+      "text": {
+        "en": "One sealed packet, sold to Marcel by a clerk of the Floor and again by a Directorate courier. Both sides were trading the truth. He knows both prices and has not sold either.",
+        "ru": "Один запечатанный пакет: его продал Марселю клерк Этажа и ещё раз курьер Дирекции. Обе стороны торговали правдой. Он знает обе цены и не продал ни одной."
+      }
+    },
+    "quarantine_path": {
+      "id": "quarantine_path",
+      "title": {
+        "en": "The path to Quarantine",
+        "ru": "Тропа в «Карантин»"
+      },
+      "hint": {
+        "en": "Niki Ortega's lamps know a way through the flooded tunnel. She has not named the end of it.",
+        "ru": "Лампы Ники Ортеги знают путь по затопленному тоннелю. Конца его она не назвала."
+      },
+      "text": {
+        "en": "The flooded run ends at a steel door. Niki's group reached it on the ninth day and knocked. The soldiers inside had orders not to open. They are still behind it.",
+        "ru": "Затопленный перегон кончается стальной дверью. Группа Ники дошла до неё на девятый день и постучала. У солдат внутри приказ не открывать. Они всё ещё за ней."
+      }
+    }
+  },
+  "provenance": "Frozen audit input before the narrative rewrite: e97db72 plus preserved local development. Test-only display text; no gameplay effects or thresholds are applied from this fixture."
+}

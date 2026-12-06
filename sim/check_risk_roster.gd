@@ -111,7 +111,7 @@ func _copy_keys() -> void:
 
 
 func _schema() -> void:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema %s" % str(Game.SAVE_SCHEMA))
 	var data: Dictionary = st.game.export_state()
 	for key in data:

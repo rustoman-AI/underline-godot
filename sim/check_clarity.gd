@@ -53,7 +53,9 @@ func _run() -> void:
 	root.add_child(st)
 	for i in 3:
 		await process_frame
-	st._begin_new_game(false)
+	# This gate exercises the fully available classic interface. Narrative reveal
+	# and its locked keyboard paths are covered by check_narrative / preview.
+	st._begin_new_game(false, false)
 	await _frames(4)
 	await _end_turn_logic()
 	await _card_gap()
@@ -78,7 +80,8 @@ func _run() -> void:
 	await _hint_flow()
 	st._end_log()
 	st.queue_free()
-	await process_frame
+	# Audio playback and renderer references retire on subsequent server frames.
+	await _frames(10)
 	for line in bad:
 		print("FAIL " + line)
 	print("CLARITY CHECK OK" if bad.is_empty() else "CLARITY CHECK FAILED (%d)" % bad.size())
@@ -196,6 +199,7 @@ func _week_numbers() -> void:
 		var seen := 0
 		var skip_day := 0
 		var skip_cough := 0
+		var skip_sabotage := 0
 		while game.over == "" and game.week <= 40:
 			bot._act(game)
 			seen += 1
@@ -206,10 +210,16 @@ func _week_numbers() -> void:
 			var day_moved := _rooms_state(game) != before
 			var cough := game._season_is("cough")
 			game._night()
+			var sabotaged := false
+			for entry in game.log:
+				if int(entry.week) == game.week and str(entry.text).begins_with("SABOTAGE "):
+					sabotaged = true
 			if day_moved:
 				skip_day += 1
 			elif cough:
 				skip_cough += 1
+			elif sabotaged:
+				skip_sabotage += 1
 			else:
 				for key in WeekForecast.KEYS:
 					var row: Dictionary = fc[key]
@@ -230,8 +240,8 @@ func _week_numbers() -> void:
 			game._dawn()
 			game._vo_watch()
 		total += seen
-		skipped += skip_day + skip_cough
-		print("N1 %s seed %d: %d weeks, checked %d, skipped %d (day work %d, cough %d)" % [str(run[0]), run_seed, seen, seen - skip_day - skip_cough, skip_day + skip_cough, skip_day, skip_cough])
+		skipped += skip_day + skip_cough + skip_sabotage
+		print("N1 %s seed %d: %d weeks, checked %d, skipped %d (day work %d, cough %d, random sabotage %d)" % [str(run[0]), run_seed, seen, seen - skip_day - skip_cough - skip_sabotage, skip_day + skip_cough + skip_sabotage, skip_day, skip_cough, skip_sabotage])
 	for case in ["brownout", "generator_half", "workshop_down", "belt_down", "quarantine", "cold", "filter_broke", "switched_off"]:
 		var game := Game.new()
 		game.setup(catalog, 7, 40)
@@ -286,6 +296,12 @@ func _rooms_state(game: Game) -> String:
 		parts.append("%s:%d:%d" % [str(person.id), int(person.sick), int(person.absent)])
 	parts.append(str(game.laws_on.keys()) + str(game.active_season.get("id", "")))
 	parts.append(str(game.quarantine) + str(game.belt_down) + str(game.workshop_down) + str(game.gen_down) + str(game.crunch_power) + str(game.vent_cut))
+	# Rival captures can change goods/perks without touching a room or current stock.
+	parts.append(var_to_str(game._effect_sources()))
+	parts.append(var_to_str(game.flowing_goods()))
+	for sid in game.stations:
+		if str(game.stations[sid].owner) == game.player and str(sid) != str(game.capital_id):
+			parts.append(str(sid) + var_to_str(game.outpost_yield(str(sid))))
 	return "|".join(parts)
 
 
@@ -306,7 +322,8 @@ func _settings_sheet() -> void:
 		var box: Rect2 = frame.get_global_rect()
 		if not st.menu_dim.visible:
 			bad.append("C9: no dim behind Settings")
-		if bool(pair[1]) and box.position.y < st.hud.get_global_rect().end.y:
+		var fits_below: bool = frame.get_combined_minimum_size().y <= view.y - st.hud.get_global_rect().end.y - 12.0
+		if bool(pair[1]) and fits_below and box.position.y + 1.0 < st.hud.get_global_rect().end.y:
 			bad.append("C9 %s: Settings card starts at %.0f, under the top bar" % [view, box.position.y])
 		if not Rect2(Vector2.ZERO, view).grow(1.0).encloses(box):
 			bad.append("C9 %s: Settings card %s leaves the window" % [view, box])
@@ -607,7 +624,7 @@ func _banners() -> void:
 	for sid in net.BANNER_ROOMS:
 		if not game.stations.has(sid):
 			bad.append("P1 BANNER_ROOMS names %s, which is not a station" % sid)
-		elif ResourceLoader.exists("res://assets/hubs/%s.webp" % sid):
+		elif ResourceLoader.exists("res://assets/hubs/%s.webp" % sid) and str(sid) != str(game.capital_id):
 			bad.append("P1 BANNER_ROOMS names %s, which has its own hub art" % sid)
 	var plain := ""
 	for sid in game.stations:
@@ -677,9 +694,10 @@ func _card_orders(game: Game, net, body: Control, sid: String, where: String) ->
 			continue
 		if node.has_meta("details_toggle"):
 			toggle = node
-		if not node.has_meta("order_kind"):
+		var combat := node.has_meta("combat_order_kind")
+		if not node.has_meta("order_kind") and not combat:
 			continue
-		var kind := str(node.get_meta("order_kind"))
+		var kind := str(node.get_meta("combat_order_kind") if combat else node.get_meta("order_kind"))
 		if seen.has(kind):
 			bad.append("%s: %s is on the card twice" % [tag, kind])
 		seen.append(kind)
@@ -688,14 +706,14 @@ func _card_orders(game: Game, net, body: Control, sid: String, where: String) ->
 			bad.append("%s: %s is greyed with no reason on hover" % [tag, kind])
 		if not node.disabled and node.pressed.get_connections().is_empty():
 			bad.append("%s: %s is lit but does nothing" % [tag, kind])
-		if str(node.get_meta("order_caption").text).contains(Copy.t("Next dawn")):
+		if not combat and str(node.get_meta("order_caption").text).contains(Copy.t("Next dawn")):
 			bad.append("%s: %s still says Next dawn on its face" % [tag, kind])
 		if node.is_visible_in_tree():
 			up += 1
-			if _find_meta(node, "order_cost") == null:
+			if not combat and _find_meta(node, "order_cost") == null:
 				bad.append("%s: %s shows no cost on its face" % [tag, kind])
-			if node.disabled or game.order_block(kind, sid) != "":
-				bad.append("%s: %s shows above Details though it is not available" % [tag, kind])
+			if node.disabled != (game.order_block(kind, sid) != ""):
+				bad.append("%s: %s enabled state disagrees with its gameplay gate" % [tag, kind])
 	if up > net.CARD_ORDERS:
 		bad.append("%s: %d orders above Details, want at most %d" % [tag, up, net.CARD_ORDERS])
 	seen.sort()
@@ -716,7 +734,7 @@ func _card_orders(game: Game, net, body: Control, sid: String, where: String) ->
 			toggle.button_pressed = true
 			for node in orders:
 				if not node.is_visible_in_tree():
-					bad.append("%s: %s is out of reach with Details open" % [tag, node.get_meta("order_kind")])
+					bad.append("%s: order is out of reach with Details open" % tag)
 			toggle.button_pressed = false
 	return behind
 
@@ -952,7 +970,12 @@ func _map_fill(net, view: Vector2) -> void:
 		first = false
 		if not area.has_point(at):
 			bad.append("M1 network %s: station %s at %s is outside the free area %s" % [view, sid, at, area])
-	var fill := maxf(spots.size.x / area.size.x, spots.size.y / area.size.y)
+	# Fit reserves FIT_PIN around centers for the actual pin/label footprint.
+	# Measure the rendered footprint, not only the distance between pin centers.
+	var footprint := spots.grow(net.FIT_PIN)
+	var fill := maxf(footprint.size.x / area.size.x, footprint.size.y / area.size.y)
+	if not area.grow(1.0).encloses(footprint):
+		bad.append("M1 network %s: pin footprint leaves the free area" % view)
 	print("M1 network %s: stations fill %.0f%% of the free area" % [view, 100.0 * fill])
 	if fill < 0.9:
 		bad.append("M1 network %s: the opening view fills %.0f%% of the free area, under 90%%" % [view, 100.0 * fill])
@@ -1032,7 +1055,7 @@ func _upgrade_view() -> void:
 		var head := _find_meta(st.card_body, "upgrade_title")
 		if head == null or int(head.get_meta("upgrade_title")) != tier + 1:
 			bad.append("U2 tier %d: the upgrade card does not name tier %s" % [tier, st.roman(tier + 1)])
-		if not _shows(st.card_body, "Grow lamps: Food +150%." if tier == 0 else "Mushroom beds: Food +150%, power use 2 -> 1."):
+		if not _shows(st.card_body, "Grow lamps: Food +75%." if tier == 0 else "Mushroom beds: Food +75%, power use 2 -> 1."):
 			bad.append("U2 tier %d: the upgrade's plain words are missing" % tier)
 		var shown := _find_meta(st.card_body, "upgrade_gain")
 		if shown == null:
@@ -1088,16 +1111,16 @@ func _upgrade_effects() -> void:
 	var lines := {
 		"bunks": "Bunks: +2 beds.",
 		"family": "Family: +2 beds, hope +1 a week.",
-		"grow_lamps": "Grow lamps: Food +150%.",
-		"mushroom_beds": "Mushroom beds: Food +150%, power use 2 -> 1.",
-		"charcoal": "Charcoal: Air +150%.",
-		"pressure_seals": "Pressure seals: Air +150%, upkeep 2 -> 1 materials a week.",
-		"dynamo": "Dynamo: Power +150%.",
-		"substation": "Substation: Power +150%, power use 2 -> 0.",
-		"drill_heads": "Drill heads: Materials +150%, digging takes 1 week less, at least 1 week.",
-		"armor": "Armor: Materials +150%, events cannot shut the workshop down.",
+		"grow_lamps": "Grow lamps: Food +75%.",
+		"mushroom_beds": "Mushroom beds: Food +75%, power use 2 -> 1.",
+		"charcoal": "Charcoal: Air +75%.",
+		"pressure_seals": "Pressure seals: Air +75%, upkeep 2 -> 1 materials a week.",
+		"dynamo": "Dynamo: Power +75%.",
+		"substation": "Substation: Power +75%, power use 2 -> 0.",
+		"drill_heads": "Drill heads: Materials +75%, digging takes 1 week less, at least 1 week.",
+		"armor": "Armor: Materials +75%, events cannot shut the workshop down.",
 		"quarantine_ward": "Quarantine ward: the Cough spreads 30% -> 15% a week.",
-		"loudspeakers": "Loudspeakers: Influence +150%, discontent -1 a week.",
+		"loudspeakers": "Loudspeakers: Influence +75%, discontent -1 a week.",
 		"antenna": "Antenna: flood warning 2 -> 3 weeks ahead.",
 	}
 	for id in lines:

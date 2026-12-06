@@ -27,6 +27,7 @@ const OFFSETS := {
 const BUNKERS := ["archive", "vault", "signal", "oldcommand"]
 
 var _failed := false
+var _fixtures: Array[Node] = []
 
 
 class Host extends Node:
@@ -78,7 +79,7 @@ func _run() -> void:
 		quit(1)
 		return
 	var balance := FileAccess.get_file_as_string("res://data/balance.json")
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema %s" % str(Game.SAVE_SCHEMA))
 	if Game.DAWN_SOFT_STACK != ["rumor", "border.dawn_new", "rail", "homecoming"]:
 		_bad("soft dawn stack changed")
@@ -106,6 +107,14 @@ func _run() -> void:
 		_failed = true
 	else:
 		print("UI: ok")
+	_fixtures.reverse()
+	for fixture in _fixtures:
+		if is_instance_valid(fixture):
+			fixture.free()
+	_fixtures.clear()
+	ArtPack.release_runtime_caches()
+	for frame in 10:
+		await process_frame
 	if FileAccess.get_file_as_string("res://data/balance.json") != balance:
 		_bad("balance.json changed")
 	if _failed:
@@ -529,7 +538,7 @@ func _save(catalog: Catalog) -> bool:
 
 func _bounds() -> bool:
 	var src := FileAccess.get_file_as_string("res://sim/game.gd")
-	if src.find("const SAVE_SCHEMA := 27") < 0 or src.find("V19_ADDED") < 0 or src.find("V20_ADDED") < 0:
+	if src.find("const SAVE_SCHEMA := 28") < 0 or src.find("V19_ADDED") < 0 or src.find("V20_ADDED") < 0:
 		_bad("schema source")
 		return false
 	if src.find("\"sdays\"") < 0:
@@ -621,10 +630,12 @@ func _ui(catalog: Catalog) -> bool:
 	_touch(game, "chapel")
 	game.stations.chapel.known = false
 	var host := Host.new()
+	_fixtures.append(host)
 	host.game = game
 	host.body_font = load("res://assets/fonts/CourierPrime-Regular.ttf")
 	root.add_child(host)
 	var view := NetworkView.new()
+	_fixtures.append(view)
 	host.network_view = view
 	view.host = host
 	view.size = Vector2(1280, 720)
@@ -658,6 +669,7 @@ func _ui(catalog: Catalog) -> bool:
 		_bad("row ink")
 		return false
 	var tip: Control = row._make_custom_tooltip(row.tooltip_text)
+	_fixtures.append(tip)
 	var width := float(tip.get_meta("sday_tip_width", 999))
 	var tip_lab := _meta(tip, "sday_tip_line")
 	if width > 360.0 or tip_lab == null or str(tip_lab.text).find("\n") < 0:
@@ -771,6 +783,7 @@ func _ordered(view: NetworkView) -> bool:
 
 func _tally(host: Node, game: Game) -> bool:
 	var panel := ObserverPanel.new()
+	_fixtures.append(panel)
 	panel.size = Vector2(800, 720)
 	root.add_child(panel)
 	await process_frame
@@ -801,6 +814,7 @@ func _tally(host: Node, game: Game) -> bool:
 		_bad("tally focus rim")
 		return false
 	var tip: Control = tally._make_custom_tooltip(tally.tooltip_text)
+	_fixtures.append(tip)
 	var scroll := _find_meta(tip, "sday_tally_scroll")
 	if scroll == null or int(scroll.get_meta("sday_tally_cap", 0)) != 8:
 		_bad("SD-N4 scroll")

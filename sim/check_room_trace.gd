@@ -167,7 +167,7 @@ func _check_strings() -> bool:
 
 
 func _check_bounds() -> bool:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema is %s, want 27 (room trace stays in flags; 26 is shiftword_state)" % str(Game.SAVE_SCHEMA))
 		return false
 	if RoomTrace.map_mark() or RoomTrace.dawn_chip() or RoomTrace.joins_soft_dawn():
@@ -181,7 +181,7 @@ func _check_bounds() -> bool:
 		_bad("reader touches hope or stock")
 		return false
 	var game_src := FileAccess.get_file_as_string("res://sim/game.gd")
-	if game_src.find("const SAVE_SCHEMA := 27") < 0 or game_src.find("V21_ADDED") < 0 or game_src.find("V22_ADDED") < 0 or game_src.find("V23_ADDED") < 0 or game_src.find("V24_ADDED") < 0 or game_src.find("V25_ADDED") < 0 or game_src.find("V26_ADDED") < 0:
+	if game_src.find("const SAVE_SCHEMA := 28") < 0 or game_src.find("V21_ADDED") < 0 or game_src.find("V22_ADDED") < 0 or game_src.find("V23_ADDED") < 0 or game_src.find("V24_ADDED") < 0 or game_src.find("V25_ADDED") < 0 or game_src.find("V26_ADDED") < 0:
 		_bad("schema source")
 		return false
 	if game_src.find("const SAVE_SCHEMA := 21") >= 0 or game_src.find("const SAVE_SCHEMA := 26") >= 0:
@@ -341,7 +341,7 @@ func _check_lines(catalog: Catalog) -> bool:
 
 
 func _check_save(catalog: Catalog) -> bool:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("export schema")
 		return false
 	var game := _fresh(catalog)
@@ -416,13 +416,13 @@ func _check_save(catalog: Catalog) -> bool:
 		_bad("schema 21 accepted missing carry")
 		return false
 	var future := game.export_state()
-	future["schema"] = 28
+	future["schema"] = Game.SAVE_SCHEMA + 1
 	var too_new := Game.new()
 	too_new.catalog = catalog
 	if too_new.import_state(future):
-		_bad("schema 28 accepted")
+		_bad("future schema accepted")
 		return false
-	print("Save: ok (schema 25 round-trip, 20-24 keep present fields, 28 rejected)")
+	print("Save: ok (schema 25 round-trip, 20-24 keep present fields, future schema rejected)")
 	return true
 
 

@@ -16,6 +16,13 @@ const HAND_HOT_2X := Vector2(20, 4)
 const HI_DPI := 1.25
 
 
+static func reset() -> void:
+	# Input owns these textures outside the scene tree. Release them before the
+	# renderer shuts down, including screenshot/test windows and scene reloads.
+	Input.set_custom_mouse_cursor(null, Input.CURSOR_ARROW)
+	Input.set_custom_mouse_cursor(null, Input.CURSOR_POINTING_HAND)
+
+
 static func apply(win: Window = null) -> Dictionary:
 	return apply_at(display_scale(win))
 

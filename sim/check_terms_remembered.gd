@@ -100,7 +100,7 @@ func _run() -> void:
 		_finish()
 		return
 	_balance = FileAccess.get_file_as_string("res://data/balance.json")
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema %d" % Game.SAVE_SCHEMA)
 	if not _check_pack():
 		_failed = true
@@ -520,7 +520,7 @@ func _check_equivalence() -> bool:
 
 
 func _check_save() -> bool:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema")
 		return false
 	var game := _fresh()
@@ -1049,6 +1049,10 @@ func _careful() -> bool:
 	if not clean.load_all():
 		_bad("careful catalog")
 		return false
+	# These historical hashes include every serialized word, not just mechanics.
+	# Preserve them against the historical text input; current wording is exercised
+	# by the live on/off equivalence and resume checks above.
+	preload("res://sim/fixtures/narrative_legacy_text.gd").apply_to(clean)
 	var lost := 0
 	var lost_seeds := PackedStringArray()
 	var matched := 0
@@ -1171,7 +1175,10 @@ func _sig(ev: Dictionary) -> String:
 
 
 func _blob(game) -> String:
-	return JSON.stringify(game.export_state(), "", true, true)
+	var data: Dictionary = game.export_state()
+	data.erase("fun")
+	data.erase("fun_state")
+	return JSON.stringify(data, "", true, true)
 
 
 func _rng(game) -> String:

@@ -5,7 +5,14 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_release_polish.gd
 
 
-func _init() -> void:
+var _fixtures := Node.new()
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
 	var failed := false
 	if not _check_copy():
 		failed = true
@@ -19,6 +26,10 @@ func _init() -> void:
 		failed = true
 	if not _check_soft():
 		failed = true
+	_fixtures.free()
+	ArtPack.release_runtime_caches()
+	for frame in 10:
+		await process_frame
 	if failed:
 		print("RELEASE POLISH FAIL")
 		quit(1)
@@ -74,7 +85,9 @@ func _check_copy() -> bool:
 
 func _check_hud() -> bool:
 	var st = load("res://ui/station.gd").new()
+	_fixtures.add_child(st)
 	var panel: PanelContainer = st._top_bar()
+	st.add_child(panel)
 	var style := panel.get_theme_stylebox("panel") as StyleBoxFlat
 	var bad: PackedStringArray = []
 	if style == null or style.border_width_bottom != 1 or style.border_width_top != 0:
@@ -109,6 +122,7 @@ func _check_hud() -> bool:
 
 func _check_legend() -> bool:
 	var net = load("res://ui/network_view.gd").new()
+	_fixtures.add_child(net)
 	var keys: PackedStringArray = net.legend_row_keys()
 	var bad: PackedStringArray = []
 	for key in ["warmth", "deals", "pressure", "goods"]:
@@ -156,6 +170,7 @@ func _check_tips() -> bool:
 	game.orders_left = 0
 	var blocked: String = game.order_block("trade", "")
 	var net = load("res://ui/network_view.gd").new()
+	_fixtures.add_child(net)
 	var tip: String = net._order_tip(game, "trade", "", blocked)
 	var bad: PackedStringArray = []
 	if blocked == "" or tip == "":
@@ -171,6 +186,7 @@ func _check_tips() -> bool:
 	if live == "":
 		bad.append("live empty")
 	var st = load("res://ui/station.gd").new()
+	_fixtures.add_child(st)
 	net.host = st
 	var plate: StyleBoxFlat = net._order_tip_plate()
 	var family: StyleBoxFlat = st._tip_plate_style()
@@ -187,7 +203,9 @@ func _check_tips() -> bool:
 
 func _check_banner() -> bool:
 	var st = load("res://ui/station.gd").new()
+	_fixtures.add_child(st)
 	var band: Control = st._event_banner({"id": "rp_bare_band", "rp_skip_art": true})
+	st.add_child(band)
 	var bad: PackedStringArray = []
 	if band == null or band.custom_minimum_size.y < 72.0 or not bool(band.get_meta("banner", false)):
 		bad.append("band")

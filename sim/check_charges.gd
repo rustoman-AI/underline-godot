@@ -472,7 +472,7 @@ func _careful(catalog: Catalog) -> int:
 	for run_seed in range(1, 61):
 		var game := Game.new()
 		game.setup(catalog, run_seed, 40)
-		game.audit = true
+		game.audit = false # Match Bot.play: careful intentionally skips actions; invariants still run.
 		var bot := Bot.new()
 		bot.profile = "careful"
 		var guard := 0

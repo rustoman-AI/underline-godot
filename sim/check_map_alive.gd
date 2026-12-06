@@ -4,6 +4,9 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_map_alive.gd
 
 
+var _owned_nodes: Array[Node] = []
+
+
 func _init() -> void:
 	Copy.set_lang("en")
 	var catalog := Catalog.new()
@@ -24,6 +27,10 @@ func _init() -> void:
 		failed = true
 	if not _check_schema(catalog):
 		failed = true
+	for node in _owned_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_owned_nodes.clear()
 	if failed:
 		print("MAP ALIVE FAIL")
 		quit(1)
@@ -170,6 +177,7 @@ func _check_verbs(catalog: Catalog) -> bool:
 		print("Verbs: FAIL aid shown when every need is full")
 		return false
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	var foreign: Array = view.order_rows(game, false, "trampark")
 	var kinds: Array = []
 	for row in foreign:
@@ -212,6 +220,7 @@ func _check_intent(catalog: Catalog) -> bool:
 		print("Intent: FAIL preach chip")
 		return false
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	view.drain_map_playback(game)
 	if not game.map_playback.is_empty():
 		print("Intent: FAIL queue survived drain")
@@ -221,6 +230,7 @@ func _check_intent(catalog: Catalog) -> bool:
 		print("Intent: FAIL second queue")
 		return false
 	var desk := Desk.new()
+	_owned_nodes.append(desk)
 	desk.game = game
 	view.host = desk
 	# _draw_ink drains through _game() before it paints. Call that same step here so the

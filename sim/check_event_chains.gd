@@ -165,7 +165,8 @@ func _check_copy(catalog: Catalog) -> bool:
 		_ru(bad, body, id + " text")
 		var body_vo: Dictionary = vo.get("%s|body" % id, {})
 		if not body_vo.is_empty() and str(body_vo.get("en", "")) != body:
-			bad.append("%s body != vo" % id)
+			if not Voice.EVENT_VO_EXACT or not Voice.event_show("event", id, "body", body).is_empty():
+				bad.append("%s stale body VO would play" % id)
 		elif not body_vo.is_empty() and str(body_vo.get("ru", "")) != "" and _ru_of(body) != str(body_vo.get("ru", "")):
 			## Exact-match VO keeps a re-record whose Russian is not the live card. It stays silent until they match.
 			print("Copy: %s body ru differs (exact-match stays silent)" % id)
@@ -178,7 +179,8 @@ func _check_copy(catalog: Catalog) -> bool:
 				if row.is_empty():
 					bad.append("%s missing vo after %s" % [id, str(key)])
 				elif str(row.get("en", "")) != line:
-					bad.append("%s by %s != vo" % [id, str(key)])
+					if not Voice.EVENT_VO_EXACT or not Voice.event_show("event", id, "after_" + str(key), line).is_empty():
+						bad.append("%s stale follow VO would play" % id)
 				elif str(row.get("ru", "")) != "" and _ru_of(line) != str(row.get("ru", "")):
 					print("Copy: %s by %s ru differs (exact-match stays silent)" % [id, str(key)])
 		for choice in ev.get("choices", []):

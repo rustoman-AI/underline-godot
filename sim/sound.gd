@@ -284,6 +284,13 @@ static func room(type: String, open: bool) -> void:
 		type = ""
 	if type == "" and room_now == "" and not room_player.playing:
 		return
+	# Repeated close/hover events must not replace an active fade with an empty tween.
+	if type == "" and room_now == "":
+		if room_tween != null and room_tween.is_valid():
+			return
+		room_player.stop()
+		room_player.stream = null
+		return
 	if type != "" and type == room_now and open == room_open_now and room_player.playing:
 		return
 	room_open_now = open
@@ -393,6 +400,49 @@ static func voice_busy() -> bool:
 	if voice == null or voice.stream == null:
 		return false
 	return voice.playing or not voice_timer.is_stopped()
+
+
+static func shutdown_host(tree_host: Node) -> void:
+	if host != tree_host:
+		return
+	for player in players.values() + [ambient, drone, drip, radio_cue]:
+		if is_instance_valid(player):
+			player.stop()
+			player.stream = null
+	for tw in [room_tween, voice_tween, click_tween, drip_tween, radio_tween]:
+		if tw != null and tw.is_valid():
+			tw.kill()
+	room_tween = null
+	voice_tween = null
+	click_tween = null
+	drip_tween = null
+	radio_tween = null
+	if drip_timer != null:
+		drip_timer.stop()
+	if voice_timer != null:
+		voice_timer.stop()
+	if voice != null:
+		voice.stop()
+		voice.stream = null
+	if voice_tail != null:
+		voice_tail.stop()
+		voice_tail.stream = null
+	if room_player != null:
+		room_player.stop()
+		room_player.stream = null
+	players.clear()
+	variants.clear()
+	room_streams.clear()
+	ambient = null
+	drone = null
+	drip = null
+	drip_timer = null
+	room_player = null
+	radio_cue = null
+	voice = null
+	voice_timer = null
+	voice_tail = null
+	host = null
 
 
 static func apply_buses() -> void:

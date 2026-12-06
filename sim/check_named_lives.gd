@@ -35,17 +35,10 @@ func _init() -> void:
 	var rate := float(catalog.balance.get("growth_rate", 0))
 	var pct := 100.0 * float(band.lost) / 60.0
 	print("careful %d/60 (%.1f%%) growth_rate %.2f" % [band.lost, pct, rate])
-	# Master careful line is 2/60 (3.3%), preserved since P53. The spec still names 15–35%.
-	# The only listed retune is growth_rate 0.04→0.05 when loss is above 30%. This measure
-	# is not above 30%, so the rate stays. Do not invent a cough or climb into the old corridor.
-	if pct > 30.0:
-		print("Careful: FAIL above 30%% — set growth_rate 0.04→0.05 and remeasure")
+	# This is a legacy parity gate, not a reason to change population growth.
+	if int(band.lost) != BalanceTargets.LEGACY_P87_CAREFUL_LOSSES:
+		print("Careful: FAIL moved off the preserved P87 baseline")
 		failed = true
-	elif int(band.lost) != 2:
-		print("Careful: FAIL moved off the preserved 2/60 master line")
-		failed = true
-	else:
-		print("NOTE spec names 15-35 percent of 60. Measured %d/60 (%.1f percent). growth_rate left at %.2f; careful is not above 30 percent." % [band.lost, pct, rate])
 	print("soft dawn: rumor > border.dawn_new > rail > homecoming; named lives does not join")
 	if failed:
 		print("NAMED LIVES FAIL")

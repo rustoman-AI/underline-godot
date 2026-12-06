@@ -1,0 +1,1490 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "narrative_silence",
+      "title": {
+        "en": "Eleven Seconds Over Brooklyn",
+        "ru": "Одиннадцать секунд над Бруклином"
+      },
+      "text": {
+        "en": "Mara sets an oil lamp on an upturned cable drum while diesel exhaust curls along the ceiling. \"At twenty to four in the morning the sky over New York flashed white, every substation blew at once, and refinery smoke turned the avenues into poison,\" she says quietly, rubbing soot from her knuckles. \"Nobody who climbed the Coney stairs ever walked back down. Ten of us made it behind this welded bulkhead, boss. You ran the night shift before the Flash. Keep our air clean and our bellies fed, and maybe we live long enough to learn who locked Stillwell against us.\"",
+        "ru": "Мара ставит масляный фонарь на перевёрнутый кабельный барабан, пока под сводом тянется сизый выхлоп дизеля. «Без двадцати четыре утра небо над Нью Йорком вспыхнуло белым, подстанции сгорели разом, а едкий смог с нефтехранилищ выжег улицы», тихо говорит она, стирая копоть с костяшек. «Никто из поднявшихся по лестнице Кони назад не спустился. Нас десятеро за заваренным шлюзом, командир. До катастрофы ты вёл ночную смену. Дай людям чистый воздух и еду, а дальше разберёмся, кто запер перед нами Стиллуэлл»."
+      },
+      "choices": [
+        {
+          "id": "take_shift",
+          "label": {
+            "en": "Take responsibility for the shelter",
+            "ru": "Принять руководство убежищем"
+          },
+          "flag": "narrative_premise"
+        }
+      ],
+      "chain_only": true,
+      "major": false,
+      "weight": 0,
+      "banner": "origin_intro_silence",
+      "who": "Mara"
+    },
+    {
+      "id": "narrative_neighbors",
+      "title": {
+        "en": "Chalk Map on the Cable Drum",
+        "ru": "Меловая карта на барабане"
+      },
+      "text": {
+        "en": "Jonah unrolls a grease stained transit diagram across the crate and taps five junctions with his knife blade. \"Brooklyn split fast after the Stillwell gate order,\" he warns. \"Bernie Shaw's Depot switchmen keep generators running and want that gate order forgotten. Lionel Abelard's Iron Directorate holds the northern junctions at gunpoint. Dorothy Chen's Synod runs sickrooms and preaches that going up is sin, while the Sisters of the Garden tend their own quiet lamp farms. Marcel Toussaint's Free Exchange prices every crate, and Niki Ortega's Lamplighters walk the unguarded dark. Listen to every envoy, boss, and read the bill before you shake hands.\"",
+        "ru": "Джона расстилает на ящике засаленную схему линий и кончиком ножа отмечает пять узлов. «После приказа закрыть Стиллуэлл подземный Бруклин быстро раскололся», предупреждает он. «Стрелочники Депо Берни Шоу чинят дизели и хотят, чтобы о том приказе забыли. Железная Дирекция Лайонела Абеларда держит северные развилки под прицелом. Синод Дороти Чен лечит больных и зовёт подъём наверх грехом, а отдельная община Сестёр Сада молча растит зелень под лампами. Свободная Биржа Марселя Туссена торгует каждым ящиком, а Фонарщики Ники Ортеги водят людей сквозь тьму. Слушай всех послов, командир, но всегда проверяй цену сделки»."
+      },
+      "choices": [
+        {
+          "id": "read_terms",
+          "label": {
+            "en": "Meet our neighbors on our own terms",
+            "ru": "Говорить с соседями от имени станции"
+          },
+          "flag": "narrative_factions"
+        }
+      ],
+      "chain_only": true,
+      "major": false,
+      "weight": 0,
+      "banner": "dark",
+      "who": "Mara"
+    },
+    {
+      "id": "narrative_gate_call",
+      "title": {
+        "en": "A Voice on the Dead Wire",
+        "ru": "Голос в мёртвом проводе"
+      },
+      "banner": "dark",
+      "chain_only": true,
+      "major": false,
+      "weight": 0,
+      "who": "Watch",
+      "text": {
+        "en": "At dawn Nora Kim bursts from the junction box holding a battered field handset, her knuckles white around the cord. Static crackles, then a woman's voice breaks through over splashing water: \"Stillwell's inner gate has live current on the far side! Somebody is breathing in there while our children stand ankle deep in freezing water. Coney spur, do you hear me, or are you welding your doors shut like the rest of them?\" Jonah looks from the handset to you. \"That old gate order isn't history, boss. Somebody out there is still choosing who gets air.\"",
+        "ru": "На рассвете Нора Ким выбегает от распределительного щита со старой полевой трубкой, до белизны сжимая провод. Сквозь треск помех и плеск воды прорывается женский голос: «На внутренней решётке Стиллуэлла есть ток с той стороны! Там за дверью дышат живые люди, пока наши дети стоят по щиколотку в ледяной воде. Ветка Кони, вы слышите нас, или тоже заварили шлюз перед живыми?!» Джона переводит тяжёлый взгляд с трубки на вас: «Тот приказ вовсе не в прошлом, командир. Там до сих пор делят право на воздух»."
+      },
+      "choices": [
+        {
+          "id": "survey",
+          "label": {
+            "en": "Pay for a rescue route survey",
+            "ru": "Оплатить разведку пути для спасателей"
+          },
+          "cost": {
+            "materials": 3
+          },
+          "artifacts": {
+            "iron": 1
+          },
+          "flag": "narrative_gate_survey"
+        },
+        {
+          "id": "drop",
+          "label": {
+            "en": "Send food and record the survivors' account",
+            "ru": "Передать еду и записать рассказ выживших"
+          },
+          "cost": {
+            "food": 4
+          },
+          "artifacts": {
+            "words": 1
+          },
+          "flag": "narrative_gate_food"
+        },
+        {
+          "id": "hold",
+          "label": {
+            "en": "Record the location. Keep our gate closed",
+            "ru": "Записать место. Оставить свои ворота закрытыми"
+          },
+          "hope": -1,
+          "flag": "narrative_gate_closed"
+        }
+      ]
+    },
+    {
+      "id": "origin_p1_air",
+      "title": {
+        "en": "Soot in the Intake",
+        "ru": "Сажа в воздуховоде"
+      },
+      "text": {
+        "en": "Mara drops from the upper grate coughing black diesel soot into an oil rag while ten tired neighbors huddle on canvas bedrolls around our single roaring generator. \"Surface ash just plugged the vent shaft!\" she rasps, pointing her wrench at the empty excavated bay beside the dynamo. \"Carried canisters hold twelve air and the hand pump gives water, barely enough for a few days. Click an open bay on Level One right now, put ten materials into an Air Filter, end the week to finish it, and put a worker on the fans before we choke in our sleep!\"",
+        "ru": "Мара спрыгивает с верхней решётки, кашляя чёрной дизельной сажей в промасленную тряпку, пока десятеро выживших жмутся на брезентовых лежаках вокруг единственного ревущего генератора. «Пепел сверху намертво забил вытяжку!» хрипит она, указывая ключом в пустой расчищенный отсек. «В переносных баллонах двенадцать единиц воздуха, ручная колонка пока даёт воду, но этого хватит ненадолго. Выбери свободный отсек первого яруса, вложи десять материалов в воздушный фильтр, заверши неделю и поставь человека к вентиляторам, пока мы не задохнулись во сне!»"
+      },
+      "choices": [
+        {
+          "id": "open_locker",
+          "label": {
+            "en": "Open the filter kit and start Phase 1",
+            "ru": "Взять комплект фильтра и начать первый этап"
+          },
+          "flag": "origin_p1_briefed"
+        }
+      ],
+      "chain_only": true,
+      "major": false,
+      "weight": 0,
+      "banner": "tools",
+      "who": "Mara"
+    },
+    {
+      "id": "origin_p2_food_bunks",
+      "title": {
+        "en": "Clean Air and Cold Concrete",
+        "ru": "Чистый воздух и ледяной бетон"
+      },
+      "text": {
+        "en": "Fresh air finally hums through the overhead duct, clearing the blue diesel haze. Salty Maggie drags back a stiff tarpaulin on the siding track and grins over an abandoned maintenance cart loaded with twelve materials, while Ruth kneels beside Drew, whose hands shake from sleeping on wet concrete. \"People can breathe again, boss,\" Mara says, wiping sweat from her brow. \"Give me eighteen materials in an open bay to start Hydroponics or Quarters, and my crew will raise both rooms together by week's end so everyone gets warm soup and real bunks off the stone.\"",
+        "ru": "Чистый воздух наконец гудит в коробах под потолком, разгоняя сизую дизельную гарь. Солёная Мэгги сдёргивает мёрзлый брезент на боковом пути, открывая ремонтный вагончик и двенадцать материалов внутри, а Рут растирает озябшие руки соседей, ночевавших на сыром бетоне. «Дышать теперь можно полной грудью, командир», говорит Мара, вытирая лоб. «Заложи гидропонику или жилой отсек в свободном зале: если наберём восемнадцать материалов, бригада за одну неделю поднимет оба отсека сразу, чтобы дать людям горячую зелень и настоящие койки»."
+      },
+      "choices": [
+        {
+          "id": "plan_bays",
+          "label": {
+            "en": "Haul the cart scrap and restore food and bunks",
+            "ru": "Забрать материалы и поднять ферму с жильём"
+          },
+          "flag": "origin_p2_briefed"
+        }
+      ],
+      "chain_only": true,
+      "major": false,
+      "weight": 0,
+      "banner": "sleep",
+      "who": "Mara"
+    },
+    {
+      "id": "origin_p3_workshop",
+      "title": {
+        "en": "Behind the Traction Locker",
+        "ru": "Находка за тяговым шкафом"
+      },
+      "text": {
+        "en": "Green shoots catch the grow lamps and the last damp floor mats are rolled away into proper bunks. Down on the track bed, Jonah wedges a crowbar into a rusted traction locker, wrenching out twelve materials in copper busbars and bolts, then freezes with a wax sealed folder in his fist. \"Look at the date stamp on this Stillwell paper,\" Jonah mutters, lowering his voice so the bunks won't hear. \"First get a Workshop built for eight materials so Mara can forge our own spare parts. Then step into the office and read what they hid behind that steel frame.\"",
+        "ru": "Под тёплыми лампами тянутся первые всходы, а люди наконец переселились с бетона на сухие койки. Внизу у рельсов Джона ломом вскрывает ржавый тяговый шкаф, доставая двенадцать материалов медной шины и крепежа, и вдруг замирает с вощёной папкой в кулаке. «Ты только взгляни на дату штампа Стиллуэлла», вполголоса роняет Джона, косясь на спальный отсек. «Сперва заложи мастерскую за восемь материалов, чтобы Мара точила свои запчасти. А следом открой эту папку и реши, что нам делать с такой находкой»."
+      },
+      "choices": [
+        {
+          "id": "open_traction",
+          "label": {
+            "en": "Set up the Workshop bench",
+            "ru": "Оборудовать мастерскую"
+          },
+          "flag": "origin_p3_briefed"
+        }
+      ],
+      "chain_only": true,
+      "major": false,
+      "weight": 0,
+      "banner": "tools",
+      "who": "Jonah"
+    },
+    {
+      "id": "origin_p4_gate_radio",
+      "title": {
+        "en": "Sparks on the Coney Gate",
+        "ru": "Искры на воротах Кони"
+      },
+      "text": {
+        "en": "Sparks shower the wet tiles as Jonah cuts the weld seam off the outer bulkhead, salvaging six materials and throwing open the main Coney Platform with twelve permanent bunks. Cold draft rolls in from the dark Brooklyn tracks, carrying a faint sixty cycle hum along the signal cable. Inez Calder steps to the turnstiles, holding a coiled copper lead to her ear. \"Stations are talking out there in the dark,\" she breathes. \"Build me a Radio Room for twelve materials and put an operator on the dial. It's time Coney answered the line.\"",
+        "ru": "Снопы искр осыпают мокрый кафель: Джона срезает сварной шов на внешнем шлюзе, собирая шесть материалов и открывая главную платформу Кони на двенадцать постоянных мест. Из чёрного тоннеля тянет сквозняком, а по сигнальному кабелю идёт едва слышный гул несущей частоты. Инес Кальдер подходит к турникетам, прижимая к уху виток медной жилы: «В темноте переговариваются соседние станции. Построй радиорубку за двенадцать материалов и посади радиста к приёмнику. Пора Кони выйти в эфир»."
+      },
+      "choices": [
+        {
+          "id": "wire_radio",
+          "label": {
+            "en": "Wire the Radio Room and open the lines",
+            "ru": "Построить радиорубку и открыть линии"
+          },
+          "flag": "origin_p4_briefed"
+        }
+      ],
+      "chain_only": true,
+      "major": false,
+      "weight": 0,
+      "banner": "headphones",
+      "who": "Inez"
+    }
+  ],
+  "rules": {
+    "lamps": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "hydroponics"
+      ],
+      "residents": [
+        "mara"
+      ]
+    },
+    "lamps_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lamps"
+      ],
+      "residents": [
+        "mara"
+      ]
+    },
+    "refugees": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "refugees_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "refugees"
+      ]
+    },
+    "clog": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "air_filter"
+      ],
+      "residents": [
+        "mara"
+      ]
+    },
+    "clog_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "clog"
+      ],
+      "residents": [
+        "mara"
+      ]
+    },
+    "quarrel": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "jonah",
+        "owen"
+      ]
+    },
+    "quarrel_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "quarrel"
+      ],
+      "residents": [
+        "jonah",
+        "owen"
+      ]
+    },
+    "preacher": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "ellis"
+      ]
+    },
+    "preacher_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "preacher"
+      ],
+      "residents": [
+        "ellis"
+      ]
+    },
+    "smuggler": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "fran"
+      ]
+    },
+    "smuggler_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "smuggler"
+      ],
+      "residents": [
+        "fran"
+      ]
+    },
+    "rumble": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "lila"
+      ]
+    },
+    "rumble_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "rumble"
+      ],
+      "residents": [
+        "lila"
+      ]
+    },
+    "static": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "june"
+      ]
+    },
+    "static_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "static"
+      ],
+      "residents": [
+        "june"
+      ]
+    },
+    "market_food": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "benny"
+      ]
+    },
+    "market_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "market_food"
+      ],
+      "residents": [
+        "benny"
+      ]
+    },
+    "desertion": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "desertion_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "desertion"
+      ]
+    },
+    "wire": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "mara"
+      ]
+    },
+    "cough": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "ruth"
+      ]
+    },
+    "cough_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "cough"
+      ],
+      "residents": [
+        "ruth"
+      ]
+    },
+    "leak": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "quarters"
+      ],
+      "residents": [
+        "pete"
+      ]
+    },
+    "leak_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "leak"
+      ],
+      "residents": [
+        "pete"
+      ]
+    },
+    "nightshift": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "hal"
+      ]
+    },
+    "ration": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "owen"
+      ]
+    },
+    "tools": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "workshop"
+      ],
+      "residents": [
+        "samira"
+      ]
+    },
+    "bunks": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "quarters"
+      ],
+      "residents": [
+        "ada"
+      ]
+    },
+    "salt": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "nora"
+      ]
+    },
+    "scrap": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "vic"
+      ]
+    },
+    "overtime": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "rob"
+      ]
+    },
+    "hymn": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "tess"
+      ]
+    },
+    "drill": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "paul"
+      ]
+    },
+    "toll": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "toll_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "toll"
+      ]
+    },
+    "toll_last": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "toll_next"
+      ]
+    },
+    "knock": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "leo"
+      ]
+    },
+    "knock_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "knock"
+      ],
+      "residents": [
+        "leo"
+      ]
+    },
+    "knock_last": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "knock_next"
+      ]
+    },
+    "loan": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "benny"
+      ]
+    },
+    "loan_next": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "loan"
+      ],
+      "residents": [
+        "benny"
+      ]
+    },
+    "stores_turn": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "kim"
+      ]
+    },
+    "diesel": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "mina"
+      ]
+    },
+    "ration_coat": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "chris",
+        "drew"
+      ]
+    },
+    "armband": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "owen"
+      ]
+    },
+    "two_portions": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "kim"
+      ]
+    },
+    "breathers_price": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "the_list": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st1_first_paper": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st1_counting": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st1_names": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st1_floor_rumor": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st1_story_night": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st1_child": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st2_depot_honest": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "depot"
+      ],
+      "completed": [
+        "st1_first_paper"
+      ]
+    },
+    "st2_depot_dirty": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "depot"
+      ],
+      "completed": [
+        "st1_first_paper"
+      ]
+    },
+    "st2_dir_honest": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "directorate"
+      ]
+    },
+    "st2_dir_dirty": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "directorate"
+      ]
+    },
+    "st2_synod_honest": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "synod"
+      ]
+    },
+    "st2_synod_dirty": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "synod"
+      ],
+      "completed": [
+        "lc_synod_accepted"
+      ]
+    },
+    "st2_exchange_honest": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "exchange"
+      ]
+    },
+    "st2_exchange_dirty": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "exchange"
+      ]
+    },
+    "st2_lamp_honest": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "black_flag"
+      ]
+    },
+    "st2_lamp_dirty": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "black_flag"
+      ]
+    },
+    "st3_floor": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "st1_first_paper"
+      ]
+    },
+    "st3_quarantine": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st3_observatory": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st3_decision": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "st1_first_paper"
+      ]
+    },
+    "st1_dosimeter": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st1_substation": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "st2_scrap_iron": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "lc_depot_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "depot"
+      ]
+    },
+    "lc_depot_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "depot"
+      ]
+    },
+    "lc_directorate_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "directorate"
+      ]
+    },
+    "lc_directorate_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "directorate"
+      ]
+    },
+    "lc_synod_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "synod"
+      ]
+    },
+    "lc_synod_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "synod"
+      ]
+    },
+    "lc_exchange_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "exchange"
+      ]
+    },
+    "lc_exchange_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "exchange"
+      ]
+    },
+    "lc_lamp_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "black_flag"
+      ]
+    },
+    "lc_lamp_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "audiences": [
+        "black_flag"
+      ]
+    },
+    "lc2_depot_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_depot_accepted"
+      ],
+      "audiences": [
+        "depot"
+      ]
+    },
+    "lc2_depot_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_depot_refused"
+      ],
+      "audiences": [
+        "depot"
+      ]
+    },
+    "lc2_directorate_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_directorate_accepted"
+      ],
+      "audiences": [
+        "directorate"
+      ]
+    },
+    "lc2_directorate_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_directorate_refused"
+      ],
+      "audiences": [
+        "directorate"
+      ]
+    },
+    "lc2_synod_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_synod_accepted"
+      ],
+      "audiences": [
+        "synod"
+      ]
+    },
+    "lc2_synod_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_synod_refused"
+      ],
+      "audiences": [
+        "synod"
+      ]
+    },
+    "lc2_exchange_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_exchange_accepted"
+      ],
+      "audiences": [
+        "exchange"
+      ]
+    },
+    "lc2_exchange_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_exchange_refused"
+      ],
+      "audiences": [
+        "exchange"
+      ]
+    },
+    "lc2_lamp_accepted": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_lamp_accepted"
+      ],
+      "audiences": [
+        "black_flag"
+      ]
+    },
+    "lc2_lamp_refused": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "lc_lamp_refused"
+      ],
+      "audiences": [
+        "black_flag"
+      ]
+    },
+    "inez_count": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "inez"
+      ]
+    },
+    "leo_torch": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "leo",
+        "samira"
+      ]
+    },
+    "fran_crate": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "fran"
+      ]
+    },
+    "birth": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "recent_birth": 2
+    },
+    "graves": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "min_deaths": 1
+    },
+    "ration_card": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "wet_boots": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "quiet_letter": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "old_diary": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "coney_errand": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "chris"
+      ]
+    },
+    "maggie_salt": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "mina"
+      ]
+    },
+    "bait_throw": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "kim"
+      ]
+    },
+    "barnum_cabinet": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "drew"
+      ]
+    },
+    "sylvia_tide": {
+      "flags": [
+        "narrative_factions"
+      ]
+    },
+    "chalk_marks": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "fran"
+      ]
+    },
+    "silent_car": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "leo"
+      ]
+    },
+    "mold_cart": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "air_filter"
+      ],
+      "residents": [
+        "ada"
+      ]
+    },
+    "shift_trade": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "vic"
+      ]
+    },
+    "pickle_stamp": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "samira"
+      ]
+    },
+    "wet_bunk": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "quarters"
+      ],
+      "residents": [
+        "nora"
+      ]
+    },
+    "vent_prayer": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "ellis"
+      ]
+    },
+    "crate_blank": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "benny"
+      ]
+    },
+    "filter_mesh": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "air_filter"
+      ],
+      "residents": [
+        "mara"
+      ]
+    },
+    "shelf_feud": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "quarters"
+      ],
+      "residents": [
+        "tess",
+        "vic"
+      ]
+    },
+    "fever_lamp": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "hal",
+        "ruth"
+      ]
+    },
+    "count_short": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "workshop"
+      ],
+      "residents": [
+        "hal"
+      ]
+    },
+    "cold_rail": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "owen"
+      ]
+    },
+    "rust_water": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "inez"
+      ]
+    },
+    "shoe_gate": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "june"
+      ]
+    },
+    "belt_squeal": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "pete"
+      ]
+    },
+    "synod_sheet": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "rooms": [
+        "quarters"
+      ],
+      "residents": [
+        "lila"
+      ]
+    },
+    "side_door": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "jonah"
+      ]
+    },
+    "frost_glass": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "paul"
+      ]
+    },
+    "name_scrubbed": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "benny"
+      ]
+    },
+    "twin_marks": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "tess"
+      ]
+    },
+    "warm_smell": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "residents": [
+        "mara"
+      ]
+    },
+    "fun_open_w1_relay": {
+      "flags": [
+        "narrative_premise"
+      ]
+    },
+    "fun_open_w2_signal": {
+      "flags": [
+        "narrative_premise"
+      ]
+    },
+    "fun_open_relay_arrears": {
+      "flags": [
+        "narrative_premise"
+      ]
+    },
+    "narrative_gate_call": {
+      "flags": [
+        "narrative_factions"
+      ],
+      "completed": [
+        "st1_first_paper"
+      ],
+      "min_week": 7
+    }
+  },
+  "campaign_origin": {
+    "status": "implemented",
+    "default": "classic",
+    "skip_prologue": "classic",
+    "target_survivors": 10,
+    "prologue_weeks": [
+      1,
+      4
+    ],
+    "ui_default": "from_one"
+  },
+  "goals": {
+    "act1": {
+      "en": "Act I: Secure the shelter and trace the Stillwell order.",
+      "ru": "Акт I: Обеспечить убежище и выяснить происхождение приказа."
+    },
+    "act2": {
+      "en": "Act II: Verify the evidence and find a route beyond this shelter.",
+      "ru": "Акт II: Проверить доказательства и найти путь из убежища."
+    },
+    "act3": {
+      "en": "Act III: Choose a future the station can survive.",
+      "ru": "Акт III: Выбрать будущее, которое станция сможет выдержать."
+    },
+    "opening": {
+      "en": "Act I: Keep the shelter breathing. Secure food and beds.",
+      "ru": "Акт I: Обеспечить людям воздух, еду и ночлег."
+    }
+  },
+  "art": {
+    "lamps": "lamps",
+    "refugees": "refugees",
+    "clog": "clog",
+    "quarrel": "quarrel",
+    "preacher": "preacher",
+    "smuggler": "smuggler",
+    "rumble": "rumble",
+    "static": "static",
+    "market_food": "market_food",
+    "desertion": "desertion",
+    "wire": "dark",
+    "cough": "cough",
+    "leak": "flood",
+    "nightshift": "brownout",
+    "ration": "ration",
+    "tools": "tools",
+    "bunks": "sleep",
+    "salt": "hunger",
+    "scrap": "scrap",
+    "overtime": "labor",
+    "hymn": "chapel",
+    "drill": "labor",
+    "lamps_next": "lamps_next",
+    "refugees_next": "refugees_next",
+    "clog_next": "clog",
+    "quarrel_next": "quarrel",
+    "preacher_next": "preacher_next",
+    "smuggler_next": "smuggler_next",
+    "rumble_next": "rumble_next",
+    "static_next": "static",
+    "market_next": "market_next",
+    "desertion_next": "desertion_next",
+    "cough_next": "cough",
+    "leak_next": "flood",
+    "toll": "toll",
+    "toll_next": "toll_next",
+    "toll_last": "toll_last",
+    "knock": "knock",
+    "knock_next": "knock_next",
+    "knock_last": "knock_last",
+    "loan": "loan",
+    "loan_next": "loan_next",
+    "stores_turn": "stores_turn",
+    "diesel": "diesel",
+    "ration_coat": "ration_coat",
+    "armband": "armband",
+    "two_portions": "two_portions",
+    "breathers_price": "breathers_price",
+    "the_list": "the_list",
+    "st1_first_paper": "first_paper",
+    "st1_counting": "dark",
+    "st1_names": "dark",
+    "st1_floor_rumor": "dark",
+    "st1_story_night": "dark",
+    "st1_child": "dark",
+    "st2_depot_honest": "dark",
+    "st2_depot_dirty": "dark",
+    "st2_dir_honest": "dark",
+    "st2_dir_dirty": "dark",
+    "st2_synod_honest": "chapel",
+    "st2_synod_dirty": "chapel",
+    "st2_exchange_honest": "dark",
+    "st2_exchange_dirty": "dark",
+    "st2_lamp_honest": "tools",
+    "st2_lamp_dirty": "tools",
+    "st3_floor": "dark",
+    "st3_quarantine": "dark",
+    "st3_observatory": "dark",
+    "st3_decision": "dark",
+    "st1_dosimeter": "dark",
+    "st1_substation": "tools",
+    "st2_scrap_iron": "peddler_sled",
+    "lc_depot_accepted": "dark",
+    "lc_depot_refused": "dark",
+    "lc_directorate_accepted": "dark",
+    "lc_directorate_refused": "dark",
+    "lc_synod_accepted": "chapel",
+    "lc_synod_refused": "chapel",
+    "lc_exchange_accepted": "dark",
+    "lc_exchange_refused": "dark",
+    "lc_lamp_accepted": "tools",
+    "lc_lamp_refused": "tools",
+    "lc2_depot_accepted": "dark",
+    "lc2_depot_refused": "dark",
+    "lc2_directorate_accepted": "dark",
+    "lc2_directorate_refused": "dark",
+    "lc2_synod_accepted": "chapel",
+    "lc2_synod_refused": "chapel",
+    "lc2_exchange_accepted": "dark",
+    "lc2_exchange_refused": "dark",
+    "lc2_lamp_accepted": "tools",
+    "lc2_lamp_refused": "tools",
+    "inez_count": "dark",
+    "leo_torch": "dark",
+    "fran_crate": "dark",
+    "birth": "dark",
+    "graves": "dark",
+    "ration_card": "hunger",
+    "wet_boots": "dark",
+    "quiet_letter": "dark",
+    "old_diary": "dark",
+    "coney_errand": "dark",
+    "maggie_salt": "hunger",
+    "bait_throw": "dark",
+    "barnum_cabinet": "dark",
+    "sylvia_tide": "dark",
+    "chalk_marks": "dark",
+    "silent_car": "dark",
+    "mold_cart": "dark",
+    "shift_trade": "dark",
+    "pickle_stamp": "dark",
+    "wet_bunk": "sleep",
+    "vent_prayer": "chapel",
+    "crate_blank": "dark",
+    "filter_mesh": "tools",
+    "shelf_feud": "quarrel",
+    "fever_lamp": "tools",
+    "count_short": "dark",
+    "cold_rail": "dark",
+    "rust_water": "dark",
+    "shoe_gate": "dark",
+    "belt_squeal": "tools",
+    "synod_sheet": "chapel",
+    "side_door": "dark",
+    "frost_glass": "dark",
+    "name_scrubbed": "dark",
+    "twin_marks": "dark",
+    "warm_smell": "dark",
+    "fun_open_w1_relay": "tools",
+    "fun_open_w2_signal": "dark",
+    "fun_open_relay_arrears": "tools",
+    "narrative_silence": "origin_intro_silence",
+    "origin_p1_air": "tools",
+    "origin_p2_food_bunks": "sleep",
+    "origin_p3_workshop": "tools",
+    "origin_p4_gate_radio": "headphones"
+  },
+  "messages": {
+    "truth_locked": {
+      "en": "The evidence journal opens when we recover our first document. For now, keep the shelter running.",
+      "ru": "Раздел доказательств откроется после находки первого документа. Пока нужно обеспечить убежище."
+    },
+    "tools_locked": {
+      "en": "This part of station work opens later in the first weeks. Finish the current shelter task first.",
+      "ru": "Эта возможность откроется в первые недели. Сначала разберитесь с текущей задачей убежища."
+    }
+  }
+}

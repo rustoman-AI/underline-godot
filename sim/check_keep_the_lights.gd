@@ -194,6 +194,7 @@ func _isolate(game: Game) -> Game:
 	ghost.net_rng.state = game.net_rng.state
 	ghost.check_rng.state = game.check_rng.state
 	ghost.story_rng.state = game.story_rng.state
+	ghost.fun_rng.state = game.fun_rng.state
 	return ghost
 
 
@@ -228,7 +229,7 @@ func _flags(game: Game) -> Array:
 
 
 func _rng(game: Game) -> String:
-	return "%s|%s|%s|%s|%s" % [game.rng.state, game.crunch_rng.state, game.net_rng.state, game.check_rng.state, game.story_rng.state]
+	return "%s|%s|%s|%s|%s|%s" % [game.rng.state, game.crunch_rng.state, game.net_rng.state, game.check_rng.state, game.story_rng.state, game.fun_rng.state]
 
 
 func _dark_of(game: Game, order: Array) -> Array:
@@ -273,7 +274,7 @@ func _strings() -> void:
 
 
 func _schema() -> void:
-	_ok(Game.SAVE_SCHEMA == 27, "schema %s" % str(Game.SAVE_SCHEMA))
+	_ok(Game.SAVE_SCHEMA == 28, "schema %s" % str(Game.SAVE_SCHEMA))
 	for key in Game.PERSIST:
 		_ok(not str(key).begins_with("cutplan"), "persist " + str(key))
 	var game := _boot()

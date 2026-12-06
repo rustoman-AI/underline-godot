@@ -54,6 +54,9 @@ class Host extends Node:
 var _failed := false
 
 
+var _owned_nodes: Array[Node] = []
+
+
 func _init() -> void:
 	call_deferred("_run")
 
@@ -64,10 +67,11 @@ func _run() -> void:
 	var catalog := Catalog.new()
 	if not catalog.load_all():
 		print("SCARS FAIL catalog")
+		_cleanup_owned()
 		quit(1)
 		return
 	var balance := FileAccess.get_file_as_string("res://data/balance.json")
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema %s" % str(Game.SAVE_SCHEMA))
 	if Game.DAWN_SOFT_STACK != ["rumor", "border.dawn_new", "rail", "homecoming"]:
 		_bad("soft dawn stack changed")
@@ -95,15 +99,18 @@ func _run() -> void:
 		_bad("balance.json changed")
 	if _failed:
 		print("SCARS FAIL")
+		_cleanup_owned()
 		quit(1)
 		return
 	if not _careful(catalog):
 		print("SCARS FAIL")
+		_cleanup_owned()
 		quit(1)
 		return
 	if FileAccess.get_file_as_string("res://data/balance.json") != balance:
 		print("SCARS FAIL")
 		print("FAIL balance.json changed during careful")
+		_cleanup_owned()
 		quit(1)
 		return
 	Scars.enabled = true
@@ -112,6 +119,7 @@ func _run() -> void:
 	elif _shots_saved > 0:
 		print("SCARS SHOTS %d %s" % [_shots_saved, _shot_dir()])
 	print("SCARS OK")
+	_cleanup_owned()
 	quit(0)
 
 
@@ -198,6 +206,7 @@ func _rules(catalog: Catalog) -> bool:
 		_bad("edge key drifted")
 		return false
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	if view._edge_key(home, nbr) != Scars.edge_id(home, nbr):
 		_bad("network edge key drifted")
 		return false
@@ -522,7 +531,7 @@ func _foreign_pair(game: Game) -> Array:
 
 func _save(catalog: Catalog) -> bool:
 	var src := FileAccess.get_file_as_string("res://sim/game.gd")
-	if src.find("const SAVE_SCHEMA := 27") < 0 or src.find("V19_ADDED") < 0 or src.find("V20_ADDED") < 0 or src.find("V21_ADDED") < 0 or src.find("V22_ADDED") < 0 or src.find("V23_ADDED") < 0 or src.find("V24_ADDED") < 0:
+	if src.find("const SAVE_SCHEMA := 28") < 0 or src.find("V19_ADDED") < 0 or src.find("V20_ADDED") < 0 or src.find("V21_ADDED") < 0 or src.find("V22_ADDED") < 0 or src.find("V23_ADDED") < 0 or src.find("V24_ADDED") < 0:
 		_bad("schema source")
 		return false
 	if src.find("\"sdays\"") < 0 or src.find("\"carry\"") < 0 or src.find("\"echoes\"") < 0 or src.find("\"rival_log\"") < 0 or src.find("\"callers\"") < 0 or src.find("\"scars\"") < 0:
@@ -646,11 +655,11 @@ func _save(catalog: Catalog) -> bool:
 		_bad("bad kind accepted")
 		return false
 	var future := game.export_state()
-	future["schema"] = 28
+	future["schema"] = Game.SAVE_SCHEMA + 1
 	var too_new := Game.new()
 	too_new.catalog = catalog
 	if too_new.import_state(future):
-		_bad("schema 28 accepted")
+		_bad("future schema accepted")
 		return false
 	var no_carry := game.export_state()
 	no_carry.erase("carry")
@@ -802,9 +811,11 @@ func _ui(catalog: Catalog) -> bool:
 		_bad("toll preface " + Toll.edge_state(game, sid, far))
 		return false
 	var host := Host.new()
+	_owned_nodes.append(host)
 	host.game = game
 	root.add_child(host)
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	view.host = host
 	view.size = Vector2(1280, 720)
 	root.add_child(view)
@@ -1214,3 +1225,10 @@ func _careful(catalog: Catalog) -> bool:
 		print("Careful on=%s: 60/60 lost %d" % [str(on), lost])
 	Scars.enabled = true
 	return true
+
+
+func _cleanup_owned() -> void:
+	for node in _owned_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_owned_nodes.clear()

@@ -91,6 +91,8 @@ func _run() -> void:
 func _finish() -> void:
 	if is_instance_valid(st):
 		st.free()
+	for frame in 10:
+		await process_frame
 	_wipe(ProjectSettings.globalize_path(SCRATCH))
 	Copy.set_lang("en")
 	if bad.is_empty():
@@ -1028,7 +1030,7 @@ func _section_13() -> void:
 
 
 func _section_14() -> void:
-	if Game.SAVE_SCHEMA != 27:
+	if Game.SAVE_SCHEMA != 28:
 		_bad("schema %s" % str(Game.SAVE_SCHEMA))
 	print("SECTION 14 schema %d; sibling gates are separate processes" % Game.SAVE_SCHEMA)
 

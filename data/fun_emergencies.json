@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "levers": [
+    {
+      "id": "overtime",
+      "icon": "res://assets/icons/actions/lever_overtime.png",
+      "vo_trigger": "emergency.overtime.activated",
+      "title": {
+        "en": "Overtime shift",
+        "ru": "Сверхурочная смена"
+      },
+      "relief": {
+        "en": "Push one staffed productive room tonight with existing yield bonus and accident risk.",
+        "ru": "Усилить одну рабочую комнату на ночь с обычной прибавкой и риском аварии."
+      },
+      "bill": {
+        "en": "Due in week {w1}: discontent +3.",
+        "ru": "Счёт на неделе {w1}: недовольство +3."
+      }
+    },
+    {
+      "id": "ration_cut",
+      "icon": "res://assets/icons/actions/lever_rations.png",
+      "vo_trigger": "emergency.rations.activated",
+      "title": {
+        "en": "Ration cut",
+        "ru": "Урезанный паёк"
+      },
+      "relief": {
+        "en": "Cut meal draw by 20 percent tonight, saving up to 6 food.",
+        "ru": "Снизить расход еды сегодня на 20 процентов, до 6 единиц экономии."
+      },
+      "bill": {
+        "en": "Due in week {w1}: hope drops 2, discontent +3. Due in week {w2}: discontent +2.",
+        "ru": "На неделе {w1}: надежда ниже на 2, недовольство +3. На неделе {w2}: недовольство +2."
+      }
+    },
+    {
+      "id": "forced_salvage",
+      "icon": "res://assets/icons/actions/lever_salvage.png",
+      "vo_trigger": "emergency.salvage.activated",
+      "title": {
+        "en": "Forced salvage",
+        "ru": "Срочный разбор"
+      },
+      "relief": {
+        "en": "Gain 6 materials right now by sending one healthy free worker into the dark shafts.",
+        "ru": "Получить 6 материалов сразу, отправив одного свободного работника в тёмные шахты."
+      },
+      "bill": {
+        "en": "Due in week {w1}: discontent +4. {person} returns at dawn of week {w2}.",
+        "ru": "На неделе {w1}: недовольство +4. {person} вернётся на рассвете недели {w2}."
+      }
+    }
+  ]
+}

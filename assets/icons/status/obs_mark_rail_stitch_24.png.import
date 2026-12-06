@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8a894ff3884a"
+uid="uid://8baa4ff3884a"
 path="res://.godot/imported/obs_mark_rail_stitch_24.png-8a894ff3884ad364e360b8841f24fdf1.ctex"
 metadata={
 "vram_texture": false
@@ -14,7 +14,6 @@ source_file="res://assets/icons/status/obs_mark_rail_stitch_24.png"
 dest_files=["res://.godot/imported/obs_mark_rail_stitch_24.png-8a894ff3884ad364e360b8841f24fdf1.ctex"]
 
 [params]
-
 
 compress/mode=0
 compress/high_quality=false

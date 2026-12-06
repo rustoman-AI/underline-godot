@@ -7,6 +7,16 @@ static var missing := PackedStringArray()
 static var _textures: Dictionary = {}
 static var _fonts: Dictionary = {}
 static var _icons: Dictionary = {}
+static var _event_plates: Dictionary = {}
+
+
+## Drop cached GPU/font references while the renderer is still alive.
+## Controls retain their own resources; a new station repopulates these lazily.
+static func release_runtime_caches() -> void:
+	_icons.clear()
+	_textures.clear()
+	_fonts.clear()
+	missing.clear()
 
 static func note(path: String) -> void:
 	if path == "" or missing.has(path):
@@ -60,13 +70,29 @@ static func has_event_art(event_id: String) -> bool:
 	return textures().has("res://assets/events/%s.webp" % event_id)
 
 
-## Plate, then the event tag's mood, then event_{hash%8} from MOOD_PLATES.
+static func _art_stem(raw: String) -> String:
+	var clean := raw.strip_edges()
+	if clean.begins_with("res://assets/events/") and clean.ends_with(".webp"):
+		return clean.trim_prefix("res://assets/events/").trim_suffix(".webp")
+	return clean
+
+
+## Plate, then ev.art stem, then authored narrative map, then tag mood, then event_{hash%8}.
 static func resolve_event_banner(ev: Dictionary) -> String:
 	var plate := str(ev.get("banner", "")).strip_edges()
+	if plate == "":
+		plate = _art_stem(str(ev.get("art", "")))
 	if plate == "":
 		plate = str(ev.get("id", "")).strip_edges()
 	if has_event_art(plate):
 		return plate
+	if _event_plates.is_empty():
+		var pack = JSON.parse_string(FileAccess.get_file_as_string("res://data/narrative_campaign.json"))
+		if pack is Dictionary:
+			_event_plates = pack.get("art", {})
+	var authored := str(_event_plates.get(str(ev.get("id", "")), ""))
+	if has_event_art(authored):
+		return authored
 	var mood := mood_for_tag(str(ev.get("tag", "")).strip_edges())
 	if has_event_art(mood):
 		return mood
@@ -382,7 +408,29 @@ static func textures() -> Dictionary:
 		"res://assets/icons/map/need_tick_24.png": preload("res://assets/icons/map/need_tick_24.png"),
 		"res://assets/icons/status/need_tick.png": preload("res://assets/icons/status/need_tick.png"),
 		"res://assets/icons/map/need_tick.png": preload("res://assets/icons/map/need_tick.png"),
-
+		## Fun Upgrade (v28): bespoke event banners, emergency lever icons, and pressure badges.
+		"res://assets/events/fun_relay_fault.webp": preload("res://assets/events/fun_relay_fault.webp"),
+		"res://assets/events/fun_tapping_signal.webp": preload("res://assets/events/fun_tapping_signal.webp"),
+		"res://assets/events/fun_tunnel_depth.webp": preload("res://assets/events/fun_tunnel_depth.webp"),
+		"res://assets/events/origin_intro_silence.webp": preload("res://assets/events/origin_intro_silence.webp"),
+		"res://assets/events/first_paper.webp": preload("res://assets/events/first_paper.webp"),
+		"res://assets/events/peddler_sled.webp": preload("res://assets/events/peddler_sled.webp"),
+		"res://assets/prologue/prologue_s1_surface.webp": preload("res://assets/prologue/prologue_s1_surface.webp"),
+		"res://assets/prologue/prologue_s2_stillwell.webp": preload("res://assets/prologue/prologue_s2_stillwell.webp"),
+		"res://assets/prologue/prologue_s3_survivors.webp": preload("res://assets/prologue/prologue_s3_survivors.webp"),
+		"res://assets/prologue/prologue_s4_generator.webp": preload("res://assets/prologue/prologue_s4_generator.webp"),
+		"res://assets/icons/actions/lever_overtime.png": preload("res://assets/icons/actions/lever_overtime.png"),
+		"res://assets/icons/actions/lever_overtime_24.png": preload("res://assets/icons/actions/lever_overtime_24.png"),
+		"res://assets/icons/actions/lever_rations.png": preload("res://assets/icons/actions/lever_rations.png"),
+		"res://assets/icons/actions/lever_rations_24.png": preload("res://assets/icons/actions/lever_rations_24.png"),
+		"res://assets/icons/actions/lever_salvage.png": preload("res://assets/icons/actions/lever_salvage.png"),
+		"res://assets/icons/actions/lever_salvage_24.png": preload("res://assets/icons/actions/lever_salvage_24.png"),
+		"res://assets/icons/status/badge_second_wind.png": preload("res://assets/icons/status/badge_second_wind.png"),
+		"res://assets/icons/status/badge_second_wind_24.png": preload("res://assets/icons/status/badge_second_wind_24.png"),
+		"res://assets/icons/status/badge_second_wind_32.png": preload("res://assets/icons/status/badge_second_wind_32.png"),
+		"res://assets/icons/status/badge_breakdown.png": preload("res://assets/icons/status/badge_breakdown.png"),
+		"res://assets/icons/status/badge_breakdown_24.png": preload("res://assets/icons/status/badge_breakdown_24.png"),
+		"res://assets/icons/status/badge_breakdown_32.png": preload("res://assets/icons/status/badge_breakdown_32.png"),
 	}
 	return _textures
 

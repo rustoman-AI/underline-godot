@@ -20,6 +20,9 @@ var failed := false
 var balance_text := ""
 
 
+var _owned_nodes: Array[Node] = []
+
+
 func _init() -> void:
 	Copy.set_lang("en")
 	balance_text = FileAccess.get_file_as_string("res://data/balance.json")
@@ -49,6 +52,10 @@ func _init() -> void:
 	if not _check_balance():
 		failed = true
 	Settings.reduce_motion = false
+	for node in _owned_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_owned_nodes.clear()
 	if failed:
 		print("JOIN PULSE FAIL")
 		quit(1)
@@ -83,7 +90,9 @@ func _neighbor(game: Game) -> String:
 
 func _view(game: Game) -> Dictionary:
 	var view := NetworkView.new()
+	_owned_nodes.append(view)
 	var host := Host.new()
+	_owned_nodes.append(host)
 	host.game = game
 	view.host = host
 	return {"view": view, "host": host}
@@ -359,6 +368,7 @@ func _check_once(catalog: Catalog) -> bool:
 	var view: NetworkView = pack.view
 	var host: Host = pack.host
 	host.dim = ColorRect.new()
+	host.add_child(host.dim)
 	host.dim.visible = true
 	st["join_pulse"] = true
 	st["join_pulse_kind"] = "join"

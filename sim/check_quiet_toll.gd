@@ -5,7 +5,7 @@ const Toll = preload("res://sim/quiet_toll.gd")
 ## P86 Quiet Toll gate.
 ##   godot --headless --path . -s res://sim/check_quiet_toll.gd
 ## Tip and Visit only. The skim line is not wired. No map tick. No soft dawn chip.
-## Schema stays 17 (flag lives in flags). Careful seeds 1–60 match master.
+## The toll flag stays in flags. Careful seeds 1–60 match master.
 
 class Host extends Node:
 	var game
@@ -23,6 +23,7 @@ class Host extends Node:
 
 
 var _failed := false
+var _fixtures: Array[Node] = []
 ## Careful loss on seeds 1–60, same line as the P85 gate on this master.
 const BASELINE_LOST := 20
 ## Outcome hash of careful seeds 1–60 on this master (over, hope, discontent, stock, pop, held outposts).
@@ -51,8 +52,8 @@ func _run() -> void:
 		quit(1)
 		return
 	var balance_text := FileAccess.get_file_as_string("res://data/balance.json")
-	if Game.SAVE_SCHEMA != 27:
-		_bad("schema is %s, want 27" % str(Game.SAVE_SCHEMA))
+	if Game.SAVE_SCHEMA != 28:
+		_bad("schema is %s, want 28" % str(Game.SAVE_SCHEMA))
 	if not _strings():
 		_failed = true
 	else:
@@ -73,6 +74,15 @@ func _run() -> void:
 		_failed = true
 	else:
 		print("Skim: unwired")
+	_fixtures.reverse()
+	for fixture in _fixtures:
+		if is_instance_valid(fixture):
+			fixture.free()
+	_fixtures.clear()
+	ArtPack.release_runtime_caches()
+	for frame in 10:
+		await process_frame
+	await create_timer(0.12, true, false, true).timeout
 	if FileAccess.get_file_as_string("res://data/balance.json") != balance_text:
 		_bad("balance.json changed")
 	if _failed:
@@ -306,8 +316,10 @@ func _tip(catalog: Catalog) -> bool:
 		_bad("no passage pair")
 		return false
 	var host := Host.new()
+	_fixtures.append(host)
 	host.game = game
 	var view := NetworkView.new()
+	_fixtures.append(view)
 	view.host = host
 	_silence(game, far)
 	_own(game, sid)
@@ -422,7 +434,7 @@ func _tip(catalog: Catalog) -> bool:
 	Copy.set_lang("en")
 	var snap := game.export_state()
 	snap["schema"] = Game.SAVE_SCHEMA
-	if int(snap.schema) != 26:
+	if int(snap.schema) != Game.SAVE_SCHEMA:
 		_bad("schema bumped")
 		return false
 	if not bool(snap.flags.get(Toll.FLAG, false)):
@@ -484,11 +496,13 @@ func _visit(catalog: Catalog) -> bool:
 		_bad("visit pair")
 		return false
 	var host := Host.new()
+	_fixtures.append(host)
 	host.game = game
 	host.shot_mode = true
 	host.motion_in_shots = false
 	root.add_child(host)
 	var view := NetworkView.new()
+	_fixtures.append(view)
 	view.host = host
 	view.size = Vector2(1280, 720)
 	root.add_child(view)
@@ -634,7 +648,7 @@ func _dawn() -> bool:
 	if picker == "" or picker.find("toll") >= 0 or picker.find("quiet_toll") >= 0:
 		_bad("dawn picker knows the toll")
 		return false
-	if src.find("const SAVE_SCHEMA := 27") < 0 or src.find("V19_ADDED") < 0 or src.find("V20_ADDED") < 0:
+	if src.find("const SAVE_SCHEMA := 28") < 0 or src.find("V19_ADDED") < 0 or src.find("V20_ADDED") < 0:
 		_bad("schema bump")
 		return false
 	var view := FileAccess.get_file_as_string("res://ui/network_view.gd")

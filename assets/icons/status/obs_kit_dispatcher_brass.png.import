@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://9f0ec811d291"
+uid="uid://baf0ec811d3a1"
 path="res://.godot/imported/obs_kit_dispatcher_brass.png-9f0ec811d291fae635a798d105d798e0.ctex"
 metadata={
 "vram_texture": false
@@ -14,7 +14,6 @@ source_file="res://assets/icons/status/obs_kit_dispatcher_brass.png"
 dest_files=["res://.godot/imported/obs_kit_dispatcher_brass.png-9f0ec811d291fae635a798d105d798e0.ctex"]
 
 [params]
-
 
 compress/mode=0
 compress/high_quality=false

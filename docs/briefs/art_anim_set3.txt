@@ -1,0 +1,76 @@
+ART: ANIMATION SET 3, WRENCH, WATERING AND CARRYING (ChatGPT image tool)
+
+WHERE WE ARE
+Set 1 (walk, stand, work for four residents) and set 2 (dig and build) are accepted or in review and in the game.
+The generator and air filter still show a still picture, the hydroponics rows show a still picture, and the
+crates in the workshop and hydroponics do not move at all. This set adds real frames for those jobs.
+Match set 1 and set 2 exactly: same four people, same look, scale, side view, ink line and flat colour.
+Attach for every sheet: the accepted set 1 work sheet of the same person (incoming-art/anim_set1/work_<body>_*.png,
+the version in the game) and their reference (incoming-art/anim_pilot/reference_<body>.png).
+
+THE FOUR RESIDENTS (unchanged from set 1)
+- body03: slim older man, dark knitted beanie, navy quilted coat, rust shirt, grey-brown patched trousers, brown boots.
+- body01: woman, dark ponytail, rust-orange work jacket, tool belt, grey patched trousers, brown boots.
+- body07: heavy older man, grey beard, navy cap, yellow high-visibility vest, grey cardigan, navy trousers, black boots.
+- body11: tall broad man, olive parka with toggles, cream jumper, brown patched trousers, tall rubber boots.
+Clothes, colours and patches stay exactly the same in every frame. Both boots the same colour in every frame.
+
+THE SHEETS (twelve, one image each, in this order)
+1. wrench_body03   2. wrench_body01   3. wrench_body07   4. wrench_body11
+5. water_body03    6. water_body01    7. water_body07    8. water_body11
+9. carry_body03   10. carry_body01   11. carry_body07   12. carry_body11
+
+WRENCH (6 frames): turning a bolt on a machine just outside the frame on the right, with a big adjustable wrench.
+Side view facing right, feet apart and planted, they do not move. Both hands on the wrench, one loop of a turn:
+  1 wrench on the bolt, arms bent, body square to the machine
+  2 turning: body leaning in and pushing, arms extended forward at chest height
+  3 the push finished: body leaning in hard, weight on the front foot
+  4 release: wrench drawn back a little, body straightening
+  5 pulling the wrench back to the start position, shoulders loose
+  6 settling back onto the bolt (leads back into frame 1)
+The wrench is the same tool in every frame and for every person: a dark iron head and a grey handle about as long as
+the forearm. It never changes size or shape.
+
+WATER (6 frames): watering plants on a hydroponics shelf just outside the frame on the right, with a metal watering
+can. Side view facing right, feet planted, the can held in the right hand, the left hand steadies the shelf edge
+at waist height (the shelf is not drawn, the hand is open against it):
+  1 can held low at the hip, body upright
+  2 can tipping forward, arm starting to rise
+  3 pour: can angled forward at chest height, body leaning a little
+  4 can tipping back, the arm lowers
+  5 can carried back to the hip, body straightening
+  6 can lowered at the hip again (leads back into frame 1)
+The watering can is the same tool in every frame and for every person: a short spout, a rounded body, a dark
+metal colour. It never changes size. No water drawn: the game adds the drops.
+
+CARRY (6 frames): carrying a wooden crate with both arms from the left side of the frame to the right, one step
+per frame, side view facing right, the crate held at waist height in front of the body. One loop of a walking step
+with the load, the crate itself stays the same size and colour in every frame:
+  1 left foot forward, crate steady at waist height
+  2 weight shifting onto the front foot, crate slightly lower
+  3 mid step, both feet close together, body upright
+  4 right foot forward, crate steady
+  5 weight shifting onto the front foot, crate slightly lower
+  6 mid step, feet together (leads back into frame 1)
+The crate is a plain dark wooden box with iron corner straps, the same in every frame and for every person.
+No dust, no straps moving, no motion lines.
+
+STRICT LAYOUT (same as set 2)
+- Transparent background, real alpha, no white, no checkerboard, no glow, no halo.
+- One row of 6 equal cells, each 384 wide x 512 tall: canvas 2304 x 512.
+- The person stands in the left part of each cell (body centre about 150 px from the cell's left edge) so the
+  tool or crate fits inside the cell. Nothing touches or crosses into the next cell: leave clear space.
+- Soles on one line in every cell, 24 px above the bottom edge. Same scale as set 1: the top of the head about
+  40 px below the cell top when standing upright.
+- No ground line, no shadow, no blur, no speed lines, no numbers, no grid lines, no text.
+
+DELIVERY
+incoming-art/anim_set3/<sheet name>_v1.png (v2, v3 if retried) and <sheet name>_prompt.txt with the exact prompt,
+plus a HANDOFF.txt like set 2 (preferred version per sheet, known frame defects, the exact size of each output).
+At most three attempts per sheet. Do not install anything into assets/.
+Known issue from set 2: the tool asked for 2304 x 512 came back wider and shorter. Say the cell size in the prompt,
+and record the real pixel size of every output in the HANDOFF. Do not stretch a sheet to fit.
+
+WHAT THE LEAD DOES AFTER
+Cuts the cells, lines the feet up, clears scraps, plays wrench at the generator and air filter, water at the
+hydroponics and carry in the workshop at 6 fps in a real room, and sends the owner a clip.

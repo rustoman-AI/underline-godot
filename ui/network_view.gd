@@ -2263,18 +2263,22 @@ func _begin_map_float(label: Label, static_only := false) -> Tween:
 	_restack_map_floats()
 	if not is_inside_tree():
 		return null
-	var tween := create_tween()
+	var tween := plate.create_tween()
 	if static_only or _motion_off():
 		tween.tween_interval(4.2)
 	else:
 		tween.tween_method(_set_map_float_rise.bind(plate), 0.0, 18.0, 2.4)
 		tween.parallel().tween_property(plate, "modulate:a", 0.0, 2.4).set_delay(1.0)
+	var label_ref: WeakRef = weakref(label)
+	var plate_ref: WeakRef = weakref(plate)
 	tween.tween_callback(func() -> void:
-		if is_instance_valid(label):
-			label.visible = false
-		if is_instance_valid(plate):
-			plate.visible = false
-			plate.set_meta("map_float_rise", 0.0)
+		var current_label = label_ref.get_ref()
+		var current_plate = plate_ref.get_ref()
+		if current_label != null:
+			current_label.visible = false
+		if current_plate != null:
+			current_plate.visible = false
+			current_plate.set_meta("map_float_rise", 0.0)
 		_restack_map_floats())
 	return tween
 
@@ -6704,6 +6708,7 @@ func _ask_combat(kind: String, sid: String) -> void:
 func _combat_order_button(kind: String, sid: String, parent: Node) -> void:
 	var game = _game()
 	var button := Button.new()
+	button.set_meta("combat_order_kind", kind)
 	button.text = ""
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size = Vector2(0, 64)

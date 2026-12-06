@@ -26,6 +26,23 @@ func pop() -> void:
 	_stack.pop_back()
 
 
+func remove_token(token: String) -> void:
+	if token == "" or _stack.is_empty():
+		return
+	var kept: Array = []
+	for entry in _stack:
+		if str(entry.get("token", "")) != token:
+			kept.append(entry)
+	_stack = kept
+
+
+func has_token(token: String) -> bool:
+	for entry in _stack:
+		if str(entry.get("token", "")) == token:
+			return true
+	return false
+
+
 func top_token() -> String:
 	if _stack.is_empty():
 		return ""

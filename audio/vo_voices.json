@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "model_id": "eleven_v3",
+  "archetypes": {
+    "station_narrator": {
+      "voice_id": "mwSotaX4JZvDBLkikIUZ",
+      "name": "Adam - Warm, Resonant, Grounded"
+    },
+    "watch_captain": {
+      "voice_id": "HIGUfNOdjuWQwwapnTRW",
+      "name": "Chuck Miller - Deep, Raspy, American"
+    },
+    "tunnel_scout": {
+      "voice_id": "zGjIP4SZlMnY9m93k97r",
+      "name": "Hope - Clear, Relatable and Charismatic"
+    },
+    "medic": {
+      "voice_id": "BcIZ7kngidiArTkRyUAp",
+      "name": "Karina - Warm, Natural & Conversational"
+    },
+    "engineer": {
+      "voice_id": "lxYfHSkYm1EzQzGhdbfc",
+      "name": "Jessica Anne Bogart - A VO Professional; now cloned!"
+    }
+  }
+}

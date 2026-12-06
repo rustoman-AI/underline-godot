@@ -9,3 +9,18 @@ assets/audio/vo/_originals_short/
 assets/audio/vo/_originals_radio/
 assets/audio/vo/_originals_leaders/
 assets/audio/_originals_sfx/
+
+# Local only: Android release keystore password (Godot export credentials).
+export_credentials.cfg
+android/
+
+# Local secrets and voice generation cache
+.env
+.env.*
+!.env.example
+.godot/export_credentials.cfg
+audio/.vo_cache.json
+audio/_originals/
+/export_credentials.cfg
+__pycache__/
+*.pyc
