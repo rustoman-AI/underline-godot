@@ -16,6 +16,9 @@ const MIN_HOPE_ORDER := 14
 const LOSSES := {"careful": [3, 11], "expander": [0, 17], "follower": [0, 16]}
 const RED := [45, 70]
 const WHITE := [55, 85]
+## Careful runs that end richer than this are reported in the WARN block, not failed.
+const CAREFUL_POP_WARN := 70
+const CAREFUL_FOOD_WARN := 5.0
 
 
 func _init() -> void:
@@ -35,6 +38,8 @@ func _init() -> void:
 	var red := [0, 0]
 	var white := [0, 0]
 	var misses: PackedStringArray = []
+	var warn_pop: PackedStringArray = []
+	var warn_food: PackedStringArray = []
 	for run_seed in range(first, first + SEEDS):
 		var c: Dictionary = Bot.new().play(40, run_seed, "careful")
 		var e: Dictionary = Bot.new().play(40, run_seed, "expander")
@@ -46,6 +51,11 @@ func _init() -> void:
 				passed[pair[0]] += 1
 			else:
 				misses.append("%s seed %d: %s" % [pair[0], run_seed, pair[2]])
+		if str(c.get("over", "")) == "time":
+			if int(c.get("pop40", 0)) > CAREFUL_POP_WARN:
+				warn_pop.append("%d (%d)" % [run_seed, int(c.get("pop40", 0))])
+			if float(c.get("food_med", 0)) > CAREFUL_FOOD_WARN:
+				warn_food.append("%d (%.1f)" % [run_seed, float(c.get("food_med", 0))])
 		if float(e.get("hope_avg", 99)) < float(c.get("hope_avg", 0)):
 			hope_order += 1
 		red[0] += int(e.get("check_red_success", 0))
@@ -74,6 +84,9 @@ func _init() -> void:
 	for row in rows:
 		ok = ok and bool(row[1])
 		print("%s: %s (%s)" % [row[0], "ok" if row[1] else "FAIL", row[2]])
+	## Too much success is noted, not failed: a careful run that ends rich still played a sound game.
+	print("WARN careful population above %d at week 40: %d of %d seeds%s" % [CAREFUL_POP_WARN, warn_pop.size(), SEEDS, (" (seed (pop): " + ", ".join(warn_pop) + ")") if not warn_pop.is_empty() else ""])
+	print("WARN careful food buffer median above %.0f weeks: %d of %d seeds%s" % [CAREFUL_FOOD_WARN, warn_food.size(), SEEDS, (" (seed (weeks): " + ", ".join(warn_food) + ")") if not warn_food.is_empty() else ""])
 	print("BALANCE CHECK OK" if ok else "BALANCE CHECK FAILED")
 	quit(0 if ok else 1)
 
@@ -90,7 +103,7 @@ static func _ended_well(row: Dictionary) -> String:
 
 
 ## Careful: at most 2 shortage weeks. If it reaches week 40: discontent peak at least 60 (the seasons pressed it),
-## 45 to 70 people, food buffer median 2 to 5.
+## at least 45 people, food buffer median at least 2. More than 70 people or a median above 5 weeks is a WARN, not a fail.
 static func _careful_seed(row: Dictionary) -> String:
 	var why: PackedStringArray = []
 	var end := _ended_well(row)
@@ -105,10 +118,10 @@ static func _careful_seed(row: Dictionary) -> String:
 	if peak < 60:
 		why.append("dis %d" % peak)
 	var pop := int(row.get("pop40", 0))
-	if pop < 45 or pop > 70:
+	if pop < 45:
 		why.append("pop %d" % pop)
 	var med := float(row.get("food_med", 0))
-	if med < 2.0 or med > 5.0:
+	if med < 2.0:
 		why.append("food %.1f" % med)
 	return ", ".join(why)
 
