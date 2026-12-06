@@ -10248,7 +10248,7 @@ func _paint_dawn() -> void:
 			if why == "":
 				why = Copy.t("That cost cannot be paid.")
 		card_body.add_child(pick)
-		var words := _choice_words(game.choice_effects(choice))
+		var words := _trim_hinted(_choice_words(game.choice_effects(choice)), pick.text)
 		if words != "" and str(ev.get("burial_id", "")) == "":
 			card_body.add_child(_effect_line(words))
 		if game.choice_locked(choice) or why != "":
@@ -12614,6 +12614,24 @@ func _choice_words(fx: Dictionary) -> String:
 	if bool(fx.check):
 		bits.append(Copy.t("The rest depends on the check"))
 	return " · ".join(bits)
+
+
+## A label hint such as "(Papers +1)" already names some effects; the line under the choice drops those and keeps
+## the rest, so a cost is never shown twice.
+func _trim_hinted(words: String, label: String) -> String:
+	var open := label.rfind("(")
+	if words == "" or open < 0 or not label.strip_edges().ends_with(")"):
+		return words
+	var inner := label.strip_edges()
+	inner = inner.substr(open + 1, inner.length() - open - 2)
+	var named: PackedStringArray = []
+	for part in inner.split(","):
+		named.append(part.strip_edges().to_lower())
+	var kept: PackedStringArray = []
+	for bit in words.split(" · "):
+		if not named.has(bit.strip_edges().to_lower()):
+			kept.append(bit)
+	return " · ".join(kept)
 
 
 func _regard_words(shifts: Dictionary) -> PackedStringArray:
