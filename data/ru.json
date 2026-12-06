@@ -1006,6 +1006,8 @@
   "Water drips": "Капель",
   "Rare": "Редко",
   "Often": "Часто",
+  "Steady": "Ровно",
+  "One drop every %d s.": "Одна капля каждые %d с.",
   "Room sounds": "Звуки комнат",
   "Fewer audio cues": "Меньше звуковых сигналов",
   "No hover ticks or drips. Room sounds only while a room is open.": "Без щелчков при наведении и капель. Звуки комнат только при открытой комнате.",

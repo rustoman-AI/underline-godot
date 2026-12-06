@@ -26,7 +26,9 @@ const DRIP := "res://assets/audio/drip.ogg"
 const RADIO_CUE := "res://assets/audio/radio.ogg"
 const ROOM_DIR := "res://assets/audio/rooms"
 # Seconds between drips for each Settings.drips mode.
-const DRIP_GAPS := {"rare": Vector2(45.0, 100.0), "often": Vector2(12.0, 30.0)}
+## "steady" is a fixed beat: one drop every DRIP_STEADY seconds.
+const DRIP_STEADY := 40.0
+const DRIP_GAPS := {"rare": Vector2(45.0, 100.0), "often": Vector2(12.0, 30.0), "steady": Vector2(DRIP_STEADY, DRIP_STEADY)}
 ## drip.ogg is 12 s of drops at most 1.5 s apart: each drip plays a slice from a random point.
 const DRIP_HOLD := 1.3
 const DRIP_FADE := 0.3

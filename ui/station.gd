@@ -17581,11 +17581,17 @@ func _fill_settings() -> void:
 	sound.add_child(_volume_row("SFX", Settings.sfx, _set_sfx))
 	sound.add_child(_volume_row("Radio", Settings.radio, _set_radio))
 	sound.add_child(_label("Water drips", 18, true))
-	var drips := HBoxContainer.new()
-	drips.add_theme_constant_override("separation", 8)
-	for pair in [["off", "Off"], ["rare", "Rare"], ["often", "Often"]]:
+	# Four modes: the row wraps on a narrow window instead of widening the card.
+	var drips := HFlowContainer.new()
+	drips.add_theme_constant_override("h_separation", 8)
+	drips.add_theme_constant_override("v_separation", 6)
+	for pair in [["off", "Off"], ["rare", "Rare"], ["often", "Often"], ["steady", "Steady"]]:
 		drips.add_child(_pick_button(str(pair[1]), Settings.drips == str(pair[0]), _pick_drips.bind(str(pair[0]))))
 	sound.add_child(drips)
+	if Settings.drips == "steady":
+		var beat := _label(Copy.t("One drop every %d s.") % int(Sound.DRIP_STEADY), 14)
+		beat.add_theme_color_override("font_color", PAPER_MUTED)
+		sound.add_child(beat)
 	var toggles := HBoxContainer.new()
 	toggles.add_theme_constant_override("separation", 8)
 	var score := Copy.t("Music") + ": " + Copy.t("On" if Settings.music_on else "Off")

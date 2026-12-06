@@ -5,7 +5,7 @@ extends RefCounted
 
 ## Tests point this at a scratch file so they never touch the player's settings.
 static var path := "user://settings.cfg"
-const DRIP_MODES := ["off", "rare", "often"]
+const DRIP_MODES := ["off", "rare", "often", "steady"]
 
 static var master := 0.85
 static var music := 0.55
