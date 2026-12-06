@@ -365,6 +365,8 @@ var delta_hold_until := 0
 var news_open := false
 var _soft_gap_warned := false
 var picker_busy_open := false
+## Set while the seat picker is replacing someone: the resident who gives up the seat.
+var picker_swap_out := ""
 var news_week := -1
 var net_guide := false
 var net_guided := false
@@ -6670,18 +6672,27 @@ func _seat_filled(uid: String, member: Dictionary, skill_name: String) -> Contro
 		skill.tooltip_text = _skill_tip(skill_name, str(member.name), int(member.skill))
 		skill.mouse_filter = Control.MOUSE_FILTER_STOP
 		box.add_child(skill)
-	var off := _button("Unassign", _unassign.bind(str(member.id), uid))
-	off.custom_minimum_size = Vector2(0, 28)
-	off.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	off.add_theme_font_size_override("font_size", 14)
+	var off := _seat_small_button("Unassign", _unassign.bind(str(member.id), uid))
+	box.add_child(off)
+	var swap := _seat_small_button("Swap", _open_swap.bind(uid, str(member.id)))
+	swap.tooltip_text = Copy.t("Pick who takes this seat")
+	swap.set_meta("seat_swap", str(member.id))
+	box.add_child(swap)
+	panel.add_child(box)
+	return panel
+
+
+func _seat_small_button(text: String, cb: Callable) -> Button:
+	var b := _button(text, cb)
+	b.custom_minimum_size = Vector2(0, 28)
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.add_theme_font_size_override("font_size", 14)
 	for state in ["normal", "hover", "pressed"]:
 		var small := _button_face(state == "pressed", state == "hover")
 		small.content_margin_top = 2
 		small.content_margin_bottom = 2
-		off.add_theme_stylebox_override(state, small)
-	box.add_child(off)
-	panel.add_child(box)
-	return panel
+		b.add_theme_stylebox_override(state, small)
+	return b
 
 
 func _seat_empty(uid: String, open: bool) -> Control:
@@ -6707,12 +6718,39 @@ func _seat_empty(uid: String, open: bool) -> Control:
 
 func _open_picker(uid: String) -> void:
 	picker_busy_open = false
+	picker_swap_out = ""
 	_show_assign(uid)
 
 
-func _free_picks(uid: String) -> Array:
+## Swap on a filled seat: the same picker, and the pick takes this person's seat in one step.
+func _open_swap(uid: String, out_id: String) -> void:
+	picker_busy_open = false
+	picker_swap_out = out_id
+	_show_assign(uid)
+
+
+## Out first, then in; if the new person cannot take the seat, the old one goes straight back.
+func _swap_person(out_id: String, in_id: String, uid: String) -> void:
+	picker_swap_out = ""
+	game.apply({"kind": "unassign", "person": out_id})
+	var info := game.assign_preview(in_id, uid)
+	if not bool(info.ok):
+		game.apply({"kind": "assign", "person": out_id, "room": uid})
+		notice = str(info.reason)
+		_refresh()
+		_show_room(uid)
+		return
+	game.apply({"kind": "assign", "person": in_id, "room": uid})
+	_refresh()
+	var gone: Dictionary = game.people.get(out_id, {})
+	var came: Dictionary = game.people.get(in_id, {})
+	_toast(Copy.t("%s takes the seat. %s is free.") % [Copy.person(str(came.get("name", ""))), Copy.person(str(gone.get("name", "")))])
+	_show_room(uid)
+
+
+func _free_picks(uid: String, swapping: bool = false) -> Array:
 	var rows: Array = []
-	for row in _assign_picks(uid):
+	for row in _assign_picks(uid, swapping):
 		if _other_room_name(str(row.id), uid) == "":
 			rows.append(row)
 	rows.sort_custom(func(a, b): return int(a.skill) > int(b.skill))
@@ -6958,17 +6996,25 @@ func _show_assign(uid: String) -> void:
 	var detail: Dictionary = game.room_detail(uid)
 	if not _claim(ModalDeck.AMBIENT, "assign", _show_assign.bind(uid)):
 		return
-	_open_card(Copy.t("Assign to %s") % room_title(game._room(uid)))
+	var swap_out := picker_swap_out
+	if swap_out != "" and not game.people.has(swap_out):
+		swap_out = ""
+	if swap_out != "":
+		_open_card(Copy.t("Replace %s with") % Copy.person(str(game.people[swap_out].get("name", ""))))
+	else:
+		_open_card(Copy.t("Assign to %s") % room_title(game._room(uid)))
 	var skill_name := str(detail.skill)
 	if skill_name != "":
 		_body(Copy.t("Best %s first. The number is that skill.") % Copy.skill(skill_name, false))
-	var free := _free_picks(uid)
+	var free := _free_picks(uid, swap_out != "")
 	var busy: Array = []
-	for row in _assign_picks(uid):
+	for row in _assign_picks(uid, swap_out != ""):
 		if _other_room_name(str(row.id), uid) != "":
 			busy.append(row)
 	busy.sort_custom(func(a, b): return int(a.skill) > int(b.skill))
-	if free.is_empty():
+	if free.is_empty() and swap_out != "":
+		_body("No free residents.")
+	elif free.is_empty():
 		var seated := 0
 		var room = game._room(uid)
 		if room != null:
@@ -6978,7 +7024,7 @@ func _show_assign(uid: String) -> void:
 		else:
 			_body("No free residents.")
 	for row in free:
-		card_body.add_child(_assign_row(uid, row))
+		card_body.add_child(_assign_row(uid, row, swap_out))
 	if not busy.is_empty():
 		var arrow := "▾" if picker_busy_open else "▸"
 		var fold := _button("%s %s (%d)" % [arrow, Copy.t("Busy (take off other work)"), busy.size()], _toggle_picker_busy.bind(uid))
@@ -6987,8 +7033,13 @@ func _show_assign(uid: String) -> void:
 		card_body.add_child(fold)
 		if picker_busy_open:
 			for row in busy:
-				card_body.add_child(_assign_row(uid, row))
-	card_body.add_child(_button("Back", _show_room.bind(uid)))
+				card_body.add_child(_assign_row(uid, row, swap_out))
+	card_body.add_child(_button("Back", _picker_back.bind(uid)))
+
+
+func _picker_back(uid: String) -> void:
+	picker_swap_out = ""
+	_show_room(uid)
 
 
 func _toggle_picker_busy(uid: String) -> void:
@@ -13733,19 +13784,33 @@ func _upgrade_card(uid: String, embedded: bool) -> Control:
 	return panel
 
 
-func _assign_picks(uid: String) -> Array:
+## swapping: a seat is about to be freed, so a full room does not rule anyone out.
+func _assign_picks(uid: String, swapping: bool = false) -> Array:
 	var rows: Array = []
 	for row in game.candidates_for(uid):
 		if bool(row.here):
 			continue
 		var preview: Dictionary = game.assign_preview(str(row.id), uid)
-		if not bool(preview.ok):
+		if not bool(preview.ok) and not (swapping and bool(preview.get("full", false))):
 			continue
 		var effect: Dictionary = Brief.marginal(game, uid, str(row.id))
 		var copy: Dictionary = row.duplicate()
 		copy["delta"] = int(effect.delta)
 		copy["out_key"] = str(effect.key)
 		copy["note"] = str(effect.note)
+		if swapping and picker_swap_out != "" and str(effect.key) != "":
+			# A swap: the change with this person in and the old worker out, which can be a loss.
+			var room = game._room(uid)
+			var defin: Dictionary = game.catalog.rooms[room.type]
+			var now: Array = []
+			var after: Array = []
+			for id in room.staff:
+				now.append(str(id))
+				if str(id) != picker_swap_out:
+					after.append(str(id))
+			after.append(str(row.id))
+			copy["delta"] = Brief._amount(game, room, defin, after, str(effect.key)) - Brief._amount(game, room, defin, now, str(effect.key))
+			copy["swap"] = true
 		rows.append(copy)
 	rows.sort_custom(func(a, b):
 		if int(a.delta) != int(b.delta):
@@ -13755,8 +13820,10 @@ func _assign_picks(uid: String) -> Array:
 	return rows
 
 
-func _assign_row(uid: String, row: Dictionary) -> Control:
-	var button := _button("", _assign_person.bind(str(row.id), uid))
+func _assign_row(uid: String, row: Dictionary, swap_out: String = "") -> Control:
+	var pick := _swap_person.bind(swap_out, str(row.id), uid) if swap_out != "" else _assign_person.bind(str(row.id), uid)
+	var button := _button("", pick)
+	button.set_meta("pick_id", str(row.id))
 	button.text = ""
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var box := HBoxContainer.new()
@@ -13797,6 +13864,10 @@ func _effect_text(row: Dictionary) -> String:
 		var word := Copy.res(key)
 		if word.length() > 0:
 			word = word.substr(0, 1).to_lower() + word.substr(1)
+		if bool(row.get("swap", false)):
+			if int(row.delta) == 0:
+				return Copy.t("Same output")
+			return Copy.t("%+d %s / wk") % [int(row.delta), word]
 		if int(row.delta) <= 0:
 			return Copy.t("No extra this week")
 		return Copy.t("+%d %s / wk") % [int(row.delta), word]
