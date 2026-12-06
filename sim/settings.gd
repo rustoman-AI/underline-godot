@@ -6,6 +6,8 @@ extends RefCounted
 ## Tests point this at a scratch file so they never touch the player's settings.
 static var path := "user://settings.cfg"
 const DRIP_MODES := ["off", "rare", "often", "steady"]
+## Cable radio: off; one item a week; or live, a short item every minute or so while the radio room is staffed.
+const RADIO_MODES := ["off", "weekly", "live"]
 
 static var master := 0.85
 static var music := 0.55
@@ -16,9 +18,7 @@ static var drips := "rare"
 static var room_sounds := true
 ## No hover ticks or drips, and room loops only while a room panel is open.
 static var quiet_cues := false
-static var radio_on := true
-## Weeks between cable radio items once the station has a radio room; 0 means twice a week.
-static var radio_every := 1
+static var radio_mode := "live"
 static var language := ""
 static var fullscreen := false
 static var ui_scale := 1.0
@@ -61,8 +61,11 @@ static func load_file() -> void:
 		drips = "rare"
 	room_sounds = bool(cfg.get_value("audio", "room_sounds", room_sounds))
 	quiet_cues = bool(cfg.get_value("audio", "quiet_cues", quiet_cues))
-	radio_on = bool(cfg.get_value("radio", "on", radio_on))
-	radio_every = clampi(int(cfg.get_value("radio", "every_weeks", radio_every)), 0, 4)
+	# Files from before the mode key only said on or off; on now means live.
+	var radio_was_on := bool(cfg.get_value("radio", "on", true))
+	radio_mode = str(cfg.get_value("radio", "mode", "live" if radio_was_on else "off"))
+	if not RADIO_MODES.has(radio_mode):
+		radio_mode = "live"
 	language = str(cfg.get_value("game", "language", ""))
 	fullscreen = bool(cfg.get_value("game", "fullscreen", false))
 	ui_scale = clampf(float(cfg.get_value("game", "ui_scale", 1.0)), 0.75, 1.5)
@@ -97,8 +100,8 @@ static func save() -> void:
 	cfg.set_value("audio", "drips", drips)
 	cfg.set_value("audio", "room_sounds", room_sounds)
 	cfg.set_value("audio", "quiet_cues", quiet_cues)
-	cfg.set_value("radio", "on", radio_on)
-	cfg.set_value("radio", "every_weeks", radio_every)
+	cfg.set_value("radio", "mode", radio_mode)
+	cfg.set_value("radio", "on", radio_mode != "off")
 	cfg.set_value("game", "language", language)
 	cfg.set_value("game", "fullscreen", fullscreen)
 	cfg.set_value("game", "ui_scale", ui_scale)

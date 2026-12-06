@@ -464,8 +464,14 @@ var vo_text_caption := ""
 var vo_text_until := 0
 var radio_bars: Control
 var radio_done_ms := 0
-var radio_extra_week := -1
-const RADIO_HALF_WEEK_MS := 75000
+## Live radio: seconds of the player's turn between items, the clock, and an item waiting for a clear screen.
+const RADIO_LIVE_GAP := Vector2(60.0, 90.0)
+## An item that waits this long behind cards or speech is missed; an important one goes to the Journal.
+const RADIO_LIVE_MISS := 45.0
+var radio_live_left := -1.0
+var radio_live_due: Dictionary = {}
+var radio_live_wait := 0.0
+var radio_live_week := -1
 var sentence_re := RegEx.create_from_string("[^.!?\u2026]+[.!?\u2026]+[\"'\u00bb\u201d]?")
 
 
@@ -1685,7 +1691,7 @@ func _who_row(who: String) -> void:
 func _process(_delta: float) -> void:
 	_watch_log()
 	_tick_rail_noise()
-	_tick_radio()
+	_tick_radio(_delta)
 	_tick_voice()
 	if Time.get_ticks_msec() >= hint_next:
 		hint_next = Time.get_ticks_msec() + 200
@@ -8199,27 +8205,97 @@ func _tick_sick_cots() -> void:
 		_hide_sick_float()
 
 
-## One cable radio item every Settings.radio_every weeks once a radio room stands, held until no card or voice is up.
-## At radio_every 0 (twice a week) a second item follows within the same turn, RADIO_HALF_WEEK_MS after the first ends.
-func _tick_radio() -> void:
-	if shot_mode or at_menu or game == null or game.over != "" or not Settings.radio_on:
+## Cable radio. Weekly: one item a week once a radio room stands, held until no card or voice is up.
+## Live: while the radio room is staffed, an item every 60-90 s of the player's turn (see _tick_radio_live).
+func _tick_radio(delta := 0.0) -> void:
+	if shot_mode or at_menu or game == null or game.over != "" or Settings.radio_mode == "off":
+		return
+	if NarrativeDirector.enabled(game) and not game.flags.has("narrative_factions"):
+		return
+	if Settings.radio_mode == "live":
+		_tick_radio_live(delta)
 		return
 	if not game.has_radio_room():
 		return
-	var due := game.week - game.radio_week >= maxi(Settings.radio_every, 1)
-	var second := false
-	if not due and Settings.radio_every == 0 and game.radio_week == game.week and radio_extra_week != game.week:
-		second = Time.get_ticks_msec() >= radio_done_ms + RADIO_HALF_WEEK_MS
-	if not due and not second:
+	if game.week - game.radio_week < 1 or _radio_blocked():
 		return
-	if hub_layer != null and hub_layer.visible:
-		return
-	if (dim != null and dim.visible) or guide_step >= 0 or Voice.playing():
-		return
-	if second:
-		radio_extra_week = game.week
 	game.radio_week = game.week
 	_play_radio(Radio.next(_threat()))
+
+
+## Something the radio must not talk over: a card, the station view, the guide, a voice, or the last item still up.
+func _radio_blocked() -> bool:
+	if hub_layer != null and hub_layer.visible:
+		return true
+	if radio_panel != null and radio_panel.visible:
+		return true
+	return (dim != null and dim.visible) or guide_step >= 0 or Voice.playing()
+
+
+## Live radio. The clock runs only while the radio room is staffed and the player is in their turn, and not while an
+## item is on air. Each item is new to this game (the Journal holds what was heard). An item due behind a card or a
+## voice waits up to RADIO_LIVE_MISS seconds; past that, or if the turn ends first, it is missed: an important one is
+## logged in the Journal as missed, any other goes back to the pool. With the pool used up, it falls back to weekly.
+func _tick_radio_live(delta: float) -> void:
+	if radio_live_week != game.week:
+		if not radio_live_due.is_empty():
+			_radio_live_missed()
+		radio_live_week = game.week
+	if not game._radio_ready():
+		if not radio_live_due.is_empty():
+			_radio_live_missed()
+		return
+	if not radio_live_due.is_empty():
+		if _radio_blocked():
+			radio_live_wait += delta
+			if radio_live_wait >= RADIO_LIVE_MISS:
+				_radio_live_missed()
+			return
+		var item := radio_live_due
+		radio_live_due = {}
+		game.radio_week = game.week
+		_play_radio(item)
+		_radio_live_rearm()
+		return
+	if radio_live_left < 0.0:
+		_radio_live_rearm()
+	if (radio_panel != null and radio_panel.visible) or (Voice.playing() and Voice.now_kind == "radio"):
+		return
+	radio_live_left -= delta
+	if radio_live_left > 0.0:
+		return
+	var item := Radio.next_unheard(_threat(), _radio_heard())
+	if item.is_empty():
+		_radio_live_rearm()
+		if game.week - game.radio_week < 1:
+			return
+		item = Radio.next(_threat())
+		if item.is_empty():
+			return
+	radio_live_due = item
+	radio_live_wait = 0.0
+
+
+func _radio_live_rearm() -> void:
+	radio_live_left = randf_range(RADIO_LIVE_GAP.x, RADIO_LIVE_GAP.y)
+
+
+func _radio_live_missed() -> void:
+	var item := radio_live_due
+	radio_live_due = {}
+	radio_live_wait = 0.0
+	_radio_live_rearm()
+	if Radio.important(item):
+		game.journal_note("radio", {"id": str(item.get("id", "")), "missed": true})
+
+
+## Radio ids this game has logged, heard or missed.
+func _radio_heard() -> Dictionary:
+	var out := {}
+	for row in game.journal:
+		if str(row.get("kind", "")) == "radio":
+			out[str(row.get("id", ""))] = true
+	return out
 
 
 ## 0..1 for how much trouble the station is in, to tilt the radio toward anxious news.
@@ -8536,6 +8612,9 @@ func _show_radio(text: String, hold: float) -> void:
 		var head_row := HBoxContainer.new()
 		head_row.add_theme_constant_override("separation", 12)
 		head_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var radio_icon := _room_icon("radio", 22)
+		radio_icon.ink = Color("e2a63a")
+		head_row.add_child(radio_icon)
 		var head := _label("Cable radio", 15, true)
 		head.add_theme_color_override("font_color", Color("e2a63a"))
 		head.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -8786,7 +8865,10 @@ func _journal_line(row: Dictionary) -> String:
 				news = news.substr(tag.length() + 1)
 			return news
 		"radio":
-			return Radio.text(Radio.by_id(str(row.get("id", ""))))
+			var said := Radio.text(Radio.by_id(str(row.get("id", ""))))
+			if bool(row.get("missed", false)):
+				return Copy.t("Missed on air: %s") % said
+			return said
 		"audience":
 			var leader_name := _leader_text(game.leader_name(str(row.get("faction", "")), "leader"))
 			match str(row.get("result", "")):
@@ -17605,13 +17687,13 @@ func _fill_settings() -> void:
 	var radios := HFlowContainer.new()
 	radios.add_theme_constant_override("h_separation", 8)
 	radios.add_theme_constant_override("v_separation", 8)
-	radios.add_child(_pick_button("Off", not Settings.radio_on, _pick_radio.bind(-1)))
-	for pair in [[1, "Every week"], [2, "Every 2 weeks"], [0, "More often (every 3-4 days)"]]:
-		var on := Settings.radio_on and Settings.radio_every == int(pair[0])
-		radios.add_child(_pick_button(str(pair[1]), on, _pick_radio.bind(int(pair[0])), 0.0))
+	for pair in [["off", "Off"], ["weekly", "Weekly only"], ["live", "Live"]]:
+		radios.add_child(_pick_button(str(pair[1]), Settings.radio_mode == str(pair[0]), _pick_radio.bind(str(pair[0]))))
 	sound.add_child(radios)
-	var radio_hint := _label("Plays once a radio room is built.", 14)
+	var radio_hint := _label("Live: news about every minute while the radio room is staffed. Missed warnings go to the Journal." if Settings.radio_mode == "live" else "Plays once a radio room is built.", 14)
 	radio_hint.add_theme_color_override("font_color", PAPER_MUTED)
+	radio_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	radio_hint.custom_minimum_size = Vector2(minf(460.0, inner), 0)
 	sound.add_child(radio_hint)
 	box.add_child(_label("Language", 18, true))
 	var langs := HBoxContainer.new()
@@ -17856,13 +17938,12 @@ func _toggle_quiet_cues() -> void:
 	_fill_settings()
 
 
-## -1 turns the radio off; 0 is twice a week.
-func _pick_radio(weeks: int) -> void:
-	Settings.radio_on = weeks >= 0
-	if Settings.radio_on:
-		Settings.radio_every = weeks
+func _pick_radio(mode: String) -> void:
+	Settings.radio_mode = mode
 	Settings.save()
-	if not Settings.radio_on:
+	radio_live_due = {}
+	radio_live_left = -1.0
+	if mode == "off":
 		_hide_radio()
 	_fill_settings()
 

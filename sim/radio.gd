@@ -6,6 +6,8 @@ extends RefCounted
 
 const NO_TRANSCRIPT := "A bulletin crackles down the cable."
 const CALM_MOODS := ["light", "positive", "funny"]
+## Moods that count as important: a missed popup of this kind still lands in the Journal.
+const IMPORTANT_MOODS := ["anxious"]
 
 static var bag: Array = []
 static var rng := RandomNumberGenerator.new()
@@ -39,6 +41,33 @@ static func next(threat := 0.0) -> Dictionary:
 	var id := str(bag[pick])
 	bag.remove_at(pick)
 	return Voice.line(id)
+
+
+## Live radio: an item this game has not logged yet (the Journal is the record), leaning on threat like next().
+## {} once every item has been heard.
+static func next_unheard(threat: float, heard: Dictionary) -> Dictionary:
+	if not seeded:
+		seeded = true
+		rng.randomize()
+	var left: Array = []
+	var total := 0.0
+	for item in Voice.of_type("radio"):
+		if heard.has(str(item.id)):
+			continue
+		left.append(item)
+		total += _weight(item, clampf(threat, 0.0, 1.0))
+	if left.is_empty():
+		return {}
+	var roll := rng.randf() * total
+	for item in left:
+		roll -= _weight(item, clampf(threat, 0.0, 1.0))
+		if roll <= 0.0:
+			return item
+	return left[left.size() - 1]
+
+
+static func important(item: Dictionary) -> bool:
+	return IMPORTANT_MOODS.has(str(item.get("mood", "")))
 
 
 static func _weight(item: Dictionary, threat: float) -> float:
