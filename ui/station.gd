@@ -17047,7 +17047,8 @@ func _notice(heading: String, fill: Callable) -> void:
 	var layer := Control.new()
 	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	layer.mouse_filter = Control.MOUSE_FILTER_STOP
-	layer.z_index = 90
+	# Above the main menu (220) and the night panel (300): below them the card is hidden but still takes every click.
+	layer.z_index = 320
 	var shade := ColorRect.new()
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color(0, 0, 0, 0.55)
