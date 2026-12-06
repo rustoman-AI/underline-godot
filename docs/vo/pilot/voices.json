@@ -1,0 +1,74 @@
+{
+ "added": {
+  "Henry - Dark & Grizzly": "bUIk5f5Psl7xDfeYppSR",
+  "Nester Surovy - Gravely yet Refined": "pM78bgjPVk0JXtaEnFoj",
+  "Pete - Engaging Radio Host": "od84OdVweqzO3t6kKlWT",
+  "Arcades": "aG9q1I1wTbfHh5sbpJnp",
+  "Ezekiel – raspy narrator": "2tTjAGX0n5ajDmazDcWk",
+  "Alexei - Gravelly, Measured": "AcvYIdxAokX5Ipfbi2t0",
+  "Jarin - Sarcastic and Raspy": "lRGgBdmdfHYNiqPVpbiS",
+  "Shadow - Thriller Voice, Eerie Whisper, Psycholo": "LgVKhF8NfPN1eYSzWQpW",
+  "Monique - Deep and Clear Storyteller": "zpPDERvx57r0tUAc8ny8",
+  "Nina - Soft, Gentle and Grounding": "N8lIVPsFkvOoqev5Csxo",
+  "Mike - British RP, Northern Grit Narrator": "2EBnrRne4qUmwi2XwSnN",
+  "Aaron Sage - Friendly, Excited and Rapid": "ZEBslWM12xCQWILoQtiP",
+  "Mishka Yaponcik - Odessa Rogue Charm": "RLRdvNFwJJct2XZOgfzy",
+  "Michael - Gruff and Serious": "iPYqcpY8j8Ap4jUf28I3",
+  "Egor Gadzhiyev - Clear and Commanding": "6A9D8WSMm4rFsg2DWFeE",
+  "Tiffany - Gritty, Articulate and Calm": "x9leqCOAXOcmC5jtkq65",
+  "Elena Gromova — Podcasts & Conversation": "0ArNnoIAWKlT4WweaVMY",
+  "Cecilia O'Connor - Warm & Conversational": "DIS307HFaAvJZzq496qM",
+  "Alisa - Natural Russian Female": "t6lBrEl93uCiLR1Lgm8v",
+  "Mark - Casual, Relaxed and Light": "1SM7GgM6IMuvQlz2BwM3",
+  "Leonid - Warm, Articulte, Natural": "UIaC9QMb6UP5hfzy6uOD",
+  "Alexandra - Conversational and Natural": "kdmDKE6EkgrWrrykO9Qt",
+  "Kari - Friendly, Warm and Engaging": "Jbte7ht1CqapnZvc4KpK",
+  "Carol - Relatable, Real, Likeable Grandma": "5u41aNhyCU6hXOcjPPv0",
+  "Babushka Valya - Grandma Storyteller": "ZgfahluxUmUzBjjL81NN",
+  "Josh - Warm, Smooth and Steady": "ZoiZ8fuDWInAcwPXaVeq",
+  "Max- Alive and Emotional": "Uv3rf12Omd9Asyv54Bqw"
+ },
+ "designed": {
+  "Voice Design: Maggie RU": "Taj2xp65tA0k5jknI7uJ",
+  "Voice Design: Bait RU": "K8yi2zzc20itnHAcQKWX"
+ },
+ "designed_previews": {
+  "Voice Design: Maggie RU": [
+   "Taj2xp65tA0k5jknI7uJ",
+   "OfUFodks7IUHnn6mw6SX",
+   "zxBXvuSt9vVfysQEgGEY"
+  ],
+  "Voice Design: Bait RU": [
+   "K8yi2zzc20itnHAcQKWX",
+   "ltzgfsGHppWm55iyTmeH",
+   "RdHhV0bOF0Tpg2j6KoHj"
+  ]
+ },
+ "leaders_ru": {
+  "directorate": {
+   "id": "HcaxAsrhw4ByUo4CBCBN",
+   "name": "Maxim - Calm & Neutral"
+  },
+  "synod": {
+   "id": "ymDCYd8puC7gYjxIamPt",
+   "name": "Marina - Soft, Clear and Warm"
+  },
+  "exchange": {
+   "id": "VlCYpQzyafIQIhmvxR2w",
+   "name": "Pavel - Warm Conversational Narrator"
+  },
+  "black_flag": {
+   "id": "Fy6bUBXCIVErEtK9FN5d",
+   "name": "Liubava - Low, mature female"
+  },
+  "depot": {
+   "id": "WZiD0HVgPFDVy6v2JfPH",
+   "name": "Voice Design: Depot RU",
+   "previews": [
+    "WZiD0HVgPFDVy6v2JfPH",
+    "DUGoyJimc092dXDS8MQL",
+    "5BisgoqkfwjLdqGGYWeC"
+   ]
+  }
+ }
+}

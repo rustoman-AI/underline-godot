@@ -9,7 +9,7 @@
       "max_week": 30,
       "weight": 3,
       "cooldown": 99,
-      "text": "A Directorate patrol at the gate wants a head count of your people. Inez Calder offers to talk them down to a smaller number. She does not say what it will cost her.",
+      "text": "A Directorate patrol wants your population count. Inez offers to negotiate a lower figure before it becomes the basis for a demand. She would be lying to armed men on your behalf. Decide whether to ask it of her.",
       "choices": [
         {
           "id": "talk",
@@ -46,7 +46,7 @@
       "max_week": 34,
       "weight": 3,
       "cooldown": 99,
-      "text": "A bracket on the hydroponic racks needs welding in a gap only a thirteen-year-old can fit into. Leo Marsh has already put on the mask. Samira Holt says nothing and holds the door.",
+      "text": "A support on the food racks needs welding in a space most adults cannot enter. Leo, thirteen, has put on the mask. Samira is waiting for you to approve the risk or find another repair.",
       "choices": [
         {
           "id": "leo",
@@ -79,7 +79,7 @@
       "max_week": 34,
       "weight": 3,
       "cooldown": 99,
-      "text": "A Directorate clerk politely asks whether you know a woman who sells goods without stamps. Fran Doyle has never been caught. The clerk's form has an empty space for a name.",
+      "text": "A Directorate clerk asks you to identify Fran, who moves goods without customs stamps. She has kept supplies reaching your station. Naming her may buy favor with the patrol and close that route.",
       "choices": [
         {
           "id": "name",
@@ -111,13 +111,13 @@
     },
     {
       "id": "birth",
-      "title": "The first child since the Silence",
+      "title": "A naming for the newborn",
       "major": false,
       "min_week": 8,
       "max_week": 36,
       "weight": 3,
       "cooldown": 99,
-      "text": "A girl is born in quarters, the first child since the Silence. People bring what little they have: a cup, a scarf, a sliver of soap. Someone asks whether there will be a naming on the platform.",
+      "text": "A family with a newborn asks for a naming on the platform. Neighbors bring scraps of cloth and soap. A celebration will take time and food from a station that still needs both.",
       "choices": [
         {
           "id": "naming",
@@ -147,7 +147,7 @@
       "max_week": 36,
       "weight": 3,
       "cooldown": 99,
-      "text": "Three dead this month. The bottom level is damp and its walls are soft, so they cannot stay there. People quietly ask where the dead will go, and then stop asking.",
+      "text": "After the station's losses, families ask for a permanent burial arrangement. The damp lower level is unsuitable. Prepare another room, arrange help from the Synod, or designate an old tunnel. The next bereaved family should not have to negotiate this again.",
       "choices": [
         {
           "id": "room",
@@ -184,7 +184,7 @@
       "max_week": 34,
       "weight": 3,
       "cooldown": 99,
-      "text": "A man has made himself a second ration card, in careful handwriting, with a stamp carved from a boot heel. The whole queue saw it. They are waiting to see what you do.",
+      "text": "A resident has forged a second ration card with a stamp cut from a boot heel. The queue caught him using it. Punish the theft, hear why he did it, or share the cost with everyone he took food from.",
       "choices": [
         {
           "id": "cut",
@@ -214,7 +214,7 @@
       "max_week": 34,
       "weight": 3,
       "cooldown": 99,
-      "text": "The tunnel floor has been ankle deep for three weeks. Boots never dry. People wrap their feet in sacks and complain less than they should.",
+      "text": "Workers have spent weeks crossing water with no dry footwear. Their feet are blistered and the next shift still needs to get through. Supplies spent on boots will not repair the flooded passage, but people cannot keep working like this.",
       "choices": [
         {
           "id": "issue",
@@ -246,7 +246,7 @@
       "max_week": 36,
       "weight": 3,
       "cooldown": 99,
-      "text": "A boy brings a letter that was pushed under the gate in the night. It is from a station that stopped answering the wire a month ago. It is written in pencil and it says only what they ate and who is still well.",
+      "text": "A courier brings a letter from a station whose wire went silent. It lists who is alive and what food remains. They are asking for help in the only way they still can. Decide whether to risk a response.",
       "choices": [
         {
           "id": "read",
@@ -279,7 +279,7 @@
       "max_week": 36,
       "weight": 3,
       "cooldown": 99,
-      "text": "Behind a loose tile in the workshop wall: a diary kept by a station clerk in the last six weeks before the Silence. Most pages are shopping lists. A few are not.",
+      "text": "A workshop tile hides a clerk's diary from the weeks before the Silence. Shopping lists give way to unusual deliveries and closed meetings. Read it for evidence, sell it, or leave the dead their privacy.",
       "choices": [
         {
           "id": "read",
@@ -315,7 +315,7 @@
       "weight": 3,
       "cooldown": 99,
       "who": "Old Man Coney",
-      "text": "Old Man Coney takes the plush tiger head off his hair and holds it like a hat. The Wheel is cold, he says, and it wants a record: the one with the blue label, from the booth by the Cyclone. Someone has to go up and fetch it. Nobody who went up has come back, and he knows that better than anyone.",
+      "text": "Old Man Coney wants a record from a booth near the ruined Cyclone. It belonged to the neighborhood before the Silence. Recovering it might give people a night worth remembering. It also means sending someone toward an unsafe surface.",
       "choices": [
         {
           "id": "forbid",
@@ -346,7 +346,7 @@
       "weight": 3,
       "cooldown": 99,
       "who": "Salty Maggie",
-      "text": "Salty Maggie puts her ladle on your table like a judge's gavel. Her pans are full and her crew is half what it should be. A person, she says, is worth exactly as much salt as you can boil out of them. She offers salted food for your stores, and will take payment in tokens or in work.",
+      "text": "Salty Maggie offers salted food from her crew's pans. They are short of workers. She will take tokens or a share of your labor. Her food will keep, but the shift you lend her will not be working here.",
       "choices": [
         {
           "id": "pay",
@@ -378,7 +378,7 @@
       "weight": 3,
       "cooldown": 99,
       "who": "Bait",
-      "text": "Something has drifted into the flooded pit under the platform: a crate on a tether, or a body. Bait stands at the edge with a harpoon and says he can reach it in one throw. He does not say what he is afraid it is.",
+      "text": "Bait spots a tethered crate in the flooded pit. He can try to hook it with his harpoon. The water hides what is holding the line. Salvage could help the station, but you are deciding how much danger one person should take.",
       "choices": [
         {
           "id": "throw",
@@ -410,7 +410,7 @@
       "weight": 3,
       "cooldown": 99,
       "who": "Barnum",
-      "text": "Barnum has opened his cabinet in the stairwell and a queue has formed: a dodo skeleton, a two-headed calf, a jar nobody wants to look at. He asks if he may charge for a look. People need to be frightened by something small, he says.",
+      "text": "Barnum wants to charge admission to his collection of old fairground curiosities. People are already queuing. Let him earn tokens, open it to everyone, or clear the stairwell before another shift gets blocked.",
       "choices": [
         {
           "id": "charge",
@@ -440,7 +440,7 @@
       "weight": 3,
       "cooldown": 99,
       "who": "Sylvia the Mermaid",
-      "text": "After the last shift Sylvia sings at the grate, and people from the next station come to stand in the tunnel and listen. She says she is not singing for them. She sings for the families she left on the pier.",
+      "text": "Sylvia sings by the grate for families she left at the pier. People from another station have gathered outside to listen. Let the gathering continue, help it, or end it before the passage becomes crowded.",
       "choices": [
         {
           "id": "nightly",
@@ -534,6 +534,24 @@
     "After the last shift Sylvia sings at the grate, and people from the next station come to stand in the tunnel and listen. She says she is not singing for them. She sings for the families she left on the pier.": "После последней смены Сильвия поёт у решётки, и люди с соседней станции приходят постоять в тоннеле и послушать. Она говорит, что поёт не для них. Она поёт для семей, оставшихся на пирсе.",
     "Let her sing every night (the guests will need feeding)": "Пусть поёт каждую ночь (гостей придётся кормить)",
     "Save it for the worst weeks": "Приберечь для самых тяжёлых недель",
-    "Ask her to stop: the patrols can hear": "Попросить её замолчать: патрули слышат"
+    "Ask her to stop: the patrols can hear": "Попросить её замолчать: патрули слышат",
+    "A Directorate patrol wants your population count. Inez offers to negotiate a lower figure before it becomes the basis for a demand. She would be lying to armed men on your behalf. Decide whether to ask it of her.": "Патруль Дирекции требует назвать численность станции. Инес предлагает занизить цифру, пока по ней не рассчитали побор. Ей придётся врать вооружённым людям от твоего имени. Реши, просить ли её об этом.",
+    "A support on the food racks needs welding in a space most adults cannot enter. Thirteen-year-old Leo has put on the mask. Samira is waiting for you to approve the risk or find another repair.": "На стеллажах с едой нужно приварить крепление в тесном зазоре. Тринадцатилетний Лео уже надел маску. Самира ждёт: разрешишь рискнуть ребёнком или найдёшь другой способ ремонта?",
+    "A Directorate clerk asks you to identify Fran, who moves goods without customs stamps. She has kept supplies reaching your station. Naming her may buy favor with the patrol and close that route.": "Писарь Дирекции просит указать на Фрэн, которая возит товар без штампов. Она снабжала твою станцию. Донос расположит патруль к тебе, но может закрыть путь припасам.",
+    "A girl is born in the bunks, the first birth here since the Silence. Neighbors bring scraps of cloth and soap. The family asks for a naming on the platform. A celebration will take time from a station that still needs work.": "На станции родилась девочка. Первый ребёнок после Тишины. Соседи несут ткань и мыло. Семья просит устроить праздник на платформе. Но ради него придётся ненадолго отложить работу.",
+    "Three residents died this month. The damp lower level cannot serve as a burial place. Their families need a decision about where the bodies will go. Leaving the question unanswered is hurting the living too.": "За месяц умерли трое. Сырой нижний ярус не годится для захоронений. Семьям нужен ответ, где похоронят близких. Молчание мучает и тех, кто ещё жив.",
+    "A resident has forged a second ration card with a stamp cut from a boot heel. The queue caught him using it. Punish the theft, hear why he did it, or share the cost with everyone he took food from.": "Житель подделал вторую продовольственную карточку. Штамп вырезал из каблука. Очередь поймала его при раздаче. Можно наказать вора, выслушать причину или разделить убыток между теми, чью еду он забрал.",
+    "Workers have spent weeks crossing water with no dry footwear. Their feet are blistered and the next shift still needs to get through. Supplies spent on boots will not repair the flooded passage, but people cannot keep working like this.": "Рабочие неделями ходят по воде. Сухой обуви нет, ноги стёрты, а смену всё равно надо выводить. Потраченные на сапоги средства не осушат проход. Но так люди долго не выдержат.",
+    "A courier brings a letter from a station whose wire went silent. It lists who is alive and what food remains. They are asking for help in the only way they still can. Decide whether to risk a response.": "Курьер принёс письмо со станции, потерявшей связь. В нём перечислены живые и остатки еды. Другого способа просить помощи у них не осталось. Реши, стоит ли рисковать ради ответа.",
+    "A workshop tile hides a clerk's diary from the weeks before the Silence. Shopping lists give way to unusual deliveries and closed meetings. Read it for evidence, sell it, or leave the dead their privacy.": "За плиткой мастерской нашли дневник писаря за недели до Тишины. Вместо покупок в конце идут странные поставки и закрытые собрания. Можно искать доказательства, продать находку или не читать чужую жизнь.",
+    "Old Man Coney wants a record from a booth near the ruined Cyclone. It belonged to the neighborhood before the Silence. Recovering it might give people a night worth remembering. It also means sending someone toward an unsafe surface.": "Старик Кони просит пластинку из будки у разрушенного «Циклона». Её слушал весь квартал до Тишины. Находка подарит людям хороший вечер. Но за ней придётся отправить человека к опасной поверхности.",
+    "Salty Maggie offers salted food from her crew's pans. They are short of workers. She will take tokens or a share of your labor. Her food will keep, but the shift you lend her will not be working here.": "Солёная Мэгги предлагает еду со своих солеварен. Рабочих у неё мало. Она примет жетоны или помощь твоей бригады. Припасы сохранятся надолго, но одолженная смена у тебя работать не будет.",
+    "Bait spots a tethered crate in the flooded pit. He can try to hook it with his harpoon. The water hides what is holding the line. Salvage could help the station, but you are deciding how much danger one person should take.": "Наживка заметил привязанный ящик в затопленном провале. Он готов подцепить его гарпуном. Что держит трос под водой, не видно. Груз пригодится станции. Тебе решать, насколько рисковать одним человеком.",
+    "Barnum wants to charge admission to his collection of old fairground curiosities. People are already queuing. Let him earn tokens, open it to everyone, or clear the stairwell before another shift gets blocked.": "Барнум просит брать плату за свою коллекцию ярмарочных диковин. Очередь уже собралась. Можно разрешить торговлю, пустить всех бесплатно или освободить лестницу для следующей смены.",
+    "Sylvia sings by the grate for families she left at the pier. People from another station have gathered outside to listen. Let the gathering continue, help it, or end it before the passage becomes crowded.": "Сильвия поёт у решётки для семей, оставшихся на пирсе. Снаружи собрались слушатели с другой станции. Можно поддержать встречу, просто не мешать или закончить её, пока проход не забит людьми.",
+    "A support on the food racks needs welding in a space most adults cannot enter. Leo, thirteen, has put on the mask. Samira is waiting for you to approve the risk or find another repair.": "На стеллажах с едой нужно приварить крепление в тесном зазоре. Тринадцатилетний Лео уже надел маску. Самира ждёт: разрешишь рискнуть ребёнком или найдёшь другой способ ремонта?",
+    "A family with a newborn asks for a naming on the platform. Neighbors bring scraps of cloth and soap. A celebration will take time and food from a station that still needs both.": "Семья с новорождённым просит устроить праздник на платформе. Соседи несут ткань и мыло. Для праздника понадобятся время и еда. Станции всё ещё нужно и то и другое.",
+    "A naming for the newborn": "Имя для новорождённого",
+    "After the station's losses, families ask for a permanent burial arrangement. The damp lower level is unsuitable. Prepare another room, arrange help from the Synod, or designate an old tunnel. The next bereaved family should not have to negotiate this again.": "После потерь семьи просят установить порядок погребения. Сырой нижний ярус не годится. Можно подготовить другое помещение, договориться с Синодом или выделить старый тоннель. Следующей семье не придётся решать это заново."
   }
 }

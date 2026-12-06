@@ -1,5 +1,5 @@
 {
-  "_note": "P68 Epilogue. Cite EPILOGUE_SPEC.md. Soft dawn: does NOT join. Content verdicts/judgments/fates/chronicle locked cite — do not redefine EN. Chrome by_key added 2026-10-26 for Code paste.",
+  "_note": "Narrative revision 2026-11-16. Selection rules, IDs and template variables retained. Verdicts report outcomes without inventing paid debts or unseen deaths.",
   "_roadmap": "P68",
   "_owners": "Texts; Code _show_ending / check_epilogue.gd; UIUX 3-page end card; Art optional never blocks",
   "_status": "Designer APPROVED / Code-ready — P68 chrome expand stamped 2026-10-26 (epilogue.score / chronicle_empty / next|back|close / page_verdict|page_chronicle|page_fates). Content 20/12/30/16 unchanged. Soft dawn does not join. Prefer Code after P67; stub fates OK. Merge Temur; evening grit 2026-10-26 (RU judgment papers). Late grit 2026-10-26 (RU verdicts). | Dawn grit 2026-10-27 (RU)",
@@ -40,155 +40,155 @@
   "verdicts": {
     "time": {
       "watch": {
-        "en": "Forty weeks on the Timetable. The yard held.",
-        "ru": "Сорок недель по Расписанию. Двор устоял."
+        "en": "The station survived this watch under the Timetable work rules.",
+        "ru": "Станция пережила эту вахту. Действовали трудовые правила Расписания."
       },
       "chapel": {
-        "en": "Forty weeks under the Covenant. The lamps stayed lit.",
-        "ru": "Сорок недель под Заветом. Лампы не гасли."
+        "en": "The station survived this watch under the Covenant creed.",
+        "ru": "Станция пережила эту вахту. Действовала доктрина Завета."
       },
       "market": {
-        "en": "Forty weeks, and every debt was paid. The yard stayed open.",
-        "ru": "Сорок недель, и все долги закрыты. Двор остался открыт."
+        "en": "The station survived this watch under the market creed.",
+        "ru": "Станция пережила эту вахту. Действовала рыночная доктрина."
       },
       "none": {
-        "en": "Forty weeks. The Depot kept its own counsel.",
-        "ru": "Сорок недель. Депо держало свои мысли при себе."
+        "en": "The station survived this watch without adopting a creed.",
+        "ru": "Станция пережила эту вахту. Общей доктрины не было."
       }
     },
     "revolt": {
       "watch": {
-        "en": "The platform turned on the Timetable.",
-        "ru": "Платформа повернулась против Расписания."
+        "en": "Residents removed you from command under the Timetable work rules.",
+        "ru": "Жители отстранили вас от руководства. Действовали трудовые правила Расписания."
       },
       "chapel": {
-        "en": "The platform turned on the Covenant.",
-        "ru": "Платформа повернулась против Завета."
+        "en": "Residents removed you from command under the Covenant creed.",
+        "ru": "Жители отстранили вас от руководства. Действовала доктрина Завета."
       },
       "market": {
-        "en": "The platform turned on the price.",
-        "ru": "Платформа повернулась против цены."
+        "en": "Residents removed you from command under the market creed.",
+        "ru": "Жители отстранили вас от руководства. Действовала рыночная доктрина."
       },
       "none": {
-        "en": "The platform turned on the yard.",
-        "ru": "Платформа повернулась против двора."
+        "en": "Residents removed you from command without adopting a creed.",
+        "ru": "Жители отстранили вас от руководства. Общей доктрины не было."
       }
     },
     "hope": {
       "watch": {
-        "en": "Hope ran out under the Watch.",
-        "ru": "Надежда кончилась под Стражей."
+        "en": "You lost the station's trust under the Timetable work rules.",
+        "ru": "Вы потеряли доверие станции. Действовали трудовые правила Расписания."
       },
       "chapel": {
-        "en": "Hope ran out in the Chapel.",
-        "ru": "Надежда кончилась в Часовне."
+        "en": "You lost the station's trust under the Covenant creed.",
+        "ru": "Вы потеряли доверие станции. Действовала доктрина Завета."
       },
       "market": {
-        "en": "Hope ran out at the Rate.",
-        "ru": "Надежда кончилась у Курса."
+        "en": "You lost the station's trust under the market creed.",
+        "ru": "Вы потеряли доверие станции. Действовала рыночная доктрина."
       },
       "none": {
-        "en": "Hope ran out. The work stopped.",
-        "ru": "Надежда кончилась. Работа встала."
+        "en": "You lost the station's trust without adopting a creed.",
+        "ru": "Вы потеряли доверие станции. Общей доктрины не было."
       }
     },
     "collapse": {
       "watch": {
-        "en": "The yard emptied under the Watch.",
-        "ru": "Двор опустел под Стражей."
+        "en": "The station could no longer sustain its people under the Timetable work rules.",
+        "ru": "Станция больше не могла содержать своих людей. Действовали трудовые правила Расписания."
       },
       "chapel": {
-        "en": "The yard emptied under the Covenant.",
-        "ru": "Двор опустел под Заветом."
+        "en": "The station could no longer sustain its people under the Covenant creed.",
+        "ru": "Станция больше не могла содержать своих людей. Действовала доктрина Завета."
       },
       "market": {
-        "en": "The yard emptied when the Rate closed.",
-        "ru": "Двор опустел, когда Курс закрылся."
+        "en": "The station could no longer sustain its people under the market creed.",
+        "ru": "Станция больше не могла содержать своих людей. Действовала рыночная доктрина."
       },
       "none": {
-        "en": "The yard emptied. Fewer than eight stayed.",
-        "ru": "Двор опустел. Меньше восьми осталось."
+        "en": "The station could no longer sustain its people without adopting a creed.",
+        "ru": "Станция больше не могла содержать своих людей. Общей доктрины не было."
       }
     },
     "capital": {
       "watch": {
-        "en": "The capital was lost. The Timetable had no answer.",
-        "ru": "Столица потеряна. У Расписания не нашлось ответа."
+        "en": "You lost control of the home station under the Timetable work rules.",
+        "ru": "Вы потеряли контроль над родной станцией. Действовали трудовые правила Расписания."
       },
       "chapel": {
-        "en": "The capital was lost. The Covenant did not hold the gate.",
-        "ru": "Столица потеряна. Завет не удержал ворота."
+        "en": "You lost control of the home station under the Covenant creed.",
+        "ru": "Вы потеряли контроль над родной станцией. Действовала доктрина Завета."
       },
       "market": {
-        "en": "The capital was lost. No price bought it back.",
-        "ru": "Столица потеряна. Цена её не вернула."
+        "en": "You lost control of the home station under the market creed.",
+        "ru": "Вы потеряли контроль над родной станцией. Действовала рыночная доктрина."
       },
       "none": {
-        "en": "The capital was lost. The Depot had nowhere left to stand.",
-        "ru": "Столица потеряна. Депо некуда было встать."
+        "en": "You lost control of the home station without adopting a creed.",
+        "ru": "Вы потеряли контроль над родной станцией. Общей доктрины не было."
       }
     }
   },
   "judgments": [
     {
       "id": "sent_down",
-      "en": "Twelve went down the line so the rest could stay. Was the yard worth it?",
-      "ru": "Двенадцать ушли вниз по линии, чтобы остальные остались. Стоил ли двор этого?"
+      "en": "People were sent away under your work rules. That reduced the burden here and moved the danger onto them.",
+      "ru": "По вашим трудовым правилам людей отправляли со станции. Нагрузка здесь уменьшилась. Опасность легла на ушедших."
     },
     {
       "id": "sealed_sick",
-      "en": "You sealed the sick below and kept the air. Was that mercy, or accounting?",
-      "ru": "Вы запечатали больных внизу и сохранили воздух. Это была милость или учёт?"
+      "en": "You isolated the sick by sealing the lower level. The people left above survived a decision the people below could not refuse.",
+      "ru": "Вы изолировали больных, запечатав нижний ярус. Оставшиеся наверху пережили решение, от которого люди внизу не могли отказаться."
     },
     {
       "id": "turned_away",
-      "en": "You turned people from the gate. The tags they left are still on the post. Who were you saving?",
-      "ru": "Вы не пустили людей у ворот. Их номерки всё ещё на столбе. Кого вы спасали?"
+      "en": "You refused shelter to people at the gate. That preserved space inside. Their need did not disappear when the gate closed.",
+      "ru": "Вы отказали людям в убежище. Внутри сохранилось место. Нужда оставшихся снаружи не исчезла с закрытием ворот."
     },
     {
       "id": "sold_route",
-      "en": "You sold Fran's route to keep Rhee quiet. Did the tokens buy silence, or only time?",
-      "ru": "Вы сдали маршрут Фрэн, чтобы Ри замолчал. Жетоны купили тишину — или только время?"
+      "en": "You disclosed Fran's route to Rhee. The agreement gave the Directorate information about a passage others had relied on.",
+      "ru": "Вы выдали Ри маршрут Фрэн. Дирекция получила сведения о пути, на который рассчитывали другие."
     },
     {
       "id": "ledger_dead",
-      "en": "The Ledger took the names. The materials came back. What did you bury?",
-      "ru": "Гроссбух забрал имена. Материалы вернулись. Что вы похоронили?"
+      "en": "You surrendered people through the Ledger policy. The station received resources. The people surrendered were not resources you could replace.",
+      "ru": "Вы отдавали людей по правилам Ведомости. Станция получала ресурсы. Отданные люди не были запасом, который можно восполнить."
     },
     {
       "id": "timetable",
-      "en": "The Timetable kept the revolt at bay. Someone still went down the line each week. Did order save you?",
-      "ru": "Расписание держало бунт на расстоянии. Кто-то всё равно уходил вниз каждую неделю. Спас ли вас порядок?"
+      "en": "You chose compulsory work under the Timetable. It gave your orders force and made residents bear the cost of refusing them.",
+      "ru": "Вы выбрали принудительный труд по Расписанию. Приказы получили силу. Платить за отказ пришлось жителям."
     },
     {
       "id": "covenant",
-      "en": "You kept the Covenant and the hope floor. The Ex-drivers never forgave it. Whose faith was it?",
-      "ru": "Вы держали Завет и порог надежды. Бывшие водители так и не простили. Чья это была вера?"
+      "en": "You bound the station to the Covenant. Its promise of unity did not erase the convictions of people who disagreed.",
+      "ru": "Вы связали станцию Заветом. Обещание единства не отменило убеждений тех, кто был против."
     },
     {
       "id": "price",
-      "en": "Everything had a price. You sold a bunk and bought a week. Who set the Rate?",
-      "ru": "У всего была цена. Вы продали койку и купили неделю. Кто выставил Курс?"
+      "en": "You governed through the market creed. Putting a price on a need did not give every resident the means to pay it.",
+      "ru": "Вы приняли рыночные правила. Назначенная нужде цена не дала каждому жителю средств её оплатить."
     },
     {
       "id": "cough_list",
-      "en": "Three sick went to Flushing and did not all come back. Was the list kinder than the seal?",
-      "ru": "Трое больных ушли во Флашинг — и вернулись не все. Был ли список мягче печати?"
+      "en": "You transferred sick residents to Flushing. Moving them changed who provided care. It could not make the journey harmless.",
+      "ru": "Вы отправили больных во Флашинг. Лечение перешло к другим людям. Сам переход от этого безопасным не стал."
     },
     {
       "id": "held_stations",
-      "en": "You held five stations and lost the people who took them. What did the pins cost?",
-      "ru": "Вы держали пять станций и потеряли тех, кто их брал. Сколько стоили метки?"
+      "en": "Your station expanded its reach. The territory gained and the people lost are both part of that result.",
+      "ru": "Станция расширила своё влияние. Занятые территории и потерянные люди составляют один итог."
     },
     {
       "id": "floor_papers",
-      "en": "You chased the Floor and the papers. The bunkers did not give them freely. What did you leave behind?",
-      "ru": "Вы гнались за Этажом и бумагами. Бункеры отдавали их недаром. Что вы оставили позади?"
+      "en": "You pursued the records behind the Silence. The evidence you kept now matters as much as the claims you chose to believe.",
+      "ru": "Вы искали записи о Тишине. Сохранённые доказательства теперь важны не меньше утверждений, которым вы поверили."
     },
     {
       "id": "quiet_survive",
-      "en": "No creed. No line. Forty weeks of work and quiet losses. Was keeping your hands clean enough?",
-      "ru": "Без кредо. Без черты. Сорок недель работы и тихих потерь. Хватило ли держать руки чистыми?"
+      "en": "You reached the end without binding the station to a creed. That kept choices open. It did not free you from their consequences.",
+      "ru": "Вы дошли до конца, не связав станцию доктриной. Выбор оставался открытым. От последствий это не освобождало."
     }
   ],
   "fates": [
@@ -205,62 +205,62 @@
     {
       "id": "kept_room_left",
       "en": "{name} kept the {room} until week {week}, then walked to {place}.",
-      "ru": "{name} держал{a} участок до {week}-й недели ({room}), потом ушёл{a} на {place}."
+      "ru": "{name} держал{a} участок до недели {week} ({room}), потом ушёл{a} на {place}."
     },
     {
       "id": "walked_place",
       "en": "{name} walked to {place} in week {week}.",
-      "ru": "{name} ушёл{a} на станцию {place} на {week}-й неделе."
+      "ru": "{name} ушёл{a} на станцию {place} на неделе {week}."
     },
     {
       "id": "walked_dilemma",
-      "en": "{name} walked after the choice at week {week}. The gate still remembers.",
-      "ru": "{name} ушёл{a} после выбора на {week}-й неделе. Ворота всё ещё помнят."
+      "en": "{name} walked after the choice at week {week}.",
+      "ru": "{name} ушёл{a} после выбора на неделе {week}. Ворота всё ещё помнят."
     },
     {
       "id": "died_sick",
       "en": "{name} died of sickness in week {week}.",
-      "ru": "{name} умер{a} от болезни на {week}-й неделе."
+      "ru": "{name} умер{a} от болезни на неделе {week}."
     },
     {
       "id": "died_cough",
       "en": "{name} died in the cough in week {week}.",
-      "ru": "{name} умер{a} от кашля на {week}-й неделе."
+      "ru": "{name} умер{a} от кашля на неделе {week}."
     },
     {
       "id": "died_food",
       "en": "{name} died in the food shortage in week {week}.",
-      "ru": "{name} умер{a} от голода на {week}-й неделе."
+      "ru": "{name} умер{a} от голода на неделе {week}."
     },
     {
       "id": "died_air",
       "en": "{name} died when the air ran out in week {week}.",
-      "ru": "{name} умер{a}, когда кончился воздух, на {week}-й неделе."
+      "ru": "{name} умер{a}, когда кончился воздух, на неделе {week}."
     },
     {
       "id": "died_battle",
       "en": "{name} fell in the fight for {place} in week {week}.",
-      "ru": "{name} пал{a} в бою за станцию {place} на {week}-й неделе."
+      "ru": "{name} пал{a} в бою за станцию {place} на неделе {week}."
     },
     {
       "id": "died_sealed",
       "en": "{name} was below when the level was sealed in week {week}.",
-      "ru": "{name} был{a} внизу, когда ярус запечатали на {week}-й неделе."
+      "ru": "{name} был{a} внизу, когда ярус запечатали на неделе {week}."
     },
     {
       "id": "died_accident",
-      "en": "{name} died in the {room} in week {week}. The tools were still warm.",
-      "ru": "{name} погиб{a} на работе ({room}) на {week}-й неделе. Инструменты ещё были тёплыми."
+      "en": "{name} died in the {room} in week {week}.",
+      "ru": "{name} погиб{a} на работе ({room}) на неделе {week}."
     },
     {
       "id": "buried",
-      "en": "{name} was buried in week {week}. The hall was quiet.",
-      "ru": "{name} похоронили на {week}-й неделе. В зале было тихо."
+      "en": "{name} was buried in week {week}.",
+      "ru": "{name} похоронили на неделе {week}. В зале было тихо."
     },
     {
       "id": "ledger",
       "en": "{name}'s name went into the Ledger in week {week}.",
-      "ru": "Имя {name} ушло в Гроссбух на {week}-й неделе."
+      "ru": "Имя {name} ушло в Гроссбух на неделе {week}."
     },
     {
       "id": "council_held",
@@ -270,12 +270,12 @@
     {
       "id": "council_broke",
       "en": "{name} broke under the {seat} orders in week {week}.",
-      "ru": "{name} не выдержал{a} приказов {seat} на {week}-й неделе."
+      "ru": "{name} не выдержал{a} приказов {seat} на неделе {week}."
     },
     {
       "id": "council_replaced",
       "en": "{name} left the {seat} seat in week {week}. Someone else took the chair.",
-      "ru": "{name} покинул{a} пост {seat} на {week}-й неделе. Кресло занял другой."
+      "ru": "{name} покинул{a} пост {seat} на неделе {week}. Кресло занял другой."
     },
     {
       "id": "known_lost",
@@ -285,17 +285,17 @@
     {
       "id": "night_runner",
       "en": "{name} ran the night routes until week {week}.",
-      "ru": "{name} ходил{a} ночными маршрутами до {week}-й недели."
+      "ru": "{name} ходил{a} ночными маршрутами до недели {week}."
     },
     {
       "id": "check_hero",
-      "en": "{name} passed the hard checks. The yard still says the name.",
+      "en": "{name} passed the hard checks.",
       "ru": "{name} проходил{a} тяжёлые проверки. На дворе всё ещё говорят это имя."
     },
     {
       "id": "stayed_sick",
       "en": "{name} worked sick through week {week}. The cough took them after.",
-      "ru": "{name} работал{a} с болезнью до {week}-й недели. Потом забрал кашель."
+      "ru": "{name} работал{a} с болезнью до недели {week}. Потом забрал кашель."
     },
     {
       "id": "refuge_taken",
@@ -330,29 +330,29 @@
     {
       "id": "sent_line",
       "en": "{name} was sent down the line in week {week}. The Timetable required it.",
-      "ru": "{name} отправили вниз по линии на {week}-й неделе. Так требовало Расписание."
+      "ru": "{name} отправили вниз по линии на неделе {week}. Так требовало Расписание."
     },
     {
       "id": "sold_exchange",
       "en": "{name} was sold to the Exchange in week {week}. The Rate was paid.",
-      "ru": "{name} продали Бирже на {week}-й неделе. Курс был оплачен."
+      "ru": "{name} продали Бирже на неделе {week}. Курс был оплачен."
     },
     {
       "id": "quiet_end",
-      "en": "{name} made it. No story. Just a bunk that stayed filled.",
+      "en": "{name} made it.",
       "ru": "{name} дошёл{a}. Без истории. Просто койка, которая осталась занятой."
     }
   ],
   "chronicle": [
     {
       "kind": "named_death",
-      "en": "Week {week}: {name} died — {cause}.",
-      "ru": "Неделя {week}: {name} умер{a} — {cause}."
+      "en": "Week {week}: {name} died: {cause}.",
+      "ru": "Неделя {week}: {name} умер{a}: {cause}."
     },
     {
       "kind": "creed_line",
-      "en": "Week {week}: you crossed the line — {law}.",
-      "ru": "Неделя {week}: вы перешли черту — {law}."
+      "en": "Week {week}: you crossed the line: {law}.",
+      "ru": "Неделя {week}: вы перешли черту: {law}."
     },
     {
       "kind": "station_taken",
@@ -396,13 +396,13 @@
     },
     {
       "kind": "mandate",
-      "en": "Week {week}: took the Mandate — {mandate}.",
-      "ru": "Неделя {week}: взяли Мандат — {mandate}."
+      "en": "Week {week}: took the Mandate: {mandate}.",
+      "ru": "Неделя {week}: взяли Мандат: {mandate}."
     },
     {
       "kind": "floor",
-      "en": "Week {week}: papers reached {n}. The Floor answered.",
-      "ru": "Неделя {week}: страниц стало {n}. Этаж ответил."
+      "en": "Week {week}: papers reached {n}.",
+      "ru": "Неделя {week}: страниц стало {n}."
     },
     {
       "kind": "promise_kept",

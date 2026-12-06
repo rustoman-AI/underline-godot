@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underline VO pilot</title>
+<style>
+  :root { --bg:#17120d; --paper:#241c14; --ink:#f4efe4; --muted:#b89a6a; --brass:#e2a63a; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+  header { padding:20px 24px; border-bottom:1px solid #3a2e20; }
+  header p { color:var(--muted); margin:6px 0 0; }
+  section { margin:18px 24px; padding:14px 16px; background:var(--paper); border:1px solid #3a2e20; border-radius:6px; }
+  h2 { margin:0 0 10px; font-size:18px; color:var(--brass); } h2 span { color:var(--muted); font-weight:400; font-size:14px; }
+  h3 { margin:0 0 6px; font-size:13px; color:var(--muted); letter-spacing:.08em; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:820px) { .cols { grid-template-columns:1fr; } }
+  .take { padding:8px 0; border-top:1px solid #3a2e20; }
+  .tag { font-weight:600; font-size:13px; } .voice { color:var(--muted); font-size:12px; }
+  .text { font-size:13px; color:#d9cfbd; margin-top:4px; }
+  audio { width:100%; margin:4px 0; }
+</style></head><body>
+<header><h1>Пилот озвучки Underline</h1>
+<p>8 строк, по 3 дубля EN и RU. t1: Natural с лёгкими тегами, t2: Creative с сильной игрой, t3: без тегов для сравнения. Теги в квадратных скобках только для синтеза, на экране их нет.</p></header>
+
+  <section>
+    <h2>01_dawn_open <span>Рассказчик · pilot only</span></h2>
+    <div class="cols">
+      <div><h3>EN</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, light tags</div>
+        <audio controls preload="none" src="01_dawn_open_t1_en.mp3"></audio>
+        <div class="voice">Henry - Dark &amp; Grizzly</div>
+        <div class="text">[tired] Dawn... week twelve. [sighs] Food holds for two more weeks. The filters are clogging again, and Mara wants a word before the shift.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, heavy pauses</div>
+        <audio controls preload="none" src="01_dawn_open_t2_en.mp3"></audio>
+        <div class="voice">Henry - Dark &amp; Grizzly</div>
+        <div class="text">[exhausted] [sighs] Dawn. Week twelve... Food holds. Two weeks. Maybe. [quietly] The filters are clogging again. And Mara... wants a word before the shift.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, punctuation only</div>
+        <audio controls preload="none" src="01_dawn_open_t3_en.mp3"></audio>
+        <div class="voice">Henry - Dark &amp; Grizzly</div>
+        <div class="text">Dawn, week twelve. Food holds for two more weeks... The filters are clogging again, and Mara wants a word before the shift.</div>
+      </div></div>
+      <div><h3>RU</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, light tags</div>
+        <audio controls preload="none" src="01_dawn_open_t1_ru.mp3"></audio>
+        <div class="voice">Nester Surovy - Gravely yet Refined</div>
+        <div class="text">[tired] Утро... двенадцатая неделя. [sighs] Еды хватит ещё на две недели. Фильтры опять забиваются, и Мара просит поговорить до смены.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, heavy pauses</div>
+        <audio controls preload="none" src="01_dawn_open_t2_ru.mp3"></audio>
+        <div class="voice">Nester Surovy - Gravely yet Refined</div>
+        <div class="text">[exhausted] [sighs] Утро. Двенадцатая неделя... Еды хватит. На две недели. Может быть. [quietly] Фильтры опять забиваются. А Мара... просит поговорить до смены.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, punctuation only</div>
+        <audio controls preload="none" src="01_dawn_open_t3_ru.mp3"></audio>
+        <div class="voice">Nester Surovy - Gravely yet Refined</div>
+        <div class="text">Утро двенадцатой недели. Еды хватит ещё на две недели... Фильтры опять забиваются, и Мара просит поговорить до смены.</div>
+      </div></div>
+    </div>
+  </section>
+  <section>
+    <h2>02_radio_bad <span>Радиоведущий · radio_news_001</span></h2>
+    <div class="cols">
+      <div><h3>EN</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, serious</div>
+        <audio controls preload="none" src="02_radio_bad_t1_en.mp3"></audio>
+        <div class="voice">Pete - Engaging Radio Host</div>
+        <div class="text">[serious] Cable Nine notice of missing people. Canal Street families seek Tomas Beck... and a girl from the Okafor family. Report sightings to the relay. [softly] This bulletin confirms no deaths. And gives no safe search route.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Natural 0.5 · Natural, warmer, reworded for speech</div>
+        <audio controls preload="none" src="02_radio_bad_t2_en.mp3"></audio>
+        <div class="voice">Pete - Engaging Radio Host</div>
+        <div class="text">[concerned] Cable Nine. Missing people. [pause] Canal Street families are looking for Tomas Beck, and for a girl from the Okafor family. If you have seen them, tell the relay. [softly] No deaths confirmed... and no safe route to search.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Creative 0.0 · Creative, one tag</div>
+        <audio controls preload="none" src="02_radio_bad_t3_en.mp3"></audio>
+        <div class="voice">Pete - Engaging Radio Host</div>
+        <div class="text">[somber] Cable Nine notice of missing people. Canal Street families seek Tomas Beck and a girl from the Okafor family. Report sightings to the relay. This bulletin confirms no deaths and gives no safe search route.</div>
+      </div></div>
+      <div><h3>RU</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, serious</div>
+        <audio controls preload="none" src="02_radio_bad_t1_ru.mp3"></audio>
+        <div class="voice">Arcades</div>
+        <div class="text">[serious] Девятый кабель, поиск пропавших. Семьи с Канал-стрит ищут Томаса Бека... и девочку из семьи Окафор. О встречах сообщайте ретранслятору. [softly] Гибель не подтверждена. Безопасного маршрута поисков нет.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Natural 0.5 · Natural, warmer</div>
+        <audio controls preload="none" src="02_radio_bad_t2_ru.mp3"></audio>
+        <div class="voice">Arcades</div>
+        <div class="text">[concerned] Девятый кабель. Пропали люди. [pause] Семьи с Канал-стрит ищут Томаса Бека и девочку из семьи Окафор. Если видели их, сообщите на ретранслятор. [softly] Гибель не подтверждена... и безопасного пути для поисков нет.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Creative 0.0 · Creative, one tag</div>
+        <audio controls preload="none" src="02_radio_bad_t3_ru.mp3"></audio>
+        <div class="voice">Arcades</div>
+        <div class="text">[somber] Девятый кабель, поиск пропавших. Семьи с Канал-стрит ищут Томаса Бека и девочку из семьи Окафор. О встречах сообщайте ретранслятору. Гибель не подтверждена, безопасный маршрут поисков неизвестен.</div>
+      </div></div>
+    </div>
+  </section>
+  <section>
+    <h2>03_radio_good <span>Радиоведущий · radio_news_008</span></h2>
+    <div class="cols">
+      <div><h3>EN</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, warm</div>
+        <audio controls preload="none" src="03_radio_good_t1_en.mp3"></audio>
+        <div class="voice">Pete - Engaging Radio Host</div>
+        <div class="text">[warmly] A kitchen at Ocean Parkway reports its first week without a missed meal! No speeches were scheduled. [chuckles] The cook says washing the bowls would be a better tribute.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, loose</div>
+        <audio controls preload="none" src="03_radio_good_t2_en.mp3"></audio>
+        <div class="voice">Pete - Engaging Radio Host</div>
+        <div class="text">[smiling] Good news from Ocean Parkway... their kitchen just made it a whole week without a missed meal. No speeches, though. [laughs softly] The cook says, if you want to thank her, wash a bowl.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="03_radio_good_t3_en.mp3"></audio>
+        <div class="voice">Pete - Engaging Radio Host</div>
+        <div class="text">A kitchen at Ocean Parkway reports its first week without a missed meal. No speeches were scheduled. The cook says washing the bowls would be a better tribute.</div>
+      </div></div>
+      <div><h3>RU</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, warm</div>
+        <audio controls preload="none" src="03_radio_good_t1_ru.mp3"></audio>
+        <div class="voice">Arcades</div>
+        <div class="text">[warmly] Кухня на Оушен-Паркуэй впервые накормила всех целую неделю подряд! Речей не будет. [chuckles] Повар считает, что лучшей благодарностью станет помощь с посудой.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, loose</div>
+        <audio controls preload="none" src="03_radio_good_t2_ru.mp3"></audio>
+        <div class="voice">Arcades</div>
+        <div class="text">[smiling] Хорошие новости с Оушен-Паркуэй... тамошняя кухня целую неделю никого не оставила без обеда. Речей не будет. [laughs softly] Повар говорит: хотите сказать спасибо, помойте миску.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="03_radio_good_t3_ru.mp3"></audio>
+        <div class="voice">Arcades</div>
+        <div class="text">Кухня на Оушен-Паркуэй впервые накормила всех целую неделю подряд. Речей не будет. Повар считает, что лучшей благодарностью станет помощь с посудой.</div>
+      </div></div>
+    </div>
+  </section>
+  <section>
+    <h2>04_coney <span>Старик Кони · pilot only</span></h2>
+    <div class="cols">
+      <div><h3>EN</h3>
+      <div class="take">
+        <div class="tag">t1 · Creative 0.0 · Creative, raspy</div>
+        <audio controls preload="none" src="04_coney_t1_en.mp3"></audio>
+        <div class="voice">Ezekiel – raspy narrator</div>
+        <div class="text">[raspy] She's cold tonight, my Wheel... [chuckles] She wants her record back. The blue one. Don't look at me like that, she always liked the blue one.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, rambling</div>
+        <audio controls preload="none" src="04_coney_t2_en.mp3"></audio>
+        <div class="voice">Ezekiel – raspy narrator</div>
+        <div class="text">[mumbles] Cold, cold... [wistful] she gets cold when nobody rides her. [chuckles] Bring her the record. The blue one! She'll warm right up, you'll see.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="04_coney_t3_en.mp3"></audio>
+        <div class="voice">Ezekiel – raspy narrator</div>
+        <div class="text">She's cold tonight, my Wheel. She wants her record back, the blue one. Don't look at me like that. She always liked the blue one.</div>
+      </div></div>
+      <div><h3>RU</h3>
+      <div class="take">
+        <div class="tag">t1 · Creative 0.0 · Creative, raspy</div>
+        <audio controls preload="none" src="04_coney_t1_ru.mp3"></audio>
+        <div class="voice">Alexei - Gravelly, Measured</div>
+        <div class="text">[raspy] Холодно ей нынче, моему Колесу... [chuckles] Пластинку свою хочет. Синюю. Да не смотри ты так, она всегда синюю любила.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, rambling</div>
+        <audio controls preload="none" src="04_coney_t2_ru.mp3"></audio>
+        <div class="voice">Alexei - Gravelly, Measured</div>
+        <div class="text">[mumbles] Холодно, холодно... [wistful] мёрзнет она, когда никто не катается. [chuckles] Принеси ей пластинку. Синюю! Сразу отогреется, вот увидишь.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="04_coney_t3_ru.mp3"></audio>
+        <div class="voice">Alexei - Gravelly, Measured</div>
+        <div class="text">Холодно ей нынче, моему Колесу. Пластинку свою хочет, синюю. Не смотри так. Она всегда синюю любила.</div>
+      </div></div>
+    </div>
+  </section>
+  <section>
+    <h2>05_maggie <span>Солёная Мэгги · pilot only</span></h2>
+    <div class="cols">
+      <div><h3>EN</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, flat</div>
+        <audio controls preload="none" src="05_maggie_t1_en.mp3"></audio>
+        <div class="voice">Jarin - Sarcastic and Raspy</div>
+        <div class="text">[flatly] A man's worth exactly as much salt as you can boil out of him. [scoffs] So. What are you worth, sweetheart?</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, sarcastic</div>
+        <audio controls preload="none" src="05_maggie_t2_en.mp3"></audio>
+        <div class="voice">Jarin - Sarcastic and Raspy</div>
+        <div class="text">[sarcastic] Oh, you want my salt? [laughs] Everybody wants my salt. A man's worth as much salt as you can boil out of him... so go on. Show me.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="05_maggie_t3_en.mp3"></audio>
+        <div class="voice">Jarin - Sarcastic and Raspy</div>
+        <div class="text">A man's worth exactly as much salt as you can boil out of him. So. What are you worth, sweetheart?</div>
+      </div></div>
+      <div><h3>RU</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, flat</div>
+        <audio controls preload="none" src="05_maggie_t1_ru.mp3"></audio>
+        <div class="voice">Voice Design: Maggie RU</div>
+        <div class="text">[flatly] Человек стоит ровно столько соли, сколько из него можно выварить. [scoffs] Ну. И сколько стоишь ты, голубчик?</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, sarcastic</div>
+        <audio controls preload="none" src="05_maggie_t2_ru.mp3"></audio>
+        <div class="voice">Voice Design: Maggie RU</div>
+        <div class="text">[sarcastic] Соли моей захотел? [laughs] Её все хотят. Человек стоит столько соли, сколько из него выварить... так что давай. Покажи себя.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="05_maggie_t3_ru.mp3"></audio>
+        <div class="voice">Voice Design: Maggie RU</div>
+        <div class="text">Человек стоит ровно столько соли, сколько из него можно выварить. Ну. И сколько стоишь ты, голубчик?</div>
+      </div></div>
+    </div>
+  </section>
+  <section>
+    <h2>06_bait <span>Наживка · pilot only</span></h2>
+    <div class="cols">
+      <div><h3>EN</h3>
+      <div class="take">
+        <div class="tag">t1 · Creative 0.0 · Creative, whisper</div>
+        <audio controls preload="none" src="06_bait_t1_en.mp3"></audio>
+        <div class="voice">Shadow - Thriller Voice, Eerie Whisper</div>
+        <div class="text">[whispers] Don't talk. Hear that? ...The line's too tight. Something down there is holding on.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, nervous</div>
+        <audio controls preload="none" src="06_bait_t2_en.mp3"></audio>
+        <div class="voice">Shadow - Thriller Voice, Eerie Whisper</div>
+        <div class="text">[whispers] [nervous] Quiet. Quiet... feel the line? Too tight. [tense] Way too tight. Something's holding it from below.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, whisper only</div>
+        <audio controls preload="none" src="06_bait_t3_en.mp3"></audio>
+        <div class="voice">Shadow - Thriller Voice, Eerie Whisper</div>
+        <div class="text">[whispers] Don't talk. Hear that? The line's too tight. Something down there is holding on.</div>
+      </div></div>
+      <div><h3>RU</h3>
+      <div class="take">
+        <div class="tag">t1 · Creative 0.0 · Creative, whisper</div>
+        <audio controls preload="none" src="06_bait_t1_ru.mp3"></audio>
+        <div class="voice">Voice Design: Bait RU</div>
+        <div class="text">[whispers] Тихо. Слышишь?.. Трос натянут слишком туго. Там, внизу, что-то держится.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, nervous</div>
+        <audio controls preload="none" src="06_bait_t2_ru.mp3"></audio>
+        <div class="voice">Voice Design: Bait RU</div>
+        <div class="text">[whispers] [nervous] Тихо. Тихо... чувствуешь трос? Туго. [tense] Слишком туго. Снизу что-то держит.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, whisper only</div>
+        <audio controls preload="none" src="06_bait_t3_ru.mp3"></audio>
+        <div class="voice">Voice Design: Bait RU</div>
+        <div class="text">[whispers] Тихо. Слышишь? Трос натянут слишком туго. Там, внизу, что-то держится.</div>
+      </div></div>
+    </div>
+  </section>
+  <section>
+    <h2>07_sylvia <span>Сильвия · pilot only</span></h2>
+    <div class="cols">
+      <div><h3>EN</h3>
+      <div class="take">
+        <div class="tag">t1 · Creative 0.0 · Creative, reverent</div>
+        <audio controls preload="none" src="07_sylvia_t1_en.mp3"></audio>
+        <div class="voice">Monique - Deep and Clear Storyteller</div>
+        <div class="text">[softly] The Tide is coming back for us. Not to drown us... [reverent] to carry us home. Sing with me, and it will hear you.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, sung opening</div>
+        <audio controls preload="none" src="07_sylvia_t2_en.mp3"></audio>
+        <div class="voice">Monique - Deep and Clear Storyteller</div>
+        <div class="text">[sings] The Tide... the Tide... [softly] Do you hear it under the floor? It is coming back for us. Sing with me. Louder. It will hear you.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="07_sylvia_t3_en.mp3"></audio>
+        <div class="voice">Monique - Deep and Clear Storyteller</div>
+        <div class="text">The Tide is coming back for us. Not to drown us, but to carry us home. Sing with me, and it will hear you.</div>
+      </div></div>
+      <div><h3>RU</h3>
+      <div class="take">
+        <div class="tag">t1 · Creative 0.0 · Creative, reverent</div>
+        <audio controls preload="none" src="07_sylvia_t1_ru.mp3"></audio>
+        <div class="voice">Nina - Soft, Gentle and Grounding</div>
+        <div class="text">[softly] Прилив вернётся за нами. Не чтобы утопить... [reverent] а чтобы унести домой. Пойте со мной, и он вас услышит.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, sung opening</div>
+        <audio controls preload="none" src="07_sylvia_t2_ru.mp3"></audio>
+        <div class="voice">Nina - Soft, Gentle and Grounding</div>
+        <div class="text">[sings] Прилив... прилив... [softly] Слышите его под полом? Он возвращается за нами. Пойте со мной. Громче. Он вас услышит.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="07_sylvia_t3_ru.mp3"></audio>
+        <div class="voice">Nina - Soft, Gentle and Grounding</div>
+        <div class="text">Прилив вернётся за нами. Не чтобы утопить, а чтобы унести домой. Пойте со мной, и он вас услышит.</div>
+      </div></div>
+    </div>
+  </section>
+  <section>
+    <h2>08_event_tense <span>Рассказчик · toll_last</span></h2>
+    <div class="cols">
+      <div><h3>EN</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, tense</div>
+        <audio controls preload="none" src="08_event_tense_t1_en.mp3"></audio>
+        <div class="voice">Henry - Dark &amp; Grizzly</div>
+        <div class="text">[tense] Rhee has brought his squad onto your platform... to enforce the toll. Your residents are watching armed strangers stand beside their bunks. [quietly] The next answer decides whether this stays a negotiation.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, broken up</div>
+        <audio controls preload="none" src="08_event_tense_t2_en.mp3"></audio>
+        <div class="voice">Henry - Dark &amp; Grizzly</div>
+        <div class="text">[tense] Rhee is on your platform. With his squad. [pause] Armed strangers... standing beside the bunks, while your people watch. [whispers] Whatever you say next decides if this is still a negotiation.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="08_event_tense_t3_en.mp3"></audio>
+        <div class="voice">Henry - Dark &amp; Grizzly</div>
+        <div class="text">Rhee has brought his squad onto your platform to enforce the toll. Your residents are watching armed strangers stand beside their bunks. The next answer decides whether the dispute stays a negotiation.</div>
+      </div></div>
+      <div><h3>RU</h3>
+      <div class="take">
+        <div class="tag">t1 · Natural 0.5 · Natural, tense</div>
+        <audio controls preload="none" src="08_event_tense_t1_ru.mp3"></audio>
+        <div class="voice">Nester Surovy - Gravely yet Refined</div>
+        <div class="text">[tense] Ри привёл отряд на платформу... чтобы добиться уплаты пошлины. Жители смотрят на вооружённых чужаков возле своих коек. [quietly] От твоего ответа зависит, останется ли этот спор переговорами.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t2 · Creative 0.0 · Creative, broken up</div>
+        <audio controls preload="none" src="08_event_tense_t2_ru.mp3"></audio>
+        <div class="voice">Nester Surovy - Gravely yet Refined</div>
+        <div class="text">[tense] Ри на твоей платформе. С отрядом. [pause] Вооружённые чужаки... стоят у коек, а люди смотрят. [whispers] От того, что ты скажешь, зависит, будут ли это ещё переговоры.</div>
+      </div>
+      <div class="take">
+        <div class="tag">t3 · Natural 0.5 · Natural, no tags</div>
+        <audio controls preload="none" src="08_event_tense_t3_ru.mp3"></audio>
+        <div class="voice">Nester Surovy - Gravely yet Refined</div>
+        <div class="text">Ри привёл отряд на платформу, чтобы добиться уплаты пошлины. Жители смотрят на вооружённых чужаков возле своих коек. От твоего ответа зависит, останется ли этот спор переговорами.</div>
+      </div></div>
+    </div>
+  </section>
+<section><h2>Голоса Voice Design (RU) <span>в пилоте использовано превью 1, можно выбрать другое</span></h2><div class="cols"><div><h3>Солёная Мэгги</h3><div class="take"><div class="tag">превью 1</div><audio controls preload="none" src="design/Underline_Maggie_RU_preview1.mp3"></audio></div><div class="take"><div class="tag">превью 2</div><audio controls preload="none" src="design/Underline_Maggie_RU_preview2.mp3"></audio></div><div class="take"><div class="tag">превью 3</div><audio controls preload="none" src="design/Underline_Maggie_RU_preview3.mp3"></audio></div></div><div><h3>Наживка</h3><div class="take"><div class="tag">превью 1</div><audio controls preload="none" src="design/Underline_Bait_RU_preview1.mp3"></audio></div><div class="take"><div class="tag">превью 2</div><audio controls preload="none" src="design/Underline_Bait_RU_preview2.mp3"></audio></div><div class="take"><div class="tag">превью 3</div><audio controls preload="none" src="design/Underline_Bait_RU_preview3.mp3"></audio></div></div></div></section>
+</body></html>

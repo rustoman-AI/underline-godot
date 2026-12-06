@@ -1,21 +1,181 @@
 {
   "_note": "Hand-written cable radio bulletins, same line format as underline_vo.json. None has audio yet, so they play as text until the named files exist. mood is anxious, neutral, light, funny or positive; anxious ones come up more under high threat.",
   "lines": [
-    {"id": "radio_flood_watch", "type": "radio", "mood": "anxious", "trigger": "radio_rotation", "en": "Cable news, Stillwell relay. Water is up two rungs on the Culver ladder. Keep your pumps greased and your boots on.", "ru": "Кабельные новости, ретранслятор Стилуэлл. На лестнице у Калвер вода поднялась на две ступеньки. Смажьте насосы и не снимайте сапог.", "audio_en": "res://assets/audio/vo/radio_flood_watch_en.ogg", "audio_ru": "res://assets/audio/vo/radio_flood_watch_ru.ogg"},
-    {"id": "radio_trader_route", "type": "radio", "mood": "neutral", "trigger": "radio_rotation", "en": "Traders report the Sea Beach tunnel clear as far as Eighth Avenue. Bring your own light. Bring someone else's too.", "ru": "Торговцы сообщают: тоннель Си-Бич чист до Восьмой авеню. Берите свой фонарь. И чей-нибудь ещё.", "audio_en": "res://assets/audio/vo/radio_trader_route_en.ogg", "audio_ru": "res://assets/audio/vo/radio_trader_route_ru.ogg"},
-    {"id": "radio_polite_rat", "type": "radio", "mood": "funny", "trigger": "radio_rotation", "en": "A rat the size of a dog was sighted at Kings Highway. Witnesses agree it was polite. Do not feed it.", "ru": "На Кингс-Хайвей видели крысу размером с собаку. Свидетели сходятся в том, что она была вежлива. Не кормите её.", "audio_en": "res://assets/audio/vo/radio_polite_rat_en.ogg", "audio_ru": "res://assets/audio/vo/radio_polite_rat_ru.ogg"},
-    {"id": "radio_surface_weather", "type": "radio", "mood": "neutral", "trigger": "radio_rotation", "en": "Surface weather from the lookout at Neptune Avenue: grey, cold, wind off the water. Same as yesterday. Same as tomorrow.", "ru": "Погода наверху со смотровой у Нептун-авеню: серо, холодно, ветер с воды. Как вчера. Как завтра.", "audio_en": "res://assets/audio/vo/radio_surface_weather_en.ogg", "audio_ru": "res://assets/audio/vo/radio_surface_weather_ru.ogg"},
-    {"id": "radio_lost_found", "type": "radio", "mood": "funny", "trigger": "radio_rotation", "en": "Lost and found. One wool mitten, left hand, blue. One goat, answers to Doris. One faith in humanity, slightly used. Claim at the relay.", "ru": "Бюро находок. Одна шерстяная варежка, левая, синяя. Одна коза, откликается на Дорис. Одна вера в человечество, слегка поношенная. Обращаться на ретранслятор.", "audio_en": "res://assets/audio/vo/radio_lost_found_en.ogg", "audio_ru": "res://assets/audio/vo/radio_lost_found_ru.ogg"},
-    {"id": "radio_accordion", "type": "radio", "mood": "light", "trigger": "radio_rotation", "en": "Tonight on the cable: half an hour of accordion from the Avenue X platform, if the accordion survives the afternoon.", "ru": "Сегодня вечером на кабеле: полчаса аккордеона с платформы Авеню Икс, если аккордеон доживёт до вечера.", "audio_en": "res://assets/audio/vo/radio_accordion_en.ogg", "audio_ru": "res://assets/audio/vo/radio_accordion_ru.ogg"},
-    {"id": "radio_market", "type": "radio", "mood": "neutral", "trigger": "radio_rotation", "en": "Market report. Salt holds at three tokens a cup. Batteries up. Sympathy down. Hope trading thin.", "ru": "Рыночная сводка. Соль держится на трёх жетонах за кружку. Батарейки дорожают. Сочувствие дешевеет. Надежду почти не продают.", "audio_en": "res://assets/audio/vo/radio_market_en.ogg", "audio_ru": "res://assets/audio/vo/radio_market_ru.ogg"},
-    {"id": "radio_red_scarf", "type": "radio", "mood": "anxious", "trigger": "radio_rotation", "en": "The Bay Parkway families ask after a boy of ten in a red scarf, last seen walking north with a lantern. If he reaches you, send word down the wire.", "ru": "Семьи с Бэй-Парквей спрашивают о мальчике десяти лет в красном шарфе. Последний раз его видели идущим на север с фонарём. Если он дойдёт до вас, передайте по проводу.", "audio_en": "res://assets/audio/vo/radio_red_scarf_en.ogg", "audio_ru": "res://assets/audio/vo/radio_red_scarf_ru.ogg"},
-    {"id": "radio_purple_notice", "type": "radio", "mood": "anxious", "trigger": "radio_rotation", "en": "Health notice. Purple on the walls means vinegar, not prayer. Purple in the bread means burn it. Purple in your lungs means come to the infirmary early.", "ru": "Санитарное объявление. Фиолетовое на стенах лечится уксусом, а не молитвой. Фиолетовое в хлебе значит сжечь. Фиолетовое в лёгких значит прийти в лазарет пораньше.", "audio_en": "res://assets/audio/vo/radio_purple_notice_en.ogg", "audio_ru": "res://assets/audio/vo/radio_purple_notice_ru.ogg"},
-    {"id": "radio_express_light", "type": "radio", "mood": "anxious", "trigger": "radio_rotation", "en": "Rumor desk. A light was seen moving on the express tracks under Prospect Park. It was not a train. Probably. We will keep you posted.", "ru": "Отдел слухов. Под Проспект-парком на экспрессных путях видели движущийся свет. Это был не поезд. Скорее всего. Мы будем держать вас в курсе.", "audio_en": "res://assets/audio/vo/radio_express_light_en.ogg", "audio_ru": "res://assets/audio/vo/radio_express_light_ru.ogg"},
-    {"id": "radio_wedding", "type": "radio", "mood": "positive", "trigger": "radio_rotation", "en": "Congratulations to Pat and Lou of Ocean Parkway, married by candlelight at the token booth. The cake was mostly beans. Everyone cried.", "ru": "Поздравляем Пэт и Лу с Оушен-Парквей: их поженили при свече у кассы. Торт был в основном из фасоли. Плакали все.", "audio_en": "res://assets/audio/vo/radio_wedding_en.ogg", "audio_ru": "res://assets/audio/vo/radio_wedding_ru.ogg"},
-    {"id": "radio_line_check", "type": "radio", "mood": "funny", "trigger": "radio_rotation", "en": "If you can hear this, your line is good. If you cannot hear this, ask whoever can to fix your line.", "ru": "Если вы это слышите, ваша линия в порядке. Если не слышите, попросите того, кто слышит, починить вашу линию.", "audio_en": "res://assets/audio/vo/radio_line_check_en.ogg", "audio_ru": "res://assets/audio/vo/radio_line_check_ru.ogg"},
-    {"id": "radio_mechanic", "type": "radio", "mood": "neutral", "trigger": "radio_rotation", "en": "Mechanic's minute. A generator that coughs is hungry. A generator that sings is about to blow. Learn the difference.", "ru": "Минутка механика. Генератор, который кашляет, голоден. Генератор, который поёт, сейчас взорвётся. Научитесь различать.", "audio_en": "res://assets/audio/vo/radio_mechanic_en.ogg", "audio_ru": "res://assets/audio/vo/radio_mechanic_ru.ogg"},
-    {"id": "radio_poem", "type": "radio", "mood": "funny", "trigger": "radio_rotation", "en": "A listener sends a poem: 'The sun is a rumor. The rain is a rumor. The tunnel is true.' Thank you, listener. Please stop sending poems.", "ru": "Слушатель прислал стихи: «Солнце только слух. Дождь только слух. Правда одна: тоннель». Спасибо, слушатель. Пожалуйста, больше не присылайте стихов.", "audio_en": "res://assets/audio/vo/radio_poem_en.ogg", "audio_ru": "res://assets/audio/vo/radio_poem_ru.ogg"},
-    {"id": "radio_knock_twice", "type": "radio", "mood": "neutral", "trigger": "radio_rotation", "en": "Neutral stations remind all travelers: knock twice, show your hands, say your name. In that order.", "ru": "Нейтральные станции напоминают путникам: постучите дважды, покажите руки, назовите себя. Именно в таком порядке.", "audio_en": "res://assets/audio/vo/radio_knock_twice_en.ogg", "audio_ru": "res://assets/audio/vo/radio_knock_twice_ru.ogg"},
-    {"id": "radio_gulls", "type": "radio", "mood": "light", "trigger": "radio_rotation", "en": "The lookout at Coney reports gulls back on the pier. Bird keepers say that means fish. Pessimists say something died. Both may be right.", "ru": "Смотровая на Кони сообщает: чайки вернулись на пирс. Птичники говорят, что это к рыбе. Пессимисты говорят, что кто-то умер. Правы могут быть и те, и другие.", "audio_en": "res://assets/audio/vo/radio_gulls_en.ogg", "audio_ru": "res://assets/audio/vo/radio_gulls_ru.ogg"}
+    {
+      "id": "radio_flood_watch",
+      "type": "radio",
+      "mood": "anxious",
+      "trigger": "radio_rotation",
+      "en": "Cable Nine, regional flood watch. Culver crews report water rising at their ladder. This is a regional warning, not a measurement from your station. Check your own pumps before the next shift.",
+      "ru": "Кабельная девятая, сводка о воде. Бригады Калвера сообщают о подъёме у своей лестницы. Это предупреждение по сети, не замер на вашей станции. Проверьте свои насосы до следующей смены.",
+      "audio_en": "res://assets/audio/vo/radio_flood_watch_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_flood_watch_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_trader_route",
+      "type": "radio",
+      "mood": "neutral",
+      "trigger": "radio_rotation",
+      "en": "Exchange couriers report reaching Eighth Avenue through Sea Beach. Conditions may have changed behind them. Travelers should bring spare light and check the route with a guide.",
+      "ru": "Курьеры Биржи прошли через Си Бич до Восьмой авеню. После них путь мог измениться. Берите запасной свет и уточняйте маршрут у проводника.",
+      "audio_en": "res://assets/audio/vo/radio_trader_route_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_trader_route_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_polite_rat",
+      "type": "radio",
+      "mood": "funny",
+      "trigger": "radio_rotation",
+      "en": "Kings Highway reports a very large rat. The second witness says it was a small dog. Neither is volunteering to check. Keep food bins shut.",
+      "ru": "С Кингс Хайвей сообщают об огромной крысе. Второй свидетель считает, что это небольшая собака. Проверять не вызывается ни один. Закрывайте ящики с едой.",
+      "audio_en": "res://assets/audio/vo/radio_polite_rat_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_polite_rat_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_surface_weather",
+      "type": "radio",
+      "mood": "neutral",
+      "trigger": "radio_rotation",
+      "en": "A sheltered lookout near Neptune Avenue reports wind and poor visibility. This is not clearance to travel above ground. Nobody on this wire can promise a safe return.",
+      "ru": "Из защищённого поста у проспекта Нептуна сообщают о ветре и плохой видимости. Это не разрешение выходить наверх. Безопасное возвращение по этому проводу никто обещать не может.",
+      "audio_en": "res://assets/audio/vo/radio_surface_weather_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_surface_weather_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_lost_found",
+      "type": "radio",
+      "mood": "funny",
+      "trigger": "radio_rotation",
+      "en": "Lost property at the regional relay: one blue mitten and a goat called Doris. The mitten is quiet. Doris is holding up the entire bulletin.",
+      "ru": "В бюро находок при ретрансляторе синяя варежка и коза Дорис. Варежка ведёт себя тихо. Дорис срывает расписание всей передачи.",
+      "audio_en": "res://assets/audio/vo/radio_lost_found_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_lost_found_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_accordion",
+      "type": "radio",
+      "mood": "light",
+      "trigger": "radio_rotation",
+      "en": "Avenue X has offered half an hour of accordion tonight. Complaints may be submitted in writing. The musician has already submitted hers.",
+      "ru": "С платформы Авеню Икс сегодня передадут полчаса игры на аккордеоне. Жалобы принимают письменно. Музыкант свою уже подала.",
+      "audio_en": "res://assets/audio/vo/radio_accordion_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_accordion_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_market",
+      "type": "radio",
+      "mood": "neutral",
+      "trigger": "radio_rotation",
+      "en": "Free Exchange market bulletin. Ask for the price before unloading a cart. Rates at another station are not a promise about yours. Keep a copy of the receipt.",
+      "ru": "Рыночная сводка Свободной Биржи. Уточняйте цену до разгрузки тележки. Расценки другой станции не действуют у вас автоматически. Сохраняйте копию расписки.",
+      "audio_en": "res://assets/audio/vo/radio_market_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_market_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_red_scarf",
+      "type": "radio",
+      "mood": "anxious",
+      "trigger": "radio_rotation",
+      "en": "Families at Bay Parkway are looking for a boy in a red scarf, about ten years old. If he reaches your gate, give him water and contact the relay. Do not send a child back alone.",
+      "ru": "Семьи с Бей Паркуэй ищут мальчика лет десяти в красном шарфе. Если он доберётся до ворот, дайте воды и свяжитесь с ретранслятором. Не отправляйте ребёнка обратно одного.",
+      "audio_en": "res://assets/audio/vo/radio_red_scarf_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_red_scarf_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_purple_notice",
+      "type": "radio",
+      "mood": "anxious",
+      "trigger": "radio_rotation",
+      "en": "Regional health notice. Report unfamiliar mold to your station medic. Keep suspect food separate. A rumor over the wire is not a diagnosis.",
+      "ru": "Общая санитарная сводка. Неизвестную плесень показывайте медику. Подозрительные продукты храните отдельно. Слух по радио диагнозом не считается.",
+      "audio_en": "res://assets/audio/vo/radio_purple_notice_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_purple_notice_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_express_light",
+      "type": "radio",
+      "mood": "anxious",
+      "trigger": "radio_rotation",
+      "en": "An unconfirmed report describes a moving lamp near Prospect Park. We do not know who carried it. Treat it as a reason to check a route, not proof that the route is clear.",
+      "ru": "Непроверенное сообщение: возле Проспект Парка видели движущийся фонарь. Кто его нёс, неизвестно. Это повод проверить путь, а не считать его безопасным.",
+      "audio_en": "res://assets/audio/vo/radio_express_light_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_express_light_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_wedding",
+      "type": "radio",
+      "mood": "positive",
+      "trigger": "radio_rotation",
+      "en": "Pat and Lou at Ocean Parkway were married beside the token booth. The cake was mostly beans. The guests went back for seconds. Congratulations from Cable Nine.",
+      "ru": "Пэт и Лу с Оушен Паркуэй поженились у кассы. Торт был в основном из фасоли. Гости просили добавки. Кабельная девятая поздравляет молодых.",
+      "audio_en": "res://assets/audio/vo/radio_wedding_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_wedding_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_line_check",
+      "type": "radio",
+      "mood": "funny",
+      "trigger": "radio_rotation",
+      "en": "Cable Nine line test. If this is clear, tell the relay which station you are calling from. We are rebuilding a contact list, not counting your stores.",
+      "ru": "Проверка линии Кабельной девятой. Если слышно хорошо, назовите свою станцию ретранслятору. Мы восстанавливаем список связи, а не пересчитываем ваши припасы.",
+      "audio_en": "res://assets/audio/vo/radio_line_check_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_line_check_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_mechanic",
+      "type": "radio",
+      "mood": "neutral",
+      "trigger": "radio_rotation",
+      "en": "Depot maintenance notice. Report a new belt squeal before it becomes a broken drive. A machine that still runs is cheaper to fix than one that has thrown parts across the room.",
+      "ru": "Объявление ремонтников Депо. Новый визг ремня лучше проверить до поломки привода. Работающую машину чинить дешевле, чем ту, которая разбрасывает детали по комнате.",
+      "audio_en": "res://assets/audio/vo/radio_mechanic_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_mechanic_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_poem",
+      "type": "radio",
+      "mood": "funny",
+      "trigger": "radio_rotation",
+      "en": "A listener asks us to describe the sunset. We have no working surface camera. If anyone does, send a picture. The children at the relay would like something real to draw.",
+      "ru": "Слушатель просит описать закат. Рабочей камеры на поверхности у нас нет. Если у вас есть снимок, пришлите его. Дети при ретрансляторе хотят нарисовать настоящее небо.",
+      "audio_en": "res://assets/audio/vo/radio_poem_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_poem_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_knock_twice",
+      "type": "radio",
+      "mood": "neutral",
+      "trigger": "radio_rotation",
+      "en": "Travel notice for neutral stations. Stop outside the gate, show empty hands and give your name. Wait for the watch to answer. A closed gate may still have people behind it.",
+      "ru": "Правила подхода к нейтральным станциям. Остановитесь у ворот, покажите пустые руки и назовитесь. Дождитесь караула. За закрытыми воротами могут быть люди.",
+      "audio_en": "res://assets/audio/vo/radio_knock_twice_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_knock_twice_ru.ogg",
+      "recording_synced": true
+    },
+    {
+      "id": "radio_gulls",
+      "type": "radio",
+      "mood": "light",
+      "trigger": "radio_rotation",
+      "en": "An unconfirmed lookout report describes gulls near the Coney pier. Birds surviving there would be good news. It would not tell us whether the air is safe for people.",
+      "ru": "Непроверенная сводка с поста: у пирса Кони видели чаек. Если птицы там выживают, это хорошая новость. Но безопасность воздуха для людей она не доказывает.",
+      "audio_en": "res://assets/audio/vo/radio_gulls_en.ogg",
+      "audio_ru": "res://assets/audio/vo/radio_gulls_ru.ogg",
+      "recording_synced": true
+    }
   ]
 }
