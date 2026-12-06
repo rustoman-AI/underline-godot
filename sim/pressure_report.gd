@@ -10,6 +10,7 @@ var catalog: Catalog
 var fun_on := true
 ## --bal=key:value,key:value overrides balance.json in memory for a what-if run (nothing is written).
 var overrides := {}
+var fun_overrides := {}
 var tag := ""
 
 
@@ -29,6 +30,12 @@ func _run() -> void:
 				var kv := pair.split(":")
 				overrides[kv[0]] = float(kv[1]) if kv[1].is_valid_float() else kv[1]
 			tag = "_" + str(arg).trim_prefix("--bal=").replace(":", "").replace(",", "_")
+		elif str(arg).begins_with("--fbal="):
+			# section.key:value for fun_balance.json, e.g. emergencies.ration_w1_discontent:5
+			for pair in str(arg).trim_prefix("--fbal=").split(","):
+				var kv := pair.split(":")
+				fun_overrides[kv[0]] = float(kv[1])
+			tag += "_" + str(arg).trim_prefix("--fbal=").replace(":", "").replace(",", "_").replace(".", "")
 		elif str(arg) == "--fun=off":
 			fun_on = false
 		elif str(arg).begins_with("--profiles="):
@@ -40,8 +47,13 @@ func _run() -> void:
 		return
 	for key in overrides:
 		catalog.balance[key] = overrides[key]
-	if not overrides.is_empty():
-		print("what-if overrides %s" % str(overrides))
+	for key in fun_overrides:
+		var bits: PackedStringArray = str(key).split(".")
+		var section: Dictionary = catalog.fun_balance.get(bits[0], {})
+		section[bits[1]] = fun_overrides[key]
+		catalog.fun_balance[bits[0]] = section
+	if not overrides.is_empty() or not fun_overrides.is_empty():
+		print("what-if overrides %s %s" % [str(overrides), str(fun_overrides)])
 	var tsv: PackedStringArray = ["profile\tseed\tover\tweek\tpop10\tpop20\tpop30\tpop_end\tfood_end_wk\tfood_max_wk\tdis_max\tdis_w30\tfirst_warn\twarn_weeks\trevolt_week\tlead\tshortage_weeks\tstations"]
 	for profile in profiles:
 		var rows: Array = []
@@ -68,12 +80,17 @@ func _play(profile: String, run_seed: int) -> Dictionary:
 	var out := {"seed": run_seed, "pop10": 0, "pop20": 0, "pop30": 0, "dis_max": 0, "dis30": 0, "first_warn": 0, "warn_weeks": 0,
 		"revolt_week": 0, "lead": 0, "food_max": 0.0, "dis_by_week": []}
 	var warned_run := 0
+	var early_run := 0
 	var guard := 0
 	while game.over == "" and guard < 42:
 		guard += 1
 		bot._act(game)
 		# What the player sees before End turn: the revolt line in the forecast.
-		if not game.revolt_warning().is_empty():
+		if not game.revolt_warning(true).is_empty():
+			early_run += 1
+		else:
+			early_run = 0
+		if not game.revolt_warning(false).is_empty():
 			out.warn_weeks += 1
 			if out.first_warn == 0:
 				out.first_warn = game.week
@@ -95,13 +112,7 @@ func _play(profile: String, run_seed: int) -> Dictionary:
 		if game.over == "revolt" and out.revolt_week == 0:
 			out.revolt_week = week
 			out.lead = warned_run
-			var run55 := 0
-			for i in range(out.dis_by_week.size() - 2, -1, -1):
-				if int(out.dis_by_week[i]) >= 55:
-					run55 += 1
-				else:
-					break
-			out["lead55"] = run55
+			out["lead55"] = early_run
 	out["over"] = game.over
 	out["week"] = game.week
 	out["pop_end"] = game.residents.size()
@@ -175,7 +186,7 @@ func _summary(profile: String, rows: Array) -> void:
 		for l in leads55:
 			if int(l) >= 3:
 				three += 1
-		print("  if the warning started at 55 instead of 70: median %d weeks ahead, 3+ weeks ahead in %d/%d" % [_pct(leads55, 0.5), three, leads55.size()])
+		print("  early risk line: median %d weeks ahead, 3+ weeks ahead in %d/%d" % [_pct(leads55, 0.5), three, leads55.size()])
 
 
 func _top(src: Dictionary, k: int) -> String:

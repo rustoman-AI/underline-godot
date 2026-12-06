@@ -131,6 +131,8 @@ func _act(game: Game) -> void:
 			break
 		if not game.apply(_event_action(game, ev, best)):
 			break
+	if profile == "careful":
+		_calm(game)
 	var project := _project(game)
 	if not project.is_empty():
 		game.apply(project)
@@ -403,7 +405,7 @@ func _follow(game: Game) -> void:
 			game.apply({"kind": "order", "order": "pay", "demand": str(demand.id)})
 			break
 	var forecasts: Array = game.forecasts()
-	if not game.revolt_warning().is_empty():
+	if not game.revolt_warning(game.fun_enabled()).is_empty():
 		forecasts.append({"key": "discontent"})
 	var guard := 0
 	while not game.pending.is_empty() and guard < 6:
@@ -421,8 +423,9 @@ func _follow(game: Game) -> void:
 		if not game.apply(_event_action(game, ev, choice)):
 			break
 		forecasts = game.forecasts()
-		if not game.revolt_warning().is_empty():
+		if not game.revolt_warning(game.fun_enabled()).is_empty():
 			forecasts.append({"key": "discontent"})
+	_calm(game)
 	_do_soft(game)
 	var retry := _retry_build(game)
 	if not retry.is_empty():
@@ -510,7 +513,7 @@ func _follow_network(game: Game) -> void:
 
 
 func _do_soft(game: Game) -> void:
-	var warning: Dictionary = game.revolt_warning()
+	var warning: Dictionary = game.revolt_warning(game.fun_enabled())
 	if not warning.is_empty():
 		for fix in warning.fixes:
 			if _is_soft(fix):
@@ -523,7 +526,7 @@ func _do_soft(game: Game) -> void:
 func _urgent_build(game: Game) -> Dictionary:
 	var best := {}
 	var best_weeks := 99
-	var warning: Dictionary = game.revolt_warning()
+	var warning: Dictionary = game.revolt_warning(game.fun_enabled())
 	if not warning.is_empty():
 		for fix in warning.fixes:
 			if _is_buildish(fix) and int(warning.weeks) < best_weeks:
@@ -584,6 +587,28 @@ func _build_crowd(game: Game) -> bool:
 			continue
 		return _do_row(game, row)
 	return false
+
+
+## Fun mode only: the revolt line (early or late) is on screen.
+func _risk_on(game: Game) -> bool:
+	return game.fun_enabled() and not game.revolt_warning(true).is_empty()
+
+
+## What a player does when the revolt line shows (fun mode only, so plain-game results stay put): hold a rally
+## when the hall can, build and staff a hall when there is none, and put in the soup line, the calming food law.
+## Event choices weigh discontent more while the line shows (_score_choice; the follower already avoids it).
+func _calm(game: Game) -> void:
+	if not _risk_on(game) or game._weeks_until_empty("air") <= 1:
+		return
+	if game.room_count("meeting_hall") == 0:
+		if game.build_possible("meeting_hall") and int(game.stock.materials) >= int(game.catalog.rooms.meeting_hall.materials) + 4:
+			game.apply({"kind": "build", "type": "meeting_hall"})
+	else:
+		game.apply({"kind": "staff"})
+		if game.rally_reason() == "":
+			game.apply({"kind": "rally"})
+	if not game.laws_on.has("rationing") and game.can_enact("soup_line"):
+		game.apply({"kind": "law", "law": "soup_line"})
 
 
 func _ease_mood(game: Game) -> bool:
@@ -1293,7 +1318,7 @@ func _score_choice(game: Game, choice: Dictionary) -> int:
 	if choice.has("bet"):
 		return -40
 	var score := int(choice.get("hope", 0)) * 3
-	score -= int(choice.get("discontent", 0)) * 2
+	score -= int(choice.get("discontent", 0)) * (5 if _risk_on(game) else 2)
 	score += int(choice.get("food", 0))
 	score += int(choice.get("air", 0))
 	score += int(choice.get("materials", 0))

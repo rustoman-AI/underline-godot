@@ -70,3 +70,5 @@ My recommendation:
   enough for careful.
 
 Your decision; nothing is changed.
+
+**Decided:** E plus B, then tuned. See `season_warning_tuning.md`.

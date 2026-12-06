@@ -2157,5 +2157,9 @@
   "Evidence: %s": "Доказательство: %s",
   "Proof": "Подтверждение",
   "Ends the campaign": "Завершает кампанию",
-  "Short of materials: clear a pile in the yard (two people, 4 to 9 materials).": "Не хватает материалов: расчисти кучу во дворе (два человека, от 4 до 9 материалов)."
+  "Short of materials: clear a pile in the yard (two people, 4 to 9 materials).": "Не хватает материалов: расчисти кучу во дворе (два человека, от 4 до 9 материалов).",
+  "%s season: +%d a week for %s.": "%s: +%d в неделю, %s подряд.",
+  "%s season in %s: +%d a week for %s.": "%s через %s: +%d в неделю, %s подряд.",
+  "Revolt risk.": "Есть риск бунта.",
+  "Revolt risk: discontent is rising.": "Есть риск бунта: недовольство растёт."
 }

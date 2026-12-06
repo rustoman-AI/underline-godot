@@ -95,7 +95,7 @@ static func preview(game, lever_id: String, target_id: String = "") -> Dictionar
 			out.due_weeks = [w + 1]
 			var rname := Copy.t(str(game.catalog.rooms.get(str(room.type), {}).get("name", str(room.type))))
 			out.relief_text = Copy.fill("fun.lever.target_room", {"room": rname, "pct": out.push_pct}) + " · " + out.relief_text
-			out.bill_text = _fill_loc(defin.get("bill", {}), {"w1": w + 1, "w2": w + 2, "person": ""})
+			out.bill_text = _fill_loc(defin.get("bill", {}), {"w1": w + 1, "w2": w + 2, "person": "", "d1": int(cfg.get("overtime_w1_discontent", 3))})
 		"ration_cut":
 			if open_debts.size() + 2 > max_debts:
 				out.reason = Copy.t("fun.lever.cap_debts")
@@ -118,7 +118,7 @@ static func preview(game, lever_id: String, target_id: String = "") -> Dictionar
 			out.saved_food = saved
 			out.due_weeks = [w + 1, w + 2]
 			out.relief_text = Copy.fill("fun.lever.target_food", {"n": saved}) + " · " + out.relief_text
-			out.bill_text = _fill_loc(defin.get("bill", {}), {"w1": w + 1, "w2": w + 2, "person": ""})
+			out.bill_text = _fill_loc(defin.get("bill", {}), {"w1": w + 1, "w2": w + 2, "person": "", "hope": -int(cfg.get("ration_w1_hope", -2)), "d1": int(cfg.get("ration_w1_discontent", 3)), "d2": int(cfg.get("ration_w2_discontent", 2))})
 		"forced_salvage":
 			var pid := _pick_salvage_worker(game, target_id)
 			if pid == "":
@@ -129,7 +129,7 @@ static func preview(game, lever_id: String, target_id: String = "") -> Dictionar
 			out.target_id = pid
 			out.due_weeks = [w + 1]
 			out.relief_text = Copy.fill("fun.lever.target_person", {"person": pname}) + " · " + out.relief_text
-			out.bill_text = _fill_loc(defin.get("bill", {}), {"w1": w + 1, "w2": w + 2, "person": pname})
+			out.bill_text = _fill_loc(defin.get("bill", {}), {"w1": w + 1, "w2": w + 2, "person": pname, "d1": int(cfg.get("salvage_w1_discontent", 4))})
 	return out
 
 

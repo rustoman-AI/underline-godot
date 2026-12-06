@@ -16178,7 +16178,8 @@ func music_state() -> Dictionary:
 	if game.over != "":
 		at.context = "ending"
 		return at
-	var revolt := game.revolt_warning()
+	# Music turns tense on the late line only (70), not on the early risk line.
+	var revolt := game.revolt_warning(false)
 	at.context = "station"
 	at.hope = game.hope
 	at.discontent = game.discontent

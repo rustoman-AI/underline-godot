@@ -2907,7 +2907,87 @@ func _ru_meter_when(meter: String, left: int, push: String, fix: String) -> Stri
 	return "%s %s %s" % [bit, push, fix]
 
 
-func revolt_warning() -> Dictionary:
+## A balance value for this run. Fun mode can set its own value for a balance.json key in fun_balance.json
+## "tension", so tuning fun mode leaves the plain game where it is.
+func tune(key: String, fallback = 0):
+	if fun_enabled():
+		var own = catalog.fun_balance.get("tension", {})
+		if own is Dictionary and own.has(key):
+			return own[key]
+	return bal.get(key, fallback)
+
+
+## The season that adds discontent within the next `horizon` weeks (this week's End turn counts as the first), with
+## its weekly push: the season's own discontent plus the hardship a season counts as. Empty when none does.
+func season_push_ahead(horizon: int) -> Dictionary:
+	var table = bal.get("season_discontent", {})
+	for season in seasons:
+		var id := str(season.id)
+		var at := int(season.week)
+		var length := int(season.weeks)
+		var first := maxi(at, week)
+		var last := mini(at + length - 1, week + horizon - 1)
+		if last < first:
+			continue
+		var hard := int(tune("hardship_discontent"))
+		if first < int(tune("hardship_ramp_week")):
+			hard = int(tune("hardship_discontent_early"))
+		var own := int(table.get(id, 0)) if table is Dictionary else 0
+		if own <= 0:
+			continue
+		var per := own + hard
+		return {"id": id, "per_week": per, "weeks": length, "in_window": last - first + 1, "push": per * (last - first + 1),
+			"starts_in": maxi(0, at - week), "on": at <= week}
+	return {}
+
+
+## The revolt line. Late: discontent at revolt_warn (70) or more. Early (the default): also from revolt_risk (55),
+## or when a season within 3 weeks would carry discontent past revolt_warn, naming the season and its push.
+## The bots ask for the late line only with fun mode off, so plain-game results stay as they were.
+func revolt_warning(early := true) -> Dictionary:
+	var late := _revolt_warning_late()
+	if not late.is_empty() or not early:
+		return late
+	var gate := int(bal.get("revolt_warn", 70))
+	var ahead := season_push_ahead(int(bal.get("revolt_risk_weeks", 3)))
+	var season_over := not ahead.is_empty() and discontent + int(ahead.push) >= gate
+	if discontent < int(bal.get("revolt_risk", 55)) and not season_over:
+		return {}
+	var gain := maxi(1, _meter_gain("discontent"))
+	var left := int(ceil(float(100 - discontent) / float(gain)))
+	var bits: PackedStringArray = []
+	if not ahead.is_empty():
+		var cause := Copy.t("%s season: +%d a week for %s.") % [_season_word(str(ahead.id)), int(ahead.per_week), _week_span(int(ahead.weeks))]
+		if not bool(ahead.on):
+			cause = Copy.t("%s season in %s: +%d a week for %s.") % [_season_word(str(ahead.id)), _week_span(int(ahead.starts_in)), int(ahead.per_week), _week_span(int(ahead.weeks))]
+		bits.append(Copy.t("Revolt risk.") + " " + cause)
+		if season_over:
+			left = mini(left, int(ahead.starts_in) + int(ceil(float(100 - discontent) / float(maxi(1, int(ahead.per_week))))))
+	else:
+		bits.append(Copy.t("Revolt risk: discontent is rising."))
+	var fixes := _best_fixes("discontent", 2)
+	for fix in fixes:
+		bits.append(str(fix.text))
+	var first: Dictionary = fixes[0] if not fixes.is_empty() else {}
+	return {
+		"text": " ".join(bits),
+		"weeks": left,
+		"early": true,
+		"season": str(ahead.get("id", "")),
+		"hardships": hardships(),
+		"fixes": fixes,
+		"hint": str(first.get("hint", "")),
+		"level": int(first.get("level", -1)),
+		"cell": int(first.get("cell", -1)),
+	}
+
+
+func _season_word(id: String) -> String:
+	var word := Copy.season(id)
+	return word.substr(0, 1).to_upper() + word.substr(1)
+
+
+func _revolt_warning_late() -> Dictionary:
 	var gate := int(bal.get("revolt_warn", 70))
 	if _law_on("informers"):
 		var sooner := int(catalog.laws.informers.get("warn_sooner", 1))
@@ -3633,12 +3713,12 @@ func tension_push(ids: Array, hope_now: int) -> Dictionary:
 	var out := {"hope": 0, "dis": 0, "despair": 0}
 	out.hope = mini(ids.size(), int(bal.get("hardship_cap", 0))) * int(bal.get("hardship_hope", 0))
 	if not ids.is_empty():
-		var each := int(bal.get("hardship_discontent", 0))
-		if week < int(bal.get("hardship_ramp_week", 0)):
-			each = int(bal.get("hardship_discontent_early", 0))
+		var each := int(tune("hardship_discontent"))
+		if week < int(tune("hardship_ramp_week")):
+			each = int(tune("hardship_discontent_early"))
 		out.dis = each * mini(ids.size(), int(bal.get("hardship_dis_cap", 1)))
 	elif not bool(bal.get("settled_needs_beds", false)) or residents.size() <= housing():
-		out.dis = int(bal.get("settled_discontent", 0))
+		out.dis = int(tune("settled_discontent"))
 	if hope_now < int(bal.get("despair_hope", 0)):
 		out.despair = int(bal.get("despair_discontent", 0))
 	return out

@@ -63,6 +63,8 @@
   "comfort_hope": 1,
   "comfort_food_weeks": 3,
   "revolt_warn": 70,
+  "revolt_risk": 55,
+  "revolt_risk_weeks": 3,
   "rally_discontent": -4,
   "rally_hope": 1,
   "rally_cooldown": 6,
