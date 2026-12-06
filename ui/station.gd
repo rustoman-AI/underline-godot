@@ -478,6 +478,7 @@ var sentence_re := RegEx.create_from_string("[^.!?\u2026]+[.!?\u2026]+[\"'\u00bb
 func _ready() -> void:
 	Copy.boot()
 	Settings.load_file()
+	WebVoice.want(self)
 	_apply_cursors()
 	ArtPack.textures()
 	ArtPack.fonts()
