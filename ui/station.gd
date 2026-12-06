@@ -406,6 +406,8 @@ var room_out := {}
 var menu_settings: Control
 var menu_credits: Control
 var settings_body: VBoxContainer
+## Holds the two Settings columns; scrolls only when the window is shorter than the columns.
+var settings_scroll: ScrollContainer
 var credits_body: VBoxContainer
 var menu_picture: TextureRect
 var menu_dim: ColorRect
@@ -16312,10 +16314,27 @@ func _show_sheet(page: Control) -> void:
 	_place_sheet.call_deferred()
 
 
+## The columns take their full height when it fits the window; otherwise the rest scrolls inside the card.
+func _fit_settings_scroll() -> void:
+	if settings_scroll == null or settings_scroll.get_child_count() == 0:
+		return
+	var cards := settings_scroll.get_child(0) as Control
+	var want: float = cards.get_combined_minimum_size().y
+	var head_h := 0.0
+	if settings_body.get_child_count() > 0:
+		head_h = (settings_body.get_child(0) as Control).get_combined_minimum_size().y
+	# Holder insets 12+12, card margins 12+12, the gap under the heading, and the paper border.
+	var room := size.y - 24.0 - 24.0 - head_h - 10.0 - 8.0
+	settings_scroll.custom_minimum_size = Vector2(cards.get_combined_minimum_size().x, maxf(160.0, minf(want, room)))
+	settings_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if want > room else ScrollContainer.SCROLL_MODE_DISABLED
+
+
 ## Below the top bar like the other cards when the station shows behind; higher only if it would not fit.
 func _place_sheet() -> void:
 	if not _sheet_open():
 		return
+	if menu_settings.visible:
+		_fit_settings_scroll()
 	var over_station := not menu_picture.visible or menu_picture.texture == null
 	var top := _card_top_limit() if over_station else 12.0
 	for page in [menu_settings, menu_credits]:
@@ -17462,7 +17481,11 @@ func _fill_settings() -> void:
 	settings_body.add_child(_sheet_head("Settings"))
 	var cards := HBoxContainer.new()
 	cards.add_theme_constant_override("separation", 16)
-	settings_body.add_child(cards)
+	settings_scroll = ScrollContainer.new()
+	settings_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	settings_scroll.follow_focus = true
+	settings_scroll.add_child(cards)
+	settings_body.add_child(settings_scroll)
 	var col_w := clampf((size.x - 112.0) * 0.5, 440.0, 500.0)
 	var sound_card := PanelContainer.new()
 	sound_card.add_theme_stylebox_override("panel", _column_style())
@@ -17569,6 +17592,7 @@ func _fill_settings() -> void:
 	box.add_child(quiet_hint)
 	on_paper = false
 	filling_settings = false
+	_fit_settings_scroll()
 
 
 func _fill_credits() -> void:
