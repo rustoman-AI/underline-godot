@@ -156,33 +156,58 @@ static func _generate_newcomers(game) -> void:
 			return
 		parts = data
 	var rows: Array = []
+	# Line use counts come from this game's newcomers only, so a reload rebuilds the same lines.
+	var usage := {}
 	for person in game.residents:
-		if _is_newcomer(person) and not generated.has(_gen_key(person)):
+		if not _is_newcomer(person):
+			continue
+		var key := _gen_key(person)
+		if generated.has(key):
+			_count_use(usage, generated[key].get("_picks", {}))
+		else:
 			rows.append(person)
 	rows.sort_custom(func(a, b): return int(str(a.id).substr(1)) < int(str(b.id).substr(1)))
 	for person in rows:
-		generated[_gen_key(person)] = _build(person, str(game.sex_of(person)))
+		var entry := _build(person, str(game.sex_of(person)), usage)
+		generated[_gen_key(person)] = entry
+		_count_use(usage, entry.get("_picks", {}))
 
 
-## One line per section (nostalgia and pride from the role's lines, the rest from role and shared lines), picked by a hash of id and name, then stepped until no
-## earlier newcomer has the same set. A trait adds its line to Other.
-static func _build(person: Dictionary, sex: String) -> Dictionary:
+static func _count_use(usage: Dictionary, picks: Dictionary) -> void:
+	for slot in picks:
+		usage[str(picks[slot])] = int(usage.get(str(picks[slot]), 0)) + 1
+
+
+## One line per section (nostalgia and pride from the role's lines, the rest from role and shared lines). Each slot takes
+## the line this game's newcomers have used least, ties broken by a hash of id and name, so lines spread out before any
+## repeats; then the set is stepped until no earlier newcomer has the same one. A trait adds one of its lines to Other.
+## "_picks" records the chosen line ids for the use counts; it is not shown.
+static func _build(person: Dictionary, sex: String, usage: Dictionary = {}) -> Dictionary:
 	var role := _role(person)
 	var pools := {}
+	var ids := {}
 	var sizes: Array = []
 	for section in SECTIONS:
 		var pool: Array = []
-		pool.append_array(parts.get("roles", {}).get(role, {}).get(section, []))
+		var pool_ids: Array = []
+		var own: Array = parts.get("roles", {}).get(role, {}).get(section, [])
+		pool.append_array(own)
+		for i in own.size():
+			pool_ids.append("%s/%s/%d" % [role, section, i])
 		# Nostalgia and pride always speak from the role; the rest also draw on the shared lines.
 		if pool.is_empty() or not section in ["nostalgia", "pride"]:
-			pool.append_array(parts.get("general", {}).get(section, []))
+			var shared: Array = parts.get("general", {}).get(section, [])
+			pool.append_array(shared)
+			for i in shared.size():
+				pool_ids.append("general/%s/%d" % [section, i])
 		pools[section] = pool
+		ids[section] = pool_ids
 		sizes.append(maxi(pool.size(), 1))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(_gen_key(person))
 	var pick: Array = []
-	for n in sizes:
-		pick.append(rng.randi() % int(n))
+	for k in SECTIONS.size():
+		pick.append(_least_used(ids[SECTIONS[k]], usage, rng))
 	var combo := role + ":" + ",".join(pick.map(func(v): return str(v)))
 	var guard := 0
 	while generated_combos.has(combo) and guard < 5000:
@@ -192,34 +217,75 @@ static func _build(person: Dictionary, sex: String) -> Dictionary:
 		combo = role + ":" + ",".join(pick.map(func(v): return str(v)))
 	generated_combos[combo] = true
 	var entry := {}
+	var picks := {}
 	for k in SECTIONS.size():
 		var section: String = SECTIONS[k]
 		var pool: Array = pools[section]
 		if pool.is_empty():
 			continue
 		var line: Dictionary = (pool[int(pick[k])] as Dictionary).duplicate()
+		picks[section] = ids[section][int(pick[k])]
 		if section == "other":
 			for t in person.get("traits", []):
 				var extra = parts.get("traits", {}).get(str(t), null)
-				if extra is Dictionary:
-					line = {"en": str(line.get("en", "")) + " " + str(extra.get("en", "")), "ru": str(line.get("ru", "")) + " " + str(extra.get("ru", ""))}
-					break
+				# Old files hold one line per trait, new ones a list.
+				var choices: Array = extra if extra is Array else ([extra] if extra is Dictionary else [])
+				if choices.is_empty():
+					continue
+				var trait_ids: Array = []
+				for i in choices.size():
+					trait_ids.append("trait/%s/%d" % [str(t), i])
+				var ti := _least_used(trait_ids, usage, rng)
+				var add: Dictionary = choices[ti]
+				picks["trait"] = trait_ids[ti]
+				line = {"en": str(line.get("en", "")) + " " + str(add.get("en", "")), "ru": str(line.get("ru", "")) + " " + str(add.get("ru", ""))}
+				break
 		line["ru"] = _sexed(str(line.get("ru", "")), sex)
 		entry[section] = line
+	entry["_picks"] = picks
 	return entry
 
 
-## The person's best skill; ties go to the earlier role in ROLE_ORDER.
+## Index of the least-used id; ties go to a random one from the person's own rng.
+static func _least_used(pool_ids: Array, usage: Dictionary, rng: RandomNumberGenerator) -> int:
+	if pool_ids.is_empty():
+		return 0
+	var low := 1 << 30
+	var best: Array = []
+	for i in pool_ids.size():
+		# Shared lines count as half a use more, so a role line goes first and the shared ones are kept for crowded roles.
+		var n := int(usage.get(str(pool_ids[i]), 0)) * 2 + (1 if str(pool_ids[i]).begins_with("general/") and not _all_shared(pool_ids) else 0)
+		if n < low:
+			low = n
+			best = [i]
+		elif n == low:
+			best.append(i)
+	return int(best[rng.randi() % best.size()])
+
+
+static func _all_shared(pool_ids: Array) -> bool:
+	for id in pool_ids:
+		if not str(id).begins_with("general/"):
+			return false
+	return true
+
+
+## The person's best skill. Newcomers roll labour and tech higher than the rest, so ties are common; a tie is broken
+## by a hash of id and name rather than always going to labour, which spreads backstories over more role pools.
 static func _role(person: Dictionary) -> String:
 	var skills: Dictionary = person.get("skills", {})
-	var best := "labor"
 	var top := -1
+	var best: Array = []
 	for role in ROLE_ORDER:
 		var v := int(skills.get(role, 0))
 		if v > top:
 			top = v
-			best = role
-	return best
+			best = [role]
+		elif v == top:
+			best.append(role)
+	if best.is_empty():
+		return "labor"
+	return str(best[absi(hash(_gen_key(person))) % best.size()])
 
 
 ## "[m|f]" in RU text: the first form for a man, the second for a woman.
