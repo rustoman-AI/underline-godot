@@ -17,7 +17,7 @@
       "choices": [
         {
           "id": "read",
-          "label": "Read it aloud on the platform",
+          "label": "Read it aloud on the platform (Papers +1)",
           "hope": -1,
           "discontent": 0,
           "artifacts": {
@@ -26,7 +26,7 @@
         },
         {
           "id": "keep",
-          "label": "File it quietly in the workshop",
+          "label": "File it quietly in the workshop (Papers +1)",
           "artifacts": {
             "papers": 1
           }
@@ -63,7 +63,7 @@
         },
         {
           "id": "trace",
-          "label": "Send someone to follow the pipe",
+          "label": "Send someone to follow the pipe (Iron +1)",
           "cost": {
             "materials": 3
           },
@@ -131,7 +131,7 @@
       "choices": [
         {
           "id": "send",
-          "label": "Pay a scout to go and look",
+          "label": "Pay a scout to go and look (Papers +1)",
           "cost": {
             "tokens": 4
           },
@@ -164,7 +164,7 @@
       "choices": [
         {
           "id": "listen",
-          "label": "Gather the platform and listen",
+          "label": "Gather the platform and listen (Words +1)",
           "hope": 1,
           "discontent": 0,
           "artifacts": {
@@ -238,7 +238,7 @@
       "choices": [
         {
           "id": "take",
-          "label": "Take the scrap and ask his price",
+          "label": "Take the scrap and ask his price (truth fragment)",
           "fragment": "depot_order",
           "how": "honest",
           "hope": -1,
@@ -274,7 +274,7 @@
       "choices": [
         {
           "id": "write",
-          "label": "Write down what you remember",
+          "label": "Write down what you remember (truth fragment)",
           "fragment": "depot_order",
           "how": "dirty",
           "hope": -2
@@ -307,7 +307,7 @@
       "choices": [
         {
           "id": "read",
-          "label": "Read it to the end",
+          "label": "Read it to the end (truth fragment)",
           "fragment": "directorate_ledger",
           "how": "honest",
           "hope": -1,
@@ -344,7 +344,7 @@
       "choices": [
         {
           "id": "copy",
-          "label": "Copy the figures before anyone comes back",
+          "label": "Copy the figures before anyone comes back (truth fragment)",
           "fragment": "directorate_ledger",
           "how": "dirty",
           "standing": {
@@ -382,7 +382,7 @@
       "choices": [
         {
           "id": "listen",
-          "label": "Ask to hear it again",
+          "label": "Ask to hear it again (truth fragment)",
           "fragment": "synod_recording",
           "how": "honest",
           "hope": 1,
@@ -419,7 +419,7 @@
       "choices": [
         {
           "id": "write",
-          "label": "Write down exactly what she says",
+          "label": "Write down exactly what she says (truth fragment)",
           "fragment": "synod_recording",
           "how": "dirty",
           "hope": -1
@@ -456,7 +456,7 @@
       "choices": [
         {
           "id": "buy",
-          "label": "Buy the packet",
+          "label": "Buy the packet (truth fragment)",
           "cost": {
             "tokens": 20
           },
@@ -468,7 +468,7 @@
         },
         {
           "id": "haggle",
-          "label": "Haggle him down and take only a transcript",
+          "label": "Haggle him down and take only a transcript (truth fragment)",
           "cost": {
             "tokens": 10
           },
@@ -503,7 +503,7 @@
       "choices": [
         {
           "id": "keep",
-          "label": "Keep the packet",
+          "label": "Keep the packet (truth fragment)",
           "fragment": "exchange_papers",
           "how": "dirty",
           "standing": {
@@ -541,7 +541,7 @@
       "choices": [
         {
           "id": "follow",
-          "label": "Go all the way with her and mark the route",
+          "label": "Go all the way with her and mark the route (truth fragment, Iron +1)",
           "cost": {
             "food": 4
           },
@@ -583,7 +583,7 @@
       "choices": [
         {
           "id": "sketch",
-          "label": "Copy the marks",
+          "label": "Copy the marks (truth fragment)",
           "fragment": "quarantine_path",
           "how": "dirty",
           "standing": {
@@ -613,7 +613,7 @@
       "choices": [
         {
           "id": "publish",
-          "label": "Have the minutes read out to every station",
+          "label": "Have the minutes read out to every station (proof)",
           "proof": 1,
           "flag": "floor_published",
           "hope": -3,
@@ -681,7 +681,7 @@
       "choices": [
         {
           "id": "order",
-          "label": "Show him the order the Depot burned",
+          "label": "Show him the order the Depot burned (proof, they come out)",
           "requires": {
             "fragment": "depot_order"
           },
@@ -741,7 +741,7 @@
       "choices": [
         {
           "id": "testimony",
-          "label": "Give him your people's testimonies",
+          "label": "Give him your people's testimonies (Words -2, proof)",
           "cost": {
             "words": 2
           },
@@ -762,7 +762,7 @@
         },
         {
           "id": "instruments",
-          "label": "Take his instruments",
+          "label": "Take his instruments (Iron +3)",
           "flag": "observatory_stripped",
           "artifacts": {
             "iron": 3
@@ -789,7 +789,7 @@
       "choices": [
         {
           "id": "door",
-          "label": "Open the door: send everything down every wire",
+          "label": "Open the door: send everything down every wire (ending)",
           "requires": {
             "proofs_min": 3,
             "flag": "floor_published"
@@ -798,7 +798,7 @@
         },
         {
           "id": "climb",
-          "label": "Prepare the climb for week forty-one",
+          "label": "Prepare the climb for week forty-one (ending)",
           "requires": {
             "hope_min": 50,
             "any_flag": [
@@ -810,7 +810,7 @@
         },
         {
           "id": "order",
-          "label": "Close the ledger: the Directorate keeps the lists, the rest stays hidden",
+          "label": "Close the ledger: the Directorate keeps the lists, the rest stays hidden (ending)",
           "requires": {
             "any_of": [
               {
@@ -849,7 +849,7 @@
       "choices": [
         {
           "id": "carry",
-          "label": "Carry them out and clean them",
+          "label": "Carry them out and clean them (Iron +2)",
           "cost": {
             "materials": 2
           },
@@ -887,7 +887,7 @@
       "choices": [
         {
           "id": "strip",
-          "label": "Send a crew to strip it",
+          "label": "Send a crew to strip it (Iron +2)",
           "cost": {
             "materials": 3
           },
@@ -898,7 +898,7 @@
         },
         {
           "id": "scout",
-          "label": "Send one scout to look and come back",
+          "label": "Send one scout to look and come back (Iron +1)",
           "artifacts": {
             "iron": 1
           }
@@ -926,7 +926,7 @@
       "choices": [
         {
           "id": "buy",
-          "label": "Buy all of it",
+          "label": "Buy all of it (Iron +2)",
           "cost": {
             "tokens": 5
           },
@@ -936,7 +936,7 @@
         },
         {
           "id": "half",
-          "label": "Buy half",
+          "label": "Buy half (Iron +1)",
           "cost": {
             "tokens": 3
           },
@@ -1064,56 +1064,28 @@
     "Buy half (Iron +1)": "Купить половину (железо +1)",
     "Let him pass": "Пропустить",
     "A salvage crew brings you a Stillwell evacuation order and a supply memo dated three months before the Silence. Someone stocked a shelter while New York was still going to work. Keep the evidence, share it, or destroy the first lead you have.": "Разведчики принесли приказ об эвакуации Стиллвелла и ведомость припасов за три месяца до Тишины. Убежище готовили заранее, пока остальные жили обычной жизнью. Можно сохранить документы, прочесть их людям или уничтожить первую зацепку.",
-    "Read it aloud on the platform": "Прочесть вслух на платформе",
-    "File it quietly in the workshop": "Тихо подшить к бумагам в мастерской",
     "Mara hears forty-one taps repeating along a service pipe. The pattern is too regular to dismiss without checking. Tracing it could reveal another shelter. Sending someone after an unknown signal could also lose them.": "Мара слышит в служебной трубе повторяющуюся серию из сорока одного удара. Ритм слишком точный, чтобы просто отмахнуться. Проверка может вывести к другому убежищу. А может стоить разведчика.",
-    "Send someone to follow the pipe": "Послать кого-нибудь пройти вдоль трубы",
     "A grower brings eleven names of neighbors who went above ground when the gates closed. None returned. She asks for a public reading so their families will know the station has not forgotten them.": "Работница с грядок принесла одиннадцать имён. Эти соседи вышли наверх, когда закрылись ворота, и не вернулись. Она просит прочесть список при всех, чтобы семьи знали: станция помнит погибших.",
     "A courier says the emergency administration is still inside City Hall. Survivors call it the Floor. Its records may explain who received shelter before the Silence. A scout can check the story, for a price.": "Курьер уверяет, что в Сити-холле сохранилась чрезвычайная администрация. Выжившие называют её Этажом. В её записях может быть ответ, кому заранее выделили убежища. Разведчик проверит слух, если заплатить.",
-    "Pay a scout to go and look": "Нанять разведчика",
     "A resident asks to describe the night New York went silent. Other people have stories too, but the next shift is waiting. Make time to hear them, limit the meeting, or send everyone back to work.": "Житель просит рассказать о ночи, когда город замолчал. Другим тоже есть что сказать, но скоро новая смена. Можно выслушать их, ограничить встречу или отправить всех работать.",
-    "Gather the platform and listen": "Собрать всех на платформе и выслушать",
     "At the water point, a girl asks when she can see the sky again. Her mother cannot answer. You can admit what you do not know, offer a promise, or ask the Synod to comfort her.": "У воды девочка спрашивает, когда снова увидит небо. Мать не знает, что сказать. Можно признаться в неведении, дать обещание или попросить Синод её утешить.",
     "Bernie shows you a surviving corner of the Stillwell order. It told his crew to lock the gates while people were still outside. He kept it because he could not bear to destroy every trace. He wants you to decide what to do with it.": "Берни показывает уцелевший угол приказа со Стиллвелла. Бригаде велели закрыть ворота, пока снаружи оставались люди. Он не смог уничтожить последнее доказательство. Теперь просит тебя решить его судьбу.",
-    "Take the scrap and ask his price": "Взять обрывок и спросить, чего он хочет взамен",
     "You destroyed the Stillwell copy for Bernie, but you remember its first instruction: lock the gates against the crowd. Writing it down will preserve testimony. It will not turn your memory back into the missing original.": "Копия сожжена по просьбе Берни, но первый приказ ты помнишь: закрыть ворота перед толпой. Запись сохранит свидетельство. Подлинный документ она не вернёт.",
-    "Write down what you remember": "Записать, что помнишь",
     "Abelard opens the reserve ledger at his own signature. Before the Silence, his office ordered food for four thousand at a terminal with three hundred workers. He knew the figures were wrong. He wants someone else to carry that knowledge.": "Абелард открывает резервную ведомость на своей подписи. До Тишины его контора заказала паёк на четыре тысячи для терминала с тремястами рабочими. Он видел несоответствие. Теперь просит тебя прочесть ведомость.",
-    "Read it to the end": "Дочитать до конца",
     "After your deal, a Directorate clerk leaves a reserve-ledger page on your desk. It records advance supplies for four thousand and bears Abelard's signature. Copying it could give you evidence your new allies would rather control.": "После твоей сделки писарь Дирекции оставил страницу резервной ведомости. Припасы на четыре тысячи, закупленные заранее. Подпись Абеларда. Копия даст тебе доказательство, которое твои новые союзники предпочли бы держать у себя.",
-    "Copy the figures before anyone comes back": "Переписать цифры, пока никто не вернулся",
     "Dorothy plays her surface recording. After the wind comes a regular click. She admits the signal led an earlier expedition out, and nobody returned. You can preserve the evidence without pretending it proves the surface is safe.": "Дороти включает запись с поверхности. За шумом ветра слышны ровные щелчки. По этому сигналу уже ушла экспедиция и не вернулась. Запись стоит сохранить, но безопасную поверхность она не обещает.",
-    "Ask to hear it again": "Попросить включить ещё раз",
     "The woman who went to listen at the grate returns. She heard wind and regular clicks. Your public promise to stay underground has not stopped people searching for answers. Record her testimony or suppress it.": "Женщина, ходившая к решётке, вернулась. Она слышала ветер и ровные щелчки. Твой призыв оставаться под землёй не заставил людей отказаться от поисков. Можно записать её рассказ или потребовать молчать.",
-    "Write down exactly what she says": "Записать её слова в точности",
     "Marcel offers a packet he bought from both City Hall and the Directorate. The matching pages suggest they shared plans before the Silence. He will sell evidence, but he is still deciding whom else to approach.": "Марсель предлагает пакет документов, купленных у Сити-холла и Дирекции. Совпадающие страницы указывают на общие планы ещё до Тишины. Он готов продать доказательства. И всё ещё решает, кому предложить их следом.",
-    "Buy the packet": "Купить пакет",
-    "Haggle him down and take only a transcript": "Сбить цену и взять только расшифровку",
     "Marcel returns the station books you let him inspect. Inside is a packet linking City Hall to the Directorate's advance preparations. He now knows your shortages. In exchange, you know something dangerous about his other customers.": "Марсель вернул тетради станции, которые ему дали изучить. Внутри пакет о совместных приготовлениях Сити-холла и Дирекции. Теперь ему известны твои слабые места, а тебе известна опасная тайна его других клиентов.",
-    "Keep the packet": "Оставить пакет себе",
     "Niki guides you through a flooded passage to a military shelter called Quarantine. Soldiers are still behind its sealed door. Marking this route could bring rescue or conflict. Turning back leaves the entrance known only to her guides.": "Ники провела тебя по затопленному ходу к военному убежищу «Карантин». За закрытой дверью остались солдаты. Отмеченный маршрут даст возможность помочь им или напасть. Если уйти, путь останется только у проводников Ники.",
-    "Go all the way with her and mark the route": "Пройти с ней до конца и отметить путь",
     "After paying Niki's toll, you find her guides' chalk route toward Quarantine. Copying it gives you a way to the military shelter. Erasing it protects her monopoly and may strand the next traveler.": "После уплаты Ники нашлись меловые указатели её проводников к «Карантину». Копия откроет путь к военному убежищу. Если стереть метки, её монополия сохранится, но следующий путник может заблудиться.",
-    "Copy the marks": "Перерисовать знаки",
     "Helena Brook opens City Hall's emergency records. She represents the Floor, the administration that chose who would receive shelter. You can publish the minutes, trade silence for access, or give the Directorate control of the office.": "Хелена Брук открывает чрезвычайные протоколы Сити-холла. Она представляет Этаж, администрацию, решавшую, кого пустят в убежища. Можно обнародовать записи, обменять молчание на допуск или передать контору Дирекции.",
-    "Have the minutes read out to every station": "Добиться, чтобы протокол зачитали для всех станций",
     "Captain Ray Dawson answers through Quarantine's door. His surviving soldiers still obey an order to admit nobody. Proof of the old gate order could persuade him to release them. Force would open a different kind of negotiation.": "Капитан Рэй Доусон отвечает через смотровую щель «Карантина». Его солдаты всё ещё исполняют приказ никого не впускать. Доказательство старого приказа поможет убедить его вывести людей. Силой можно добиться другого разговора.",
-    "Show him the order the Depot burned": "Предъявить приказ, сожжённый Депо",
     "Dr. Theodor Reed shows you the Observatory's measurements. He predicts a possible surface window in week forty-one. Testimony could help him check the signal. You can support his people or take their instruments, but a prediction is not a guarantee.": "Доктор Теодор Рид показывает замеры Обсерватории. Он предполагает, что на сорок первой неделе появится возможность выйти наверх. Свидетельства помогут проверить сигнал. Можно помочь учёным или забрать приборы. Прогноз ещё не гарантия.",
-    "Give him your people's testimonies": "Отдать ему свидетельства твоих людей",
-    "Take his instruments": "Забрать его приборы",
     "Your people need a plan beyond surviving another shift. Publish what you learned, prepare a climb using the Observatory's findings, or let the Directorate impose its order. Each route needs evidence and allies. You can still wait if you are not ready.": "Людям нужен план, кроме очередной пережитой смены. Можно обнародовать находки, готовить выход по данным Обсерватории или принять порядок Дирекции. Для каждого пути нужны доказательства и союзники. Если решение ещё не созрело, можно подождать.",
-    "Open the door: send everything down every wire": "Открыть дверь: передать всё по всем проводам",
-    "Prepare the climb for week forty-one": "Готовить подъём к сорок первой неделе",
-    "Close the ledger: the Directorate keeps the lists, the rest stays hidden": "Закрыть ведомость: списки у Дирекции, остальное под спудом",
     "Your crew finds dosimeters in a flooded service room. Their readings cannot be trusted until the instruments are cleaned. Repair them for future expeditions, sell them, or leave them without sending anyone into the water.": "Бригада нашла дозиметры в затопленном помещении. Показаниям нельзя верить, пока приборы не очищены. Можно восстановить их для вылазок, продать или оставить, не рискуя людьми в воде.",
-    "Carry them out and clean them": "Вынести и отчистить",
     "A scout has located a dead substation two stops north. Copper and sealed instruments remain inside. A full salvage crew could bring back more; a single scout risks fewer lives. Neither knows what damaged the place.": "Разведчик нашёл заброшенную подстанцию в двух остановках к северу. Внутри остались медь и приборы. Бригада принесёт больше, одиночка подвергнет риску меньше людей. Что разрушило подстанцию, пока неизвестно.",
-    "Send a crew to strip it": "Отправить бригаду разобрать её",
-    "Send one scout to look and come back": "Послать одного разведчика: посмотреть и вернуться",
     "A peddler offers salvaged instrument parts. They could help equip an expedition, but buying them uses supplies your station may need for repairs. He will sell the lot or split it.": "Торговец предлагает детали приборов. Они пригодятся для экспедиции, но покупка отнимет средства у ремонта станции. Он готов продать весь груз или половину.",
-    "Buy all of it": "Купить всё",
-    "Buy half": "Купить половину",
     "After your deal, a Directorate clerk leaves a reserve ledger page on your desk. It records advance supplies for four thousand and bears Abelard's signature. Copying it could give you evidence your new allies would rather control.": "После твоей сделки писарь Дирекции оставил страницу резервной ведомости. Припасы на четыре тысячи, закупленные заранее. Подпись Абеларда. Копия даст тебе доказательство, которое твои новые союзники предпочли бы держать у себя.",
     "A question at the water point": "Вопрос у воды",
     "A young resident asks when she can see the sky again. Other people stop to hear your answer. Admit what you do not know, offer a promise, or suggest that the Synod may help her cope with the uncertainty.": "Молодая жительница спрашивает, когда снова увидит небо. Остальные остановились послушать, что ты ответишь. Можно признаться, что не знаешь, дать обещание или предложить ей обратиться к Синоду за поддержкой.",

@@ -2,13 +2,12 @@
 
 Lines that failed the local check twice (first take, then one retry with adjusted settings). The game keeps the old file for these; the last new take is linked so you can judge it by ear. [flagged_reel.mp3](flagged_reel.mp3) plays them in this order with 1 s gaps; the first column is where each starts in the reel.
 
-3 of 527 generated lines are flagged.
+2 of 527 generated lines are flagged.
 
 | Reel | Line | Lang | Role | Audio | Why (retry) | Why (first take) | Text |
 |---|---|---|---|---|---|---|---|
 | 0:00 | evt_rumor_jay_freight_body | RU | narrator | [last take](flagged/evt_rumor_jay_freight_body_ru.mp3) | words missed 22% | words missed 22% | Грузовая ниша Джей-стрит ещё пахнет дизелем и солью. |
-| 0:04 | benny_story | RU | res_m | [last take](flagged/benny_story_ru.mp3) | skipped 6 words in a row | skipped 6 words in a row | В лавке были кофе, продукты и лотерейные билеты. Колокольчик почти не умолкал.  Я продал место в грузовике на север. Купленная еда была настоящей. Оставшийся человек тоже.  Теперь называю цену до того, как покупатель решит.  Проверяй весы. Лучше спор, чем голодный человек, уверенный, что я его обманул.  Колокольчик сохранил. Хочу однажды повесить его над нормальной дверью. |
-| 0:36 | fran_story | RU | res_f | [last take](flagged/fran_story_ru.mp3) | silence 1.6 s | silence 1.6 s | Бегала с поручениями по докам. Шесть языков, и ни на одном не говорили тихо.  Обещала маме не влипать в неприятности. Этому обещанию нужен хороший адвокат.  Знаю, как грузы проходят посты. Маршрут полезен, пока им могут пользоваться люди.  Продали путь караульному, предупредите тех, кто по нему ещё идёт.  Однажды спрятала лекарства в сломанном аккордеоне. Караул был благодарен, когда я перестала играть. |
+| 0:04 | fran_story | RU | res_f | [last take](flagged/fran_story_ru.mp3) | silence 1.6 s | silence 1.6 s | Бегала с поручениями по докам. Шесть языков, и ни на одном не говорили тихо.  Обещала маме не влипать в неприятности. Этому обещанию нужен хороший адвокат.  Знаю, как грузы проходят посты. Маршрут полезен, пока им могут пользоваться люди.  Продали путь караульному, предупредите тех, кто по нему ещё идёт.  Однажды спрятала лекарства в сломанном аккордеоне. Караул был благодарен, когда я перестала играть. |
 
 Left as they are by decision: the Jay St rumor (Whisper writes Джей-стрит as "J-Street"; the take is fine) and Fran's story (a 1.6 s paragraph pause).
 

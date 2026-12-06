@@ -428,7 +428,7 @@
         },
         {
           "id": "keep",
-          "label": "Keep it in your own drawer",
+          "label": "Keep it in your own drawer (Papers +1)",
           "artifacts": {
             "papers": 1
           },
@@ -955,7 +955,6 @@
     "You paid Niki for safe passage. Her Lamplighters are now guiding a family through your station. A child asks for water. Helping costs supplies; charging them back makes your own gate another toll point.": "Проход у Ники оплачен. Теперь её Фонарщики ведут через станцию семью. Ребёнок просит воды. Помощь потребует припасов. Если брать плату в ответ, твои ворота тоже станут заставой.",
     "You refused Niki's guide fee. A group attempted the dark route alone, and one person has not returned. Search for them, seek the guides' help, or tell your residents you will not take responsibility.": "Платить проводникам Ники не стали. Группа пошла в тёмный тоннель сама. Один человек не вернулся. Можно начать поиски, обратиться к проводникам или объявить, что станция не отвечает за чужой выбор.",
     "After the apprentice's questions, Bernie brings the missing second page of the Stillwell order. It names people left outside. He asks you to burn this page too. Keeping it could expose the bargain you already made.": "После вопросов ученицы Берни принёс вторую страницу приказа. На ней имена оставленных снаружи. Он просит сжечь и её. Если сохранить документ, откроется и твоя прежняя сделка.",
-    "Keep it in your own drawer": "Спрятать у себя в ящике",
     "The dispute over the Stillwell papers has reached the Depot crews. Your loaded carts now sit for repeated safety inspections. Pay to move them, provide your own labor, or wait while supplies stay on the wrong side.": "Спор о бумагах со Стиллвелла дошёл до бригад Депо. Твои гружёные тележки задерживают бесконечными проверками. Можно заплатить, прислать своих рабочих или ждать, пока припасы стоят за постом.",
     "You already gave Abelard one resident. His clerk now asks for another. The first concession has become a precedent. Supply a name, refuse the new demand, or pay to keep this visit off the record.": "Одного жителя Абеларду уже выдали. Теперь писарь требует другого. Первая уступка стала основанием для новой. Можно назвать имя, отказать или заплатить, чтобы о визите забыли.",
     "Since the failed bed inspection, Directorate guards have doubled the toll for your carts. Pay, risk a dark detour, or ask the Free Exchange to pressure the guards. Your station cannot ignore a blocked supply route forever.": "После сорванной переписи солдаты Дирекции удвоили пошлину для твоих тележек. Можно платить, рискнуть обходом или просить Биржу повлиять на гарнизон. Бесконечно терпеть перекрытый путь станция не сможет.",

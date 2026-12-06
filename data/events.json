@@ -1076,7 +1076,7 @@
     "cooldown": 99,
     "requires": "digging",
     "follow": "knock_next",
-    "who": "Lila",
+    "who": "Leo",
     "text": "Lila's crew hears knocks through the rock. Three slow, three fast, then silence when the crew stops. Someone may be trapped behind the cut. Opening it could save a life or expose the station to whatever is beyond.",
     "choices": [
       {
@@ -1109,7 +1109,7 @@
     "chain_only": true,
     "weight": 1,
     "follow": "knock_last",
-    "who": "Lila",
+    "who": "Leo",
     "text": "A starving woman has emerged from Lila's cut. She says she escaped the Floor, the administration sealed inside City Hall. Before you decide whether to trust her, she needs water and somewhere to sit.",
     "by": {
       "answer": "Your crew answered the knocks. After a week, the rock opened and a starving woman crawled through. She says she escaped City Hall's sealed administration, the Floor.",

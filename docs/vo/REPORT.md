@@ -115,6 +115,14 @@ Budget for this step: 10,000 characters. **Real spend 5,091** (read from the acc
 - **Leaders:** added to casting.md. EN keeps the current voices (all 55 pass, pitch spread 3.2 to 4.8 semitones). RU re-voiced with native voices: Maxim (Directorate), Marina (Synod), Pavel (Exchange), Liubava (Black Flag), and a designed voice for Bernie Shaw (Depot); 55 of 55 pass. The Depot voice has a wide pitch spread (8.4 semitones, loud delivery); worth a listen. Four leader files sat 0.6 to 0.9 dB over the loudness gate and were corrected; all 110 now sit at -23 ± 0.5 LUFS, true peak -3.3 dBFS or lower.
 - **Left as decided:** Jay St rumor (Whisper false alarm), Fran (paragraph pause).
 
-Flagged now: 3 lines, [flagged.md](flagged.md), [flagged_reel.mp3](flagged_reel.mp3). Log of this step: [fix_run.tsv](fix_run.tsv).
+Flagged after that step: 3 lines (see the Benny retake below for the current list), [flagged.md](flagged.md), [flagged_reel.mp3](flagged_reel.mp3). Log of this step: [fix_run.tsv](fix_run.tsv).
 
 Checks after the fixes: check_event_vo OK (EN 123, RU 149 of 151 play), check_leader_vo OK, check_slice OK.
+
+## Update: Benny RU retake, 2026-12-05
+
+Benny's RU story kept dropping its last sentence. Per owner decision it now has a simpler voice-only last sentence (on-screen text unchanged): «Колокольчик я сохранил. Когда-нибудь повешу его над хорошей дверью.» It is in `voice_ru` on benny_story in data/vo/underline_vo.json, and the subtitle shows it. One take, same QC: **passed** (log: [benny_retake.tsv](benny_retake.tsv)). The stale mark is cleared.
+
+Flagged now: 2 lines, the Jay St rumor (Whisper false alarm, left by decision) and Fran's story (left for now). [flagged.md](flagged.md), [flagged_reel.mp3](flagged_reel.mp3).
+
+Also in this step, from the merge review: the effect hints on choice labels ("(Papers +1)", "(truth fragment)") are back in EN and RU on 33 labels, with the new wording kept, and Leo is again the speaker of the knock events.

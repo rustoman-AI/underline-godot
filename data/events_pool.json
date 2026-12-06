@@ -250,7 +250,7 @@
       "choices": [
         {
           "id": "read",
-          "label": "Read it aloud, then keep it",
+          "label": "Read it aloud, then keep it (Words +1)",
           "hope": -1,
           "discontent": -1,
           "artifacts": {
@@ -259,7 +259,7 @@
         },
         {
           "id": "keep",
-          "label": "Quietly keep it with the testimonies",
+          "label": "Quietly keep it with the testimonies (Words +1)",
           "artifacts": {
             "words": 1
           }
@@ -283,7 +283,7 @@
       "choices": [
         {
           "id": "read",
-          "label": "Read the strange pages to everyone",
+          "label": "Read the strange pages to everyone (Papers +1)",
           "hope": -1,
           "artifacts": {
             "papers": 1
@@ -291,7 +291,7 @@
         },
         {
           "id": "file",
-          "label": "File it with the papers and say nothing",
+          "label": "File it with the papers and say nothing (Papers +1)",
           "artifacts": {
             "papers": 1
           }
@@ -543,11 +543,7 @@
     "A resident has forged a second ration card with a stamp cut from a boot heel. The queue caught him using it. Punish the theft, hear why he did it, or share the cost with everyone he took food from.": "Житель подделал вторую продовольственную карточку. Штамп вырезал из каблука. Очередь поймала его при раздаче. Можно наказать вора, выслушать причину или разделить убыток между теми, чью еду он забрал.",
     "Workers have spent weeks crossing water with no dry footwear. Their feet are blistered and the next shift still needs to get through. Supplies spent on boots will not repair the flooded passage, but people cannot keep working like this.": "Рабочие неделями ходят по воде. Сухой обуви нет, ноги стёрты, а смену всё равно надо выводить. Потраченные на сапоги средства не осушат проход. Но так люди долго не выдержат.",
     "A courier brings a letter from a station whose wire went silent. It lists who is alive and what food remains. They are asking for help in the only way they still can. Decide whether to risk a response.": "Курьер принёс письмо со станции, потерявшей связь. В нём перечислены живые и остатки еды. Другого способа просить помощи у них не осталось. Реши, стоит ли рисковать ради ответа.",
-    "Read it aloud, then keep it": "Прочесть вслух и сохранить",
-    "Quietly keep it with the testimonies": "Тихо убрать к свидетельствам",
     "A workshop tile hides a clerk's diary from the weeks before the Silence. Shopping lists give way to unusual deliveries and closed meetings. Read it for evidence, sell it, or leave the dead their privacy.": "За плиткой мастерской нашли дневник писаря за недели до Тишины. Вместо покупок в конце идут странные поставки и закрытые собрания. Можно искать доказательства, продать находку или не читать чужую жизнь.",
-    "Read the strange pages to everyone": "Прочесть всем странные страницы",
-    "File it with the papers and say nothing": "Молча подшить к бумагам",
     "Old Man Coney wants a record from a booth near the ruined Cyclone. It belonged to the neighborhood before the Silence. Recovering it might give people a night worth remembering. It also means sending someone toward an unsafe surface.": "Старик Кони просит пластинку из будки у разрушенного «Циклона». Её слушал весь квартал до Тишины. Находка подарит людям хороший вечер. Но за ней придётся отправить человека к опасной поверхности.",
     "Salty Maggie offers salted food from her crew's pans. They are short of workers. She will take tokens or a share of your labor. Her food will keep, but the shift you lend her will not be working here.": "Солёная Мэгги предлагает еду со своих солеварен. Рабочих у неё мало. Она примет жетоны или помощь твоей бригады. Припасы сохранятся надолго, но одолженная смена у тебя работать не будет.",
     "Bait spots a tethered crate in the flooded pit. He can try to hook it with his harpoon. The water hides what is holding the line. Salvage could help the station, but you are deciding how much danger one person should take.": "Наживка заметил привязанный ящик в затопленном провале. Он готов подцепить его гарпуном. Что держит трос под водой, не видно. Груз пригодится станции. Тебе решать, насколько рисковать одним человеком.",
