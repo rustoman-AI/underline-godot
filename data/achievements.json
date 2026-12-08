@@ -1,0 +1,117 @@
+{
+  "_note": "Achievements (sim/achievements.gd). Each id maps to one predicate in Achievements.earned(); steam_api is the API name to create in Steamworks. hidden: the title and text stay covered on the screen until unlocked. goal: the counter the screen shows as n of goal. Card voice: RU uses «ты».",
+  "ui": {
+    "menu": {"en": "Achievements", "ru": "Достижения"},
+    "title": {"en": "Achievements", "ru": "Достижения"},
+    "unlocked_toast": {"en": "Achievement unlocked", "ru": "Новое достижение"},
+    "count": {"en": "%d of %d unlocked", "ru": "Открыто %d из %d"},
+    "hidden_title": {"en": "Hidden achievement", "ru": "Скрытое достижение"},
+    "hidden_text": {"en": "Play on to find out.", "ru": "Играй дальше, и узнаешь."},
+    "locked": {"en": "Locked", "ru": "Не открыто"},
+    "unlocked_on": {"en": "Unlocked %s", "ru": "Открыто %s"},
+    "progress": {"en": "%d of %d", "ru": "%d из %d"},
+    "back": {"en": "Back", "ru": "Назад"}
+  },
+  "achievements": [
+    {
+      "id": "first_room", "steam_api": "ACH_FIRST_ROOM",
+      "title": {"en": "Four Walls", "ru": "Четыре стены"},
+      "text": {"en": "Finish building your first room.", "ru": "Дострой свою первую комнату."}
+    },
+    {
+      "id": "first_outpost", "steam_api": "ACH_FIRST_OUTPOST",
+      "title": {"en": "A Flag Down the Line", "ru": "Флажок на линии"},
+      "text": {"en": "Hold a station besides your own.", "ru": "Удержи ещё одну станцию, кроме своей."}
+    },
+    {
+      "id": "five_stations", "steam_api": "ACH_FIVE_STATIONS", "goal": 5,
+      "title": {"en": "Small Country", "ru": "Маленькая страна"},
+      "text": {"en": "Hold five stations at once.", "ru": "Держи под собой пять станций сразу."}
+    },
+    {
+      "id": "survive_flood", "steam_api": "ACH_SURVIVE_FLOOD",
+      "title": {"en": "High Water", "ru": "Большая вода"},
+      "text": {"en": "Come out the other side of the flood season.", "ru": "Переживи паводок."}
+    },
+    {
+      "id": "survive_cold", "steam_api": "ACH_SURVIVE_COLD",
+      "title": {"en": "The Long Cold", "ru": "Долгий холод"},
+      "text": {"en": "Get your people through the cold season.", "ru": "Проведи людей через холода."}
+    },
+    {
+      "id": "survive_cough", "steam_api": "ACH_SURVIVE_COUGH",
+      "title": {"en": "Still Breathing", "ru": "Ещё дышим"},
+      "text": {"en": "Get through the cough season.", "ru": "Переживи сезон кашля."}
+    },
+    {
+      "id": "win_winter", "steam_api": "ACH_WIN_WINTER",
+      "title": {"en": "Forty Weeks", "ru": "Сорок недель"},
+      "text": {"en": "Keep the station standing to the last week.", "ru": "Продержи станцию до последней недели."}
+    },
+    {
+      "id": "win_open_door", "steam_api": "ACH_WIN_OPEN_DOOR", "hidden": true,
+      "title": {"en": "The Open Door", "ru": "Открытая дверь"},
+      "text": {"en": "End the run with the door open.", "ru": "Закончи игру с открытой дверью."}
+    },
+    {
+      "id": "win_exodus", "steam_api": "ACH_WIN_EXODUS", "hidden": true,
+      "title": {"en": "Toward the Surface", "ru": "Путь наверх"},
+      "text": {"en": "Lead your people up the stairs.", "ru": "Выведи своих людей по лестнице наверх."}
+    },
+    {
+      "id": "win_order", "steam_api": "ACH_WIN_ORDER", "hidden": true,
+      "title": {"en": "Order", "ru": "Порядок"},
+      "text": {"en": "End the run with order kept, whatever it took.", "ru": "Закончи игру, сохранив порядок любой ценой."}
+    },
+    {
+      "id": "steady_hands", "steam_api": "ACH_STEADY_HANDS",
+      "title": {"en": "Steady Hands", "ru": "Твёрдая рука"},
+      "text": {"en": "Reach week 40 without discontent ever going above 50.", "ru": "Дойди до сороковой недели, ни разу не дав недовольству подняться выше 50."}
+    },
+    {
+      "id": "first_page", "steam_api": "ACH_FIRST_PAGE",
+      "title": {"en": "Before the Silence", "ru": "До Тишины"},
+      "text": {"en": "Read a page of someone's story.", "ru": "Прочитай страницу чьей-нибудь истории."}
+    },
+    {
+      "id": "all_backstories", "steam_api": "ACH_ALL_BACKSTORIES", "goal": -1,
+      "title": {"en": "Everyone Has a Name", "ru": "У каждого есть имя"},
+      "text": {"en": "Read every page of every resident's story.", "ru": "Прочитай все страницы всех историй жителей."}
+    },
+    {
+      "id": "radio_30", "steam_api": "ACH_RADIO_30", "goal": 30,
+      "title": {"en": "On the Cable", "ru": "На проводе"},
+      "text": {"en": "Hear 30 different radio bulletins.", "ru": "Услышь 30 разных сводок по кабельному радио."}
+    },
+    {
+      "id": "first_check", "steam_api": "ACH_FIRST_CHECK",
+      "title": {"en": "Worth the Risk", "ru": "Риск оправдан"},
+      "text": {"en": "Pass a skill check.", "ru": "Пройди проверку навыка."}
+    },
+    {
+      "id": "long_odds", "steam_api": "ACH_LONG_ODDS",
+      "title": {"en": "Long Odds", "ru": "Вопреки всему"},
+      "text": {"en": "Pass a red check.", "ru": "Пройди красную проверку."}
+    },
+    {
+      "id": "first_deal", "steam_api": "ACH_FIRST_DEAL",
+      "title": {"en": "Shake on It", "ru": "По рукам"},
+      "text": {"en": "Take a leader's deal.", "ru": "Прими сделку лидера."}
+    },
+    {
+      "id": "first_law", "steam_api": "ACH_FIRST_LAW",
+      "title": {"en": "Written Down", "ru": "Записано"},
+      "text": {"en": "Put a new law in force.", "ru": "Введи новый закон."}
+    },
+    {
+      "id": "pop_40", "steam_api": "ACH_POP_40", "goal": 40,
+      "title": {"en": "Full Platform", "ru": "Полная платформа"},
+      "text": {"en": "Have forty people living at the station.", "ru": "Собери на станции сорок жителей."}
+    },
+    {
+      "id": "first_visit", "steam_api": "ACH_FIRST_VISIT",
+      "title": {"en": "Go and See", "ru": "Съездить и посмотреть"},
+      "text": {"en": "Visit another station from the map.", "ru": "Наведайся на другую станцию с карты."}
+    }
+  ]
+}

@@ -6943,6 +6943,8 @@ func open_visit(sid: String) -> void:
 	_cam_zoom = zoom
 	var game = _game()
 	_obs_visit_sid = sid
+	if host == null or host.get("shot_mode") != true:
+		Achievements.note_visit()
 	_obs_greet = MarksKit.greet(game, sid) if game != null else {}
 	_obs_read = MarksKit.read_line(game, "visit", sid) if game != null else ""
 	_show_visit(sid)

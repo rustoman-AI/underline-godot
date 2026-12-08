@@ -411,6 +411,10 @@ var settings_body: VBoxContainer
 ## Holds the two Settings columns; scrolls only when the window is shorter than the columns.
 var settings_scroll: ScrollContainer
 var credits_body: VBoxContainer
+var menu_achievements: Control
+var achievements_body: VBoxContainer
+## Last state the achievements were checked against; _refresh re-checks only when it moves.
+var ach_seen := ""
 var menu_picture: TextureRect
 var menu_dim: ColorRect
 var continue_button: Button
@@ -495,6 +499,7 @@ func _ready() -> void:
 	get_tree().root.theme = _tooltip_theme()
 	_build()
 	Sound.boot(self)
+	Achievements.on_unlock = _on_achievement
 	_audit_art()
 	var catalog := Catalog.new()
 	if not catalog.load_all():
@@ -3136,6 +3141,7 @@ func _pad_power_tail() -> void:
 func _refresh() -> void:
 	if game == null:
 		return
+	_observe_achievements()
 	if NarrativeDirector.enabled(game):
 		if narrative_goal == null:
 			narrative_goal = _label("", 15, false, false)
@@ -8348,6 +8354,8 @@ func _play_radio(item: Dictionary) -> void:
 	var lead := Sound.radio_static()
 	var length := Voice.play(item, Copy.t("Cable radio"), lead * 0.6)
 	game.journal_note("radio", {"id": str(item.get("id", ""))})
+	if not shot_mode:
+		Achievements.note_radio(str(item.get("id", "")))
 	var hold := 10.0
 	if length > 0.0:
 		hold = maxf(hold, lead * 0.6 + length + 1.5)
@@ -16259,6 +16267,7 @@ func _show_main_menu() -> void:
 	menu_root.visible = true
 	menu_settings.visible = false
 	menu_credits.visible = false
+	menu_achievements.visible = false
 	menu_picture.visible = true
 	menu_dim.visible = false
 	menu_layer.visible = true
@@ -16391,6 +16400,30 @@ func _open_credits() -> void:
 	_show_sheet(menu_credits)
 
 
+func _open_achievements() -> void:
+	_ensure_menu()
+	AchievementsUI.fill(self, achievements_body, game)
+	_show_sheet(menu_achievements)
+
+
+## Checks the achievements when something they read has moved. Shot runs leave the profile alone.
+func _observe_achievements() -> void:
+	if shot_mode or game == null:
+		return
+	var key := "%d|%s|%d|%d|%d|%d|%d|%d|%d|%d" % [int(game.week), str(game.over), game.journal.size(),
+		hash(game.journal.back()) if not game.journal.is_empty() else 0, Lore.read_total(), game.audience_deals.size(),
+		game.laws_on.size(), game.owned_count(), game.residents.size(),
+		int(game.stats.get("check_white_success", 0)) + int(game.stats.get("check_red_success", 0))]
+	if key == ach_seen:
+		return
+	ach_seen = key
+	Achievements.observe(game)
+
+
+func _on_achievement(id: String) -> void:
+	AchievementsUI.toast(self, id)
+
+
 func _menu_back() -> void:
 	if settings_from_game:
 		settings_from_game = false
@@ -16433,11 +16466,14 @@ func _ensure_menu() -> void:
 	menu_root = _menu_page()
 	settings_body = VBoxContainer.new()
 	credits_body = VBoxContainer.new()
+	achievements_body = VBoxContainer.new()
 	menu_settings = _menu_sheet(settings_body)
 	menu_credits = _menu_sheet(credits_body)
+	menu_achievements = _menu_sheet(achievements_body)
 	layer.add_child(menu_root)
 	layer.add_child(menu_settings)
 	layer.add_child(menu_credits)
+	layer.add_child(menu_achievements)
 	add_child(layer)
 	menu_layer = layer
 	_fill_credits()
@@ -16496,13 +16532,14 @@ func _sheet_head(heading: String) -> HBoxContainer:
 
 
 func _sheet_open() -> bool:
-	return menu_layer != null and menu_layer.visible and (menu_settings.visible or menu_credits.visible)
+	return menu_layer != null and menu_layer.visible and (menu_settings.visible or menu_credits.visible or menu_achievements.visible)
 
 
 func _show_sheet(page: Control) -> void:
 	menu_root.visible = false
 	menu_settings.visible = page == menu_settings
 	menu_credits.visible = page == menu_credits
+	menu_achievements.visible = page == menu_achievements
 	menu_picture.visible = not settings_from_game
 	menu_dim.visible = true
 	menu_layer.visible = true
@@ -16533,7 +16570,7 @@ func _place_sheet() -> void:
 		_fit_settings_scroll()
 	var over_station := not menu_picture.visible or menu_picture.texture == null
 	var top := _card_top_limit() if over_station else 12.0
-	for page in [menu_settings, menu_credits]:
+	for page in [menu_settings, menu_credits, menu_achievements]:
 		if page.visible:
 			var tall: float = (page.get_child(0) as Control).get_combined_minimum_size().y
 			page.offset_top = clampf(size.y - 12.0 - tall, 12.0, top)
@@ -16589,6 +16626,7 @@ func _fill_menu_root() -> void:
 	menu_root.add_child(_menu_choice("How to play", _show_howto.bind(false), false))
 	menu_root.add_child(_menu_choice("Intro", _play_intro, false))
 	menu_root.add_child(_menu_choice("Settings", _open_settings.bind(false), false))
+	menu_root.add_child(_menu_choice(Achievements.ui("menu"), _open_achievements, false))
 	menu_root.add_child(_menu_choice("Credits", _open_credits, false))
 	menu_root.add_child(_menu_choice("Quit", _quit_game, false))
 	if BuildInfo.show_log_chrome(OS.is_debug_build(), OS.has_feature("playtest")):
