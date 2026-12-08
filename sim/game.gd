@@ -3163,7 +3163,7 @@ func _add_repeal(out: Array, law_id: String, text: String) -> void:
 
 func _add_rally(out: Array) -> void:
 	if rally_reason() == "":
-		out.append({"hint": "rally", "text": Copy.t("Hold a rally in the meeting hall."), "level": -1, "cell": -1})
+		out.append({"hint": "rally", "text": Copy.t("Hold a rally in the meeting hall: discontent %+d.") % int(tune("rally_discontent")), "level": -1, "cell": -1})
 		return
 	_add_hall_step(out)
 

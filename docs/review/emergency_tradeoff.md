@@ -24,29 +24,33 @@ Emergencies, `data/fun_balance.json` "emergencies":
 
 The pressure that cheap emergencies used to add now comes from the rally, fun on only, `"tension"`:
 
-- rally_discontent 0 (was -4 through balance.json; the rally still gives +1 hope)
-- rally_cooldown 8 weeks (was 6)
+- rally_discontent -1 (was -4 through balance.json): a rally still calms people, a little
+- rally_hope 0 (was +1)
+- rally_cooldown 10 weeks (was 6)
+
+The rally confirm card and the revolt-warning fix line now state the effect from the tuning ("Discontent -1." with fun
+on, "Discontent -4. Hope +1." with fun off), leaving out any part that is zero.
 
 Fun off reads balance.json, so it is untouched.
 
 | Variant | Revolts / 60 | Pop w40 | Food w40 (weeks) | Hope w40 | Bills per run |
 |---|---|---|---|---|---|
-| Smart (bot logic) | 14 | 66 | 2.4 | 54 | 1.0 |
-| Always accept | 60 | none alive | | | 70.5 |
-| Always decline | 14 | 66 | 2.5 | 53 | 0 |
+| Smart (bot logic) | 11 | 66 | 2.6 | 51 | 1.0 |
+| Always accept | 60 | none alive | | | 71.5 |
+| Always decline | 12 | 66 | 2.6 | 50 | 0 |
 
-Smart accepting is no longer worse than declining (14 = 14, hope 54 against 53). Spamming every lever still ends in
+Smart accepting is no longer worse than declining (11 against 12, hope 51 against 50). Spamming every lever still ends in
 revolt in every run, so the levers keep a real cost.
 
 ## Targets
 
 | Check | Target | Result |
 |---|---|---|
-| Careful, fun on | 9-21 revolts (15-35%) | 14 (23%) |
-| Follower, fun on | 1-32, must lose some | 12 |
+| Careful, fun on | 9-21 revolts (15-35%) | 11 (18%) |
+| Follower, fun on | 1-32, must lose some | 10 |
 | Expander, fun on | 0-34 | 25 |
 | Fun off careful / expander / follower | 18 / 30 / 13, same seeds | 18 / 30 / 13 (check_quiet_toll in the full suite) |
-| Smart vs always decline | not worse | 14 vs 14 |
+| Smart vs always decline | not worse | 11 vs 12 |
 
 ## Rounds tried
 
@@ -58,11 +62,11 @@ All rounds share the emergency set above.
 | B | food need x1.1 / x1.2 | 7 / 8 | 37 / 35 | | expander over cap |
 | C, D | food x1.1 plus more pressure | 9-20 | 37-47 | | expander over cap |
 | E | rally -1, cooldown 8 | 8 / 9 | 25 | 8 | careful below band |
-| F1 | rally -1, cooldown 10, rally hope 0 | 11 / 12 | 25 | 10 | passes, near bottom of band |
-| **F2** | **rally 0, cooldown 8** | **14 / 14** | **25** | **12** | **chosen, centre of band** |
+| **F1** | **rally -1, cooldown 10, rally hope 0** | **11 / 12** | **25** | **10** | **chosen (owner, 2026-12-08)** |
+| F2 | rally 0, cooldown 8 | 14 / 14 | 25 | 12 | passes, shipped first, replaced |
 
-F1 also passes, and there smart beats never by one revolt, but that is inside run-to-run noise. F2 sits nearer the
-middle of the careful band and keeps the rally's hope reward, so it was chosen.
+F2 shipped first (centre of the band). The owner switched to F1 on 2026-12-08: a rally must actually calm people,
+since the revolt warning advises one. The final numbers above are from a fresh run with no overrides.
 
 ## When to accept, when to decline
 

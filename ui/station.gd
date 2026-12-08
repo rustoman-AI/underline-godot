@@ -4759,9 +4759,21 @@ func _dis_alpha(alpha: float) -> void:
 		dis_fill.modulate.a = alpha
 
 
+## What a rally does with the current tuning, zero parts left out: "Discontent -1." or "Discontent -4. Hope +1."
+func _rally_effect() -> String:
+	var bits: PackedStringArray = []
+	var dis := int(game.tune("rally_discontent"))
+	var hope := int(game.tune("rally_hope"))
+	if dis != 0:
+		bits.append(Copy.t("Discontent %+d.") % dis)
+	if hope != 0:
+		bits.append(Copy.t("Hope %+d.") % hope)
+	return " ".join(bits)
+
+
 func _ask_rally() -> void:
 	var why := game.rally_reason()
-	var lines: PackedStringArray = [Copy.t("The hall pulls the platform back from a revolt. Discontent %+d. Hope %+d.") % [int(game.tune("rally_discontent")), int(game.tune("rally_hope"))]]
+	var lines: PackedStringArray = [Copy.t("A rally in the hall calms people for a while.") + " " + _rally_effect()]
 	if why != "":
 		lines.append(OrderWhy.show(game, "rally", why, {}))
 	_confirm("Hold a rally?", lines, why == "", {"kind": "rally"})

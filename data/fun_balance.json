@@ -3,8 +3,9 @@
   "tension": {
     "hardship_discontent": 4,
     "hardship_discontent_early": 3,
-    "rally_discontent": 0,
-    "rally_cooldown": 8
+    "rally_discontent": -1,
+    "rally_cooldown": 10,
+    "rally_hope": 0
   },
   "opening": {
     "w1_repair_materials": 4,
