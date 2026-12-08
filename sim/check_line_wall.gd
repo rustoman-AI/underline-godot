@@ -4,7 +4,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_line_wall.gd
 ## Plates hang from P72 / P73 / P67 / P68-weight events only. First plate hope +1 once.
 ## Mandate miss is not a fail plate. Epilogue can read every plate. Soft dawn is not joined.
-## Careful loss over seeds 1–60 stays on the preserved integrated P87 baseline (18/60).
+## Careful loss over seeds 1–60 stays on the preserved integrated P87 baseline (15/60 since the neighbor events, 18/60 before).
 
 var failed := false
 

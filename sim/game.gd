@@ -9420,7 +9420,7 @@ static func story_beat(ev: Dictionary) -> bool:
 
 
 const NEEDS_KEYS := ["leader", "answer", "after_weeks", "standing_min", "standing_max", "band", "fragment",
-	"no_fragment", "flag", "no_flag", "artifacts_min", "week", "season", "ending_blocked"]
+	"no_fragment", "flag", "no_flag", "artifacts_min", "week", "season", "ending_blocked", "fun", "station"]
 ## Weeks a window stays open when nothing in "needs" closes it.
 const OPEN_WINDOW := 1 << 20
 
@@ -9489,7 +9489,39 @@ func needs_hold(needs: Dictionary) -> bool:
 		return false
 	if needs.has("ending_blocked") and ending_blocked() != bool(needs.ending_blocked):
 		return false
+	if needs.has("fun") and fun_enabled() != bool(needs.fun):
+		return false
+	if needs.has("station") and not station_dealt(needs.station):
+		return false
 	return true
+
+
+## needs.station: {"id": sid, "via": [...]}. Holds when any listed contact with that station is true now:
+## "deal" a trade deal made with it, "envoy" its sympathy at 5 or more, "outpost" it is yours,
+## "border" it is not yours and touches your line.
+func station_dealt(spec) -> bool:
+	if not (spec is Dictionary):
+		return false
+	var sid := str(spec.get("id", ""))
+	if not stations.has(sid):
+		return false
+	var row: Dictionary = stations[sid]
+	var mine := str(row.get("owner", "")) == player
+	for via in spec.get("via", []):
+		match str(via):
+			"outpost":
+				if mine:
+					return true
+			"deal":
+				if int(row.get("deals", 0)) >= 1:
+					return true
+			"envoy":
+				if int(row.get("sympathy", 0)) >= 5:
+					return true
+			"border":
+				if not mine and borders_player(sid):
+					return true
+	return false
 
 
 ## Whether every story ending is closed: no choice with an "ending" in any event has its "requires" met.

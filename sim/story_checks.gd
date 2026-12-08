@@ -113,6 +113,15 @@ func needs_problems(id: String, ev: Dictionary) -> PackedStringArray:
 	for key in ["fragment", "no_fragment"]:
 		if needs.has(key) and not Game.FRAGMENTS.has(str(needs[key])):
 			bad.append("%s: %s %s is not a fragment id" % [id, key, str(needs[key])])
+	if needs.has("fun") and typeof(needs.fun) != TYPE_BOOL:
+		bad.append("%s: needs.fun is not true or false" % id)
+	if needs.has("station"):
+		var spec = needs.station
+		if not (spec is Dictionary) or not catalog.communities.get("stations", {}).has(str(spec.get("id", ""))):
+			bad.append("%s: needs.station has no known station id" % id)
+		elif not (spec.get("via", null) is Array) or spec.via.is_empty() \
+				or not spec.via.all(func(v): return ["deal", "envoy", "outpost", "border"].has(str(v))):
+			bad.append("%s: needs.station.via %s" % [id, str(spec.get("via", null))])
 	for key in ["flag", "no_flag"]:
 		if needs.has(key) and (typeof(needs[key]) != TYPE_STRING or str(needs[key]).strip_edges() == ""):
 			bad.append("%s: %s is not a name" % [id, key])

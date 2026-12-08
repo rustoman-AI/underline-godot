@@ -18,6 +18,7 @@ var check_events: Dictionary = {}
 var leader_ru: Dictionary = {}
 ## English -> Russian for the story events, as written in data/events_story.json.
 var story_ru: Dictionary = {}
+var neighbor_ru: Dictionary = {}
 ## English -> Russian for the random pool batches, as written in data/events_pool.json.
 var pool_ru: Dictionary = {}
 ## Truth fragments by id (data/truth.json): title, hint and text, each {en, ru}.
@@ -64,6 +65,7 @@ func load_all() -> bool:
 	pool_ru = add_events(_obj("events_pool.json"), base_ru)
 	leader_ru = add_events(_obj("events_leaders.json"), base_ru)
 	story_ru = add_events(_obj("events_story.json"), base_ru)
+	neighbor_ru = add_events(_obj("events_neighbors.json"), base_ru)
 	narrative = _obj("narrative_campaign.json")
 	for ev in narrative.get("events", []):
 		events.append(ev)

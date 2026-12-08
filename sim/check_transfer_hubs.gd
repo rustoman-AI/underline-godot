@@ -4,7 +4,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_transfer_hubs.gd
 ## Hub forms and clears from the open-passage graph. The map mark is omitted
 ## when its rect meets P78 R, P82 crescent, or P57 focus at max pin radius.
-## Careful loss stays on the master 18/60 line (inside 15–35%). Soft dawn is not joined. Balance is untouched.
+## Careful loss stays on the master 15/60 line (inside 15–35%). Soft dawn is not joined. Balance is untouched.
 
 var failed := false
 
@@ -41,8 +41,8 @@ func _init() -> void:
 	var lost := int(band.lost)
 	var pct := 100.0 * float(lost) / 60.0
 	print("Careful loss: %d/60 (%.1f%%)" % [lost, pct])
-	if lost != 18:
-		_bad("careful loss %d/60 moved off the master 18/60 line" % lost)
+	if lost != BalanceTargets.LEGACY_P87_CAREFUL_LOSSES:
+		_bad("careful loss %d/60 moved off the master %d/60 line" % [lost, BalanceTargets.LEGACY_P87_CAREFUL_LOSSES])
 	if lost < 9 or lost > 21:
 		print("NOTE spec names 15-35 percent of 60. Measured %d/60 (%.1f percent)." % [lost, pct])
 	if failed:

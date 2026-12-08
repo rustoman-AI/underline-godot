@@ -1,0 +1,447 @@
+{
+  "_note": "Neighbor station events: two for each of the five stations closest to Coney on the tunnel network (riverside Botanic Garden, brickworks Atlantic Av, library Jay St, westfield Aqueduct, eastwater Bowling Green). Each is a story beat: it shows once a run, in a free story slot, only after you deal with that station (needs.station: deal = a deal in force, envoy = their sympathy raised, outpost = the station is yours, border = your line touches theirs). Community and conflict from data/station_communities.json. EN and RU written separately; RU card voice «ты»; no em or en dashes. Not voiced.",
+  "events": [
+    {
+      "id": "nb_garden_cuttings",
+      "banner": "market_food",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "riverside",
+          "via": [
+            "deal",
+            "envoy"
+          ]
+        }
+      },
+      "title": "Cuttings, not seeds",
+      "text": "Your runner comes back from the Botanic Garden with a basket: cuttings wrapped in wet moss and a note in neat capitals. The Sisters of the Garden do not sell seed, not to anyone. Cuttings they will share, if somebody at Coney learns to keep them alive. The note asks who that will be.",
+      "choices": [
+        {
+          "id": "crew",
+          "label": "Put the hydroponics crew on it",
+          "food": 4,
+          "discontent": 1
+        },
+        {
+          "id": "teacher",
+          "label": "Ask a sister to come and teach",
+          "cost": {
+            "influence": 2
+          },
+          "food": 2,
+          "hope": 1
+        },
+        {
+          "id": "return",
+          "label": "Send the basket back with thanks",
+          "influence": 1
+        }
+      ]
+    },
+    {
+      "id": "nb_garden_mayor",
+      "banner": "vote",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "riverside",
+          "via": [
+            "outpost"
+          ]
+        }
+      },
+      "title": "A sister for mayor",
+      "text": "Now that your people keep the Garden's gates, the Sisters ask for something back. They want Coney's name on a letter backing their eldest for Mayor of the Metro, a post nobody has held since the Silence. Signing costs nothing today. Every power on the map will read it.",
+      "choices": [
+        {
+          "id": "sign",
+          "label": "Sign the letter",
+          "hope": 1,
+          "standing": {
+            "directorate": -3
+          }
+        },
+        {
+          "id": "quiet",
+          "label": "Sign, but keep it off the radio",
+          "cost": {
+            "influence": 2
+          },
+          "hope": 1
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse, politely",
+          "food": -3
+        }
+      ]
+    },
+    {
+      "id": "nb_atlantic_lantern",
+      "banner": "toll",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "brickworks",
+          "via": [
+            "deal",
+            "envoy"
+          ]
+        }
+      },
+      "title": "The slow lantern",
+      "text": "Your runner gets back from Atlantic Av late and hungry. The Lamplighters led him through, he says, but under the slow lantern, the one for people who pay in promises. A guide at the camp offers Coney a standing rate: a crate of food a month, and your people walk behind the fast lantern.",
+      "choices": [
+        {
+          "id": "rate",
+          "label": "Pay the standing rate",
+          "cost": {
+            "food": 4
+          },
+          "hope": 1
+        },
+        {
+          "id": "tokens",
+          "label": "Pay in tokens, this once",
+          "cost": {
+            "tokens": 3
+          }
+        },
+        {
+          "id": "slow",
+          "label": "Walk slow and keep the food",
+          "discontent": 1
+        }
+      ]
+    },
+    {
+      "id": "nb_atlantic_tax",
+      "banner": "toll_next",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "brickworks",
+          "via": [
+            "outpost"
+          ]
+        }
+      },
+      "title": "Toll or tax",
+      "text": "Atlantic Av is under your flag, and the camp's guides bring you the question the whole line is asking. Their toll feeds the guides. If Coney collects it now, is it still a toll, or is it a tax? They want an answer before the next caravan goes through.",
+      "choices": [
+        {
+          "id": "guides",
+          "label": "Leave the toll to the guides",
+          "hope": 1
+        },
+        {
+          "id": "share",
+          "label": "Take a share for Coney",
+          "food": 3,
+          "discontent": 2
+        },
+        {
+          "id": "abolish",
+          "label": "End the toll on your stretch",
+          "cost": {
+            "food": 3
+          },
+          "hope": 2
+        }
+      ]
+    },
+    {
+      "id": "nb_jay_clock",
+      "banner": "letter",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "library",
+          "via": [
+            "deal",
+            "envoy"
+          ]
+        }
+      },
+      "title": "A clock that runs",
+      "text": "The Scholars at Jay St send your envoy home with a gift: a station clock, wound and running, and a card that says when to wind it. They ask one thing back. Your radio log, every bulletin by date, for a professor who keeps a record of the Silence.",
+      "choices": [
+        {
+          "id": "send",
+          "label": "Send the log",
+          "hope": 1
+        },
+        {
+          "id": "notes",
+          "label": "Send it with our own notes",
+          "cost": {
+            "influence": 1
+          },
+          "hope": 2
+        },
+        {
+          "id": "keep",
+          "label": "Keep the log at Coney",
+          "influence": 1
+        }
+      ]
+    },
+    {
+      "id": "nb_jay_lessons",
+      "banner": "labor",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "library",
+          "via": [
+            "outpost"
+          ]
+        }
+      },
+      "title": "Lessons on the platform",
+      "text": "Jay St is yours to protect now, and the Scholars offer what they have. Two teachers will ride the handcar down twice a week and hold lessons for the children on the platform. They need a dry corner, a lamp, and your word that nobody pulls the children off to work.",
+      "choices": [
+        {
+          "id": "corner",
+          "label": "Give them the corner and your word",
+          "cost": {
+            "materials": 2
+          },
+          "hope": 2
+        },
+        {
+          "id": "after",
+          "label": "Lessons, but after the shift",
+          "hope": 1
+        },
+        {
+          "id": "later",
+          "label": "Not now, the station needs every hand",
+          "discontent": 1
+        }
+      ]
+    },
+    {
+      "id": "nb_aqueduct_wire",
+      "banner": "dark",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "westfield",
+          "via": [
+            "border"
+          ]
+        }
+      },
+      "title": "Wire across the tunnel",
+      "text": "Your line now runs up against the Closed Line. Overnight they string wire across the tunnel from Aqueduct and hang a sign on it: no strangers, no traders, no second warning. Your guard wants to cut it. Your cooks would rather not learn what comes instead of a second warning.",
+      "choices": [
+        {
+          "id": "cut",
+          "label": "Cut the wire and keep it",
+          "materials": 2,
+          "discontent": 1
+        },
+        {
+          "id": "watch",
+          "label": "Post a watch and leave it",
+          "cost": {
+            "food": 2
+          },
+          "hope": 1
+        },
+        {
+          "id": "leave",
+          "label": "Leave it alone",
+          "hope": -1
+        }
+      ]
+    },
+    {
+      "id": "nb_aqueduct_stands",
+      "banner": "scrap",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "westfield",
+          "via": [
+            "outpost"
+          ]
+        }
+      },
+      "title": "The empty stands",
+      "text": "Aqueduct is held, and the Closed Line has pulled back into the dark. In the racetrack stands your people find their winter stores: tins, rope, and a ledger of every raid they ran on the south. Some of the names in it are Coney's dead.",
+      "choices": [
+        {
+          "id": "share",
+          "label": "Share the tins out tonight",
+          "food": 5,
+          "hope": 1
+        },
+        {
+          "id": "read",
+          "label": "Read the ledger aloud on the platform",
+          "food": 3,
+          "hope": -1,
+          "discontent": -2
+        },
+        {
+          "id": "burn",
+          "label": "Burn the ledger, keep the stores",
+          "food": 3,
+          "materials": 2,
+          "hope": -1
+        }
+      ]
+    },
+    {
+      "id": "nb_bowling_tickets",
+      "banner": "breathers_price",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "eastwater",
+          "via": [
+            "deal",
+            "envoy"
+          ]
+        }
+      },
+      "title": "Air by the ticket",
+      "text": "The Breathers at Bowling Green answer your envoy with a booklet of air tickets, each stamped for a week of clean draw through their big filters. The first booklet is a gift. The second will cost, and the price, they promise, will be fair. By their reckoning.",
+      "choices": [
+        {
+          "id": "use",
+          "label": "Use the tickets now",
+          "air": 4
+        },
+        {
+          "id": "save",
+          "label": "Save them for a bad week",
+          "air": 2,
+          "hope": 1
+        },
+        {
+          "id": "return",
+          "label": "Give the booklet back",
+          "influence": 1,
+          "standing": {
+            "exchange": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nb_bowling_filters",
+      "banner": "clog",
+      "major": false,
+      "weight": 3,
+      "cooldown": 99,
+      "needs": {
+        "station": {
+          "id": "eastwater",
+          "via": [
+            "outpost"
+          ]
+        }
+      },
+      "title": "Who holds the filters",
+      "text": "With Bowling Green under your flag, the Breathers' filter chief asks to see you. The south breathes through her filters, she says, and whoever holds them holds the south. She will keep them running for Coney. She wants it written down that they are still hers.",
+      "choices": [
+        {
+          "id": "write",
+          "label": "Write it down",
+          "air": 3,
+          "hope": 1
+        },
+        {
+          "id": "mechanic",
+          "label": "Put a Coney mechanic beside her",
+          "cost": {
+            "materials": 3
+          },
+          "air": 4,
+          "discontent": 1
+        },
+        {
+          "id": "take",
+          "label": "The filters belong to Coney now",
+          "air": 5,
+          "hope": -2,
+          "discontent": 2
+        }
+      ]
+    }
+  ],
+  "ru": {
+    "Cuttings, not seeds": "Черенки, а не семена",
+    "Your runner comes back from the Botanic Garden with a basket: cuttings wrapped in wet moss and a note in neat capitals. The Sisters of the Garden do not sell seed, not to anyone. Cuttings they will share, if somebody at Coney learns to keep them alive. The note asks who that will be.": "Гонец вернулся из Ботанического сада с корзиной: черенки в мокром мху и записка ровными печатными буквами. Семена Сёстры Сада не продают никому. А черенками поделятся, если на Кони найдётся, кто их выходит. В записке спрашивают, кто это будет.",
+    "Put the hydroponics crew on it": "Поручить гидропонике",
+    "Ask a sister to come and teach": "Позвать сестру, пусть научит",
+    "Send the basket back with thanks": "Вернуть корзину с благодарностью",
+    "A sister for mayor": "Сестру в мэры",
+    "Now that your people keep the Garden's gates, the Sisters ask for something back. They want Coney's name on a letter backing their eldest for Mayor of the Metro, a post nobody has held since the Silence. Signing costs nothing today. Every power on the map will read it.": "Теперь, когда ворота Сада стерегут твои люди, сёстры просят ответной услуги. Им нужна подпись Кони под письмом в поддержку их старшей на пост мэра метро. Со времён Тишины этот пост никто не занимал. Сегодня подпись ничего не стоит. Прочтут её все силы на карте.",
+    "Sign the letter": "Подписать",
+    "Sign, but keep it off the radio": "Подписать, но не пускать в эфир",
+    "Refuse, politely": "Вежливо отказать",
+    "The slow lantern": "Медленный фонарь",
+    "Your runner gets back from Atlantic Av late and hungry. The Lamplighters led him through, he says, but under the slow lantern, the one for people who pay in promises. A guide at the camp offers Coney a standing rate: a crate of food a month, and your people walk behind the fast lantern.": "Гонец вернулся с Атлантик-авеню поздно и голодный. Фонарщики его провели, говорит он, но под медленным фонарём, тем, что для платящих обещаниями. Проводник в лагере предлагает Кони постоянную цену: ящик еды в месяц, и твои люди пойдут за быстрым фонарём.",
+    "Pay the standing rate": "Платить постоянную цену",
+    "Pay in tokens, this once": "В этот раз заплатить жетонами",
+    "Walk slow and keep the food": "Ходить медленно, а еду сберечь",
+    "Toll or tax": "Плата или налог",
+    "Atlantic Av is under your flag, and the camp's guides bring you the question the whole line is asking. Their toll feeds the guides. If Coney collects it now, is it still a toll, or is it a tax? They want an answer before the next caravan goes through.": "Атлантик-авеню теперь под твоим флагом, и проводники лагеря пришли с вопросом, который задаёт вся линия. Их плата кормит проводников. Если собирать её теперь будет Кони, это ещё плата или уже налог? Ответ им нужен до следующего каравана.",
+    "Leave the toll to the guides": "Оставить плату проводникам",
+    "Take a share for Coney": "Брать долю для Кони",
+    "End the toll on your stretch": "Отменить плату на своём участке",
+    "A clock that runs": "Часы, которые идут",
+    "The Scholars at Jay St send your envoy home with a gift: a station clock, wound and running, and a card that says when to wind it. They ask one thing back. Your radio log, every bulletin by date, for a professor who keeps a record of the Silence.": "Учёные с Джей-стрит отправили твоего посла домой с подарком: вокзальные часы, заведённые и на ходу, и карточка, когда их подводить. Взамен просят одно. Журнал твоего радио, все сводки по датам, для профессора, который ведёт летопись Тишины.",
+    "Send the log": "Отправить журнал",
+    "Send it with our own notes": "Отправить со своими заметками",
+    "Keep the log at Coney": "Оставить журнал на Кони",
+    "Lessons on the platform": "Уроки на платформе",
+    "Jay St is yours to protect now, and the Scholars offer what they have. Two teachers will ride the handcar down twice a week and hold lessons for the children on the platform. They need a dry corner, a lamp, and your word that nobody pulls the children off to work.": "Джей-стрит теперь под твоей защитой, и учёные предлагают то, что у них есть. Два учителя будут дважды в неделю приезжать на дрезине и вести уроки для детей прямо на платформе. Им нужен сухой угол, лампа и твоё слово, что детей не снимут на работу.",
+    "Give them the corner and your word": "Дать угол и слово",
+    "Lessons, but after the shift": "Уроки, но после смены",
+    "Not now, the station needs every hand": "Не сейчас, нужны все руки",
+    "Wire across the tunnel": "Проволока поперёк тоннеля",
+    "Your line now runs up against the Closed Line. Overnight they string wire across the tunnel from Aqueduct and hang a sign on it: no strangers, no traders, no second warning. Your guard wants to cut it. Your cooks would rather not learn what comes instead of a second warning.": "Твоя линия упёрлась в Закрытую Линию. За ночь они натянули поперёк тоннеля от Акведука проволоку и повесили на неё табличку: чужих не пускаем, торговцев не пускаем, второго предупреждения не будет. Охрана хочет её срезать. Повара предпочли бы не узнавать, что бывает вместо второго предупреждения.",
+    "Cut the wire and keep it": "Срезать проволоку и забрать",
+    "Post a watch and leave it": "Поставить дозор и не трогать",
+    "Leave it alone": "Не трогать",
+    "The empty stands": "Пустые трибуны",
+    "Aqueduct is held, and the Closed Line has pulled back into the dark. In the racetrack stands your people find their winter stores: tins, rope, and a ledger of every raid they ran on the south. Some of the names in it are Coney's dead.": "Акведук взят, Закрытая Линия ушла в темноту. На трибунах ипподрома твои люди нашли их зимний запас: консервы, верёвку и журнал всех набегов на юг. Среди имён в журнале есть погибшие с Кони.",
+    "Share the tins out tonight": "Раздать консервы сегодня же",
+    "Read the ledger aloud on the platform": "Прочесть журнал вслух на платформе",
+    "Burn the ledger, keep the stores": "Сжечь журнал, запас оставить",
+    "Air by the ticket": "Воздух по талонам",
+    "The Breathers at Bowling Green answer your envoy with a booklet of air tickets, each stamped for a week of clean draw through their big filters. The first booklet is a gift. The second will cost, and the price, they promise, will be fair. By their reckoning.": "Дыхатели с Боулинг-Грин ответили твоему послу книжкой воздушных талонов. Каждый талон проштампован на неделю чистой тяги через их большие фильтры. Первая книжка в подарок. Вторая будет стоить, и цена, обещают они, будет честной. По их меркам.",
+    "Use the tickets now": "Пустить талоны в дело",
+    "Save them for a bad week": "Отложить на чёрную неделю",
+    "Give the booklet back": "Вернуть книжку",
+    "Who holds the filters": "Кто держит фильтры",
+    "With Bowling Green under your flag, the Breathers' filter chief asks to see you. The south breathes through her filters, she says, and whoever holds them holds the south. She will keep them running for Coney. She wants it written down that they are still hers.": "Боулинг-Грин теперь под твоим флагом, и главная по фильтрам у Дыхателей просит встречи. Весь юг дышит через её фильтры, говорит она, а кто держит фильтры, тот держит юг. Она будет гонять их для Кони. Но хочет, чтобы на бумаге осталось: фильтры по-прежнему её.",
+    "Write it down": "Записать",
+    "Put a Coney mechanic beside her": "Поставить рядом механика с Кони",
+    "The filters belong to Coney now": "Фильтры теперь принадлежат Кони"
+  }
+}
