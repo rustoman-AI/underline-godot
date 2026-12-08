@@ -2222,7 +2222,11 @@ func _show_leaf_float(line: String) -> void:
 ## N4b: the top of the map float stack (deal, first warmth, leaflet; 34 px apart). It starts under the HUD with room
 ## for the 18 px rise, so no float ends on the black bar. X1 plates these chips; this y math stays.
 func _float_top() -> float:
-	return _hud_top() + 8.0 + 18.0
+	var top := _hud_top()
+	## Under the station's goal strip when it shows, so a float never sits behind the act line.
+	if host != null and host.has_method("_under_goal"):
+		top = host._under_goal(top)
+	return top + 8.0 + 18.0
 
 
 ## Deal, warmth, leaflet, transfer, Face, Days, Carry, Echo, Rival, Caller, Scar.

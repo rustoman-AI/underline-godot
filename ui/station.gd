@@ -2442,6 +2442,14 @@ func _show_crowd() -> void:
 	_fit_card()
 
 
+## The y just below the goal strip when it shows, so toasts and yard notices never sit on top of it.
+func _under_goal(top: float) -> float:
+	if narrative_goal == null or not narrative_goal.visible or narrative_goal.text == "":
+		return top
+	var h := maxf(narrative_goal.size.y, narrative_goal.get_combined_minimum_size().y)
+	return maxf(top, narrative_goal.position.y + h)
+
+
 ## The act and task line under the HUD: as wide as its text, wrapping to a second line past the yard's width.
 func _fit_goal() -> void:
 	if narrative_goal == null:
@@ -2454,8 +2462,14 @@ func _fit_goal() -> void:
 	var text_w := font.get_string_size(narrative_goal.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 22.0
 	var w := minf(text_w, max_w)
 	narrative_goal.custom_minimum_size = Vector2(w, 0)
+	var moved := not narrative_goal.position.is_equal_approx(Vector2(16, hud_bottom + 6.0))
 	narrative_goal.position = Vector2(16, hud_bottom + 6.0)
 	narrative_goal.size = Vector2(w, 0)
+	## A notice bar that pushes the strip down moves the map floats under it too.
+	if moved:
+		_restack_yard_notices()
+		if network_view != null and network_view.has_method("_restack_map_floats"):
+			network_view.call("_restack_map_floats")
 
 
 func _layout() -> void:
@@ -3241,7 +3255,7 @@ func _refresh() -> void:
 		(bar as ColorRect).color = STOCK_RED if weeks <= 1 else (STOCK_AMBER if weeks <= 3 else Color("7dba6a"))
 		if tactile != null and absf(target_right - prev_right) > 0.05:
 			tactile.pulse_bar(bar as Control, weeks <= 1)
-	if emergency_button != null:
+	if emergency_button != null and not narrative_tools_active:
 		emergency_button.visible = game.fun_enabled()
 	hope_label.get_parent().tooltip_text = _meter_rule("hope")
 	dis_label.get_parent().tooltip_text = _meter_rule("discontent")
@@ -4670,7 +4684,7 @@ func _sync_address() -> void:
 		return
 	var cost := int(game.bal.get("address_influence", 0))
 	address_button.text = "%s\n%s" % [Copy.t("Address"), Copy.stock(cost, "influence")]
-	address_button.visible = game.over == ""
+	address_button.visible = game.over == "" and StoryFlowUI.address_open(self)
 	var why: String = game.order_block("address")
 	address_button.disabled = why != ""
 	if why == "":
@@ -4747,7 +4761,7 @@ func _dis_alpha(alpha: float) -> void:
 
 func _ask_rally() -> void:
 	var why := game.rally_reason()
-	var lines: PackedStringArray = [Copy.t("The hall pulls the platform back from a revolt. Discontent %+d. Hope %+d.") % [int(game.bal.rally_discontent), int(game.bal.rally_hope)]]
+	var lines: PackedStringArray = [Copy.t("The hall pulls the platform back from a revolt. Discontent %+d. Hope %+d.") % [int(game.tune("rally_discontent")), int(game.tune("rally_hope"))]]
 	if why != "":
 		lines.append(OrderWhy.show(game, "rally", why, {}))
 	_confirm("Hold a rally?", lines, why == "", {"kind": "rally"})
@@ -5683,8 +5697,9 @@ func _paint_mandate_card(ev: Dictionary) -> void:
 	elif mandate_picks.is_empty() and not game.mandate.get("picked", []).is_empty() and bool(game.mandate.get("show_progress", false)):
 		mandate_picks = game.mandate.picked.duplicate()
 	_open_card(Copy.t("mandate.pick"), false, "Event")
-	_body("mandate.pick_body")
-	_show_voice("mandate", "pick", "body", Copy.t("mandate.pick_body"))
+	var body_key := "mandate.pick_body_late" if bool(game.mandate.get("late", false)) else "mandate.pick_body"
+	_body(body_key)
+	_show_voice("mandate", "pick", "body_late" if body_key.ends_with("_late") else "body", Copy.t(body_key))
 	for id in ["hold_coney", "unite_brooklyn", "reach_floor", "faith_dead", "line_capital"]:
 		card_body.add_child(_mandate_row(id))
 	var confirm := _choice_button("mandate.confirm", {}, _confirm_mandate)
@@ -5712,8 +5727,9 @@ func _mandate_row(id: String) -> Control:
 			mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			row.add_child(mark)
-	var mark_text := "[x]" if mandate_picks.has(id) else "[ ]"
-	var button := _choice_button("%s %s" % [mark_text, Copy.t("mandate.title." + id)], {}, _toggle_mandate.bind(id))
+	var button := _choice_button(Copy.t("mandate.title." + id), {}, _toggle_mandate.bind(id))
+	if mandate_picks.has(id):
+		_style_primary(button)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(button)
 	return row
@@ -7832,7 +7848,7 @@ func _toast(text: String, hold: float = 1.8) -> void:
 	toast_label.visible = true
 	toast_label.modulate.a = 1.0
 	var icon_w := 36.0 if blown else 0.0
-	var toast_y := (hud.size.y if hud != null else 72.0) + 8.0
+	var toast_y := _under_goal((hud.size.y if hud != null else 72.0)) + 8.0
 	var on_map := showing_network
 	if not on_map:
 		toast_y = _yard_toast_y(toast_y)
@@ -7960,7 +7976,7 @@ func _away_yard_open() -> bool:
 func _place_away_badge() -> void:
 	if away_badge == null:
 		return
-	var top := hud.size.y if hud != null else 72.0
+	var top := _under_goal(hud.size.y if hud != null else 72.0)
 	away_badge.position = Vector2(16.0, top + 8.0)
 	if away_float == null or not away_float.visible:
 		return
@@ -8136,13 +8152,13 @@ func _place_sick_badge() -> void:
 			on_strip = false
 			pos = rect.position + Vector2(6.0, 6.0)
 	if on_strip:
-		var top := hud.size.y if hud != null else 72.0
+		var top := _under_goal(hud.size.y if hud != null else 72.0)
 		var x := 16.0
 		if away_badge != null and away_badge.visible:
 			var away_w := maxf(away_badge.size.x, away_badge.get_combined_minimum_size().x)
 			x = away_badge.position.x + away_w + 8.0
 		pos = Vector2(x, top + 8.0)
-	var top_lim := (hud.size.y if hud != null else 72.0) + 8.0
+	var top_lim := _under_goal((hud.size.y if hud != null else 72.0)) + 8.0
 	var bot_lim := maxf(top_lim, size.y - chrome_bottom - badge_size.y - 8.0)
 	pos.x = clampf(pos.x, 8.0, maxf(8.0, size.x - badge_size.x - 8.0))
 	pos.y = clampf(pos.y, top_lim, bot_lim)
@@ -9341,7 +9357,7 @@ func _undo_toast(text: String, undo: Callable, commit: Callable = Callable()) ->
 	row.add_child(back)
 	on_paper = was
 	add_child(undo_toast)
-	undo_toast.position = Vector2(16.0, (hud.size.y if hud != null else 72.0) + 8.0)
+	undo_toast.position = Vector2(16.0, _under_goal((hud.size.y if hud != null else 72.0)) + 8.0)
 	var fade := create_tween()
 	fade.tween_interval(8.0)
 	fade.tween_property(undo_toast, "modulate:a", 0.0, 0.4)
@@ -9879,7 +9895,7 @@ func _place_yard_notice(plate: PanelContainer, label: Label, above: Array) -> vo
 	plate.custom_minimum_size = Vector2(420, h)
 	plate.reset_size()
 	plate.size = Vector2(420, h)
-	var y := (hud.size.y if hud != null else 72.0) + 8.0
+	var y := _under_goal((hud.size.y if hud != null else 72.0)) + 8.0
 	for node in above:
 		var other := node as Control
 		if other != null and is_instance_valid(other) and other.visible:
@@ -11327,7 +11343,11 @@ func _alert_chips(urgent: PackedStringArray, news: int) -> void:
 		if revolt_near and str(row.get("key", "")) == "discontent":
 			continue
 		flow.add_child(_chip(str(row.text), true, _open_forecast_at.bind(str(row.hint), int(row.level), int(row.cell))))
+	var map_open := StoryFlowUI.external_unlocked(game)
 	for line in urgent:
+		# A station on the network map means nothing to a player who cannot open the map yet.
+		if not map_open and line.begins_with("WARN ") and line.ends_with(" is losing its loyalty"):
+			continue
 		var chip := _chip(_alert_text(line), true, Callable())
 		chip.tooltip_text = Copy.gloss(line)
 		flow.add_child(chip)

@@ -3327,9 +3327,9 @@ func _apply_burn() -> bool:
 func _apply_rally() -> bool:
 	if rally_reason() != "":
 		return false
-	_add_discontent(int(bal.rally_discontent), "rally")
-	_add_hope(int(bal.rally_hope), "rally")
-	rally_lock = int(bal.rally_cooldown)
+	_add_discontent(int(tune("rally_discontent")), "rally")
+	_add_hope(int(tune("rally_hope")), "rally")
+	rally_lock = int(tune("rally_cooldown"))
 	decisions += 1
 	_log("RALLY in the meeting hall", true)
 	return true

@@ -487,33 +487,41 @@ static func _restore_platform(game) -> void:
 	)
 
 
+## Rooms of this type that are finished: room_count() also counts the one still being built.
+static func _built(game, type: String) -> int:
+	var n := int(game.room_count(type))
+	if not game.build.is_empty() and str(game.build.get("type", "")) == type:
+		n -= 1
+	return n
+
+
 static func next_task_text(game, ru: bool = false) -> String:
 	if not is_from_one(game):
 		return ""
 	var p := phase(game)
 	match p:
 		1:
-			if int(game.room_count("air_filter")) == 0:
+			if _built(game, "air_filter") == 0:
 				if not game.build.is_empty() and str(game.build.get("type", "")) == "air_filter":
 					return "Завершите постройку воздушного фильтра (конец недели) и назначьте техника." if ru else "Finish building the Air Filter (End Week), then assign a worker."
 				return "Задача 1 из 4: постройте воздушный фильтр в свободном отсеке (10 материалов) и назначьте техника." if ru else "Step 1 of 4: Build an Air Filter in an open bay (10 materials) and assign a worker."
 			return "Задача 1 из 4: назначьте хотя бы одного жителя в воздушный фильтр." if ru else "Step 1 of 4: Assign at least one worker to the Air Filter."
 		2:
-			var has_food := int(game.room_count("hydroponics")) > 0
-			var has_bunks := int(game.room_count("quarters")) > 0
+			var has_food := _built(game, "hydroponics") > 0
+			var has_bunks := _built(game, "quarters") > 0
 			if not has_food or not has_bunks:
 				if not game.build.is_empty():
 					return "Дождитесь завершения стройки фермы и жилого отсека, затем назначьте людей на еду." if ru else "Finish restoring Hydroponics and Quarters, then staff food production."
 				return "Задача 2 из 4: восстановите гидропонику и жилой отсек (парный проект: 18 материалов)." if ru else "Step 2 of 4: Restore Hydroponics and Quarters (paired project: 18 materials)."
 			return "Задача 2 из 4: назначьте работников в гидропонику для первого урожая." if ru else "Step 2 of 4: Assign workers to Hydroponics for the first harvest."
 		3:
-			if int(game.room_count("workshop")) == 0:
+			if _built(game, "workshop") == 0:
 				if not game.build.is_empty() and str(game.build.get("type", "")) == "workshop":
 					return "Дождитесь завершения мастерской и разберитесь с найденной папкой." if ru else "Finish building the Workshop, then decide what to do with the recovered folder."
 				return "Задача 3 из 4: постройте мастерскую (8 материалов), чтобы чинить станцию." if ru else "Step 3 of 4: Build a Workshop (8 materials) so the shelter can make its own parts."
 			return "Задача 3 из 4: примите решение по найденной папке приказов Стиллуэлла." if ru else "Step 3 of 4: Resolve the recovered Stillwell order folder in Pending Events."
 		4:
-			if int(game.room_count("radio")) == 0:
+			if _built(game, "radio") == 0:
 				if not game.build.is_empty() and str(game.build.get("type", "")) == "radio":
 					return "Дождитесь завершения радиорубки и назначьте радиста, чтобы открыть линии." if ru else "Finish the Radio Room, then assign an operator to open the Metro lines."
 				return "Задача 4 из 4: ворота расчищены; постройте радиорубку (12 материалов) и назначьте радиста." if ru else "Step 4 of 4: Platform restored; build a Radio Room (12 materials) and assign an operator."

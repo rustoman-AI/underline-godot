@@ -300,8 +300,9 @@ func _section_3_emergency_levers() -> void:
 		var mats_pre := int(gs.stock.get("materials", 0))
 		if not gs.apply({"kind": "emergency", "lever": "forced_salvage", "target": wid}):
 			_bad("forced_salvage apply failed")
-		if int(gs.stock.get("materials", 0)) != mats_pre + 6:
-			_bad("forced_salvage did not grant +6 materials")
+		var salvage_now := int(gs.catalog.fun_balance.get("emergencies", {}).get("salvage_materials_now", 6))
+		if int(gs.stock.get("materials", 0)) != mats_pre + salvage_now:
+			_bad("forced_salvage did not grant +%d materials" % salvage_now)
 		if int(gs.people[wid].get("absent", 0)) < 2:
 			_bad("forced_salvage did not mark worker absent for 2 weeks")
 		# Force campaign end before W+1 due_week to test unpaid chronicle stamp
@@ -314,6 +315,27 @@ func _section_3_emergency_levers() -> void:
 				break
 		if not stamped:
 			_bad("unpaid emergency debt was not stamped into chronicle moments on early game over")
+
+	# 3D: the Emergency card's hint and the careful bot share one rule (FunEmergencies.advice)
+	var ga := _new_game(24, true, 40)
+	_clear_all_pending(ga)
+	ga.discontent = 60
+	if FunEmergencies.advice(ga) != "hold":
+		_bad("advice should say hold at discontent 60, got '%s'" % FunEmergencies.advice(ga))
+	ga.discontent = 10
+	ga.hope = 60
+	ga.stock.food = 0
+	ga.stock.materials = 20
+	var gap := int(ga.food_need()) - int(ga.output_of("food"))
+	if gap > 0 and ga.revolt_warning(true).is_empty() and FunEmergencies.advice(ga) != "ration_cut":
+		_bad("advice should say ration_cut with no food in store, got '%s'" % FunEmergencies.advice(ga))
+	for key in ["none", "hold", "ration_cut", "forced_salvage"]:
+		for lang in ["en", "ru"]:
+			Copy.set_lang(lang)
+			var line := Copy.t("fun.lever.advice_" + key)
+			if line.begins_with("fun.lever") or line.contains("—") or line.contains("–"):
+				_bad("advice_%s %s missing or has a dash" % [key, lang])
+	Copy.set_lang("en")
 
 	_done(mark, "3. Emergency levers & delayed bills")
 

@@ -35,6 +35,14 @@ static func show_emergencies(st) -> void:
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sub.add_theme_color_override("font_color", st.PAPER_MUTED)
 	st.card_body.add_child(sub)
+	## When to accept and when to decline, from the same rule the careful bot plays by. On-screen text only.
+	var advice := FunEmergencies.advice(st.game)
+	var hint: Label = st._label(Copy.t("fun.lever.advice_" + (advice if advice != "" else "none")), 15)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.add_theme_color_override("font_color", Color("ff9b8a") if advice == "hold" else Color("e8c77a"))
+	hint.set_meta("lever_advice", advice)
+	st.card_body.add_child(hint)
 
 	var debts := FunEmergencies.unresolved_debts(st.game)
 	if not debts.is_empty():

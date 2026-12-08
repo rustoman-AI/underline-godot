@@ -886,6 +886,7 @@ func _seeds() -> void:
 		_bad("legacy catalog " + legacy.error)
 		return
 	preload("res://sim/fixtures/narrative_legacy_text.gd").apply_to(legacy)
+	var frozen: Dictionary = preload("res://sim/fixtures/narrative_legacy_text.gd").freeze_copy()
 	var matched := 0
 	for run_seed in range(1, 61):
 		var game := Game.new()
@@ -904,10 +905,12 @@ func _seeds() -> void:
 		var rng := _rng(game)
 		if got != int(MASTER_HASH[run_seed - 1]) or rng != str(MASTER_RNG[run_seed - 1]):
 			_bad("seed %d hash %s master %s" % [run_seed, str(got), str(MASTER_HASH[run_seed - 1])])
+			preload("res://sim/fixtures/narrative_legacy_text.gd").thaw_copy(frozen)
 			return
 		matched += 1
 		if run_seed % 10 == 0:
 			print("Seed %d: %d match" % [run_seed, got])
+	preload("res://sim/fixtures/narrative_legacy_text.gd").thaw_copy(frozen)
 	print("Seed outcomes: %d/60 match master 1ef86ee, rng streams match" % matched)
 
 

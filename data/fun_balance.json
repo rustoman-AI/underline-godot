@@ -2,7 +2,9 @@
   "schema_version": 1,
   "tension": {
     "hardship_discontent": 4,
-    "hardship_discontent_early": 3
+    "hardship_discontent_early": 3,
+    "rally_discontent": 0,
+    "rally_cooldown": 8
   },
   "opening": {
     "w1_repair_materials": 4,
@@ -29,15 +31,15 @@
     "max_per_week": 1,
     "same_lever_cooldown": 3,
     "max_active_debts": 2,
-    "overtime_w1_discontent": 9,
-    "ration_cut_pct": 0.2,
-    "ration_cut_max_saved": 6,
+    "overtime_w1_discontent": 4,
+    "ration_cut_pct": 0.35,
+    "ration_cut_max_saved": 10,
     "ration_cut_min_need": 5,
     "ration_w1_hope": -2,
-    "ration_w1_discontent": 9,
-    "ration_w2_discontent": 8,
-    "salvage_materials_now": 6,
-    "salvage_w1_discontent": 10,
+    "ration_w1_discontent": 4,
+    "ration_w2_discontent": 3,
+    "salvage_materials_now": 10,
+    "salvage_w1_discontent": 5,
     "salvage_absent_weeks": 2
   },
   "expeditions": {

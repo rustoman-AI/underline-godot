@@ -1526,6 +1526,18 @@
       "audio_ru": "res://assets/audio/vo/events/evt_mandate_pick_body_ru.mp3"
     },
     {
+      "id": "evt_mandate_pick_body_late",
+      "type": "event_show",
+      "kind": "mandate",
+      "event": "pick",
+      "part": "body_late",
+      "speaker": "Narrator",
+      "en": "",
+      "ru": "Линии открыты, и платформа хочет долгих целей. Выбери три из пяти и подтверди. Невыполненная цель не поражение. Выполненные войдут в финал.",
+      "audio_en": "",
+      "audio_ru": "res://assets/audio/vo/events/evt_mandate_pick_body_late_ru.mp3"
+    },
+    {
       "id": "evt_marked_crate_body",
       "type": "event_show",
       "kind": "encounter",

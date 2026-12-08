@@ -187,7 +187,7 @@ static func ticker_items(g) -> Array:
 		rows.append(_tick_row("build", build_n, Copy.fill("ticker.build", {"n": str(build_n)})))
 	var charge_n := _soonest_charge(g)
 	if charge_n >= 1:
-		rows.append(_tick_row("charge", charge_n, Copy.fill("ticker.charge", {"n": str(charge_n)})))
+		rows.append(_tick_row("charge", charge_n, Copy.fill("ticker.charge", {"n": str(charge_n), "text": _soonest_charge_text(g)})))
 	if str(g.promise.get("status", "")) == "active":
 		var pn := int(g.promise.get("due", 0)) - int(g.week)
 		if pn >= 1:
@@ -828,8 +828,17 @@ static func _clear_promise(g, refused: bool) -> void:
 
 
 static func _maybe_offer_mandate(g) -> void:
-	if int(g.week) != 8 or bool(g.mandate.get("offered", false)):
+	if bool(g.mandate.get("offered", false)):
 		return
+	# From One Room: the goals name lines and stations on the network map, so they wait until it opens.
+	if OriginCampaign.is_from_one(g) and OriginCampaign.phase(g) < 5:
+		return
+	if int(g.week) < 8:
+		return
+	if int(g.week) > 8 and not OriginCampaign.is_from_one(g):
+		return
+	if int(g.week) > 8:
+		g.mandate["late"] = true
 	if not g.mandate.get("picked", []).is_empty():
 		g.mandate.offered = true
 		return
@@ -916,6 +925,20 @@ static func _runners_weeks(g) -> int:
 		if n >= 1:
 			return n
 	return 0
+
+
+## What the soonest charge asks, without its final full stop, for the week strip.
+static func _soonest_charge_text(g) -> String:
+	var best := 0
+	var text := ""
+	for row in g.charges.get("active", []):
+		var n := int(row.get("due", 0)) - int(g.week)
+		if n < 1:
+			continue
+		if best == 0 or n < best:
+			best = n
+			text = Copy.t("charge.text." + str(row.get("id", "")))
+	return text.trim_suffix(".")
 
 
 static func _soonest_charge(g) -> int:

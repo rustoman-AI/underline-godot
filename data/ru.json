@@ -2161,5 +2161,12 @@
   "%s season: +%d a week for %s.": "%s: +%d в неделю, %s подряд.",
   "%s season in %s: +%d a week for %s.": "%s через %s: +%d в неделю, %s подряд.",
   "Revolt risk.": "Есть риск бунта.",
+  "Open bay": "Свободный отсек",
+  "New tool, Pump: drains flooded bays. It costs materials and power.": "Новый инструмент, откачка: убирает воду из затопленных отсеков. Стоит материалов и энергии.",
+  "New tool, Quarantine: keeps the sick apart. Hope drops a little each week it is on.": "Новый инструмент, карантин: больных держат отдельно. Пока он действует, надежда понемногу тает.",
+  "New tool, Emergency: help tonight, and a set bill in the weeks after.": "Новый инструмент, резерв: помощь прямо сейчас, а в следующие недели придёт счёт.",
+  "New tool, Burn: turns materials into power, at a cost in hope.": "Новый инструмент, жечь: материалы идут в топку ради энергии, но людям это не нравится.",
+  "New tool: %s.": "Новый инструмент: %s.",
+  "New: Address, by the meters. Once a week a councillor speaks to everyone: influence for hope.": "Новое: кнопка «Выступить» у счётчиков. Раз в неделю советник говорит со всеми. Платишь влиянием, получаешь надежду.",
   "Revolt risk: discontent is rising.": "Есть риск бунта: недовольство растёт."
 }

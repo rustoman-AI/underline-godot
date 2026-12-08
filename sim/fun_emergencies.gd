@@ -62,7 +62,8 @@ static func preview(game, lever_id: String, target_id: String = "") -> Dictionar
 	var fun: Dictionary = game.fun
 	var w := int(game.week)
 	out.title = _loc(defin.get("title", {}))
-	out.relief_text = _loc(defin.get("relief", {}))
+	out.relief_text = _fill_loc(defin.get("relief", {}), {"pct": int(round(float(cfg.get("ration_cut_pct", 0.2)) * 100.0)),
+		"max": int(cfg.get("ration_cut_max_saved", 6)), "mats": int(cfg.get("salvage_materials_now", 6))})
 
 	if int(fun.get("emergency_week", 0)) == w:
 		out.reason = Copy.t("fun.lever.used_week")
@@ -128,7 +129,7 @@ static func preview(game, lever_id: String, target_id: String = "") -> Dictionar
 			out.ok = true
 			out.target_id = pid
 			out.due_weeks = [w + 1]
-			out.relief_text = Copy.fill("fun.lever.target_person", {"person": pname}) + " · " + out.relief_text
+			out.relief_text = Copy.fill("fun.lever.target_person", {"person": pname, "mats": int(cfg.get("salvage_materials_now", 6))}) + " · " + out.relief_text
 			out.bill_text = _fill_loc(defin.get("bill", {}), {"w1": w + 1, "w2": w + 2, "person": pname, "d1": int(cfg.get("salvage_w1_discontent", 4))})
 	return out
 
@@ -350,6 +351,23 @@ static func _loc(pack: Dictionary) -> String:
 	if Copy.ru() and str(pack.get("ru", "")) != "":
 		return str(pack.ru)
 	return str(pack.get("en", ""))
+
+
+## When an emergency is the right call this week, the same rule the careful bot plays by:
+## "hold" while discontent is over 50 or the revolt warning shows (a bill landing within two weeks can tip a revolt),
+## "ration_cut" when stock plus this week's harvest will not feed everyone and hope is 35 or more,
+## "forced_salvage" when materials are under 3 and the stores hold two weeks of food, "" otherwise (not worth it).
+static func advice(game) -> String:
+	if game == null:
+		return ""
+	if int(game.discontent) > 50 or not (game.revolt_warning(true) as Dictionary).is_empty():
+		return "hold"
+	var need := int(game.food_need())
+	if need - int(game.stock.get("food", 0)) - int(game.output_of("food")) > 0 and int(game.hope) >= 35:
+		return "ration_cut"
+	if int(game.stock.get("materials", 0)) < 3 and int(game.stock.get("food", 0)) >= need * 2:
+		return "forced_salvage"
+	return ""
 
 
 static func _fill_loc(pack: Dictionary, vars: Dictionary) -> String:

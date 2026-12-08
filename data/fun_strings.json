@@ -9,6 +9,22 @@
       "en": "Emergency levers",
       "ru": "Экстренные меры"
     },
+    "fun.lever.advice_none": {
+      "en": "Worth it only to head off a real shortage this week. Not while discontent is high or a revolt warning shows.",
+      "ru": "Есть смысл, только если на этой неделе правда чего-то не хватит. При высоком недовольстве или угрозе бунта не стоит."
+    },
+    "fun.lever.advice_hold": {
+      "en": "Better to decline: discontent is high, and a bill in the next two weeks can tip a revolt.",
+      "ru": "Лучше откажись: недовольство и так высокое, а счёт в ближайшие две недели может обернуться бунтом."
+    },
+    "fun.lever.advice_ration_cut": {
+      "en": "Food runs short this week, even with the harvest. A ration cut is worth its bill now.",
+      "ru": "Даже с урожаем еды на эту неделю не хватит. Сейчас урезанный паёк стоит своего счёта."
+    },
+    "fun.lever.advice_forced_salvage": {
+      "en": "Materials are almost gone and the stores hold two weeks of food. Salvage is worth its bill now.",
+      "ru": "Материалы почти кончились, а еды на складе на две недели. Сейчас срочный разбор стоит своего счёта."
+    },
     "fun.lever.panel_sub": {
       "en": "Relief tonight, certain bill ahead. At most one lever a week and two open bills.",
       "ru": "Передышка сегодня, точный счёт впереди. Не чаще одной меры в неделю и двух долгов."
@@ -50,8 +66,8 @@
       "ru": "Сбережёт {n} еды сегодня ночью"
     },
     "fun.lever.target_person": {
-      "en": "Worker: {person} (+6 materials now)",
-      "ru": "Работник: {person} (+6 материалов сразу)"
+      "en": "Worker: {person} (+{mats} materials now)",
+      "ru": "Работник: {person} (+{mats} материалов сразу)"
     },
     "fun.lever.debt_paid": {
       "en": "Emergency bill paid: {detail}",

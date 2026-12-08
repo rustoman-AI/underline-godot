@@ -1053,6 +1053,7 @@ func _careful() -> bool:
 	# Preserve them against the historical text input; current wording is exercised
 	# by the live on/off equivalence and resume checks above.
 	preload("res://sim/fixtures/narrative_legacy_text.gd").apply_to(clean)
+	var frozen: Dictionary = preload("res://sim/fixtures/narrative_legacy_text.gd").freeze_copy()
 	var lost := 0
 	var lost_seeds := PackedStringArray()
 	var matched := 0
@@ -1060,6 +1061,7 @@ func _careful() -> bool:
 		var row := _play(clean, run_seed)
 		if int(row.hash) != int(MASTER_HASH[run_seed - 1]) or str(row.rng) != str(MASTER_RNG[run_seed - 1]):
 			_bad("seed %d hash %s master %s rng %s" % [run_seed, str(row.hash), str(MASTER_HASH[run_seed - 1]), str(row.rng)])
+			preload("res://sim/fixtures/narrative_legacy_text.gd").thaw_copy(frozen)
 			return false
 		matched += 1
 		if str(row.over) != "time":
@@ -1067,6 +1069,7 @@ func _careful() -> bool:
 			lost_seeds.append(str(run_seed))
 		if run_seed % 10 == 0:
 			print("Seed %d: %d match" % [run_seed, int(row.hash)])
+	preload("res://sim/fixtures/narrative_legacy_text.gd").thaw_copy(frozen)
 	print("Careful loss: %d/60 (master %d/60) seeds %s" % [lost, BASELINE_LOST, ",".join(lost_seeds)])
 	print("Seed outcomes: %d/60 match master, rng streams match" % matched)
 	if lost != BASELINE_LOST or ",".join(lost_seeds) != LOST_SEEDS:

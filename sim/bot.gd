@@ -27,6 +27,9 @@ var take_endings := false
 const ENDING_ORDER := ["door", "climb", "order", "hold"]
 const CLIMB_ORDER := ["climb", "door", "order", "hold"]
 const MIXED_ACCEPTS := ["synod", "exchange"]
+## "" plays the profile's own emergency logic; "always" takes an emergency whenever one is open; "never" takes none.
+## For the emergency trade-off report only.
+var emergency_mode := ""
 var _did_aid := false
 var _did_talk := false
 var _did_ration := false
@@ -217,13 +220,14 @@ func _pick_fun_card_choice(game: Game, ev: Dictionary) -> Dictionary:
 
 
 func _bot_fun_actions(game: Game) -> void:
-	if profile == "careful":
-		if int(game.stock.get("food", 0)) < int(game.food_need()) and int(game.hope) >= 35 and int(game.discontent) <= 65:
-			var rprev := FunEmergencies.preview(game, "ration_cut")
-			if bool(rprev.get("ok", false)):
-				game.apply({"kind": "emergency", "lever": "ration_cut"})
+	if emergency_mode == "always":
+		_take_any_emergency(game)
+	elif emergency_mode == "never":
+		pass
+	elif emergency_mode == "smart" or profile == "careful":
+		_take_needed_emergency(game)
 	elif profile == "risk_taker" or profile == "expander":
-		if profile == "risk_taker" and int(game.stock.get("materials", 0)) < 6:
+		if profile == "risk_taker" and emergency_mode != "never" and int(game.stock.get("materials", 0)) < 6:
 			var oprev := FunEmergencies.preview(game, "overtime")
 			if bool(oprev.get("ok", false)):
 				game.apply({"kind": "emergency", "lever": "overtime", "target": str(oprev.get("target_id", ""))})
@@ -235,6 +239,32 @@ func _bot_fun_actions(game: Game) -> void:
 				var runner := FunDirector.pick_scout_runner(game)
 				if not known.is_empty() and runner != "":
 					NightRuns.send(game, str(known[0].get("id", "")), [runner], ["food", "materials", "medkits", "intel"])
+
+
+## Takes an emergency only when it heads off a real loss this week: the ration cut when stock plus this week's harvest
+## will not feed everyone, salvage when materials are out and the stores hold two weeks of food. Not when
+## discontent is already near the revolt line.
+func _take_needed_emergency(game: Game) -> void:
+	## FunEmergencies.advice is also the hint line on the Emergency card, so a player sees the rule the bot plays by.
+	var lever := FunEmergencies.advice(game)
+	if lever != "ration_cut" and lever != "forced_salvage":
+		return
+	var prev := FunEmergencies.preview(game, lever)
+	if bool(prev.get("ok", false)):
+		game.apply({"kind": "emergency", "lever": lever, "target": str(prev.get("target_id", ""))})
+
+
+## The lever that fits the shortage first: food short takes the ration cut, materials short takes overtime then salvage;
+## with no shortage, the first lever that is open.
+func _take_any_emergency(game: Game) -> void:
+	var order := ["ration_cut", "overtime", "forced_salvage"]
+	if int(game.stock.get("materials", 0)) < 6 and int(game.stock.get("food", 0)) >= int(game.food_need()):
+		order = ["overtime", "forced_salvage", "ration_cut"]
+	for lever in order:
+		var prev := FunEmergencies.preview(game, lever)
+		if bool(prev.get("ok", false)):
+			if game.apply({"kind": "emergency", "lever": lever, "target": str(prev.get("target_id", ""))}):
+				return
 
 
 ## The expander puts the best matching non-councillor in charge of every settled outpost while influence is at 20

@@ -1,5 +1,30 @@
 extends RefCounted
 
+## Copy keys whose wording changed after the historical hashes were pinned and which reach the saved state
+## (a notice or log line). Key -> {en, ru} as it read at pin time.
+const LEGACY_COPY := {
+	"charge.failed": {"en": "Charge lapsed.", "ru": "Поручение сорвалось."},
+}
+
+
+## Swap LEGACY_COPY into Copy for a historical-hash run. Returns what to hand back to thaw_copy afterwards.
+static func freeze_copy() -> Dictionary:
+	Copy.boot()
+	var saved := {}
+	for key in LEGACY_COPY:
+		saved[key] = Copy.keys.get(key)
+		Copy.keys[key] = LEGACY_COPY[key]
+	return saved
+
+
+static func thaw_copy(saved: Dictionary) -> void:
+	for key in saved:
+		if saved[key] == null:
+			Copy.keys.erase(key)
+		else:
+			Copy.keys[key] = saved[key]
+
+
 ## Test-only historical prose. Never loaded by the game. Copy only display fields,
 ## leaving all current effects, prerequisites, weights and numeric data intact.
 static func apply_to(catalog: Catalog) -> void:

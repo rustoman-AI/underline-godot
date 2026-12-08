@@ -172,6 +172,7 @@ static func sync_tools(station) -> void:
 		"salvage.title": 3,
 		"obs.open": 4,
 	}
+	var fresh: PackedStringArray = []
 	if station.tray != null:
 		for button in station.tray.get_children():
 			var key := str(button.get_meta("caption_key", ""))
@@ -193,14 +194,53 @@ static func sync_tools(station) -> void:
 							open = true
 				else:
 					open = int(game.week) >= int(classic_stages[key])
-			button.visible = open
 			if key == "fun.lever.button":
-				button.visible = button.visible and game.fun_enabled()
+				open = open and game.fun_enabled()
+			# A tool seen locked earlier in this session gets one line saying what it is for when it opens.
+			if teaching and not open:
+				button.set_meta("seen_locked", true)
+			elif teaching and open and bool(button.get_meta("seen_locked", false)) and not bool(button.get_meta("introduced", false)):
+				button.set_meta("introduced", true)
+				fresh.append(tool_intro(key))
+			button.visible = open
+	if not fresh.is_empty() and station.has_method("_toast_chain"):
+		station._toast_chain(fresh)
 	for button in [station.network_button, station.night_button, station.wall_button]:
 		if button != null:
 			button.visible = (not teaching) or ext_open
 	if station.wall_button != null:
 		station.wall_button.visible = station.wall_button.visible and not bool(station.showing_network)
+
+
+## The Address button spends influence on hope. From One Room keeps it back until the station is online, when
+## influence and the council come into play; the first time it shows, one line says what it does.
+static func address_open(station) -> bool:
+	var game = station.game
+	if game == null or not NarrativeDirector.enabled(game) or not OriginCampaign.is_from_one(game):
+		return true
+	var open := OriginCampaign.phase(game) >= 5
+	var button = station.address_button
+	if button != null:
+		if not open:
+			button.set_meta("seen_locked", true)
+		elif bool(button.get_meta("seen_locked", false)) and not bool(button.get_meta("introduced", false)):
+			button.set_meta("introduced", true)
+			station._toast(Copy.t("New: Address, by the meters. Once a week a councillor speaks to everyone: influence for hope."), 4.0)
+	return open
+
+
+## One line for a tool that has just opened: its name and what it is for.
+static func tool_intro(key: String) -> String:
+	match key:
+		"Pump":
+			return Copy.t("New tool, Pump: drains flooded bays. It costs materials and power.")
+		"Quarantine":
+			return Copy.t("New tool, Quarantine: keeps the sick apart. Hope drops a little each week it is on.")
+		"fun.lever.button":
+			return Copy.t("New tool, Emergency: help tonight, and a set bill in the weeks after.")
+		"Burn":
+			return Copy.t("New tool, Burn: turns materials into power, at a cost in hope.")
+	return Copy.t("New tool: %s.") % Copy.t(key)
 
 
 static func is_tool_locked(station, until_week: int) -> bool:
@@ -352,6 +392,9 @@ static func draw_origin_yard_overlay(yard: Control, spot: Dictionary, rect: Rect
 		var wash := ArtPack.load_texture("res://assets/overlays/room_offline_256.webp")
 		if wash != null:
 			yard.draw_texture_rect(wash, rect, false, Color(0.55, 0.62, 0.72, 0.24))
+		# Step 1 asks for an Air Filter "in an open bay": mark the bays it can go in until one is started.
+		if st.game.build.is_empty() and OriginCampaign._built(st.game, "air_filter") == 0:
+			yard.draw_rect(rect.grow(-4.0), Color(0.93, 0.78, 0.45, 0.85), false, 3.0)
 	elif level == 1:
 		# Phase 2+: clean air & warm overhead string bulbs along Level 1 corridor
 		var wire_y := rect.position.y + rect.size.y * 0.11
@@ -378,6 +421,10 @@ static func draw_origin_yard_overlay(yard: Control, spot: Dictionary, rect: Rect
 			var rw := rect.size.x * 0.62
 			var rh := rw * float(rub_tex.get_height()) / maxf(float(rub_tex.get_width()), 1.0)
 			yard.draw_texture_rect(rub_tex, Rect2(rect.position.x + 4.0, r_floor - rh, rw, rh), false, Color(0.86, 0.84, 0.82, 0.94))
+
+	# The "Open bay" tag goes last, so the scrap and rubble art above never covers it.
+	if p == 1 and st.game.build.is_empty() and OriginCampaign._built(st.game, "air_filter") == 0 and yard.has_method("_note_bar"):
+		yard.call("_note_bar", rect, Copy.t("Open bay"), Color(0.10, 0.08, 0.05, 0.86), Color(0.93, 0.78, 0.45))
 
 
 static func append_ledger_strip(station, expanded_default: bool) -> void:

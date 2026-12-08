@@ -12,6 +12,7 @@ var fun_on := true
 var overrides := {}
 var fun_overrides := {}
 var tag := ""
+var emergency_mode := ""
 
 
 func _initialize() -> void:
@@ -34,8 +35,13 @@ func _run() -> void:
 			# section.key:value for fun_balance.json, e.g. emergencies.ration_w1_discontent:5
 			for pair in str(arg).trim_prefix("--fbal=").split(","):
 				var kv := pair.split(":")
+				if kv.size() < 2:
+					continue
 				fun_overrides[kv[0]] = float(kv[1])
 			tag += "_" + str(arg).trim_prefix("--fbal=").replace(":", "").replace(",", "_").replace(".", "")
+		elif str(arg).begins_with("--emergency="):
+			emergency_mode = str(arg).trim_prefix("--emergency=")
+			tag += "_em" + emergency_mode
 		elif str(arg) == "--fun=off":
 			fun_on = false
 		elif str(arg).begins_with("--profiles="):
@@ -63,9 +69,15 @@ func _run() -> void:
 			tsv.append("\t".join(PackedStringArray([profile, r.seed, r.over, r.week, r.pop10, r.pop20, r.pop30, r.pop_end, "%.1f" % r.food_end, "%.1f" % r.food_max, r.dis_max, r.dis30, r.first_warn, r.warn_weeks, r.revolt_week, r.lead, r.shortage_weeks, r.stations])))
 		_summary(str(profile), rows)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://build"))
+	# Long what-if tags pass the Windows path limit; fall back to a short hash so the run still saves and quits.
+	if tag.length() > 60:
+		tag = "_h%x" % tag.hash()
 	var f := FileAccess.open("res://build/pressure_report%s%s.tsv" % ["" if fun_on else "_fun_off", tag], FileAccess.WRITE)
-	f.store_string("\n".join(tsv) + "\n")
-	f.close()
+	if f == null:
+		print("PRESSURE REPORT could not save the tsv")
+	else:
+		f.store_string("\n".join(tsv) + "\n")
+		f.close()
 	print("PRESSURE REPORT DONE")
 	quit(0)
 
@@ -73,6 +85,7 @@ func _run() -> void:
 func _play(profile: String, run_seed: int) -> Dictionary:
 	var bot := Bot.new()
 	bot.profile = profile
+	bot.emergency_mode = emergency_mode
 	var game := Game.new()
 	game.setup(catalog, run_seed, 40, fun_on)
 	game.audit = profile != "follower" and profile != "careful" and profile != "risk_taker" and not Bot.CREED_CHAIN.has(profile)
@@ -119,6 +132,9 @@ func _play(profile: String, run_seed: int) -> Dictionary:
 	out["food_end"] = game.food_buffer_weeks()
 	out["shortage_weeks"] = int(game.stats.shortage_weeks)
 	out["stations"] = game.owned_count()
+	out["hope_end"] = int(game.hope)
+	out["discontent_end"] = int(game.discontent)
+	out["emergencies"] = int(game.dis_totals.get("emergency_bill", 0))
 	out["dis_sources"] = game.dis_totals.duplicate()
 	out["hope_sources"] = game.hope_totals.duplicate()
 	return out
@@ -171,6 +187,16 @@ func _summary(profile: String, rows: Array) -> void:
 	print("  population at the end: median %d, p10 %d, p90 %d, max %d; over 70 in %d/%d" % [_pct(pop_end, 0.5), _pct(pop_end, 0.1), _pct(pop_end, 0.9), pop_end.back(), pop70, n])
 	print("  food at the end (weeks of meals): median %.1f, p10 %.1f, p90 %.1f, max %.1f; over 5 in %d/%d" % [_pctf(food_end, 0.5), _pctf(food_end, 0.1), _pctf(food_end, 0.9), food_end.back(), food5, n])
 	print("  population over 70 or food over 5 weeks: %d/%d" % [either, n])
+	var surv: Array = rows.filter(func(r): return str(r.over) != "revolt")
+	var sp: Array = surv.map(func(r): return int(r.pop_end))
+	var sf: Array = surv.map(func(r): return float(r.food_end))
+	var sh: Array = surv.map(func(r): return int(r.hope_end))
+	var ah: Array = rows.map(func(r): return int(r.hope_end))
+	var bills: Array = rows.map(func(r): return float(r.emergencies))
+	sp.sort(); sf.sort(); sh.sort(); ah.sort()
+	print("  week 40 survivors %d: population median %d, mean %.1f; food median %.1f wk, mean %.1f; hope median %d, mean %.1f; emergency bills per run %.1f" % [surv.size(), _pct(sp, 0.5), _mean(sp), _pctf(sf, 0.5), _mean(sf), _pct(sh, 0.5), _mean(sh), _mean(bills)])
+	print("  all runs at the end: population mean %.1f, food mean %.1f, hope mean %.1f" % [_mean(pop_end), _mean(food_end), _mean(ah)])
+
 	print("  discontent per run by source (mean, top 10): %s" % _top(dis_src, 10))
 	print("  hope per run by source (mean, top 10): %s" % _top(hope_src, 10))
 	if revolts.is_empty():
@@ -196,6 +222,15 @@ func _top(src: Dictionary, k: int) -> String:
 	for key in keys.slice(0, k):
 		bits.append("%s %+.1f" % [str(key), float(src[key])])
 	return ", ".join(bits)
+
+
+func _mean(values: Array) -> float:
+	if values.is_empty():
+		return 0.0
+	var t := 0.0
+	for v in values:
+		t += float(v)
+	return t / values.size()
 
 
 func _pct(values: Array, q: float) -> int:

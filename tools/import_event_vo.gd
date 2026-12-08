@@ -10,7 +10,7 @@ extends SceneTree
 ##   dilemma_<event>_body      the same binding as evt_<event>_body (release dilemma cards)
 ##   chk_<check>_body          a check event's intro          chk_<check>_<option>_<success|fail>  its outcome
 ##   crunch_<leg>_body         a crunch bill's text           end_<reason>                the plain game-over title
-##   evt_law_line_text_<law>   a creed line's permanent text  evt_mandate_<pick_body|missed>  mandate cards
+##   evt_law_line_text_<law>   a creed line's permanent text  evt_mandate_<pick_body|pick_body_late|missed>  mandate cards
 ##   evt_creed_<tip>_body      a creed fork tip              evt_rumor_<id>_body          a night-run rumor line
 ##   evt_judgment_<id>_body    an epilogue judgment          evt_verdict_<ending>_<creed>_body  a verdict
 ##   named_<birth|seasoned|death_<cause>>   a named-life line, placeholders left as recorded
@@ -138,6 +138,8 @@ func _key(stem: String, check_ids: Array) -> Dictionary:
 			return law
 		if stem == "evt_mandate_missed":
 			return {"id": stem, "kind": "mandate", "event": "missed", "part": "body"}
+		if stem == "evt_mandate_pick_body_late":
+			return {"id": stem, "kind": "mandate", "event": "pick", "part": "body_late"}
 		if stem == "evt_mandate_pick_body":
 			return {"id": stem, "kind": "mandate", "event": "pick", "part": "body"}
 		if stem.begins_with("evt_creed_") and stem.ends_with("_tip_body"):

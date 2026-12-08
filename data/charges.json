@@ -338,8 +338,8 @@
       "ru": "Поручение закрыто — влияние."
     },
     "charge.failed": {
-      "en": "Charge lapsed.",
-      "ru": "Поручение сорвалось."
+      "en": "Charge lapsed: no reward this time. Nothing else is lost.",
+      "ru": "Поручение сорвалось: награды не будет, но больше ты ничего не теряешь."
     },
     "charge.active": {
       "en": "Charges",
@@ -393,6 +393,10 @@
       "en": "Week eight. The platform asks for long goals. Pick three of five — then Confirm locks them. Missing is not a loss. Fulfill feeds the epilogue.",
       "ru": "Восьмая неделя. Платформа просит долгие цели. Выбери три из пяти — Подтверждение закрепит их. Промах — не поражение. Исполнение идёт в эпилог."
     },
+    "mandate.pick_body_late": {
+      "en": "The lines are open now, and the platform wants long goals. Pick three of the five, then confirm. A goal you miss is not a loss. The ones you keep go into the ending.",
+      "ru": "Линии открыты, и платформа хочет долгих целей. Выбери три из пяти и подтверди. Невыполненная цель не поражение. Выполненные войдут в финал."
+    },
     "mandate.progress": {
       "en": "Mandate: {title}",
       "ru": "Мандат: {title}"
@@ -406,8 +410,8 @@
       "ru": "Мандат не выполнен. Игра продолжается."
     },
     "ticker.charge": {
-      "en": "Charge due · {n} wk",
-      "ru": "Поручение через {n} нед."
+      "en": "Charge: {text} · {n} wk",
+      "ru": "Поручение: {text} · {n} нед."
     },
     "ticker.promise": {
       "en": "Promise due · {n} wk",

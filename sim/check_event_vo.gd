@@ -129,7 +129,9 @@ func _shown(game: Game, row: Dictionary) -> String:
 		"law":
 			return _copy_key(row, "law.line_text." + id, "law line")
 		"mandate":
-			var mandate_key := "mandate.pick_body" if id == "pick" else ("mandate.missed" if id == "missed" else "")
+			var mandate_key := "mandate.missed" if id == "missed" else ""
+			if id == "pick":
+				mandate_key = "mandate.pick_body_late" if str(row.part) == "body_late" else "mandate.pick_body"
 			return _copy_key(row, mandate_key, "mandate")
 		"creed":
 			return _copy_key(row, "creed." + id, "creed tip")

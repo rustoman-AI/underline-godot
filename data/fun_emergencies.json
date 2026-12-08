@@ -27,8 +27,8 @@
         "ru": "Урезанный паёк"
       },
       "relief": {
-        "en": "Cut meal draw by 20 percent tonight, saving up to 6 food.",
-        "ru": "Снизить расход еды сегодня на 20 процентов, до 6 единиц экономии."
+        "en": "Cut meal draw by {pct} percent tonight, saving up to {max} food.",
+        "ru": "Снизить расход еды сегодня на {pct} процентов, до {max} единиц экономии."
       },
       "bill": {
         "en": "Due in week {w1}: hope drops {hope}, discontent +{d1}. Due in week {w2}: discontent +{d2}.",
@@ -44,8 +44,8 @@
         "ru": "Срочный разбор"
       },
       "relief": {
-        "en": "Gain 6 materials right now by sending one healthy free worker into the dark shafts.",
-        "ru": "Получить 6 материалов сразу, отправив одного свободного работника в тёмные шахты."
+        "en": "Gain {mats} materials right now by sending one healthy free worker into the dark shafts.",
+        "ru": "Получить {mats} материалов сразу, отправив одного свободного работника в тёмные шахты."
       },
       "bill": {
         "en": "Due in week {w1}: discontent +{d1}. {person} returns at dawn of week {w2}.",

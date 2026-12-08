@@ -1,0 +1,2 @@
+id	lang	group	role	voice	status	attempts	stability	missed	pitch_st	loud_db	words_per_s	seconds	reasons	file	tagged_text
+evt_mandate_pick_body_late	ru	event	narrator	Nester Surovy - Gravely yet Refined	ok	1	0.5	0	5.69	7.02	2.04	10.64		assets/audio/vo/events/evt_mandate_pick_body_late_ru.mp3	Линии открыты, и платформа хочет долгих целей. Выбери три из пяти и подтверди. Невыполненная цель не поражение. Выполненные войдут в финал.
