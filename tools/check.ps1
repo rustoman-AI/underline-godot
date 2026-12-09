@@ -1,5 +1,5 @@
 param(
-    [string[]]$Checks = @('check_story_flow', 'check_narrative', 'check_save_ui', 'check_save', 'check_release_rfix', 'check_music', 'check_marks_kit', 'check_fun_upgrade', 'check_achievements', 'check_neighbor_events'),
+    [string[]]$Checks = @('check_story_flow', 'check_narrative', 'check_save_ui', 'check_save', 'check_release_rfix', 'check_music', 'check_marks_kit', 'check_fun_upgrade', 'check_achievements', 'check_neighbor_events', 'check_run_order'),
     [switch]$All,
     # 0 uses the per-check limits below; a number applies that limit to every check.
     [int]$TimeoutSeconds = 0,

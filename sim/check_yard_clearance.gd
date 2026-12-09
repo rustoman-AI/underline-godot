@@ -373,7 +373,7 @@ func _save_migrates() -> void:
 
 
 func _careful_band() -> void:
-	var seeds := 30
+	var seeds := 60
 	var lost := 0
 	for run_seed in range(1, seeds + 1):
 		var row: Dictionary = Bot.new().play(40, run_seed, "careful")
@@ -381,7 +381,8 @@ func _careful_band() -> void:
 			lost += 1
 			print("  careful seed %d over %s week %s" % [run_seed, row.get("over", ""), row.get("week", "")])
 	var pct := 100.0 * float(lost) / float(seeds)
-	# Measured 6/30 (20%). Spec band is 15–35% (5–10 of 30). No start pile.
-	_expect(lost >= 5 and lost <= 10,
+	# Spec band is 15–35%. 2026-12-09: 30 seeds (5–10) was narrower than twice the careful spread between
+	# seed sets (6–11 of 30), so the gate runs 60 seeds on the shared 9–21 band. No start pile.
+	_expect(BalanceTargets.careful_loss_band_ok(lost, seeds),
 		"Careful loss band %.1f%% (%d/%d)" % [pct, lost, seeds],
-		"careful lost %d/%d (%.1f%%), need 5–10 of 30" % [lost, seeds, pct])
+		"careful lost %d/%d (%.1f%%), need %d–%d of 60" % [lost, seeds, pct, BalanceTargets.STANDARD_CAREFUL_LOSS_MIN, BalanceTargets.STANDARD_CAREFUL_LOSS_MAX])

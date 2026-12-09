@@ -156,7 +156,7 @@ func _check_noise(catalog: Catalog) -> bool:
 		print("Noise: FAIL meters or careful band moved")
 		return false
 	var losses := FileAccess.get_file_as_string("res://sim/check_balance.gd")
-	if not losses.contains('const LOSSES := {"careful": [3, 11], "expander": [0, 17], "follower": [0, 16]}'):
+	if not losses.contains('const LOSSES := {"careful": [3, 13], "expander": [0, 22], "follower": [0, 19]}'):
 		print("Noise: FAIL careful loss band")
 		return false
 	game.squads["exchange"].station = home

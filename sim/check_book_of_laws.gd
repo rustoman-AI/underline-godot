@@ -6,8 +6,10 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_book_of_laws.gd -- --seeds=60
 
 const SEEDS := 60
-const LOSS_LO := 9
-const LOSS_HI := 21
+## Loss bands per bot over 60 seeds, re-set 2026-12-09 from the noise run (docs/review/morning_2026-12-09.md):
+## over five 60-seed sets (seeds 1-300) careful lost 16-21, watch 4-16, chapel 10-17, market 12-28; each band is at
+## least twice that spread wide. Was 9-21 for all four.
+const LOSS_BANDS := {"careful": [9, 21], "watch": [2, 26], "chapel": [6, 22], "market": [4, 36]}
 const PROFILES := ["careful", "watch", "chapel", "market"]
 const DAWN := ["rumor", "border.dawn_new", "rail", "homecoming"]
 
@@ -548,9 +550,10 @@ func _losses(catalog: Catalog, seeds: int) -> Dictionary:
 	var ok := not bad
 	for profile in PROFILES:
 		var n := int(lost[profile])
-		if n < LOSS_LO or n > LOSS_HI:
+		var band: Array = LOSS_BANDS[profile]
+		if n < int(band[0]) or n > int(band[1]):
 			ok = false
-			notes.append("band %s %d/%d outside %d-%d" % [profile, n, seeds, LOSS_LO, LOSS_HI])
+			notes.append("band %s %d/%d outside %d-%d" % [profile, n, seeds, int(band[0]), int(band[1])])
 	return {"lost": lost, "ok": ok, "notes": notes}
 
 

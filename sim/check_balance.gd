@@ -13,7 +13,10 @@ const MIN_CAREFUL := BalanceTargets.CAREFUL_RESOURCE_PASS_MIN_30
 const MIN_EXPANDER := 28
 const MIN_FOLLOWER := 28
 const MIN_HOPE_ORDER := 14
-const LOSSES := {"careful": [3, 11], "expander": [0, 17], "follower": [0, 16]}
+## Loss corridors per 30 seeds, re-set 2026-12-09 from the noise run (docs/review/morning_2026-12-09.md): over ten
+## 30-seed sets (seeds 1-300) careful lost 6-11, expander 10-20, follower 6-15, so each corridor is at least twice
+## that spread wide. Was careful 3-11, expander 0-17, follower 0-16. Two losses or fewer is noise (docs/DECISIONS.md).
+const LOSSES := {"careful": [3, 13], "expander": [0, 22], "follower": [0, 19]}
 const RED := [45, 70]
 const WHITE := [55, 85]
 ## Careful runs that end richer than this are reported in the WARN block, not failed.

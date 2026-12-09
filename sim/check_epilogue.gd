@@ -386,8 +386,8 @@ func _check_score(catalog: Catalog) -> bool:
 	game.over = "time"
 	game.stats.scored = false
 	game._seal_score()
-	if int(game.stats.score) != expect or int(game.stats.best_score) != expect:
-		print("Score: FAIL seal ", game.stats.get("score", ""), " best ", game.stats.get("best_score", ""))
+	if int(game.stats.score) != expect or game.best_score() != expect:
+		print("Score: FAIL seal ", game.stats.get("score", ""), " best ", game.best_score())
 		ok = false
 	var cfg := ConfigFile.new()
 	if cfg.load(path) != OK or int(cfg.get_value("scores", "best", 0)) != expect:
@@ -402,8 +402,8 @@ func _check_score(catalog: Catalog) -> bool:
 	lower.stats.scored = false
 	var low := lower.score_now()
 	lower._seal_score()
-	if low >= expect or int(lower.stats.best_score) != expect:
-		print("Score: FAIL best dropped ", lower.stats.best_score, " low ", low)
+	if low >= expect or lower.best_score() != expect:
+		print("Score: FAIL best dropped ", lower.best_score(), " low ", low)
 		ok = false
 	var higher := _game(catalog)
 	higher.records_path = path
@@ -414,8 +414,8 @@ func _check_score(catalog: Catalog) -> bool:
 	higher.stats.scored = false
 	var high := higher.score_now()
 	higher._seal_score()
-	if high <= expect or int(higher.stats.best_score) != high:
-		print("Score: FAIL best did not rise ", higher.stats.best_score, " high ", high)
+	if high <= expect or higher.best_score() != high:
+		print("Score: FAIL best did not rise ", higher.best_score(), " high ", high)
 		ok = false
 	if cfg.load(path) != OK or int(cfg.get_value("scores", "best", 0)) != high:
 		print("Score: FAIL records best ", cfg.get_value("scores", "best", -1))

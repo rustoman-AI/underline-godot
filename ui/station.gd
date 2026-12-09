@@ -537,6 +537,7 @@ func _ready() -> void:
 		if not deep_shots and not tunnel_shots and not _want_hub() and not _want_polish() and not _want_network() and not _want_checks() and not _want_ux() and not _want_visual() and not _want_lore() and not _want_drawer() and not _want_rooms() and not _want_rp_shots() and not _want_people_chips() and not _want_named() and not _want_epilogue() and not _want_laws() and not _want_p73() and not _want_night() and not _want_wall():
 			_show_dawn()
 	elif Settings.resume and game != null and SaveGame.load_latest(game):
+		RunReset.new_game()
 		VoiceoverManager.sync_loaded_game(game)
 		Settings.resume = false
 		at_menu = false
@@ -16279,6 +16280,7 @@ func _show_main_menu() -> void:
 
 func _begin_new_game(intro: bool, narrative: bool = true) -> void:
 	_cutplan_reset()
+	RunReset.new_game()
 	at_menu = false
 	if menu_layer != null:
 		menu_layer.visible = false
@@ -16315,6 +16317,8 @@ func _begin_new_game(intro: bool, narrative: bool = true) -> void:
 
 func _continue_game() -> void:
 	_cutplan_reset()
+	RunReset.new_game()
+	StoryFlowUI.reset_session()
 	if game == null or not SaveGame.load_latest(game):
 		Sound.play("error")
 		return
@@ -16352,9 +16356,12 @@ func _manual_save() -> void:
 
 func _manual_load() -> void:
 	_cutplan_reset()
+	RunReset.new_game()
+	StoryFlowUI.reset_session()
 	if game == null or not SaveGame.load_manual(game):
 		Sound.play("error")
 		return
+	VoiceoverManager.sync_loaded_game(game)
 	stock_week = 0
 	stock_shown = {}
 	if feel != null:

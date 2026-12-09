@@ -644,7 +644,8 @@ func _bounds() -> bool:
 	dir.list_dir_begin()
 	var name := dir.get_next()
 	while name != "":
-		if name.ends_with(".gd") and not name.begins_with("check_") and name != "line_echo.gd" and name != "game.gd":
+		# run_reset.gd only clears LineEcho.held_float (a map float string) on New game; it reads no echoes.
+		if name.ends_with(".gd") and not name.begins_with("check_") and name != "line_echo.gd" and name != "game.gd" and name != "run_reset.gd":
 			var body := FileAccess.get_file_as_string("res://sim/" + name)
 			if body.find("echoes") >= 0 or body.find("LineEcho") >= 0:
 				_bad("sim file reads echoes " + name)

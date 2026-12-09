@@ -42,6 +42,7 @@ func play(weeks: int, run_seed: int, profile_name: String = "careful", given: Ca
 		catalog = Catalog.new()
 		if not catalog.load_all():
 			return {"ok": false, "summary": catalog.error, "over": "error", "errors": [catalog.error], "week": 0}
+	RunReset.new_game()
 	var game := Game.new()
 	game.setup(catalog, run_seed, weeks, fun_on)
 	game.audit = profile_name != "follower" and profile_name != "careful" and profile_name != "risk_taker" and not CREED_CHAIN.has(profile_name)

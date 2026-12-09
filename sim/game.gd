@@ -13888,8 +13888,15 @@ func _mandate_fulfilled() -> bool:
 	return stats.has("mandate_fulfilled") and bool(stats.get("mandate_fulfilled", false))
 
 
+## The best score across runs: records_path's best, or this run's sealed score when higher. Kept out of
+## stats so a run's state depends only on its seed and its choices, not on the runs before it.
 func best_score() -> int:
-	return int(stats.get("best_score", 0))
+	var cfg := ConfigFile.new()
+	cfg.load(records_path)
+	var best := int(cfg.get_value("scores", "best", 0))
+	if bool(stats.get("scored", false)):
+		best = maxi(best, int(stats.get("score", 0)))
+	return best
 
 
 func _seal_score() -> void:
@@ -13901,7 +13908,7 @@ func _seal_score() -> void:
 	FunEmergencies.stamp_unpaid_chronicle(self)
 	stats.scored = true
 	stats.score = score_now()
-	stats.best_score = _write_best(int(stats.score))
+	_write_best(int(stats.score))
 
 
 func _write_best(score: int) -> int:
