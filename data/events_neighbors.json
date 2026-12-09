@@ -1,5 +1,5 @@
 {
-  "_note": "Neighbor station events: two for each of the five stations closest to Coney on the tunnel network (riverside Botanic Garden, brickworks Atlantic Av, library Jay St, westfield Aqueduct, eastwater Bowling Green). Each is a story beat: it shows once a run, in a free story slot, only after you deal with that station (needs.station: deal = a deal in force, envoy = their sympathy raised, outpost = the station is yours, border = your line touches theirs). Community and conflict from data/station_communities.json. EN and RU written separately; RU card voice «ты»; no em or en dashes. Not voiced.",
+  "_note": "Neighbor station events: two for each of the five stations closest to Coney on the tunnel network (riverside Botanic Garden, brickworks Atlantic Av, library Jay St, westfield Aqueduct, eastwater Bowling Green). Each is a story beat marked story_filler: it shows once a run, only in a week no main story beat can use, only after you deal with that station (needs.station: deal = a deal in force, envoy = their sympathy raised, outpost = the station is yours, border = your line touches theirs). Community and conflict from data/station_communities.json. EN and RU written separately; RU card voice «ты»; no em or en dashes. Not voiced.",
   "events": [
     {
       "id": "nb_garden_cuttings",
@@ -7,6 +7,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "riverside",
@@ -22,7 +23,7 @@
         {
           "id": "crew",
           "label": "Put the hydroponics crew on it",
-          "food": 4,
+          "hope": 1,
           "discontent": 1
         },
         {
@@ -31,8 +32,11 @@
           "cost": {
             "influence": 2
           },
-          "food": 2,
-          "hope": 1
+          "hope": 1,
+          "discontent": 1,
+          "standing": {
+            "synod": 2
+          }
         },
         {
           "id": "return",
@@ -47,6 +51,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "riverside",
@@ -56,11 +61,14 @@
         }
       },
       "title": "A sister for mayor",
-      "text": "Now that your people keep the Garden's gates, the Sisters ask for something back. They want Coney's name on a letter backing their eldest for Mayor of the Metro, a post nobody has held since the Silence. Signing costs nothing today. Every power on the map will read it.",
+      "text": "Now that your people keep the Garden's gates, the Sisters ask for something back. They want Coney's name on a letter backing their eldest for Mayor of the Metro, a post nobody has held since the Silence. A runner has to carry it up the line on Coney's rations. Every power on the map will read it.",
       "choices": [
         {
           "id": "sign",
           "label": "Sign the letter",
+          "cost": {
+            "food": 1
+          },
           "hope": 1,
           "standing": {
             "directorate": -3
@@ -87,6 +95,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "brickworks",
@@ -127,6 +136,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "brickworks",
@@ -146,7 +156,7 @@
         {
           "id": "share",
           "label": "Take a share for Coney",
-          "food": 3,
+          "food": 2,
           "discontent": 2
         },
         {
@@ -165,6 +175,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "library",
@@ -203,6 +214,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "library",
@@ -240,6 +252,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "westfield",
@@ -278,6 +291,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "westfield",
@@ -292,21 +306,21 @@
         {
           "id": "share",
           "label": "Share the tins out tonight",
-          "food": 5,
+          "food": 3,
           "hope": 1
         },
         {
           "id": "read",
           "label": "Read the ledger aloud on the platform",
-          "food": 3,
+          "food": 2,
           "hope": -1,
           "discontent": -2
         },
         {
           "id": "burn",
           "label": "Burn the ledger, keep the stores",
-          "food": 3,
-          "materials": 2,
+          "food": 2,
+          "materials": 1,
           "hope": -1
         }
       ]
@@ -317,6 +331,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "eastwater",
@@ -332,12 +347,12 @@
         {
           "id": "use",
           "label": "Use the tickets now",
-          "air": 4
+          "air": 2
         },
         {
           "id": "save",
           "label": "Save them for a bad week",
-          "air": 2,
+          "air": 1,
           "hope": 1
         },
         {
@@ -356,6 +371,7 @@
       "major": false,
       "weight": 3,
       "cooldown": 99,
+      "story_filler": true,
       "needs": {
         "station": {
           "id": "eastwater",
@@ -370,7 +386,7 @@
         {
           "id": "write",
           "label": "Write it down",
-          "air": 3,
+          "air": 2,
           "hope": 1
         },
         {
@@ -379,13 +395,13 @@
           "cost": {
             "materials": 3
           },
-          "air": 4,
+          "air": 3,
           "discontent": 1
         },
         {
           "id": "take",
           "label": "The filters belong to Coney now",
-          "air": 5,
+          "air": 3,
           "hope": -2,
           "discontent": 2
         }
@@ -399,7 +415,6 @@
     "Ask a sister to come and teach": "Позвать сестру, пусть научит",
     "Send the basket back with thanks": "Вернуть корзину с благодарностью",
     "A sister for mayor": "Сестру в мэры",
-    "Now that your people keep the Garden's gates, the Sisters ask for something back. They want Coney's name on a letter backing their eldest for Mayor of the Metro, a post nobody has held since the Silence. Signing costs nothing today. Every power on the map will read it.": "Теперь, когда ворота Сада стерегут твои люди, сёстры просят ответной услуги. Им нужна подпись Кони под письмом в поддержку их старшей на пост мэра метро. Со времён Тишины этот пост никто не занимал. Сегодня подпись ничего не стоит. Прочтут её все силы на карте.",
     "Sign the letter": "Подписать",
     "Sign, but keep it off the radio": "Подписать, но не пускать в эфир",
     "Refuse, politely": "Вежливо отказать",
@@ -442,6 +457,7 @@
     "With Bowling Green under your flag, the Breathers' filter chief asks to see you. The south breathes through her filters, she says, and whoever holds them holds the south. She will keep them running for Coney. She wants it written down that they are still hers.": "Боулинг-Грин теперь под твоим флагом, и главная по фильтрам у Дыхателей просит встречи. Весь юг дышит через её фильтры, говорит она, а кто держит фильтры, тот держит юг. Она будет гонять их для Кони. Но хочет, чтобы на бумаге осталось: фильтры по-прежнему её.",
     "Write it down": "Записать",
     "Put a Coney mechanic beside her": "Поставить рядом механика с Кони",
-    "The filters belong to Coney now": "Фильтры теперь принадлежат Кони"
+    "The filters belong to Coney now": "Фильтры теперь принадлежат Кони",
+    "Now that your people keep the Garden's gates, the Sisters ask for something back. They want Coney's name on a letter backing their eldest for Mayor of the Metro, a post nobody has held since the Silence. A runner has to carry it up the line on Coney's rations. Every power on the map will read it.": "Теперь, когда ворота Сада стерегут твои люди, сёстры просят ответной услуги. Им нужна подпись Кони под письмом в поддержку их старшей на пост мэра метро. Со времён Тишины этот пост никто не занимал. Нести письмо по линии будет гонец на пайке Кони. Прочтут его все силы на карте."
   }
 }

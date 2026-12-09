@@ -33,6 +33,7 @@ func _init() -> void:
 	_check_copy(catalog, pack)
 	_check_story(catalog)
 	_check_gates(catalog, pack)
+	_check_priority()
 	_report_met(catalog, true)
 	_report_met(catalog, false)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(RECORDS))
@@ -102,6 +103,8 @@ func _check_shape(catalog: Catalog, pack: Dictionary) -> void:
 		for via in spec.get("via", []):
 			if not VIA.has(str(via)):
 				bad.append("shape: %s via %s" % [id, via])
+		if ev.get("story_filler", null) != true:
+			bad.append("shape: %s is not a story_filler" % id)
 		if not Game.story_beat(ev) or Game.needs_forced(ev) or bool(ev.get("major", false)):
 			bad.append("shape: %s is not a plain story beat" % id)
 		if ev.get("choices", []).size() < 2:
@@ -209,6 +212,33 @@ func _check_gates(catalog: Catalog, pack: Dictionary) -> void:
 				if game.needs_window(ev) >= 0:
 					bad.append("gate: %s open again after it was seen" % ev.id)
 	print("Gates: %d contact routes open their event, none before contact, same with fun off" % opened)
+
+
+## A main story beat open in the same week wins the slot; the neighbor event fills the next free week.
+func _check_priority() -> void:
+	var cat := Catalog.new()
+	cat.load_all()
+	var game := _game(cat, 5, false)
+	var filler: Dictionary = {}
+	for ev in cat.events:
+		if str(ev.get("id", "")) == "nb_garden_cuttings":
+			filler = ev
+	var main := {"id": "tmp_main_beat", "title": "Main", "text": "Main", "major": false, "weight": 1, "cooldown": 99,
+		"needs": {"week": [1, 40]}, "choices": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}]}
+	cat.events = [filler, main]
+	_touch(game, "riverside", "deal")
+	var drawn: Array = []
+	for _round in 2:
+		game.pending.clear()
+		game.week_event_ids = {}
+		game._offer_story_event()
+		var ids: Array = game.pending.map(func(e): return str(e.get("id", "")))
+		drawn.append(",".join(ids))
+		for id in ids:
+			game.events_seen[id] = true
+	if drawn != ["tmp_main_beat", "nb_garden_cuttings"]:
+		bad.append("priority: drew %s, want the main beat first, then the neighbor event" % str(drawn))
+	print("Priority: ", drawn)
 
 
 ## Puts the run in the given contact with a station: a deal, raised sympathy, the station held, or the

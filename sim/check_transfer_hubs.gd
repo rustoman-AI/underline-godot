@@ -4,7 +4,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_transfer_hubs.gd
 ## Hub forms and clears from the open-passage graph. The map mark is omitted
 ## when its rect meets P78 R, P82 crescent, or P57 focus at max pin radius.
-## Careful loss stays on the master 15/60 line (inside 15–35%). Soft dawn is not joined. Balance is untouched.
+## Careful loss stays on the master 19/60 line (inside 15–35%). Soft dawn is not joined. Balance is untouched.
 
 var failed := false
 

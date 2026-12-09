@@ -1239,6 +1239,7 @@
   "event": "событие",
   "quarantine": "карантин",
   "%+d (expected, ±%d)": "%+d (ожидаемо, ±%d)",
+  "Pushed hydroponics: %d%% chance of rot, worst case net %+d.": "Гидропонику выжимают: шанс гнили %d%%, в худшем случае итог %+d.",
   "%s: %d in store. This week: +%d made, -%d used, net %s.": "%s: %d в запасе. За неделю: +%d получено, -%d потрачено, итог %s.",
   "Short by %d.": "Не хватит %d.",
   "This week the rooms draw double.": "На этой неделе комнаты тратят вдвое больше.",

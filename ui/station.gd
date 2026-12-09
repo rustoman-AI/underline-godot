@@ -4448,6 +4448,8 @@ func _stock_head(key: String) -> String:
 	if bool(row.random):
 		net = Copy.t("%+d (expected, ±%d)") % [int(row.net), int(row.swing)]
 	var head := Copy.t("%s: %d in store. This week: +%d made, -%d used, net %s.") % [Copy.res(key), int(row.stock), int(row.made), int(row.used), net]
+	if row.get("push_rot", null) is Dictionary:
+		head += " " + Copy.t("Pushed hydroponics: %d%% chance of rot, worst case net %+d.") % [int(row.push_rot.pct), int(row.low)]
 	if not game.last_net.is_empty():
 		head += " " + Copy.t("Last week: %s.") % ("%+d" % int(game.last_net.get(key, 0)))
 	return head

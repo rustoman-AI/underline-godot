@@ -2469,11 +2469,25 @@ func _resolve_pushes() -> void:
 		_push_incident(room)
 
 
+## Food a hydroponics push loses when it rots (push.incident.hydroponics). WeekForecast shows it as the worst case.
+const PUSH_ROT_FOOD := 4
+
+
+## The hydroponics rooms pushed this week whose roll is still to come tonight, with the chance in percent.
+func pending_push_rot() -> Array:
+	var out: Array = []
+	for room in rooms:
+		if str(room.type) != "hydroponics" or not room_pushed(room) or int(room.get("push_rolled", 0)) == week:
+			continue
+		out.append({"room": str(room.uid), "pct": _push_pct(room)})
+	return out
+
+
 func _push_incident(room) -> void:
 	var type := str(room.type)
 	match type:
 		"hydroponics":
-			stock.food = maxi(0, int(stock.food) - 4)
+			stock.food = maxi(0, int(stock.food) - PUSH_ROT_FOOD)
 		"air_filter":
 			room.disabled = maxi(int(room.get("disabled", 0)), 1)
 			_push_injure(room)
@@ -9388,9 +9402,16 @@ func _offer_story_event() -> void:
 	if not story_slot_free():
 		return
 	var open: Array = []
+	var fillers: Array = []
 	for ev in catalog.events:
 		if story_beat(ev) and not _has_event(pending, str(ev.id)) and needs_window(ev) >= 0:
-			open.append(ev)
+			if bool(ev.get("story_filler", false)):
+				fillers.append(ev)
+			else:
+				open.append(ev)
+	## "story_filler" beats (the neighbor station events) only take a week no main story beat can use.
+	if open.is_empty():
+		open = fillers
 	if not open.is_empty():
 		_present_event(_weighted(open, story_rng))
 

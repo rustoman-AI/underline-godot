@@ -6,8 +6,8 @@ extends RefCounted
 
 const LEGACY_P87_SEEDS := 60
 ## 18 on this repo since it arrived in 05f828b; the 20 was the other folder's count (re-pinned 2026-12-06).
-## 15 since 2026-12-08: the neighbor station events (data/events_neighbors.json) show in fun-off runs too.
-const LEGACY_P87_CAREFUL_LOSSES := 15
+## 19 since 2026-12-08: the neighbor station events (data/events_neighbors.json) show in fun-off runs too.
+const LEGACY_P87_CAREFUL_LOSSES := 19
 
 const STANDARD_COHORT_SIZE := 60
 const STANDARD_CAREFUL_LOSS_MIN := 9

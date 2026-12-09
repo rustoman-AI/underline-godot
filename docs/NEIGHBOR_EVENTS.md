@@ -3,7 +3,8 @@
 Ten events, two for each of the five stations nearest Coney by tunnel hops. Each one shows only after you deal with that station.
 
 - Data: `data/events_neighbors.json` (EN strings with a `ru` map, like the other event files). The catalog loads it after `events_story.json`.
-- Each event is a story beat. It has `needs`, so it never enters the random pool. It shows once a run, in a free story slot.
+- Each event is a story beat. It has `needs`, so it never enters the random pool. It shows once a run.
+- Each is marked `story_filler`. `Game._offer_story_event` draws a filler only in a week when no main story beat is open, so the pack never takes a slot from the campaign.
 - `needs.station` = `{"id": sid, "via": [...]}`. It holds when any listed contact is true now:
   - `deal`: at least one trade deal made with that station
   - `envoy`: its sympathy is 5 or more
@@ -16,6 +17,7 @@ Ten events, two for each of the five stations nearest Coney by tunnel hops. Each
   - the shape, banners, EN and RU text, «ты» and no dashes
   - each event is closed before contact and opens on its own routes only
   - each event gates the same with fun on and off and shows once a run
+  - a main beat open in the same week wins the slot
   - bots meet the pack in both modes
 
 | Station | Hops | Community | Event | Opens on | Banner |
@@ -33,18 +35,30 @@ Ten events, two for each of the five stations nearest Coney by tunnel hops. Each
 
 The Closed Line blocks envoys and deals, so the Aqueduct pair opens when your line reaches it and when you take it.
 
-## Balance, seeds 1-60 (2026-12-08)
+## Balance, seeds 1-60 (2026-12-08, final numbers)
 
-| Mode | careful | expander | follower | Target |
+Each count comes from the gate's own run order, because results depend on run order inside one process.
+
+| Gate | careful | expander | follower | Band |
 |---|---|---|---|---|
-| fun on, without the pack | 11 | 25 | 10 | |
-| fun on, with the pack | 20 | 27 | 14 | careful 9-21, follower 1-32 and loses, expander 0-34 |
-| fun off, without the pack | 18 | 30 | 13 | |
-| fun off, with the pack | 15 | 31 | 20 | check_balance per 30 seeds: careful 3-11, expander 0-17, follower 0-16 |
+| check_balance, seeds 1-30 (fun off) | 9 | 10 | 6 | 3-11 / 0-17 / 0-16 |
+| check_balance, seeds 31-60 (fun off) | 10 | 17 | 7 | same |
+| fun on, seeds 1-60 | 17 | 24 | 10 | 9-21 / 0-34 / 1-32 and must lose |
+| fun off, seeds 1-60 (seed-match checks) | 19 | | | was 18 without the pack |
 
-Fun off by halves (1-30 / 31-60): careful 5/10, expander 14/17, follower 8/12. `check_balance` passes on both halves.
-Expander sits at its ceiling on 31-60, and its red-check rate there is 47.4% (band 45-70%).
+check_book_of_laws, seeds 1-60, fun off: careful 19, watch 9, chapel 11, market 13 (band 9-21). Without the pack: 18, 12, 12, 12.
+st1_dosimeter shows in 27 of 30 runs (needs 75%).
 
-The fun-off careful baseline moved from 18 to 15, so the pins were re-pinned. That covers `BalanceTargets.LEGACY_P87_CAREFUL_LOSSES`, `BASELINE_LOST`, `LOST_SEEDS`, and the full-state hashes and RNG streams in the seed-match checks.
+How the gifts were set:
+- The creed bots meet only the garden pair. They always take the hope choice: "Ask a sister to come and teach" and "Sign the letter".
+- Their losses swung on those two choices. With food on the cuttings card they fell to 4-6.
+- Final garden numbers:
+  - Cuttings: crew = hope +1, discontent +1; teacher = influence -2, hope +1, discontent +1, Synod +2; return = influence +1.
+  - Mayor: sign costs 1 food (the runner's rations, now in the card text), hope +1, Directorate -3.
+- Food and air rewards elsewhere were roughly halved:
+  - Atlantic share: food 2
+  - Aqueduct stands: share food 3, read food 2, burn food 2 and materials 1
+  - Bowling tickets: use air 2, save air 1
+  - Bowling filters: write air 2, mechanic air 3, take air 3
 
-The bots rarely make deals by choice, so the deal and envoy cards show less for them than they will for a player. In 18 runs per mode the garden pair shows in every run. The Atlantic tax, Aqueduct wire, Jay lessons and Bowling filters cards show 4 or 5 times. The lantern, clock and tickets cards show 1 to 3 times.
+The fun-off careful baseline moved from 18 to 19, so the pins were re-pinned. That covers `BalanceTargets.LEGACY_P87_CAREFUL_LOSSES`, `BASELINE_LOST`, `LOST_SEEDS`, and the full-state hashes and RNG streams in the seed-match checks.

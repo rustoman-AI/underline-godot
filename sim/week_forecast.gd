@@ -174,8 +174,27 @@ static func week(game) -> Dictionary:
 			row["low"] = int(runs[0].food.net)
 			row["high"] = int(runs[runs.size() - 1].food.net)
 			row["swing"] = swing
+			_push_rot(game, row, runs[0].food)
 		out[key] = row
 	return out
+
+
+## A pushed hydroponics room can rot tonight (Game.PUSH_ROT_FOOD each, after the harvest, before meals).
+## The worst case goes into "low", and "push_rot" carries the rooms' chances and the food at stake for the card.
+static func _push_rot(game, row: Dictionary, worst: Dictionary) -> void:
+	var risks: Array = game.pending_push_rot()
+	if risks.is_empty():
+		return
+	var harvested := int(worst.stock) + int(worst.made)
+	var loss := mini(harvested, Game.PUSH_ROT_FOOD * risks.size())
+	if loss <= 0:
+		return
+	var pct := 0
+	for risk in risks:
+		pct = maxi(pct, int(risk.pct))
+	row["random"] = true
+	row["low"] = int(row.low) - loss
+	row["push_rot"] = {"loss": loss, "pct": pct, "rooms": risks.size()}
 
 
 static func _night(game, made: Dictionary, room_lines: Dictionary, dark: Dictionary, harvest: int, harvested: bool) -> Dictionary:
