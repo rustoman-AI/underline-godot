@@ -14,6 +14,7 @@ $CheckTimeouts = @{
     'check_balance' = 900
     'check_book_of_laws' = 900
     'check_feel' = 1200
+    'check_fun_balance' = 1500
     'check_living' = 1200
     'check_room_trace' = 600
     'check_save' = 600

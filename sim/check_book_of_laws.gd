@@ -4,12 +4,16 @@ extends SceneTree
 ##   godot --headless --path . -s res://sim/check_book_of_laws.gd
 ##   godot --headless --path . -s res://sim/check_book_of_laws.gd -- --logic
 ##   godot --headless --path . -s res://sim/check_book_of_laws.gd -- --seeds=60
+##   godot --headless --path . -s res://sim/check_book_of_laws.gd -- --seeds=120   (slow job, LOSS_BANDS_120)
 
 const SEEDS := 60
 ## Loss bands per bot over 60 seeds, re-set 2026-12-09 from the noise run (docs/review/morning_2026-12-09.md):
 ## over five 60-seed sets (seeds 1-300) careful lost 16-21, watch 4-16, chapel 10-17, market 12-28; each band is at
 ## least twice that spread wide. Was 9-21 for all four.
 const LOSS_BANDS := {"careful": [9, 21], "watch": [2, 26], "chapel": [6, 22], "market": [4, 36]}
+## Slow job (tools/check_slow.ps1, --seeds=120, docs/SLOW_CHECKS.md). Five 120-seed sets on seeds 1-600 gave careful
+## 33-39 (mean 35), watch 13-31 (20), chapel 17-33 (24), market 19-41 (28). Band: mean plus or minus the spread.
+const LOSS_BANDS_120 := {"careful": [29, 41], "watch": [2, 38], "chapel": [8, 40], "market": [6, 50]}
 const PROFILES := ["careful", "watch", "chapel", "market"]
 const DAWN := ["rumor", "border.dawn_new", "rail", "homecoming"]
 
@@ -550,7 +554,7 @@ func _losses(catalog: Catalog, seeds: int) -> Dictionary:
 	var ok := not bad
 	for profile in PROFILES:
 		var n := int(lost[profile])
-		var band: Array = LOSS_BANDS[profile]
+		var band: Array = (LOSS_BANDS_120 if seeds == 120 else LOSS_BANDS)[profile]
 		if n < int(band[0]) or n > int(band[1]):
 			ok = false
 			notes.append("band %s %d/%d outside %d-%d" % [profile, n, seeds, int(band[0]), int(band[1])])
