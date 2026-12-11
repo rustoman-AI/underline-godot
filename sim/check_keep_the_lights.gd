@@ -56,6 +56,7 @@ func _run() -> void:
 	catalog = Catalog.new()
 	if not catalog.load_all():
 		print("CUTPLAN FAIL catalog")
+		await Sound.drain()
 		quit(1)
 		return
 	_balance = FileAccess.get_file_as_string("res://data/balance.json")
@@ -76,6 +77,7 @@ func _run() -> void:
 	Cutplan.force_fail = false
 	if failed:
 		print("CUTPLAN FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	print("CUTPLAN OK")
@@ -86,8 +88,10 @@ func _run() -> void:
 	else:
 		_bad("screenshots neither saved nor skipped")
 		print("CUTPLAN FAIL")
+		await Sound.drain()
 		quit(1)
 		return
+	await Sound.drain()
 	quit(0)
 
 

@@ -107,6 +107,7 @@ func _run() -> void:
 	catalog = Catalog.new()
 	if not catalog.load_all():
 		print("RECEIPT FAIL catalog")
+		await Sound.drain()
 		quit(1)
 		return
 	var balance := FileAccess.get_file_as_string("res://data/balance.json")
@@ -130,6 +131,7 @@ func _run() -> void:
 	Copy.set_lang("en")
 	if failed:
 		print("RECEIPT FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	print("RECEIPT OK")
@@ -140,8 +142,10 @@ func _run() -> void:
 	else:
 		_bad("screenshots neither saved nor skipped")
 		print("RECEIPT FAIL")
+		await Sound.drain()
 		quit(1)
 		return
+	await Sound.drain()
 	quit(0)
 
 

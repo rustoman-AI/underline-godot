@@ -83,9 +83,11 @@ func _run() -> void:
 		bad.append("steady did not survive a reload (got %s)" % Settings.drips)
 	if bad.is_empty():
 		print("DRIPS OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("DRIPS FAILED")
+	await Sound.drain()
 	quit(1)

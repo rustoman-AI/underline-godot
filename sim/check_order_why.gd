@@ -47,6 +47,7 @@ func _run() -> void:
 	if not catalog.load_all():
 		print("Catalog: FAIL ", catalog.error)
 		_cleanup_owned()
+		await Sound.drain()
 		quit(1)
 		return
 	_strings()
@@ -72,10 +73,12 @@ func _run() -> void:
 	if failed:
 		print("ORDER WHY FAIL")
 		_cleanup_owned()
+		await Sound.drain()
 		quit(1)
 		return
 	print("ORDER WHY OK")
 	_cleanup_owned()
+	await Sound.drain()
 	quit(0)
 
 

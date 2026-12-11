@@ -100,11 +100,13 @@ func _finish() -> void:
 	Copy.set_lang("en")
 	if bad.is_empty():
 		print("FEEL CHECK OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("FEEL CHECK FAILED")
+	await Sound.drain()
 	quit(1)
 
 

@@ -58,11 +58,13 @@ func _finish(st) -> void:
 		st.free()
 	if bad.is_empty():
 		print("CARD LINES OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("CARD LINES FAILED")
+	await Sound.drain()
 	quit(1)
 
 

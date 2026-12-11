@@ -74,11 +74,13 @@ func _run() -> void:
 	Copy.set_lang("en")
 	if bad.is_empty():
 		print("UI FEEDBACK OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("UI FEEDBACK FAILED")
+	await Sound.drain()
 	quit(1)
 
 

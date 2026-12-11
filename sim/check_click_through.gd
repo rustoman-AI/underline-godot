@@ -101,17 +101,20 @@ func _run() -> void:
 
 	st._back_to_menu()
 	await _frames(2)
+	await Sound.drain()
 	if is_instance_valid(st):
 		st.free()
 	_wipe(ProjectSettings.globalize_path(SCRATCH))
 	print("Click through: %d notice cards, %d panels" % [3, openers.size()])
 	if bad.is_empty():
 		print("CLICK THROUGH OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("CLICK THROUGH FAILED")
+	await Sound.drain()
 	quit(1)
 
 

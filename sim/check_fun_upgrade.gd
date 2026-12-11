@@ -73,11 +73,13 @@ func _finish() -> void:
 	_wipe(ProjectSettings.globalize_path(SCRATCH))
 	if bad.is_empty():
 		print("FUN UPGRADE CHECK OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL: " + line)
 	print("FUN UPGRADE CHECK FAILED (%d failures)" % bad.size())
+	await Sound.drain()
 	quit(1)
 
 

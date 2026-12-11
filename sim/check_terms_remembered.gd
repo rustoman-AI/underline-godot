@@ -133,17 +133,21 @@ func _run() -> void:
 	TermsRemembered.clear_rows_for_test()
 	if _failed:
 		print("TERMS FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	if not _careful():
 		print("TERMS FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	if FileAccess.get_file_as_string("res://data/balance.json") != _balance:
 		print("TERMS FAIL balance")
+		await Sound.drain()
 		quit(1)
 		return
 	print("TERMS OK")
+	await Sound.drain()
 	quit(0)
 
 
@@ -1216,4 +1220,5 @@ func _wipe(path: String) -> void:
 
 func _finish() -> void:
 	print("TERMS FAIL")
+	await Sound.drain()
 	quit(1)

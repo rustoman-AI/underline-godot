@@ -50,4 +50,5 @@ func _run() -> void:
 	for line in bad:
 		print("FAIL " + line)
 	print("LIFECYCLE OK" if bad.is_empty() else "LIFECYCLE FAILED")
+	await Sound.drain()
 	quit(0 if bad.is_empty() else 1)

@@ -66,11 +66,13 @@ func _run() -> void:
 	await create_timer(0.12, true, false, true).timeout
 	if bad.is_empty():
 		print("CHROME NITS OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("CHROME NITS FAILED")
+	await Sound.drain()
 	quit(1)
 
 

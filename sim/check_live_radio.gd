@@ -175,11 +175,13 @@ func _run() -> void:
 	Settings.radio_mode = "off"
 	if bad.is_empty():
 		print("LIVE RADIO OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("LIVE RADIO FAILED")
+	await Sound.drain()
 	quit(1)
 
 

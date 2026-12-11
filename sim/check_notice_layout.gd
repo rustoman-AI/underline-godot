@@ -50,11 +50,13 @@ func _run() -> void:
 	Copy.set_lang("en")
 	if bad.is_empty():
 		print("NOTICE LAYOUT OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("NOTICE LAYOUT FAILED")
+	await Sound.drain()
 	quit(1)
 
 

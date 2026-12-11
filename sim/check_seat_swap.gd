@@ -121,9 +121,11 @@ func _run() -> void:
 func _finish(lines) -> void:
 	if lines.is_empty():
 		print("SEAT SWAP OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in lines:
 		print("FAIL " + line)
 	print("SEAT SWAP FAILED")
+	await Sound.drain()
 	quit(1)

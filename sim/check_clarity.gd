@@ -85,6 +85,7 @@ func _run() -> void:
 	for line in bad:
 		print("FAIL " + line)
 	print("CLARITY CHECK OK" if bad.is_empty() else "CLARITY CHECK FAILED (%d)" % bad.size())
+	await Sound.drain()
 	quit(0 if bad.is_empty() else 1)
 
 

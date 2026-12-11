@@ -56,6 +56,7 @@ func _run() -> void:
 	var catalog := Catalog.new()
 	if not catalog.load_all():
 		print("SHIFTWORD FAIL catalog")
+		await Sound.drain()
 		quit(1)
 		return
 	var balance := FileAccess.get_file_as_string("res://data/balance.json")
@@ -91,15 +92,18 @@ func _run() -> void:
 		_bad("balance.json changed")
 	if _failed:
 		print("SHIFTWORD FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	if not _careful(catalog):
 		print("SHIFTWORD FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	if FileAccess.get_file_as_string("res://data/balance.json") != balance:
 		print("SHIFTWORD FAIL")
 		print("FAIL balance.json changed during careful")
+		await Sound.drain()
 		quit(1)
 		return
 	Words.enabled = true
@@ -111,6 +115,7 @@ func _run() -> void:
 		print("SHIFTWORD screenshotSKIP no frames")
 	print("COPY GATE OUTSTANDING: EN is interim draft, not canon. RU unauthored (46 empty strings). No between_shifts_ru_fragment.json. Ruth/Samira scenes are the spec examples and sit under the 35-word bar.")
 	print("SHIFTWORD OK")
+	await Sound.drain()
 	quit(0)
 
 

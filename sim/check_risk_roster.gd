@@ -85,11 +85,13 @@ func _run() -> void:
 		st.free()
 	if bad.is_empty():
 		print("RISK ROSTER OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("RISK ROSTER FAILED")
+	await Sound.drain()
 	quit(1)
 
 

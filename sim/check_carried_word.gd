@@ -71,6 +71,7 @@ func _run() -> void:
 	var catalog := Catalog.new()
 	if not catalog.load_all():
 		print("CARRIED WORD FAIL catalog")
+		await Sound.drain()
 		quit(1)
 		return
 	var balance := FileAccess.get_file_as_string("res://data/balance.json")
@@ -106,19 +107,23 @@ func _run() -> void:
 		_bad("balance.json changed")
 	if _failed:
 		print("CARRIED WORD FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	if not _careful(catalog):
 		print("CARRIED WORD FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	if FileAccess.get_file_as_string("res://data/balance.json") != balance:
 		print("CARRIED WORD FAIL")
 		print("FAIL balance.json changed during careful")
+		await Sound.drain()
 		quit(1)
 		return
 	CarriedWord.enabled = true
 	print("CARRIED WORD OK")
+	await Sound.drain()
 	quit(0)
 
 

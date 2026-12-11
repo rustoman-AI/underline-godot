@@ -36,6 +36,7 @@ func _run() -> void:
 	var catalog := Catalog.new()
 	if not catalog.load_all():
 		print("TRACE FAIL catalog")
+		await Sound.drain()
 		quit(1)
 		return
 	var balance_text := FileAccess.get_file_as_string("res://data/balance.json")
@@ -56,24 +57,30 @@ func _run() -> void:
 	if shots:
 		if _failed:
 			print("TRACE FAIL")
+			await Sound.drain()
 			quit(1)
 		else:
 			print("TRACE SHOTS OK")
+			await Sound.drain()
 			quit(0)
 		return
 	if _failed:
 		print("TRACE FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	if not _careful(catalog):
 		print("TRACE FAIL")
+		await Sound.drain()
 		quit(1)
 		return
 	if FileAccess.get_file_as_string("res://data/balance.json") != balance_text:
 		print("TRACE FAIL balance")
+		await Sound.drain()
 		quit(1)
 		return
 	print("TRACE OK")
+	await Sound.drain()
 	quit(0)
 
 

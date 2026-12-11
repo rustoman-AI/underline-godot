@@ -40,11 +40,13 @@ func _run() -> void:
 		await process_frame
 	if bad.is_empty():
 		print("MUSIC CHECK OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("  " + line)
 	print("MUSIC CHECK FAILED")
+	await Sound.drain()
 	quit(1)
 
 

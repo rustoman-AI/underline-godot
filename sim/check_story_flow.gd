@@ -348,6 +348,7 @@ func _run() -> void:
 	var cat := Catalog.new()
 	want(cat.load_all(), "catalog " + cat.error)
 	if cat.error != "":
+		await Sound.drain()
 		quit(1)
 		return
 	for run_seed in [1, 7, 19]:
@@ -359,4 +360,5 @@ func _run() -> void:
 		await process_frame
 	await create_timer(0.12, true, false, true).timeout
 	print("STORY FLOW CHECK OK" if bad.is_empty() else "STORY FLOW CHECK FAILED")
+	await Sound.drain()
 	quit(0 if bad.is_empty() else 1)

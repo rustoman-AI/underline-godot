@@ -72,4 +72,5 @@ func _run() -> void:
 		DirAccess.remove_absolute(scratch.path_join(file))
 	DirAccess.remove_absolute(scratch)
 	print("SAVE UI FAILED" if failed else "SAVE UI OK")
+	await Sound.drain()
 	quit(1 if failed else 0)

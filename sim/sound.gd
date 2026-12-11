@@ -90,9 +90,13 @@ static var variants := {}
 static var queue_ms := 0
 static var queued := {}
 static var rng := RandomNumberGenerator.new()
+## Set by stop_all: queued cues (end-turn timers) and new cues stay silent until the next boot.
+static var halted := false
+const DRAIN_MS := 4000
 
 
 static func boot(tree_host: Node) -> void:
+	halted = false
 	if host != null and is_instance_valid(host):
 		apply_buses()
 		return
@@ -150,6 +154,66 @@ static func boot(tree_host: Node) -> void:
 	host.add_child(drip_timer)
 
 
+## Stops every player, timer, tween and queued cue, then gives the audio thread time to drop the playbacks.
+## Call right before a check quits: AudioStreamPlayer.stop() takes effect on the next mix, and a playback still
+## held at process exit is reported as leaked instances and "resources still in use" (check_click_through flake).
+static func stop_all() -> void:
+	halted = true
+	queued.clear()
+	queue_ms = 0
+	for tween in [click_tween, drip_tween, radio_tween, room_tween, voice_tween]:
+		if tween != null and tween.is_valid():
+			tween.kill()
+	for timer in [voice_timer, drip_timer]:
+		if timer != null and is_instance_valid(timer):
+			timer.stop()
+	var all: Array = players.values()
+	all.append_array([ambient, drone, drip, room_player, radio_cue, voice, voice_tail])
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null and tree.root != null:
+		# The score and any other player in the tree (a check may quit with the station still up).
+		all.append_array(tree.root.find_children("*", "AudioStreamPlayer", true, false))
+	for player in all:
+		if player != null and is_instance_valid(player):
+			(player as AudioStreamPlayer).stop()
+
+
+## For checks: stops everything, then waits until the engine has freed every stopped playback, so a quit
+## right after leaks nothing. The audio thread lets go of a stopped playback on a later mix and the main
+## loop frees it on the frame after that; on a busy machine that takes far more than a fixed few frames.
+## So a silent sentinel is played and stopped last and its playback is watched until it is freed: playbacks
+## are dropped in order, so everything stopped before it is gone too. Gives up after DRAIN_MS.
+static func drain() -> void:
+	stop_all()
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null or not tree.root.is_inside_tree():
+		return
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = 22050
+	var silence := PackedByteArray()
+	silence.resize(22050 * 2)
+	wav.data = silence
+	var sentinel := AudioStreamPlayer.new()
+	sentinel.stream = wav
+	sentinel.volume_db = -80.0
+	tree.root.add_child(sentinel)
+	sentinel.play()
+	var watch: WeakRef = null
+	if sentinel.has_stream_playback():
+		var playback := sentinel.get_stream_playback()
+		watch = weakref(playback)
+		playback = null
+	sentinel.stop()
+	tree.root.remove_child(sentinel)
+	sentinel.free()
+	wav = null
+	var started := Time.get_ticks_msec()
+	while watch != null and watch.get_ref() != null and Time.get_ticks_msec() - started < DRAIN_MS:
+		await tree.process_frame
+	await tree.process_frame
+
+
 ## Every file a cue may play.
 static func cue_files(cue: String) -> PackedStringArray:
 	var entry = CUES.get(cue, [])
@@ -157,7 +221,7 @@ static func cue_files(cue: String) -> PackedStringArray:
 
 
 static func play(cue: String) -> void:
-	if cue == "" or not players.has(cue):
+	if halted or cue == "" or not players.has(cue):
 		return
 	if cue == "hover" and Settings.quiet_cues:
 		return
@@ -182,6 +246,8 @@ static func play(cue: String) -> void:
 
 static func _play_now(cue: String) -> void:
 	queued.erase(cue)
+	if halted or not players.has(cue) or not is_instance_valid(players[cue]):
+		return
 	var now := Time.get_ticks_msec()
 	if cue != "click" and cue != "hover":
 		last_ms["action"] = now

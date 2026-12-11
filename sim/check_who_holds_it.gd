@@ -146,11 +146,13 @@ func _finish() -> void:
 	print("COPY GATE OUTSTANDING: 16 govpick.* keys. EN is interim spec copy, not canon, not Temur-approved. RU is empty on purpose. No Texts pack.")
 	if bad.is_empty():
 		print("WHO HOLDS IT OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("WHO HOLDS IT FAILED")
+	await Sound.drain()
 	quit(1)
 
 

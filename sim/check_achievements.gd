@@ -72,6 +72,7 @@ func _run() -> void:
 	Lore.dry = false
 	_wipe(ProjectSettings.globalize_path(SCRATCH))
 	print("ACHIEVEMENTS FAILED" if failed else "ACHIEVEMENTS OK")
+	await Sound.drain()
 	quit(1 if failed else 0)
 
 

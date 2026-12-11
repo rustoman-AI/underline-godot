@@ -97,11 +97,13 @@ func _finish() -> void:
 	if bad.is_empty():
 		print("LIVING CHECK OK")
 		print("MIN_BRIGHTNESS %.4f" % _min_bright)
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("LIVING CHECK FAILED")
+	await Sound.drain()
 	quit(1)
 
 

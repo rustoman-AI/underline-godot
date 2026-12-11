@@ -55,11 +55,13 @@ func _run() -> void:
 	_wipe(ProjectSettings.globalize_path(SCRATCH))
 	if bad.is_empty():
 		print("RELEASE RFIX OK")
+		await Sound.drain()
 		quit(0)
 		return
 	for line in bad:
 		print("FAIL " + line)
 	print("RELEASE RFIX FAILED")
+	await Sound.drain()
 	quit(1)
 
 
