@@ -1,0 +1,77 @@
+ART BRIEF FOR ANTIGRAVITY: ROOM ART v2, REDO OF 5 ROOMS. Local only, nothing is published, do not install into assets/.
+
+======== PASTE FROM HERE ========
+
+You are fixing 5 room illustrations for a 2D side-view game (Underline: a metro station after the world went quiet, ink and muted colour, dusty, warm lamp light, grey concrete). In game each room is a 1024x640 plate shown small (as small as 204x128 pixels) with 1 to 3 pixel-art people standing in front of it, drawn by the game on top of your image. Your image must therefore keep the wall BEHIND the people dark and calm, so the people stand out.
+
+SOURCES (attach each room's current v2 file; edit it, do not redraw it)
+  incoming-art/rooms_v2/room_radio_v2.png
+  incoming-art/rooms_v2/room_quarters_v2.png
+  incoming-art/rooms_v2/room_generator_v2.png
+  incoming-art/rooms_v2/room_hydroponics_v2.png
+  incoming-art/rooms_v2/room_air_filter_v2.png
+Reference only, do NOT copy their look: the first-generation versions in docs/review/rooms_test/orig/room_<name>.webp.
+
+RULES FOR ALL 5
+1. 1:1 layout. Output 1024x640, same camera, same perspective, same composition, same furniture and props in the same places, same lamps in the same places, same floor line. Keep everything that is in the v2 file. Change only what the room's section below says. Overlay the result on the v2 file: only the named areas may differ.
+2. Three takes per room, labelled take1, take2, take3. Takes must differ only in how you handled the named change (a bit stronger / softer / different texture), never in layout.
+3. No people, no faces, no figures of any kind in the image. The game draws the people.
+4. FORBIDDEN, in every room, every take:
+   - god rays, light shafts, volumetric beams, light cones through haze
+   - coloured haze, fog, smoke, steam, dust clouds, glow clouds, bloom, lens flare
+   - coloured floor reflections, coloured puddle reflections, coloured light pools on the floor
+   - any colour wash, tint, grade or gradient laid over the whole room or over a large area
+   - new dominant colours; the room stays dim, dusty, warm-brown and grey
+   - text, letters, numbers, labels, signs with writing, logos, flags, real symbols, icons, arrows, UI
+   - clean, new, shiny, tidy surfaces; nothing is new, everything is scrap, weld, tape, rust, grime
+   - changing the crop, zoom, aspect, horizon or the position of any prop
+   - extra props, extra people, extra lamps (except where a section says so)
+5. Keep brick, concrete and texture detail on the walls. "Darker" means lower brightness with the same texture, not a flat black or blurred patch.
+
+WALL BRIGHTNESS TARGETS (radio, quarters, generator)
+The people stand in front of the back wall at these horizontal positions (fraction of image width): radio 0.58; quarters 0.20, 0.22, 0.50, 0.74, 0.80; generator 0.16, 0.52, 0.82. In game their heads and torsos cover the wall band from about 30% to 62% of image height, roughly 14% of image width around each position.
+Measure the mean brightness (0-255, weights 0.2126 R + 0.7152 G + 0.0722 B on the sRGB values) of that band around each position and average them. Targets for your new image, current v2 value in brackets:
+   radio      <= 47   (v2 is 69.7)
+   quarters   <= 36   (v2 is 46.6)
+   generator  <= 34   (v2 is 52.9)
+Check script (run it on every take before you hand it in):
+   from PIL import Image; import numpy as np
+   X={'radio':[.58],'quarters':[.2,.22,.5,.74,.8],'generator':[.16,.52,.82]}
+   a=np.asarray(Image.open(PATH).convert('RGB')).astype(float)@np.array([.2126,.7152,.0722]); h,w=a.shape
+   print(np.mean([a[int(.30*h):int(.62*h),int((x-.07)*w):int((x+.07)*w)].mean() for x in X[ROOM]]))
+Make the wall warm (umber, brown, dark ochre), not cold grey and not black. Do it by darkening the wall surface itself and the light falling on it. Do not darken the lamps, the lit parts of machines, or the floor; keep their brightness so the room still has its bright accents. Lamps stay where they are and stay bright; only the pool of light they throw on the back wall behind the standing zones is pulled down.
+
+ROOM 1: RADIO (room_radio)
+Keep: rack, desk, lamp, stool, wall panel, brick, everything. Change: the pale brick wall behind x=0.58 (and the wall generally in the band 30-62% height) goes dark warm umber like the workshop v2 wall (dusty brown brick, soot, damp stains). The rack and desk stay as they are. Target <= 47.
+
+ROOM 2: QUARTERS (room_quarters)
+Keep: bunks, green blanket, hanging coat, picture frame, string of lamps, floor. Change: the plaster and brick wall behind the standing and sitting zones goes dark warm brown, the same family as the original dark quarters wall. The lamp string stays bright. Target <= 36.
+
+ROOM 3: GENERATOR (room_generator)
+Keep: boiler, pipes, dial panel, jerry cans, wall lamp, floor. Change: the wall behind x=0.16, 0.52 and 0.82 goes dark, near the original generator room (deep brown-grey, little light on the wall). The boiler body may keep its metal highlights; the wall around and behind it is what darkens. The orange wall lamp stays bright but throws less on the wall. Target <= 34.
+
+ROOM 4: HYDROPONICS (room_hydroponics) - identity colour inside the light source only
+Keep: plant racks, blue barrel, pipes, floor, wall, everything. The wall and floor stay neutral warm brown-grey exactly as in v2.
+Change only these:
+   a) Every grow lamp: the lamp's tube itself gets a faint magenta-violet colour (a thin line of colour, as if the tube glows softly). The lamp housing stays dark metal.
+   b) Directly under each lamp, on the plants and the shelf top only, a small glow: a soft warm-magenta lift on the leaves in an area about the width of the lamp, fading out before it reaches the next shelf, the wall or the floor.
+   Nothing else is coloured. No violet on the wall, no violet on the floor, no violet haze between lamp and plants, no beams. If you can see violet anywhere that is not the tube or a leaf directly under it, remove it. Do not brighten the room: the wall band at x=0.16, 0.50, 0.82 must stay at or below 58 on the check script (v2 is 58.7).
+
+ROOM 5: AIR FILTER (room_air_filter) - identity colour on the metal only
+Keep: fan housing, fan, duct, pipes, door, floor, lamp, everything. The wall, floor and light stay neutral warm brown-grey exactly as in v2. v2 has no light shaft; do not add one.
+Change only this: a cool blue-grey tint (steel blue, desaturated, like cold painted steel) on the fan blades and on the duct and pipe metal. Walls, floor, brick, lamp, background stay warm. No blue light, no blue glow, no blue haze, no blue on the floor, no blue reflections. The wall band at x=0.18, 0.48, 0.80 must stay at or below 46 on the check script (v2 is 45.7).
+
+DELIVERABLES
+Folder incoming-art/rooms_v2_redo/
+   room_<name>_v2r_take1.png, _take2.png, _take3.png     (15 files, 1024x640)
+   compare_<name>.png: one sheet per room, 5 panels in a row at equal size, labelled: ORIGINAL (gen 1) | V2 (current) | TAKE 1 | TAKE 2 | TAKE 3
+   compare_all_rooms.png: the 5 rooms stacked, same panels
+   checks.txt: for each file, the check-script number (radio, quarters, generator, hydroponics, air_filter) and a one-line note of what was changed.
+Do not install anything into assets/. The project lead measures the takes in game and picks one per room.
+
+======== END OF PASTE ========
+
+NOTES FOR THE PROJECT LEAD (not part of the paste)
+- I could not find the original forbidden list from the first v2 round in the repo; the list in rule 4 is rebuilt from the upgrade brief (docs/briefs/art_room_upgrades.txt), your two new rules and what the test showed. Replace it with your original if it differs.
+- The wall targets are in art pixels and calibrated from the in-game numbers (game lighting changes brightness a little, so they carry some margin). Goal behind them: in-game wall behind figures radio <= 42, quarters <= 38, generator <= 30, which gives figure contrast at or above the original in all three. Generator is the strictest: the original wall was already very dark, so "workshop v2 level" (about 42 in game) would still be below the original contrast; the target is the original level.
+- Known gap in the merge gate: meeting hall (1.82 -> 1.69), platform (2.53 -> 2.32) and, marginally, workshop (1.19 -> 1.18) are also below their original ratio in the current v2 set. They are not in this redo. Either accept them (still strong) or add them to this round.
