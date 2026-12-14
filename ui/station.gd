@@ -18402,6 +18402,33 @@ class Yard extends Control:
 	const RIM_PX := 1.6
 	const RIM_H := 240
 	var rim_cache := {}
+	## Readability trial (branch feat/figure-contrast): "" as before, "rim" a thin light outline on every figure,
+	## "dark" a darker figure base colour. Picked with -- --fig-style=rim|dark.
+	const RIM_ALL := Color(1.0, 0.8, 0.52, 0.6)
+	const RIM_ALL_PX := 1.0
+	const DARK_BASE := 0.55
+	var fig_style := _arg_fig_style()
+
+	static func _arg_fig_style() -> String:
+		for arg in OS.get_cmdline_user_args():
+			if str(arg).begins_with("--fig-style="):
+				return str(arg).trim_prefix("--fig-style=")
+		return ""
+
+	## The outline behind a figure: under every figure in the "rim" trial, otherwise only under a working one.
+	func _draw_rim(sprite: Texture2D, dest: Rect2, working: bool) -> void:
+		if fig_style != "rim" and not working:
+			return
+		var rim := _rim_tex(sprite)
+		if rim == null:
+			return
+		var step := (RIM_ALL_PX if fig_style == "rim" else RIM_PX) / maxf(zoom, 0.01)
+		for k in 8:
+			var off := Vector2.from_angle(TAU * float(k) / 8.0) * step
+			draw_texture_rect(rim, Rect2(dest.position + off, dest.size), false, RIM_ALL if fig_style == "rim" else RIM)
+
+	func _fig_shade(tint: Color) -> Color:
+		return Color(tint.r * DARK_BASE, tint.g * DARK_BASE, tint.b * DARK_BASE, tint.a) if fig_style == "dark" else tint
 	const SCAFFOLD := "res://assets/construction/scaffold.webp"
 	var glow := {}
 	var more_hits: Array = []
@@ -20568,7 +20595,8 @@ class Yard extends Control:
 			dest.size.x = -dest.size.x
 		var shade := 0.36 + fmod(_id_hash(id), 5.0) * 0.02
 		var tint := Color(clampf(shade * 1.75, 0.6, 0.78), clampf(shade * 1.5, 0.52, 0.66), clampf(shade * 1.2, 0.42, 0.54)).lerp(Color.WHITE, fig_tint_mix)
-		draw_texture_rect(tex, dest, false, tint)
+		_draw_rim(tex, dest, false)
+		draw_texture_rect(tex, dest, false, _fig_shade(tint))
 
 	## Walks the platform from one end to the other and back, stopping for a while at each end. Position and frame
 	## come from the clock, so nothing is stored. Reduce motion stands him still on a neutral frame.
@@ -21401,14 +21429,8 @@ class Yard extends Control:
 			clampf(shade * 1.2, 0.42, 0.54))
 		if soft_figs.has(sprite):
 			tint = tint.lerp(Color.WHITE, fig_tint_mix)
-		if working:
-			var rim := _rim_tex(sprite)
-			if rim != null:
-				var step := RIM_PX / maxf(zoom, 0.01)
-				for k in 8:
-					var off := Vector2.from_angle(TAU * float(k) / 8.0) * step
-					draw_texture_rect(rim, Rect2(dest.position + off, dest.size), false, RIM)
-		draw_texture_rect(sprite, dest, false, tint)
+		_draw_rim(sprite, dest, working)
+		draw_texture_rect(sprite, dest, false, _fig_shade(tint))
 		if tipped:
 			draw_set_transform(pan, 0.0, Vector2(zoom, zoom))
 

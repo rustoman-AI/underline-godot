@@ -71,6 +71,11 @@ func _run() -> void:
 				plan[str(room.uid)].append(order[i])
 				i += 1
 	_staff(game, plan)
+	## --alt: the listening post's second plate, the eleventh room image.
+	if OS.get_cmdline_user_args().has("--alt"):
+		st.yard.art["listening_post"] = st.yard.art["listening_post_alt"]
+	## One plate per run, so the staffed and the empty frame share their wall.
+	st.yard.art.erase("listening_post_alt")
 	for room in game.rooms:
 		print(room.type, " staff=", room.staff)
 	st._refresh()
