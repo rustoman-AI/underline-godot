@@ -19,6 +19,9 @@ const CUES := {
 	"dossier_open": "res://assets/audio/dossier_open.ogg",
 	"dossier_tab": "res://assets/audio/dossier_tab.ogg",
 	"map_click": "res://assets/audio/map_click.ogg",
+	"event_open": "res://assets/audio/event_open.ogg",
+	"emergency": "res://assets/audio/emergency.ogg",
+	"achievement": "res://assets/audio/achievement.ogg",
 }
 const AMBIENT := "res://assets/audio/ambient.ogg"
 const MENU_TONE := "res://assets/audio/menu_tone.ogg"
@@ -47,11 +50,11 @@ const CLICK_FADE := 0.018
 ## Seconds skipped at the start of a file whose first hit comes late, and per-file trims that keep the
 ## cut click variants level with each other.
 const FILE_START := {"click_03": 0.135, "dig": 0.5}
-const FILE_DB := {"click_01": 3.0, "click_02": -2.5}
+const FILE_DB := {"click_01": 3.0, "click_02": -2.5, "new_week": -6.0}
 ## A press that also starts an action cue (confirm, end_turn, card_open...) plays only that cue.
 const PAIR_MS := 80
 ## Cues that land while end_turn swells wait for its impact, then follow one another QUEUE_STEP_MS apart.
-const AFTER_END_TURN := ["build_done", "card_open", "new_week", "audience_open"]
+const AFTER_END_TURN := ["build_done", "card_open", "event_open", "new_week", "audience_open"]
 const END_TURN_MS := 1250
 const QUEUE_STEP_MS := 700
 ## Per-room trim on top of the open/hover level, and seconds open before the loop fades away.
@@ -61,7 +64,6 @@ const CUE_CUT := {
 	"end_turn": [-9.0, 0.45, 0.18],
 	"dossier_open": [-8.0, 0.35, 0.12],
 	"dossier_tab": [-10.0, 0.2, 0.08],
-	"new_week": [-6.0, 0.55, 0.16],
 	"map_click": [-4.0, 0.16, 0.06],
 }
 const ROOM_FADE_OUT := 1.5

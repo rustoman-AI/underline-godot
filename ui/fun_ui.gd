@@ -295,6 +295,7 @@ static func on_action_confirmed(st, action: Dictionary) -> void:
 		return
 	var kind := str(action.get("kind", ""))
 	if kind == "emergency":
+		Sound.play("emergency")
 		var lev := str(action.get("lever", ""))
 		var trig := ""
 		match lev:

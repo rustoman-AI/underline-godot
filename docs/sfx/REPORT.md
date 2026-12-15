@@ -1,32 +1,61 @@
-# Sound effects and music: nothing generated
+# Sound and music pass, 14 December
 
-The ElevenLabs key lacks two permissions, so no sound or music was made and nothing in the game changed. Tried twice on 14 December 2026, both times `HTTP 401 missing_permissions`:
+Listen: [listen.mp3](listen.mp3) (3:43). Each item is the new pick, one beep, then what it replaces, then two beeps.
+Loops are played across the wrap (last 6 s, then first 6 s), so a bad seam is audible at the 6 s mark of each half.
 
-- `sound_generation` (room loops, stingers)
-- `music_generation` (music tracks)
+| Time | Item |
+|------|------|
+| 0:00 | air filter loop |
+| 0:27 | workshop loop |
+| 0:54 | meeting hall loop |
+| 1:22 | platform loop |
+| 1:49 | quarters loop |
+| 2:16 | listening post loop |
+| 2:44 | radio loop |
+| 3:11 | week end stinger |
+| 3:19 | emergency stinger |
+| 3:25 | event open stinger |
+| 3:31 | achievement stinger |
+| 3:37 | build complete stinger |
 
-Enable "Sound Effects" and "Music Generation" for the key in the ElevenLabs API key settings. Credits expire on 24 December.
+Picks are by measurement only. Nobody has listened to them, so content faults (a voice, a tune, a wrong sound) would not show in the numbers.
 
-## Ready to run once enabled
+## Room loops
 
-- Room loops: 10 prompts, 3 takes each, 25 s with a 1 s crossfade, -23 LUFS, 48 kbps ogg.
-- Music: calm, tension and game over, 3 takes each, 64 kbps ogg, compared with M2, M3 and M5.
-- Stingers: not scripted yet. Existing cues cover week end (`end_turn`, `new_week`), event open (`card_open`) and build complete (`build_done`). Emergency and achievement have no cue of their own.
+Three takes per room, 25 s, -23 LUFS, 48 kbps.
 
-## Current room loops, measured
+| Loop | Old faults | New pick | Level wobble old, new (dB) | Size old, new (KB) |
+|------|------------|----------|----------------------------|--------------------|
+| air_filter | click and 7.9 dB jump at seam, 14 spikes | take 2 | 8.5, 0.8 | 415, 130 |
+| workshop | 14.9 dB jump at seam, 9 spikes | take 3 | 7.4, 0.6 | 418, 142 |
+| meeting_hall | click at seam | take 2 | 1.2, 0.8 | 419, 139 |
+| platform | 4.8 dB jump at seam | take 1, wrap moved to a quiet point | 2.4, 0.9 | 380, 116 |
+| quarters | 4.4 dB jump at seam | take 2 | 3.6, 0.8 | 413, 138 |
+| listening_post | dropout; same file as radio | take 2, now its own loop | 4.4, 2.4 | 372, 103 |
+| radio | dropout | take 1 | 4.4, 0.4 | 372, 125 |
 
-All are 20 s and close to -23 LUFS. The game loops them as plain repeats.
+None of the seven new loops trips a fault check. **Kept:** generator, hydroponics, infirmary. Their current loops have no faults, so no take clearly beats them.
 
-| Loop | Problem found by the check |
-|---|---|
-| generator, hydroponics, infirmary | none |
-| air_filter | click and 7.9 dB level jump at the seam, spikes, uneven level |
-| workshop | 14.9 dB level jump at the seam, spikes, uneven level |
-| meeting_hall | click at the seam |
-| platform | 4.8 dB level jump at the seam |
-| quarters | 4.4 dB level jump at the seam |
-| radio, listening_post | one dropout, uneven level |
+## Stingers
 
-`radio.ogg` and `listening_post.ogg` are the same file, byte for byte.
+| Stinger | Plays when | Take | Replaces |
+|---------|------------|------|----------|
+| week end | dawn of a new week | 2 | new_week.ogg |
+| emergency | an emergency lever is confirmed | 3 | nothing (the confirm click still plays) |
+| event open | an event card opens | 1 | the card_open sound, for events only |
+| achievement | an achievement unlocks | 2 | the confirm sound |
+| build complete | a room finishes | 2 | build_done.ogg |
 
-These are measurements only; nobody has listened to them for this report. The seam faults could be fixed without credits by crossfading the existing files.
+Each is level-matched to the sound it replaces.
+
+## Music: nothing replaced
+
+Three takes each of calm, tension and game over. None clearly beats the current track.
+
+| Track | Level wobble: current, takes (dB) | Note |
+|-------|-----------------------------------|------|
+| calm | 4.3; 11.3, 4.9, 8.2 | takes 1 and 3 have silent seconds |
+| tension | 3.7; 4.6, 12.5, 4.6 | the current loop's ends match far better (4.9 dB against 22 to 41) |
+| game over | 7.3; 20.2, 14.0, 9.3 | takes 1 and 2 are mostly silence |
+
+The best take of each is in [music_candidates.mp3](music_candidates.mp3) (20 s each: calm, tension, game over) in case your ear disagrees.

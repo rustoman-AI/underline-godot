@@ -10410,7 +10410,7 @@ func _paint_dawn() -> void:
 	if bool(ev.get("night_run", false)):
 		_paint_night_resolve(ev)
 		return
-	Sound.play("card_open")
+	Sound.play("event_open")
 	note_incident(ev)
 	var kicker := "" if str(ev.get("burial_id", "")) != "" else "Event"
 	_open_card(game.line_of(ev, "title"), false, kicker)

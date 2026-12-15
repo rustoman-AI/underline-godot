@@ -38,7 +38,7 @@ static func _show_next(station) -> void:
 	var h := plate.get_combined_minimum_size().y
 	plate.position = Vector2(view.x - w - 24.0, view.y - h - 96.0)
 	plate.size = Vector2(w, h)
-	Sound.play("confirm")
+	Sound.play("achievement")
 	var tween: Tween = station.create_tween()
 	tween.tween_interval(TOAST_HOLD)
 	tween.tween_property(plate, "modulate:a", 0.0, 0.6)
