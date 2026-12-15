@@ -36,3 +36,7 @@ Each cell: **WCAG ratio** (figure mean vs the wall behind it) / **edge** (bright
 | listening_post | 1.27 / 1 / 29% | 1.94 / 79 / 16% | 1.16 / 6 / 42% |
 | listening_post_alt | 1.07 / 2 / 27% | 1.36 / 71 / 13% | 1.55 / 4 / 30% |
 | **mean of 11** | **1.42 / 4 / 28%** | **2.06 / 73 / 14%** | **1.20 / 6 / 41%** |
+
+## Outcome
+
+Option A was picked, with a brighter, warmer rim for working figures. The `--fig-style` switch used for this comparison has been removed, so the script here no longer reproduces the three variants.
