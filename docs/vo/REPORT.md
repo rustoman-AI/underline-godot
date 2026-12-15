@@ -133,5 +133,5 @@ Lines that were new or had no take after the full run: 171 takes (EN and RU), li
 
 - Same casting and model as the full run; all 171 pass the local Whisper check (the Jay St rumor EN needed "Jay Street" spelled out for the take).
 - Nobody has listened to them.
-- Loudness: these are at -23 LUFS; the earlier event takes are at about -21 LUFS.
+- Loudness: all 445 event takes are now between -23.5 and -23.0 LUFS (287 earlier ones turned down, no credits).
 - Not voiced: achievements (no narrator text), and 13 follow-up cards that the game cannot reach.
