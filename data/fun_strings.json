@@ -142,7 +142,7 @@
       "ru": "Идти на глубину 3 (ещё 1 неделя, {pct}% стычка, +3 груза, 35% чертёж, +1 разведка)"
     },
     "fun.depth.listening_on": {
-      "en": "Listening Post active: encounter odds lowered by 10 points. Patrol sweep detected near the inner arch.",
+      "en": "Listening post active: encounter odds lowered by 10 points. Patrol sweep detected near the inner arch.",
       "ru": "Пост прослушки в строю: шанс стычки ниже на 10 пунктов. У внутренней арки слышен обход."
     },
     "fun.depth.listening_off": {

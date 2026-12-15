@@ -2546,6 +2546,15 @@ func _place_chrome() -> void:
 		night_button.offset_bottom = -margin - tool_h - night_clear
 		night_button.offset_top = night_button.offset_bottom - 44.0
 		night_button.custom_minimum_size = Vector2(end_w, 44)
+		night_button.add_theme_font_size_override("font_size", 16)
+		if not drawer_open:
+			## Inside the collapsed People rail, above its round mark, so it never floats over the yard.
+			night_button.add_theme_font_size_override("font_size", 12)
+			night_button.custom_minimum_size = Vector2(56, 44)
+			night_button.offset_right = -2.0
+			night_button.offset_left = -58.0
+			night_button.offset_bottom = -chrome_bottom - 50.0
+			night_button.offset_top = night_button.offset_bottom - 44.0
 	if end_button != null:
 		end_button.anchor_left = 1.0
 		end_button.anchor_right = 1.0
@@ -18374,8 +18383,6 @@ class Yard extends Control:
 	var prop_tex := {}
 	var pile_tex := {}
 	var dust_tex: Texture2D
-	var line_wall_tex: Texture2D
-	var line_wall_ready := false
 	var wall_hit := Rect2()
 	var trace_rect := Rect2()
 	var dust_tried := false
@@ -19022,49 +19029,19 @@ class Yard extends Control:
 		if living != null:
 			living.end_frame()
 
-	## Optional yard hotspot. Same Wall panel as the desk button. Missing art draws nothing.
+	## Optional yard hotspot: the painted sign board on the platform plate opens the same Wall panel as the desk
+	## button. Nothing is drawn over the room art. BOARD is the board as a share of the cell.
+	const BOARD := Rect2(0.40, 0.19, 0.29, 0.21)
+
 	func _draw_line_wall(geo: Dictionary) -> void:
 		wall_hit = Rect2()
-		var tex := _line_wall_tex()
-		if tex == null or station == null or station.game == null:
+		if station == null or station.game == null:
 			return
-		var host: Dictionary = {}
 		for room in station.game.rooms:
 			if str(room.get("type", "")) == "platform":
-				host = room
-				break
-		if host.is_empty():
-			return
-		var rect := _rect(geo, int(host.get("level", 0)), int(host.get("cell", 0)))
-		var dest := _line_wall_dest(rect)
-		if dest.size.x < 1.0:
-			return
-		draw_texture_rect(tex, dest, false)
-		wall_hit = Rect2(pan + dest.position * zoom, dest.size * zoom)
-
-	## World rect of the platform line wall. Empty when the art is missing.
-	func _line_wall_dest(rect: Rect2) -> Rect2:
-		var tex := _line_wall_tex()
-		if tex == null:
-			return Rect2()
-		var ph := rect.size.y * 0.52
-		var pw := ph * float(tex.get_width()) / maxf(float(tex.get_height()), 1.0)
-		return Rect2(rect.end.x - pw - rect.size.x * 0.05, rect.position.y + rect.size.y * 0.2, pw, ph)
-
-	func _line_wall_tex() -> Texture2D:
-		if line_wall_tex != null:
-			return line_wall_tex
-		if line_wall_ready:
-			return null
-		var path := "res://assets/props/common/prop_line_wall.webp"
-		if not ResourceLoader.exists(path):
-			line_wall_ready = true
-			return null
-		var tex := ArtPack.load_texture(path)
-		if tex != null and tex.get_width() > 1:
-			line_wall_tex = tex
-			line_wall_ready = true
-		return line_wall_tex
+				var rect := _rect(geo, int(room.get("level", 0)), int(room.get("cell", 0)))
+				wall_hit = Rect2(pan + (rect.position + rect.size * BOARD.position) * zoom, rect.size * BOARD.size * zoom)
+				return
 
 	## How far a rib reaches into a cell from each side (half its width), so room notes and badges sit clear of it.
 	func _wall_inset() -> float:
@@ -20504,7 +20481,7 @@ class Yard extends Control:
 			else:
 				_paint_pose(pose_name, float(life.x), foot_y + float(life.bob), rect.size.y, str(ids[i]), bool(life.flip), float(life.lean))
 		if ids.size() > shown:
-			_draw_more(rect, ids.size() - shown, "free")
+			_draw_more(rect, ids.size() - shown, "free", true)
 
 	## Real animation frames (docs/briefs/art_anim_pilot.txt, art_anim_set1.txt): four residents drawn in walk,
 	## stand and work. Frames are 256 x 512 cells with the soles on WALK_FLOOR and the figure WALK_FIG tall.
@@ -20644,7 +20621,7 @@ class Yard extends Control:
 		if slot_w < 4.0:
 			slot_w = pitch
 		## 32 screen px clears the room sign. The baseline is the size-11 em box.
-		var baseline := rect.position.y + _screen(32.0) + name_ascent
+		var baseline := rect.position.y + _screen(38.0) + name_ascent
 		var slot_ascent := font.get_ascent(12)
 		var slot_descent := maxf(font.get_descent(12), name_descent)
 		for i in n:
@@ -20694,6 +20671,10 @@ class Yard extends Control:
 			return
 		var level := int(host.get("level", 0))
 		var cell := int(host.get("cell", 0))
+		## The plate stays clear until the pointer is on the platform.
+		if hover != Vector2i(level, cell):
+			_name_tips = []
+			return
 		_draw_name_tokens(_rect(geo, level, cell), _idle_ids(), "%d:%d" % [level, cell])
 
 	func _honest_count(font: Font, people: Array, span: float, word: String, gap: float, slot_pad: float, inset: float) -> int:
@@ -20798,13 +20779,8 @@ class Yard extends Control:
 				total += gap
 		return total
 
-	## Right edge of the name band: 4 screen px clear of the line wall.
-	func _name_span_right(rect: Rect2, top: float, height: float) -> float:
-		var right := rect.end.x - 2.0
-		var wall := _line_wall_dest(rect)
-		if wall.size.x > 1.0 and top < wall.end.y and top + height > wall.position.y:
-			right = minf(right, wall.position.x - _screen(4.0))
-		return right
+	func _name_span_right(rect: Rect2, _top: float, _height: float) -> float:
+		return rect.end.x - 2.0
 
 	func _name_initial(full: String) -> String:
 		var word := _first_word(full)
@@ -21124,10 +21100,7 @@ class Yard extends Control:
 		var gap := _screen(6.0)
 		var top := ink_bottom + _screen(2.0)
 		var floor_y := _label_floor(rect)
-		var wall := _line_wall_dest(rect)
 		var right := rect.end.x - 2.0
-		if wall.size.x > 1.0 and top < wall.end.y:
-			right = minf(right, wall.position.x - gap)
 		var left := rect.position.x + 2.0
 		var inner := maxf(8.0, right - left)
 		var each := inner
@@ -21187,14 +21160,8 @@ class Yard extends Control:
 		var head := rect.end.y - 2.0 - rect.size.y * 0.58 + 8.0
 		return minf(rect.end.y - 2.0, head - _screen(7.0))
 
-	## Right edge of a label band. Pull in when the band crosses the line wall.
-	func _label_right(rect: Rect2, top: float, height: float) -> float:
-		var right := rect.end.x - 2.0
-		var wall := _line_wall_dest(rect)
-		var gap := _screen(5.0)
-		if wall.size.x > 1.0 and top < wall.end.y and top + height > wall.position.y:
-			right = minf(right, wall.position.x - gap)
-		return right
+	func _label_right(rect: Rect2, _top: float, _height: float) -> float:
+		return rect.end.x - 2.0
 
 	func _screen(px: float) -> float:
 		return px / maxf(zoom, 0.01)
@@ -21306,7 +21273,7 @@ class Yard extends Control:
 		return ("ещё %s" % Words.count(extra, "person")) if Copy.ru() else "%d more %s" % [extra, "person" if extra == 1 else "people"]
 
 	## A small brass "+N" in the corner. The full "N more people" sentence is the hover tip, not a black box.
-	func _draw_more(rect: Rect2, extra: int, filter_id: String = "") -> void:
+	func _draw_more(rect: Rect2, extra: int, filter_id: String = "", low_left := false) -> void:
 		var font: Font = ThemeDB.fallback_font
 		if station.number_font != null:
 			font = station.number_font
@@ -21317,6 +21284,8 @@ class Yard extends Control:
 		var text_size := font.get_string_size(mark, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 		var pip := Vector2(text_size.x + 26.0, 22.0)
 		var origin := Vector2(rect.position.x + rect.size.x - pip.x - 6.0 - _wall_inset(), rect.position.y + rect.size.y - pip.y - 28.0)
+		if low_left:
+			origin = Vector2(rect.position.x + 6.0 + _wall_inset(), rect.end.y - pip.y - 3.0)
 		var box := Rect2(origin, pip)
 		draw_rect(box, station.BRASS)
 		draw_rect(box, Color("5a3d12"), false, 1.0)

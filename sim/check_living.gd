@@ -1204,13 +1204,26 @@ func _section_3() -> void:
 
 
 func _labels(st, tag: String) -> void:
+	## Platform names show only under the pointer: check the plate is clear without it, then hover the platform.
 	st.yard.record_layout = true
+	st.yard.hover = Vector2i(-1, -1)
+	st.yard.queue_redraw()
+	for _i in 2:
+		await process_frame
+	RenderingServer.force_draw()
+	for item in st.yard.layout_log:
+		if str(item.get("kind", "")) == "name":
+			_fail("%s labels platform name drawn without hover" % tag)
+			break
+	var at := _platform_key(st).split(":")
+	st.yard.hover = Vector2i(int(at[0]), int(at[1]))
 	st.yard.queue_redraw()
 	for _i in 2:
 		await process_frame
 	RenderingServer.force_draw()
 	var log: Array = st.yard.layout_log.duplicate(true)
 	st.yard.record_layout = false
+	st.yard.hover = Vector2i(-1, -1)
 	if log.is_empty():
 		_fail("%s labels yard drew nothing" % tag)
 		return

@@ -1271,8 +1271,12 @@
     "en": "A blueprint every 6 weeks.",
     "ru": "Чертёж раз в 6 недель."
   },
+  "Listening Post": {
+    "en": "Listening post",
+    "ru": "Пост прослушки"
+  },
   "listening.name": {
-    "en": "Listening Post",
+    "en": "Listening post",
     "ru": "Пост прослушки"
   },
   "listening.desc": {
@@ -1304,7 +1308,7 @@
     "ru": "Прикрытие сорвано. Они услышали отвод у {station}."
   },
   "listening.blown_dawn": {
-    "en": "Listening Post offline one week. Hope took a hit.",
+    "en": "Listening post offline one week. Hope took a hit.",
     "ru": "Пост прослушки выключен на неделю. Надежда просела."
   },
   "listening.probe_reveal": {
@@ -1324,11 +1328,11 @@
     "ru": "На проводе · метка зонда, две недели"
   },
   "listening.offline": {
-    "en": "Listening Post offline.",
+    "en": "Listening post offline.",
     "ru": "Пост прослушки выключен."
   },
   "listening.unstaffed": {
-    "en": "No one at the Listening Post.",
+    "en": "No one at the Listening post.",
     "ru": "На посту прослушки никого."
   },
   "listening.need_radio": {
@@ -1352,7 +1356,7 @@
     "ru": "Отвод в очереди · {faction}"
   },
   "listening.radio_helper": {
-    "en": "Listening Post covers intents",
+    "en": "Listening post covers intents",
     "ru": "Пост прослушки держит чужие намерения на виду"
   },
   "listening.intel_line": {
@@ -1364,7 +1368,7 @@
     "ru": "Нужна разведка 2"
   },
   "staff.listening.assign_1": {
-    "en": "Posted to the Listening Post.",
+    "en": "Posted to the Listening post.",
     "ru": "Поставили на пост прослушки."
   },
   "staff.listening.assign_2": {
@@ -1552,7 +1556,7 @@
     "ru": "Чертежи"
   },
   "salvage.need_listening": {
-    "en": "Needs Listening Post",
+    "en": "Needs Listening post",
     "ru": "Нужен пост прослушки"
   },
   "salvage.need_blueprint": {
