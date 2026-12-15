@@ -452,6 +452,8 @@ var vo_bars: Control
 var vo_sub: Label
 var vo_dossier := ""
 var vo_story_progress := 0.0
+## The backstory page last read aloud, so a redraw of the dossier does not restart it.
+var vo_page := ""
 var audience_key := ""
 var audience_heard := false
 var dawn_heard := ""
@@ -8284,6 +8286,13 @@ func _tick_radio(delta := 0.0) -> void:
 		return
 	if NarrativeDirector.enabled(game) and not game.flags.has("narrative_factions"):
 		return
+	# A news bulletin, when one is due, takes the week's radio slot.
+	if game.has_radio_room() and not _radio_blocked():
+		var bulletin := Radio.news(game)
+		if not bulletin.is_empty():
+			game.radio_week = game.week
+			_play_radio(bulletin)
+			return
 	if Settings.radio_mode == "live":
 		_tick_radio_live(delta)
 		return
@@ -8404,7 +8413,9 @@ func _dossier_open() -> bool:
 
 
 func _tick_voice() -> void:
-	if Voice.now_kind == "story" and Voice.playing() and not _dossier_open() and not shot_mode:
+	if not _dossier_open():
+		vo_page = ""
+	if (Voice.now_kind == "story" or Voice.now_kind == "backstory") and Voice.playing() and not _dossier_open() and not shot_mode:
 		Voice.fade()
 	if vo_dossier != "" and Voice.playing(_story_id(vo_dossier)):
 		vo_story_progress = Voice.progress()
@@ -10410,7 +10421,7 @@ func _paint_dawn() -> void:
 	if bool(ev.get("night_run", false)):
 		_paint_night_resolve(ev)
 		return
-	Sound.play(Sound.event_cue(str(ev.get("id", ""))))
+	Sound.play(Sound.event_cue(ev))
 	note_incident(ev)
 	var kicker := "" if str(ev.get("burial_id", "")) != "" else "Event"
 	_open_card(game.line_of(ev, "title"), false, kicker)
@@ -12937,10 +12948,7 @@ func _do_confirm(action: Dictionary) -> void:
 		_refresh()
 		return
 	var kind := str(action.get("kind", ""))
-	if kind == "dig":
-		Sound.play("dig")
-	else:
-		Sound.play("confirm")
+	Sound.play(Sound.order_cue(kind))
 	if kind == "push":
 		var pushed = game._room(str(action.get("room", "")))
 		if pushed != null:
@@ -14662,6 +14670,20 @@ func _progress_bar(fraction: float, width: float) -> Control:
 	return track
 
 
+## Reads a backstory page aloud the first time it is put on screen; only while the take says what the page says.
+func _read_page(lore_id: String, section: String) -> void:
+	var id := "bs_%s_%s" % [lore_id, section]
+	if id == vo_page:
+		return
+	vo_page = id
+	if Voice.now_kind == "backstory" and Voice.playing():
+		Voice.fade()
+	var row := Voice.line(id)
+	if shot_mode or row.is_empty() or Voice.text(row) != Lore.text(lore_id, section):
+		return
+	Voice.play(row, "")
+
+
 func _show_dossier(person_id: String) -> void:
 	if not game.people.has(person_id):
 		return
@@ -14687,6 +14709,8 @@ func _show_dossier(person_id: String) -> void:
 	var has_lore := lore_id != "" and Lore.has(lore_id)
 	if not has_lore:
 		_story_text(person_id)
+	if dossier_tab == "profile":
+		vo_page = ""
 	if has_lore:
 		if dossier_tab != "profile" and not Lore.sections(lore_id).has(dossier_tab):
 			dossier_tab = "profile"
@@ -14697,6 +14721,7 @@ func _show_dossier(person_id: String) -> void:
 	if has_lore and dossier_tab != "profile":
 		_heading(str(Lore.TITLES[dossier_tab]))
 		_placeholder(Lore.text(lore_id, dossier_tab), "Not written yet.")
+		_read_page(lore_id, dossier_tab)
 	elif person.has("dossier"):
 		_section("Look", _dossier_line(person, "look"))
 		_section("Bio", _dossier_line(person, "bio"))

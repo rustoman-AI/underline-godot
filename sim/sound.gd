@@ -16,9 +16,12 @@ const CUES := {
 	"card_open": ["res://assets/audio/card_open.ogg", "res://assets/audio/card_open_02.ogg", "res://assets/audio/card_open_03.ogg"],
 	"new_week": "res://assets/audio/new_week.ogg",
 	"audience_open": "res://assets/audio/audience_open.ogg",
-	"dossier_open": "res://assets/audio/dossier_open.ogg",
+	"dossier_open": "res://assets/audio/paper.ogg",
 	"dossier_tab": "res://assets/audio/dossier_tab.ogg",
-	"map_click": "res://assets/audio/map_click.ogg",
+	"map_click": "res://assets/audio/pin.ogg",
+	"stamp": "res://assets/audio/stamp.ogg",
+	"route_open": "res://assets/audio/route_open.ogg",
+	"train_pass": "res://assets/audio/train_pass.ogg",
 	"event_open": "res://assets/audio/event_open.ogg",
 	"emergency": "res://assets/audio/emergency.ogg",
 	"event_danger": "res://assets/audio/event_danger.ogg",
@@ -71,9 +74,7 @@ const ROOM_TRIM := {"hydroponics": -10.0}
 const ROOM_FADE_AFTER := {"hydroponics": 1.4}
 const CUE_CUT := {
 	"end_turn": [-9.0, 0.45, 0.18],
-	"dossier_open": [-8.0, 0.35, 0.12],
 	"dossier_tab": [-10.0, 0.2, 0.08],
-	"map_click": [-4.0, 0.16, 0.06],
 }
 const ROOM_FADE_OUT := 1.5
 
@@ -234,22 +235,22 @@ static func drain() -> void:
 
 
 ## Every file a cue may play.
-## Which events get which stinger. Events have no category of their own, so this goes by id: the start of
-## the id covers the follow-ups (cough, cough_next). Anything not listed keeps the plain event_open.
-const EVENT_CUES := {
-	"event_neighbor": ["nb_"],
-	"event_politics": ["preacher", "toll", "smuggler", "loan", "inez_count", "fran_crate", "static", "breathers_price", "the_list"],
-	"event_danger": ["rumble", "knock", "clog", "cough", "salt", "leak", "nightshift", "diesel", "stores_turn", "desertion"],
-	"event_good": ["birth", "hymn", "market_food", "market_next", "bait_throw", "barnum_cabinet", "sylvia_tide"],
-}
+const CATEGORY_CUES := ["event_danger", "event_politics", "event_neighbor", "event_good"]
 
 
-static func event_cue(event_id: String) -> String:
-	for cue in EVENT_CUES:
-		for start in EVENT_CUES[cue]:
-			if event_id == start or event_id.begins_with(start if str(start).ends_with("_") else str(start) + "_"):
-				return str(cue)
-	return "event_open"
+## The stinger for an event's "category" field (docs/sfx/event_categories.md). General events, and any
+## without the field, keep the plain event_open.
+static func event_cue(ev: Dictionary) -> String:
+	var cue := "event_" + str(ev.get("category", ""))
+	return cue if CUES.has(cue) else "event_open"
+
+
+## The sound of an order going through: its own where the map or the desk has one, else the plain confirm.
+const ORDER_CUES := {"dig": "dig", "law": "stamp", "repeal": "stamp", "law_trade": "stamp", "audience": "stamp", "trade": "route_open", "supply": "train_pass", "recall": "train_pass"}
+
+
+static func order_cue(kind: String) -> String:
+	return str(ORDER_CUES.get(kind, "confirm"))
 
 
 static func cue_files(cue: String) -> PackedStringArray:

@@ -81,3 +81,9 @@ Order: danger, politics, neighbor, good news. Takes 1, 1, 2, 2, level-matched to
 Events have no category field, so the game goes by event id (`Sound.EVENT_CUES`); unlisted events keep the generic sound.
 
 Picked by measurement only; nobody has listened to them.
+
+# Radio bulletins, backstories, library sounds
+
+- **Bulletins:** 20, EN and RU, radio voices (Pete, Arcades). Text and conditions in docs/vo/radio_news.md.
+- **Backstories:** all 150 pages of data/backstories.json, EN and RU. A page is read when it is opened in the dossier, and only while the recording matches the text. Generated newcomers have none. Old Man Coney's "nostalgia" EN is flatter than the voice check likes; the words are right.
+- **Library sounds:** [listen_library.mp3](listen_library.mp3): new sound, one beep, what it replaces, two beeps. Pin on station select (was map click), paper on opening a dossier, stamp on law and audience orders, route on a trade order, train on supply and recall orders (all three were the plain confirm).

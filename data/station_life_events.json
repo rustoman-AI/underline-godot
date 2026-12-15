@@ -5,6 +5,7 @@
   "events": [
     {
       "id": "chalk_marks",
+      "category": "danger",
       "title": {
         "en": "Chalk on the pillar",
         "ru": "Мел на столбе"
@@ -62,6 +63,7 @@
     },
     {
       "id": "silent_car",
+      "category": "danger",
       "title": {
         "en": "A handcar with no crest",
         "ru": "Дрезина без герба"
@@ -119,6 +121,7 @@
     },
     {
       "id": "mold_cart",
+      "category": "danger",
       "title": {
         "en": "Mold in the cartridge",
         "ru": "Плесень в кассете"
@@ -176,6 +179,7 @@
     },
     {
       "id": "shift_trade",
+      "category": "general",
       "title": {
         "en": "Sleep sold for tokens",
         "ru": "Сон за жетоны"
@@ -233,6 +237,7 @@
     },
     {
       "id": "pickle_stamp",
+      "category": "politics",
       "title": {
         "en": "Pickles with a stamp",
         "ru": "Соленья со штампом"

@@ -1,6 +1,7 @@
 [
   {
     "id": "lamps",
+    "category": "general",
     "banner": "dark",
     "tag": "dark",
     "title": "A belt snaps on the grow lamps",
@@ -30,6 +31,7 @@
   },
   {
     "id": "refugees",
+    "category": "general",
     "banner": "refugees",
     "tag": "sleep",
     "title": "People at the gate",
@@ -57,6 +59,7 @@
   },
   {
     "id": "clog",
+    "category": "danger",
     "banner": "rat",
     "tag": "scrap",
     "title": "The filters are clogged",
@@ -87,6 +90,7 @@
   },
   {
     "id": "quarrel",
+    "category": "general",
     "banner": "quarrel",
     "tag": "quarrel",
     "title": "A quarrel on the platform",
@@ -114,6 +118,7 @@
   },
   {
     "id": "preacher",
+    "category": "politics",
     "banner": "preacher",
     "tag": "chapel",
     "title": "A sermon in the passage",
@@ -142,6 +147,7 @@
   },
   {
     "id": "smuggler",
+    "category": "politics",
     "banner": "toll",
     "tag": "scrap",
     "title": "A crate with no stamp",
@@ -170,6 +176,7 @@
   },
   {
     "id": "rumble",
+    "category": "danger",
     "banner": "flood",
     "tag": "labor",
     "title": "A rumble under the platform",
@@ -204,6 +211,7 @@
   },
   {
     "id": "static",
+    "category": "politics",
     "banner": "headphones",
     "tag": "dark",
     "title": "A voice in the static",
@@ -231,6 +239,7 @@
   },
   {
     "id": "market_food",
+    "category": "good",
     "banner": "market_next",
     "tag": "hunger",
     "title": "Traders with sacks",
@@ -261,6 +270,7 @@
   },
   {
     "id": "desertion",
+    "category": "danger",
     "banner": "letter",
     "tag": "sleep",
     "title": "Two bunks are empty",
@@ -290,6 +300,7 @@
   },
   {
     "id": "wire",
+    "category": "general",
     "banner": "dark",
     "tag": "dark",
     "title": "Spare cable",
@@ -316,6 +327,7 @@
   },
   {
     "id": "cough",
+    "category": "danger",
     "banner": "cough",
     "tag": "sleep",
     "title": "A wet cough",
@@ -347,6 +359,7 @@
   },
   {
     "id": "leak",
+    "category": "danger",
     "banner": "flood",
     "tag": "dark",
     "title": "A drip over the bunks",
@@ -377,6 +390,7 @@
   },
   {
     "id": "nightshift",
+    "category": "danger",
     "banner": "brownout",
     "tag": "sleep",
     "title": "Hal will not sleep",
@@ -403,6 +417,7 @@
   },
   {
     "id": "ration",
+    "category": "general",
     "banner": "ration",
     "tag": "hunger",
     "title": "Owen counts the bowls",
@@ -429,6 +444,7 @@
   },
   {
     "id": "tools",
+    "category": "general",
     "banner": "tools",
     "tag": "tools",
     "title": "Samira's drill walks off",
@@ -455,6 +471,7 @@
   },
   {
     "id": "bunks",
+    "category": "general",
     "banner": "sleep",
     "tag": "sleep",
     "title": "Ada wants a curtain",
@@ -482,6 +499,7 @@
   },
   {
     "id": "salt",
+    "category": "danger",
     "banner": "hunger",
     "tag": "hunger",
     "title": "Nora tastes salt in the air",
@@ -510,6 +528,7 @@
   },
   {
     "id": "scrap",
+    "category": "general",
     "banner": "scrap",
     "tag": "scrap",
     "title": "Vic's scrap pile",
@@ -535,6 +554,7 @@
   },
   {
     "id": "overtime",
+    "category": "general",
     "banner": "labor",
     "tag": "labor",
     "title": "Rob won't leave his machine",
@@ -561,6 +581,7 @@
   },
   {
     "id": "hymn",
+    "category": "good",
     "banner": "chapel",
     "tag": "chapel",
     "title": "Tess starts a hymn",
@@ -587,6 +608,7 @@
   },
   {
     "id": "drill",
+    "category": "general",
     "banner": "labor",
     "tag": "labor",
     "title": "Paul's old route",
@@ -613,6 +635,7 @@
   },
   {
     "id": "lamps_next",
+    "category": "general",
     "tag": "dark",
     "title": "The beds remember the belt",
     "banner": "lamps_next",
@@ -638,6 +661,7 @@
   },
   {
     "id": "refugees_next",
+    "category": "general",
     "banner": "refugees",
     "tag": "sleep",
     "title": "Back at the gate",
@@ -664,6 +688,7 @@
   },
   {
     "id": "clog_next",
+    "category": "danger",
     "tag": "scrap",
     "title": "Mara opens the stacks again",
     "banner": "clog",
@@ -694,6 +719,7 @@
   },
   {
     "id": "quarrel_next",
+    "category": "general",
     "tag": "quarrel",
     "title": "Jonah and Owen again",
     "banner": "quarrel",
@@ -722,6 +748,7 @@
   },
   {
     "id": "preacher_next",
+    "category": "politics",
     "banner": "preacher",
     "tag": "chapel",
     "title": "Ellis asks for a room",
@@ -750,6 +777,7 @@
   },
   {
     "id": "smuggler_next",
+    "category": "politics",
     "tag": "scrap",
     "title": "Fran has another crate",
     "banner": "smuggler_next",
@@ -778,6 +806,7 @@
   },
   {
     "id": "rumble_next",
+    "category": "danger",
     "tag": "labor",
     "title": "Lila will not go back down",
     "banner": "rumble_next",
@@ -806,6 +835,7 @@
   },
   {
     "id": "static_next",
+    "category": "politics",
     "tag": "dark",
     "title": "June hears it twice",
     "banner": "static",
@@ -834,6 +864,7 @@
   },
   {
     "id": "market_next",
+    "category": "good",
     "tag": "hunger",
     "title": "Benny's traders come back",
     "banner": "market_food",
@@ -864,6 +895,7 @@
   },
   {
     "id": "desertion_next",
+    "category": "danger",
     "tag": "sleep",
     "title": "A tag comes back",
     "banner": "desertion_next",
@@ -890,6 +922,7 @@
   },
   {
     "id": "cough_next",
+    "category": "danger",
     "banner": "cough",
     "tag": "sleep",
     "title": "Ruth's cough moves",
@@ -919,6 +952,7 @@
   },
   {
     "id": "leak_next",
+    "category": "danger",
     "banner": "flood",
     "tag": "dark",
     "title": "Pete's drip is back",
@@ -950,6 +984,7 @@
   },
   {
     "id": "toll",
+    "category": "politics",
     "title": "A chain across the tunnel",
     "major": true,
     "min_week": 7,
@@ -987,6 +1022,7 @@
   },
   {
     "id": "toll_next",
+    "category": "politics",
     "title": "Rhee brings a ledger",
     "banner": "toll",
     "chain_only": true,
@@ -1027,6 +1063,7 @@
   },
   {
     "id": "toll_last",
+    "category": "politics",
     "title": "Boots on the platform",
     "banner": "toll",
     "chain_only": true,
@@ -1068,6 +1105,7 @@
   },
   {
     "id": "knock",
+    "category": "danger",
     "title": "Knocking behind the rock",
     "sasha": true,
     "major": false,
@@ -1104,6 +1142,7 @@
   },
   {
     "id": "knock_next",
+    "category": "danger",
     "title": "A hand through the gap",
     "banner": "knock",
     "chain_only": true,
@@ -1144,6 +1183,7 @@
   },
   {
     "id": "knock_last",
+    "category": "general",
     "title": "The woman from below",
     "banner": "knock_last",
     "chain_only": true,
@@ -1180,6 +1220,7 @@
   },
   {
     "id": "loan",
+    "category": "politics",
     "title": "Broker Lin's advance",
     "major": false,
     "min_week": 5,
@@ -1204,6 +1245,7 @@
   },
   {
     "id": "loan_next",
+    "category": "politics",
     "title": "Lin's collector",
     "banner": "loan",
     "chain_only": true,
@@ -1241,6 +1283,7 @@
   },
   {
     "id": "stores_turn",
+    "category": "danger",
     "banner": "stores_turn",
     "tag": "hunger",
     "title": {
@@ -1292,6 +1335,7 @@
   },
   {
     "id": "diesel",
+    "category": "danger",
     "banner": "dark",
     "tag": "dark",
     "title": {
@@ -1344,6 +1388,7 @@
   },
   {
     "id": "ration_coat",
+    "category": "general",
     "banner": "ration_coat",
     "tag": "cough",
     "title": {
@@ -1397,6 +1442,7 @@
   },
   {
     "id": "armband",
+    "category": "politics",
     "title": "The man without an armband",
     "major": false,
     "min_week": 9,
@@ -1430,6 +1476,7 @@
   },
   {
     "id": "two_portions",
+    "category": "danger",
     "banner": "two_portions",
     "tag": "hunger",
     "title": {
@@ -1474,6 +1521,7 @@
   },
   {
     "id": "breathers_price",
+    "category": "politics",
     "banner": "breathers_price",
     "tag": "dark",
     "title": {
@@ -1518,6 +1566,7 @@
   },
   {
     "id": "the_list",
+    "category": "danger",
     "banner": "the_list",
     "tag": "cough",
     "title": {

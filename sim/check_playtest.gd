@@ -126,6 +126,9 @@ func _sounds() -> void:
 					if args.size() >= 3:
 						for m in literal_re.search_all(args[2]):
 							ids[m.get_string(1)] = true
+	# Cues chosen at run time, by an event's category or the kind of order.
+	for id in Sound.CATEGORY_CUES + Sound.ORDER_CUES.values():
+		ids[id] = true
 	ids.erase("")
 	var files := 0
 	for id in ids:

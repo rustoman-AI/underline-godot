@@ -5,6 +5,7 @@
   "events": [
     {
       "id": "wet_bunk",
+      "category": "danger",
       "title": {
         "en": "Water on the bunks",
         "ru": "Вода на койках"
@@ -62,6 +63,7 @@
     },
     {
       "id": "vent_prayer",
+      "category": "politics",
       "title": {
         "en": "A prayer in the vent",
         "ru": "Молитва в вентканале"
@@ -119,6 +121,7 @@
     },
     {
       "id": "crate_blank",
+      "category": "general",
       "title": {
         "en": "A crate with no mark",
         "ru": "Ящик без метки"
@@ -176,6 +179,7 @@
     },
     {
       "id": "filter_mesh",
+      "category": "general",
       "title": {
         "en": "Mesh cut from the stack",
         "ru": "Сетка с фильтра"
@@ -233,6 +237,7 @@
     },
     {
       "id": "shelf_feud",
+      "category": "general",
       "title": {
         "en": "The shelf between bunks",
         "ru": "Полка между койками"
@@ -290,6 +295,7 @@
     },
     {
       "id": "fever_lamp",
+      "category": "danger",
       "title": {
         "en": "A lamp for the fever bunk",
         "ru": "Лампа у койки с горячкой"
@@ -347,6 +353,7 @@
     },
     {
       "id": "count_short",
+      "category": "general",
       "title": {
         "en": "The wrench count is short",
         "ru": "Не хватает ключа"
@@ -404,6 +411,7 @@
     },
     {
       "id": "cold_rail",
+      "category": "general",
       "title": {
         "en": "The third rail is cold",
         "ru": "Третий рельс холодный"

@@ -1,5 +1,5 @@
 extends SceneTree
-## Crowd murmur levels and the event stinger map: every mapped cue has a file, and unlisted events stay generic.
+## Crowd murmur levels and the event stinger map: every event has a category, and every stinger has a file.
 
 
 func _initialize() -> void:
@@ -15,12 +15,18 @@ func _initialize() -> void:
 			var path := "%s/%s_%d.ogg" % [Sound.WALLA_DIR, place, level]
 			if not ResourceLoader.exists(path):
 				bad.append("missing " + path)
-	var cues := {"nb_jay_clock": "event_neighbor", "toll_next": "event_politics", "cough": "event_danger",
-		"birth": "event_good", "lamps_next": "event_open", "knock_last": "event_danger", "tools": "event_open"}
-	for id in cues:
-		if Sound.event_cue(id) != cues[id]:
-			bad.append("%s gave %s" % [id, Sound.event_cue(id)])
-	for cue in Sound.EVENT_CUES:
+	var catalog := Catalog.new()
+	if not catalog.load_all():
+		bad.append("catalog did not load")
+	var seen := {}
+	for ev in catalog.events:
+		var cat := str(ev.get("category", ""))
+		if not ["danger", "politics", "neighbor", "good", "general"].has(cat):
+			bad.append("%s has category '%s'" % [ev.get("id", "?"), cat])
+		seen[Sound.event_cue(ev)] = true
+	for cue in ["event_danger", "event_politics", "event_neighbor", "event_good", "event_open"]:
+		if not seen.has(cue):
+			bad.append("no event uses " + cue)
 		for path in Sound.cue_files(cue):
 			if not ResourceLoader.exists(path):
 				bad.append("missing " + path)

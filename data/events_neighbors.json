@@ -3,6 +3,7 @@
   "events": [
     {
       "id": "nb_garden_cuttings",
+      "category": "neighbor",
       "banner": "market_food",
       "major": false,
       "weight": 3,
@@ -47,6 +48,7 @@
     },
     {
       "id": "nb_garden_mayor",
+      "category": "neighbor",
       "banner": "vote",
       "major": false,
       "weight": 3,
@@ -91,6 +93,7 @@
     },
     {
       "id": "nb_atlantic_lantern",
+      "category": "neighbor",
       "banner": "toll",
       "major": false,
       "weight": 3,
@@ -132,6 +135,7 @@
     },
     {
       "id": "nb_atlantic_tax",
+      "category": "neighbor",
       "banner": "toll_next",
       "major": false,
       "weight": 3,
@@ -171,6 +175,7 @@
     },
     {
       "id": "nb_jay_clock",
+      "category": "neighbor",
       "banner": "letter",
       "major": false,
       "weight": 3,
@@ -210,6 +215,7 @@
     },
     {
       "id": "nb_jay_lessons",
+      "category": "neighbor",
       "banner": "labor",
       "major": false,
       "weight": 3,
@@ -248,6 +254,7 @@
     },
     {
       "id": "nb_aqueduct_wire",
+      "category": "neighbor",
       "banner": "dark",
       "major": false,
       "weight": 3,
@@ -287,6 +294,7 @@
     },
     {
       "id": "nb_aqueduct_stands",
+      "category": "neighbor",
       "banner": "scrap",
       "major": false,
       "weight": 3,
@@ -327,6 +335,7 @@
     },
     {
       "id": "nb_bowling_tickets",
+      "category": "neighbor",
       "banner": "breathers_price",
       "major": false,
       "weight": 3,
@@ -367,6 +376,7 @@
     },
     {
       "id": "nb_bowling_filters",
+      "category": "neighbor",
       "banner": "clog",
       "major": false,
       "weight": 3,

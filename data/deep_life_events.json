@@ -5,6 +5,7 @@
   "events": [
     {
       "id": "rust_water",
+      "category": "danger",
       "title": {
         "en": "Rust in the barrel",
         "ru": "Ржавчина в бочке"
@@ -62,6 +63,7 @@
     },
     {
       "id": "shoe_gate",
+      "category": "danger",
       "title": {
         "en": "A shoe at the gate",
         "ru": "Ботинок у ворот"
@@ -119,6 +121,7 @@
     },
     {
       "id": "belt_squeal",
+      "category": "general",
       "title": {
         "en": "Belt that knows the hour",
         "ru": "Ремень, который знает час"
@@ -176,6 +179,7 @@
     },
     {
       "id": "synod_sheet",
+      "category": "politics",
       "title": {
         "en": "Leaflet under the mattress",
         "ru": "Листовка под матрасом"
@@ -233,6 +237,7 @@
     },
     {
       "id": "side_door",
+      "category": "politics",
       "title": {
         "en": "A quiet side door",
         "ru": "Тихая боковая дверь"
@@ -290,6 +295,7 @@
     },
     {
       "id": "frost_glass",
+      "category": "general",
       "title": {
         "en": "Frost on the inside",
         "ru": "Иней изнутри"
@@ -347,6 +353,7 @@
     },
     {
       "id": "name_scrubbed",
+      "category": "general",
       "title": {
         "en": "Name off the duty board",
         "ru": "Имя стёрто с доски"
@@ -404,6 +411,7 @@
     },
     {
       "id": "twin_marks",
+      "category": "politics",
       "title": {
         "en": "Two paints on one brick",
         "ru": "Две краски на одном кирпиче"
@@ -461,6 +469,7 @@
     },
     {
       "id": "warm_smell",
+      "category": "general",
       "title": {
         "en": "Warm meal in the dark",
         "ru": "Тёплый запах в темноте"

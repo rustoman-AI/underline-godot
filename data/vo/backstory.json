@@ -1,0 +1,1355 @@
+{
+ "_note": "Voiced backstory pages (data/backstories.json). A take plays only while its text matches the page. Generated newcomers have none.",
+ "lines": [
+  {
+   "id": "bs_old_man_coney_nostalgia",
+   "type": "backstory",
+   "cast": "old_man_coney",
+   "en": "I worked the rides near the Wonder Wheel. The place smelled of hot sugar.",
+   "ru": "Я работал на аттракционах у колеса. Вокруг пахло горячим сахаром.",
+   "audio_en": "res://assets/audio/vo/backstory/old_man_coney_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/old_man_coney_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_old_man_coney_regret",
+   "type": "backstory",
+   "cast": "old_man_coney",
+   "en": "I kept a ticket for my daughter. We never got that last ride together.",
+   "ru": "Хранил билет для дочери. В последний раз вместе так и не прокатились.",
+   "audio_en": "res://assets/audio/vo/backstory/old_man_coney_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/old_man_coney_regret_ru.mp3"
+  },
+  {
+   "id": "bs_old_man_coney_pride",
+   "type": "backstory",
+   "cast": "old_man_coney",
+   "en": "Old fairground machines taught me gears. Those skills still have a use.",
+   "ru": "На ярмарочных машинах я выучил механизмы. Эти знания ещё нужны.",
+   "audio_en": "res://assets/audio/vo/backstory/old_man_coney_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/old_man_coney_pride_ru.mp3"
+  },
+  {
+   "id": "bs_old_man_coney_other",
+   "type": "backstory",
+   "cast": "old_man_coney",
+   "en": "If I call the Wheel my wife, let an old man have his joke. I know it is a machine.",
+   "ru": "Если называю колесо женой, дайте старику пошутить. Я знаю, что это машина.",
+   "audio_en": "res://assets/audio/vo/backstory/old_man_coney_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/old_man_coney_other_ru.mp3"
+  },
+  {
+   "id": "bs_old_man_coney_anecdote",
+   "type": "backstory",
+   "cast": "old_man_coney",
+   "en": "Bring me a record with a tune people remember. I want to hear this place sound like home.",
+   "ru": "Принеси пластинку со знакомой людям мелодией. Хочу, чтобы здесь хоть ненадолго стало как дома.",
+   "audio_en": "res://assets/audio/vo/backstory/old_man_coney_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/old_man_coney_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_salty_maggie_nostalgia",
+   "type": "backstory",
+   "cast": "salty_maggie",
+   "en": "My sister and I sold food near the beach. The queue could block the pavement.",
+   "ru": "Мы с сестрой торговали едой у пляжа. Очередь перекрывала тротуар.",
+   "audio_en": "res://assets/audio/vo/backstory/salty_maggie_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/salty_maggie_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_salty_maggie_regret",
+   "type": "backstory",
+   "cast": "salty_maggie",
+   "en": "I promised my crew equal portions. Then I cut them when supplies failed.",
+   "ru": "Обещала артели равные доли. Потом урезала их, когда кончались припасы.",
+   "audio_en": "res://assets/audio/vo/backstory/salty_maggie_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/salty_maggie_regret_ru.mp3"
+  },
+  {
+   "id": "bs_salty_maggie_pride",
+   "type": "backstory",
+   "cast": "salty_maggie",
+   "en": "I learned to preserve food because being sorry did not fill a bowl.",
+   "ru": "Научилась сохранять еду. Одними извинениями миску не наполнить.",
+   "audio_en": "res://assets/audio/vo/backstory/salty_maggie_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/salty_maggie_pride_ru.mp3"
+  },
+  {
+   "id": "bs_salty_maggie_other",
+   "type": "backstory",
+   "cast": "salty_maggie",
+   "en": "Pay the people who do the work. Praise won't keep them standing.",
+   "ru": "Плати тем, кто работает. На похвале долго не простоят.",
+   "audio_en": "res://assets/audio/vo/backstory/salty_maggie_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/salty_maggie_other_ru.mp3"
+  },
+  {
+   "id": "bs_salty_maggie_anecdote",
+   "type": "backstory",
+   "cast": "salty_maggie",
+   "en": "A guard once asked what my salt was worth. I told him to try eating without it.",
+   "ru": "Один караульный спросил, чего стоит моя соль. Я предложила ему поесть без неё.",
+   "audio_en": "res://assets/audio/vo/backstory/salty_maggie_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/salty_maggie_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_bait_nostalgia",
+   "type": "backstory",
+   "cast": "bait",
+   "en": "We sang while hauling nets off the pier. Mostly to keep time.",
+   "ru": "Мы пели, когда тянули сети у пирса. В основном чтобы не сбиться.",
+   "audio_en": "res://assets/audio/vo/backstory/bait_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/bait_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_bait_regret",
+   "type": "backstory",
+   "cast": "bait",
+   "en": "A storm broke the crew's line. I could not hold them.",
+   "ru": "Шторм оборвал трос бригады. Я не удержал людей.",
+   "audio_en": "res://assets/audio/vo/backstory/bait_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/bait_regret_ru.mp3"
+  },
+  {
+   "id": "bs_bait_pride",
+   "type": "backstory",
+   "cast": "bait",
+   "en": "I practice every throw now. It doesn't change what happened.",
+   "ru": "Теперь отрабатываю каждый бросок. Прошлого это не меняет.",
+   "audio_en": "res://assets/audio/vo/backstory/bait_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/bait_pride_ru.mp3"
+  },
+  {
+   "id": "bs_bait_other",
+   "type": "backstory",
+   "cast": "bait",
+   "en": "Don't call a dangerous job easy just because I know how to do it.",
+   "ru": "Не называй опасную работу простой только потому, что я умею её делать.",
+   "audio_en": "res://assets/audio/vo/backstory/bait_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/bait_other_ru.mp3"
+  },
+  {
+   "id": "bs_bait_anecdote",
+   "type": "backstory",
+   "cast": "bait",
+   "en": "People gave me this name because I brought fish back. I would rather they used my own, but I still answer.",
+   "ru": "Так меня прозвали за рыбу, которую я приносил. Хотелось бы слышать своё имя, но на прозвище тоже отвечаю.",
+   "audio_en": "res://assets/audio/vo/backstory/bait_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/bait_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_barnum_nostalgia",
+   "type": "backstory",
+   "cast": "barnum",
+   "en": "I prepared museum specimens. People lowered their voices around a skeleton.",
+   "ru": "Я готовил музейные экспонаты. Возле скелетов люди начинали говорить тише.",
+   "audio_en": "res://assets/audio/vo/backstory/barnum_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/barnum_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_barnum_regret",
+   "type": "backstory",
+   "cast": "barnum",
+   "en": "I borrowed a dodo for an exhibit and never returned it. The museum went dark first.",
+   "ru": "Одолжил дронта для выставки и не вернул. Музей погас раньше.",
+   "audio_en": "res://assets/audio/vo/backstory/barnum_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/barnum_regret_ru.mp3"
+  },
+  {
+   "id": "bs_barnum_pride",
+   "type": "backstory",
+   "cast": "barnum",
+   "en": "Knowing what a thing is can make it less frightening.",
+   "ru": "Когда знаешь, что перед тобой, бояться проще.",
+   "audio_en": "res://assets/audio/vo/backstory/barnum_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/barnum_pride_ru.mp3"
+  },
+  {
+   "id": "bs_barnum_other",
+   "type": "backstory",
+   "cast": "barnum",
+   "en": "My cabinet is for looking. Please stop tasting the specimens.",
+   "ru": "На коллекцию надо смотреть. Пожалуйста, перестаньте пробовать экспонаты на вкус.",
+   "audio_en": "res://assets/audio/vo/backstory/barnum_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/barnum_other_ru.mp3"
+  },
+  {
+   "id": "bs_barnum_anecdote",
+   "type": "backstory",
+   "cast": "barnum",
+   "en": "I charge for admission when I can. Carefully preserved rubbish still takes work.",
+   "ru": "Если могу, беру плату за вход. Заботливо сохранённый хлам тоже требует труда.",
+   "audio_en": "res://assets/audio/vo/backstory/barnum_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/barnum_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_sylvia_nostalgia",
+   "type": "backstory",
+   "cast": "sylvia",
+   "en": "I sang in a church choir before the Silence. We could fill a room without a microphone.",
+   "ru": "До Тишины я пела в церковном хоре. Мы заполняли зал без микрофона.",
+   "audio_en": "res://assets/audio/vo/backstory/sylvia_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/sylvia_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_sylvia_regret",
+   "type": "backstory",
+   "cast": "sylvia",
+   "en": "I told families at the pier that help would come. I had no proof.",
+   "ru": "Сказала семьям на пирсе, что помощь придёт. Доказательств не было.",
+   "audio_en": "res://assets/audio/vo/backstory/sylvia_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/sylvia_regret_ru.mp3"
+  },
+  {
+   "id": "bs_sylvia_pride",
+   "type": "backstory",
+   "cast": "sylvia",
+   "en": "Now I will promise a song. Only that. People deserve to know the difference.",
+   "ru": "Теперь могу обещать песню. Только песню. Люди должны понимать разницу.",
+   "audio_en": "res://assets/audio/vo/backstory/sylvia_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/sylvia_pride_ru.mp3"
+  },
+  {
+   "id": "bs_sylvia_other",
+   "type": "backstory",
+   "cast": "sylvia",
+   "en": "Let me sing without turning it into an announcement.",
+   "ru": "Дайте спеть, не превращая это в объявление.",
+   "audio_en": "res://assets/audio/vo/backstory/sylvia_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/sylvia_other_ru.mp3"
+  },
+  {
+   "id": "bs_sylvia_anecdote",
+   "type": "backstory",
+   "cast": "sylvia",
+   "en": "When someone joins in, I lower my voice. I like hearing that they are still there.",
+   "ru": "Когда подхватывают, пою тише. Хочу слышать, что они ещё рядом.",
+   "audio_en": "res://assets/audio/vo/backstory/sylvia_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/sylvia_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_jonah_nostalgia",
+   "type": "backstory",
+   "cast": "jonah",
+   "en": "I used to drink coffee beside an open Brooklyn window.",
+   "ru": "Раньше я пил кофе у открытого окна в Бруклине.",
+   "audio_en": "res://assets/audio/vo/backstory/jonah_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/jonah_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_jonah_regret",
+   "type": "backstory",
+   "cast": "jonah",
+   "en": "I promised my squad a safe way back. I returned with their tags.",
+   "ru": "Я обещал отделению безопасное возвращение. Вернулся с их жетонами.",
+   "audio_en": "res://assets/audio/vo/backstory/jonah_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/jonah_regret_ru.mp3"
+  },
+  {
+   "id": "bs_jonah_pride",
+   "type": "backstory",
+   "cast": "jonah",
+   "en": "Now I check a route before I promise anything.",
+   "ru": "Теперь проверяю маршрут, прежде чем обещать.",
+   "audio_en": "res://assets/audio/vo/backstory/jonah_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/jonah_pride_ru.mp3"
+  },
+  {
+   "id": "bs_jonah_other",
+   "type": "backstory",
+   "cast": "jonah",
+   "en": "If I ask who is behind you, answer. I am counting people, not making conversation.",
+   "ru": "Если спрашиваю, кто идёт за тобой, отвечай. Я считаю людей, а не поддерживаю беседу.",
+   "audio_en": "res://assets/audio/vo/backstory/jonah_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/jonah_other_ru.mp3"
+  },
+  {
+   "id": "bs_jonah_anecdote",
+   "type": "backstory",
+   "cast": "jonah",
+   "en": "I still clean a friend's boots. He hated doing it. I wish I could complain to him.",
+   "ru": "До сих пор чищу ботинки друга. Он это ненавидел. Хотел бы я ему пожаловаться.",
+   "audio_en": "res://assets/audio/vo/backstory/jonah_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/jonah_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_inez_nostalgia",
+   "type": "backstory",
+   "cast": "inez",
+   "en": "My mother kept the kitchen radio on all day. There was always another voice.",
+   "ru": "У мамы весь день работало кухонное радио. Рядом всегда звучал чужой голос.",
+   "audio_en": "res://assets/audio/vo/backstory/inez_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/inez_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_inez_regret",
+   "type": "backstory",
+   "cast": "inez",
+   "en": "I had papers to get her out. The road closed before we reached the truck.",
+   "ru": "Я достала ей документы на выезд. Дорогу закрыли раньше, чем мы добрались до грузовика.",
+   "audio_en": "res://assets/audio/vo/backstory/inez_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/inez_regret_ru.mp3"
+  },
+  {
+   "id": "bs_inez_pride",
+   "type": "backstory",
+   "cast": "inez",
+   "en": "Now I read every agreement before I let a guard call it routine.",
+   "ru": "Теперь я читаю каждое соглашение, прежде чем караульный назовёт его формальностью.",
+   "audio_en": "res://assets/audio/vo/backstory/inez_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/inez_pride_ru.mp3"
+  },
+  {
+   "id": "bs_inez_other",
+   "type": "backstory",
+   "cast": "inez",
+   "en": "Let me finish talking before somebody reaches for a weapon.",
+   "ru": "Дайте договорить, пока никто не взялся за оружие.",
+   "audio_en": "res://assets/audio/vo/backstory/inez_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/inez_other_ru.mp3"
+  },
+  {
+   "id": "bs_inez_anecdote",
+   "type": "backstory",
+   "cast": "inez",
+   "en": "I once stopped a fight by asking who would wash the bloody floor. Nobody volunteered.",
+   "ru": "Однажды остановила драку вопросом, кто будет смывать кровь с пола. Желающих не оказалось.",
+   "audio_en": "res://assets/audio/vo/backstory/inez_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/inez_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_mara_nostalgia",
+   "type": "backstory",
+   "cast": "mara",
+   "en": "I drove trains out of Stillwell before the Silence. I knew the morning crews by their footsteps.",
+   "ru": "До Тишины я водила поезда со Стиллвелла. Утренние бригады узнавала по шагам.",
+   "audio_en": "res://assets/audio/vo/backstory/mara_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mara_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_mara_regret",
+   "type": "backstory",
+   "cast": "mara",
+   "en": "Reyes and I planned to retire together. He never reached the shelter.",
+   "ru": "Мы с Рейесом собирались вместе уйти на пенсию. Он до убежища не добрался.",
+   "audio_en": "res://assets/audio/vo/backstory/mara_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mara_regret_ru.mp3"
+  },
+  {
+   "id": "bs_mara_pride",
+   "type": "backstory",
+   "cast": "mara",
+   "en": "I can repair a generator. That is something useful I can still do for the living.",
+   "ru": "Генератор я починить могу. Хоть это ещё могу сделать для живых.",
+   "audio_en": "res://assets/audio/vo/backstory/mara_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mara_pride_ru.mp3"
+  },
+  {
+   "id": "bs_mara_other",
+   "type": "backstory",
+   "cast": "mara",
+   "en": "When I say a part is worn, I mean worn. Don't wait for smoke.",
+   "ru": "Говорю, что деталь изношена, значит, изношена. Не надо ждать дыма.",
+   "audio_en": "res://assets/audio/vo/backstory/mara_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mara_other_ru.mp3"
+  },
+  {
+   "id": "bs_mara_anecdote",
+   "type": "backstory",
+   "cast": "mara",
+   "en": "The loudest engine gets my former husband's name. Neither appreciates maintenance advice.",
+   "ru": "Самый шумный двигатель получает имя бывшего мужа. Оба не терпят советов по обслуживанию.",
+   "audio_en": "res://assets/audio/vo/backstory/mara_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mara_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_ruth_nostalgia",
+   "type": "backstory",
+   "cast": "ruth",
+   "en": "I worked hospital nights. A quiet corridor once meant things were going well.",
+   "ru": "Я работала в больнице по ночам. Тихий коридор прежде был добрым знаком.",
+   "audio_en": "res://assets/audio/vo/backstory/ruth_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ruth_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_ruth_regret",
+   "type": "backstory",
+   "cast": "ruth",
+   "en": "I fell asleep beside a patient who needed watching. I remember the exact chair.",
+   "ru": "Однажды уснула у пациента, за которым надо было следить. До сих пор помню тот стул.",
+   "audio_en": "res://assets/audio/vo/backstory/ruth_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ruth_regret_ru.mp3"
+  },
+  {
+   "id": "bs_ruth_pride",
+   "type": "backstory",
+   "cast": "ruth",
+   "en": "I check the sick because somebody has to notice the change.",
+   "ru": "Проверяю больных. Нужно заметить, когда станет хуже.",
+   "audio_en": "res://assets/audio/vo/backstory/ruth_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ruth_pride_ru.mp3"
+  },
+  {
+   "id": "bs_ruth_other",
+   "type": "backstory",
+   "cast": "ruth",
+   "en": "Rest is treatment. It is not a reward for finishing work.",
+   "ru": "Отдых лечит. Это не награда за законченную смену.",
+   "audio_en": "res://assets/audio/vo/backstory/ruth_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ruth_other_ru.mp3"
+  },
+  {
+   "id": "bs_ruth_anecdote",
+   "type": "backstory",
+   "cast": "ruth",
+   "en": "I knit between rounds. If I hand you a scarf, put it on before arguing.",
+   "ru": "Между обходами вяжу. Если дала шарф, сначала надень, потом спорь.",
+   "audio_en": "res://assets/audio/vo/backstory/ruth_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ruth_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_benny_nostalgia",
+   "type": "backstory",
+   "cast": "benny",
+   "en": "My shop sold coffee, groceries and lottery tickets. The bell over the door barely stopped.",
+   "ru": "В лавке были кофе, продукты и лотерейные билеты. Колокольчик почти не умолкал.",
+   "audio_en": "res://assets/audio/vo/backstory/benny_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/benny_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_benny_regret",
+   "type": "backstory",
+   "cast": "benny",
+   "en": "I sold a place on a northbound truck. The food it bought was real. So was the person left behind.",
+   "ru": "Я продал место в грузовике на север. Купленная еда была настоящей. Оставшийся человек тоже.",
+   "audio_en": "res://assets/audio/vo/backstory/benny_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/benny_regret_ru.mp3"
+  },
+  {
+   "id": "bs_benny_pride",
+   "type": "backstory",
+   "cast": "benny",
+   "en": "Now I tell buyers the price before they decide.",
+   "ru": "Теперь называю цену до того, как покупатель решит.",
+   "audio_en": "res://assets/audio/vo/backstory/benny_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/benny_pride_ru.mp3"
+  },
+  {
+   "id": "bs_benny_other",
+   "type": "backstory",
+   "cast": "benny",
+   "en": "Check my weights. I'd rather have an argument than a hungry customer who thinks I cheated.",
+   "ru": "Проверяй весы. Лучше спор, чем голодный человек, уверенный, что я его обманул.",
+   "audio_en": "res://assets/audio/vo/backstory/benny_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/benny_other_ru.mp3"
+  },
+  {
+   "id": "bs_benny_anecdote",
+   "type": "backstory",
+   "cast": "benny",
+   "en": "I kept the shop bell. One day I want a door worth putting it over.",
+   "ru": "Колокольчик сохранил. Хочу однажды повесить его над нормальной дверью.",
+   "audio_en": "res://assets/audio/vo/backstory/benny_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/benny_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_samira_nostalgia",
+   "type": "backstory",
+   "cast": "samira",
+   "en": "My father ate oranges at his workbench. The tools smelled of peel and oil.",
+   "ru": "Отец ел апельсины за верстаком. Инструменты пахли маслом и кожурой.",
+   "audio_en": "res://assets/audio/vo/backstory/samira_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/samira_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_samira_regret",
+   "type": "backstory",
+   "cast": "samira",
+   "en": "We left an engine unfinished. I still know which parts were missing.",
+   "ru": "Один двигатель мы не закончили. Я всё ещё помню, каких деталей не хватало.",
+   "audio_en": "res://assets/audio/vo/backstory/samira_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/samira_regret_ru.mp3"
+  },
+  {
+   "id": "bs_samira_pride",
+   "type": "backstory",
+   "cast": "samira",
+   "en": "If a machine can be repaired, I want the time and tools to do it properly.",
+   "ru": "Если машину можно починить, дайте время и нормальный инструмент.",
+   "audio_en": "res://assets/audio/vo/backstory/samira_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/samira_pride_ru.mp3"
+  },
+  {
+   "id": "bs_samira_other",
+   "type": "backstory",
+   "cast": "samira",
+   "en": "Return what you borrow. The next person may need it to keep a pump running.",
+   "ru": "Возвращайте взятое. Следующему ключ может понадобиться для работающего насоса.",
+   "audio_en": "res://assets/audio/vo/backstory/samira_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/samira_other_ru.mp3"
+  },
+  {
+   "id": "bs_samira_anecdote",
+   "type": "backstory",
+   "cast": "samira",
+   "en": "The drill has a name. That does not mean it is available for adoption.",
+   "ru": "У дрели есть имя. Это не значит, что её можно забрать домой.",
+   "audio_en": "res://assets/audio/vo/backstory/samira_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/samira_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_owen_nostalgia",
+   "type": "backstory",
+   "cast": "owen",
+   "en": "I used to like the sound of parade drums. Now I mostly hear bowls.",
+   "ru": "Раньше любил барабаны на парадах. Теперь чаще слышу миски.",
+   "audio_en": "res://assets/audio/vo/backstory/owen_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/owen_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_owen_regret",
+   "type": "backstory",
+   "cast": "owen",
+   "en": "I once miscounted a child's portion. He didn't complain. That made it worse.",
+   "ru": "Однажды ошибся с детской порцией. Мальчик не пожаловался. От этого было хуже.",
+   "audio_en": "res://assets/audio/vo/backstory/owen_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/owen_regret_ru.mp3"
+  },
+  {
+   "id": "bs_owen_pride",
+   "type": "backstory",
+   "cast": "owen",
+   "en": "I count the food twice because a mistake has a face now.",
+   "ru": "Считаю дважды. У ошибки теперь есть лицо.",
+   "audio_en": "res://assets/audio/vo/backstory/owen_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/owen_pride_ru.mp3"
+  },
+  {
+   "id": "bs_owen_other",
+   "type": "backstory",
+   "cast": "owen",
+   "en": "If the ration is short, say so. Don't make me pretend the bowl is full.",
+   "ru": "Если пайка не хватает, говорите прямо. Не заставляйте делать вид, что миска полна.",
+   "audio_en": "res://assets/audio/vo/backstory/owen_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/owen_other_ru.mp3"
+  },
+  {
+   "id": "bs_owen_anecdote",
+   "type": "backstory",
+   "cast": "owen",
+   "en": "The children call me Bowlman. Let them. It is an honest title.",
+   "ru": "Дети зовут меня Мисочником. Пусть. Честное звание.",
+   "audio_en": "res://assets/audio/vo/backstory/owen_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/owen_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_lila_nostalgia",
+   "type": "backstory",
+   "cast": "lila",
+   "en": "I liked rooftops. You could see how much room there was beyond your block.",
+   "ru": "Любила крыши. Сверху было видно, как много места за пределами квартала.",
+   "audio_en": "res://assets/audio/vo/backstory/lila_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/lila_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_lila_regret",
+   "type": "backstory",
+   "cast": "lila",
+   "en": "Once I froze on a stair while my sister needed help. Another person went down.",
+   "ru": "Однажды застыла на лестнице, когда сестре нужна была помощь. За ней спустился другой человек.",
+   "audio_en": "res://assets/audio/vo/backstory/lila_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/lila_regret_ru.mp3"
+  },
+  {
+   "id": "bs_lila_pride",
+   "type": "backstory",
+   "cast": "lila",
+   "en": "I can work underground. I need people to hear me when a cut feels wrong.",
+   "ru": "Под землёй работать могу. Только слушайте, когда говорю об опасном забое.",
+   "audio_en": "res://assets/audio/vo/backstory/lila_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/lila_pride_ru.mp3"
+  },
+  {
+   "id": "bs_lila_other",
+   "type": "backstory",
+   "cast": "lila",
+   "en": "Fear is information. It is not always an excuse.",
+   "ru": "Страх тоже даёт сведения. Это не всегда оправдание.",
+   "audio_en": "res://assets/audio/vo/backstory/lila_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/lila_other_ru.mp3"
+  },
+  {
+   "id": "bs_lila_anecdote",
+   "type": "backstory",
+   "cast": "lila",
+   "en": "Give me the bunk nearest the platform. I sleep better where I can see the stairs.",
+   "ru": "Дайте койку ближе к платформе. Легче спать, когда видишь лестницу.",
+   "audio_en": "res://assets/audio/vo/backstory/lila_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/lila_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_pete_nostalgia",
+   "type": "backstory",
+   "cast": "pete",
+   "en": "Rain on a fire escape used to help me sleep.",
+   "ru": "Под дождь на пожарной лестнице мне хорошо спалось.",
+   "audio_en": "res://assets/audio/vo/backstory/pete_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/pete_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_pete_regret",
+   "type": "backstory",
+   "cast": "pete",
+   "en": "I kept putting off my mother's roof repair. There was always another job.",
+   "ru": "Всё откладывал ремонт маминой крыши. Всегда находилась другая работа.",
+   "audio_en": "res://assets/audio/vo/backstory/pete_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/pete_regret_ru.mp3"
+  },
+  {
+   "id": "bs_pete_pride",
+   "type": "backstory",
+   "cast": "pete",
+   "en": "Now I mark a leak when I see it. Waiting doesn't make a pipe easier to fix.",
+   "ru": "Теперь отмечаю течь сразу. От ожидания труба лучше не станет.",
+   "audio_en": "res://assets/audio/vo/backstory/pete_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/pete_pride_ru.mp3"
+  },
+  {
+   "id": "bs_pete_other",
+   "type": "backstory",
+   "cast": "pete",
+   "en": "Give me the joint, the pressure and a dry rag. Then ask for a deadline.",
+   "ru": "Покажи стык, давление и сухую тряпку. Потом спрашивай о сроке.",
+   "audio_en": "res://assets/audio/vo/backstory/pete_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/pete_other_ru.mp3"
+  },
+  {
+   "id": "bs_pete_anecdote",
+   "type": "backstory",
+   "cast": "pete",
+   "en": "I name bad leaks so people remember which one they promised to report.",
+   "ru": "Плохим течам даю имена. Так люди помнят, о какой обещали сообщить.",
+   "audio_en": "res://assets/audio/vo/backstory/pete_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/pete_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_june_nostalgia",
+   "type": "backstory",
+   "cast": "june",
+   "en": "I fell asleep to radio voices before the Silence. A stranger could make a room feel less empty.",
+   "ru": "До Тишины я засыпала под радио. С чужим голосом комната казалась менее пустой.",
+   "audio_en": "res://assets/audio/vo/backstory/june_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/june_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_june_regret",
+   "type": "backstory",
+   "cast": "june",
+   "en": "My brother called. I decided to answer later. I still keep the number.",
+   "ru": "Брат позвонил. Я решила ответить позже. Номер до сих пор храню.",
+   "audio_en": "res://assets/audio/vo/backstory/june_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/june_regret_ru.mp3"
+  },
+  {
+   "id": "bs_june_pride",
+   "type": "backstory",
+   "cast": "june",
+   "en": "Now I record unfamiliar calls with the time and the actual words.",
+   "ru": "Теперь записываю незнакомые вызовы. Время и услышанные слова.",
+   "audio_en": "res://assets/audio/vo/backstory/june_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/june_pride_ru.mp3"
+  },
+  {
+   "id": "bs_june_other",
+   "type": "backstory",
+   "cast": "june",
+   "en": "I won't tell you a voice promised rescue if all I heard was static.",
+   "ru": "Если разобрала только помехи, обещаний спасения от меня не услышите.",
+   "audio_en": "res://assets/audio/vo/backstory/june_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/june_other_ru.mp3"
+  },
+  {
+   "id": "bs_june_anecdote",
+   "type": "backstory",
+   "cast": "june",
+   "en": "Sometimes I tune for music. Operators are allowed to want something besides an answer.",
+   "ru": "Иногда ищу музыку. Радистам тоже можно хотеть не только ответов.",
+   "audio_en": "res://assets/audio/vo/backstory/june_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/june_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_hal_nostalgia",
+   "type": "backstory",
+   "cast": "hal",
+   "en": "I drove a night bus. Most passengers wanted silence and a way home.",
+   "ru": "Водил ночной автобус. Пассажирам обычно нужны были тишина и дорога домой.",
+   "audio_en": "res://assets/audio/vo/backstory/hal_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/hal_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_hal_regret",
+   "type": "backstory",
+   "cast": "hal",
+   "en": "My wife asked me to change shifts. I kept saying soon. I don't know where she is now.",
+   "ru": "Жена просила сменить график. Всё отвечал: скоро. Теперь не знаю, где она.",
+   "audio_en": "res://assets/audio/vo/backstory/hal_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/hal_regret_ru.mp3"
+  },
+  {
+   "id": "bs_hal_pride",
+   "type": "backstory",
+   "cast": "hal",
+   "en": "I can cover nights, but being used to them doesn't make me tireless.",
+   "ru": "Ночами работать могу. Привычка не делает меня неутомимым.",
+   "audio_en": "res://assets/audio/vo/backstory/hal_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/hal_pride_ru.mp3"
+  },
+  {
+   "id": "bs_hal_other",
+   "type": "backstory",
+   "cast": "hal",
+   "en": "If I miss a gauge reading, tell me to sit down.",
+   "ru": "Пропустил показание прибора, прикажи сесть.",
+   "audio_en": "res://assets/audio/vo/backstory/hal_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/hal_other_ru.mp3"
+  },
+  {
+   "id": "bs_hal_anecdote",
+   "type": "backstory",
+   "cast": "hal",
+   "en": "I make tea strong enough to discourage casual conversation. It rarely works.",
+   "ru": "Чай завариваю такой, чтобы отбить охоту болтать. Обычно не помогает.",
+   "audio_en": "res://assets/audio/vo/backstory/hal_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/hal_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_nora_nostalgia",
+   "type": "backstory",
+   "cast": "nora",
+   "en": "My father taught me to watch the water before it changed.",
+   "ru": "Отец учил смотреть на воду до того, как она изменится.",
+   "audio_en": "res://assets/audio/vo/backstory/nora_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/nora_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_nora_regret",
+   "type": "backstory",
+   "cast": "nora",
+   "en": "I used to laugh when he checked the wind before leaving home.",
+   "ru": "Я смеялась, когда он проверял ветер перед выходом.",
+   "audio_en": "res://assets/audio/vo/backstory/nora_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/nora_regret_ru.mp3"
+  },
+  {
+   "id": "bs_nora_pride",
+   "type": "backstory",
+   "cast": "nora",
+   "en": "Now I report damp, salt and unfamiliar smells. A warning still needs checking.",
+   "ru": "Теперь сообщаю о сырости, соли и незнакомых запахах. Любое предупреждение ещё надо проверить.",
+   "audio_en": "res://assets/audio/vo/backstory/nora_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/nora_pride_ru.mp3"
+  },
+  {
+   "id": "bs_nora_other",
+   "type": "backstory",
+   "cast": "nora",
+   "en": "Don't call it a gift. It is practice, and I can be wrong.",
+   "ru": "Не называйте это даром. Это навык. Я тоже ошибаюсь.",
+   "audio_en": "res://assets/audio/vo/backstory/nora_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/nora_other_ru.mp3"
+  },
+  {
+   "id": "bs_nora_anecdote",
+   "type": "backstory",
+   "cast": "nora",
+   "en": "If I ask you to smell a wall, do it before making the joke.",
+   "ru": "Прошу понюхать стену, сначала понюхайте. Потом шутите.",
+   "audio_en": "res://assets/audio/vo/backstory/nora_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/nora_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_vic_nostalgia",
+   "type": "backstory",
+   "cast": "vic",
+   "en": "My dad took me through scrapyards and told me what each piece used to do.",
+   "ru": "Отец водил меня по свалкам и объяснял, для чего служила каждая деталь.",
+   "audio_en": "res://assets/audio/vo/backstory/vic_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/vic_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_vic_regret",
+   "type": "backstory",
+   "cast": "vic",
+   "en": "When we fled, I carried food instead of his wooden toolbox. It was the right choice. I still miss the box.",
+   "ru": "Когда уходили, взял еду вместо его деревянного ящика. Выбор правильный. По ящику всё равно скучаю.",
+   "audio_en": "res://assets/audio/vo/backstory/vic_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/vic_regret_ru.mp3"
+  },
+  {
+   "id": "bs_vic_pride",
+   "type": "backstory",
+   "cast": "vic",
+   "en": "I keep salvage labeled because somebody will need the part in a hurry.",
+   "ru": "Подписываю находки. Нужную деталь обычно ищут в спешке.",
+   "audio_en": "res://assets/audio/vo/backstory/vic_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/vic_pride_ru.mp3"
+  },
+  {
+   "id": "bs_vic_other",
+   "type": "backstory",
+   "cast": "vic",
+   "en": "Ask before taking it. Finding useful scrap is work.",
+   "ru": "Прежде чем брать, спросите. Найти полезный лом тоже работа.",
+   "audio_en": "res://assets/audio/vo/backstory/vic_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/vic_other_ru.mp3"
+  },
+  {
+   "id": "bs_vic_anecdote",
+   "type": "backstory",
+   "cast": "vic",
+   "en": "Yes, the pile looks like rubbish. So did the pump before somebody built it.",
+   "ru": "Да, куча похожа на мусор. Насос до сборки тоже был на него похож.",
+   "audio_en": "res://assets/audio/vo/backstory/vic_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/vic_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_ada_nostalgia",
+   "type": "backstory",
+   "cast": "ada",
+   "en": "I once had a room with a door that locked. That is what I miss.",
+   "ru": "Раньше у меня была комната с запирающейся дверью. По ней и скучаю.",
+   "audio_en": "res://assets/audio/vo/backstory/ada_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ada_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_ada_regret",
+   "type": "backstory",
+   "cast": "ada",
+   "en": "I told my sister I'd never share a wall again. I owe her an apology.",
+   "ru": "Говорила сестре, что больше ни с кем не разделю стену. Должна ей извиниться.",
+   "audio_en": "res://assets/audio/vo/backstory/ada_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ada_regret_ru.mp3"
+  },
+  {
+   "id": "bs_ada_pride",
+   "type": "backstory",
+   "cast": "ada",
+   "en": "I can sew curtains if we find cloth. A bunk should not mean being watched all night.",
+   "ru": "Если найдётся ткань, сошью занавески. Койка не должна означать чужой взгляд всю ночь.",
+   "audio_en": "res://assets/audio/vo/backstory/ada_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ada_pride_ru.mp3"
+  },
+  {
+   "id": "bs_ada_other",
+   "type": "backstory",
+   "cast": "ada",
+   "en": "Privacy won't repair a filter. It can still make living here bearable.",
+   "ru": "Уединение не чинит фильтры. Но делает жизнь здесь терпимее.",
+   "audio_en": "res://assets/audio/vo/backstory/ada_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ada_other_ru.mp3"
+  },
+  {
+   "id": "bs_ada_anecdote",
+   "type": "backstory",
+   "cast": "ada",
+   "en": "Mine will have little trains on it. I am allowed one useless improvement.",
+   "ru": "На моей занавеске будут поезда. Одно бесполезное украшение я могу себе позволить.",
+   "audio_en": "res://assets/audio/vo/backstory/ada_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ada_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_rob_nostalgia",
+   "type": "backstory",
+   "cast": "rob",
+   "en": "Factory work had a whistle that told you when to stop. I didn't listen enough.",
+   "ru": "На заводе был свисток конца смены. Я слишком редко его слушал.",
+   "audio_en": "res://assets/audio/vo/backstory/rob_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/rob_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_rob_regret",
+   "type": "backstory",
+   "cast": "rob",
+   "en": "I first held my daughter after finishing overtime. I remember how small she felt.",
+   "ru": "Первый раз взял дочь на руки после сверхурочной работы. Помню, какая она была маленькая.",
+   "audio_en": "res://assets/audio/vo/backstory/rob_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/rob_regret_ru.mp3"
+  },
+  {
+   "id": "bs_rob_pride",
+   "type": "backstory",
+   "cast": "rob",
+   "en": "I can finish a hard shift. I also need somebody to tell me when finishing has become dangerous.",
+   "ru": "Тяжёлую смену выдержу. Но нужно говорить, когда работа становится опасной.",
+   "audio_en": "res://assets/audio/vo/backstory/rob_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/rob_pride_ru.mp3"
+  },
+  {
+   "id": "bs_rob_other",
+   "type": "backstory",
+   "cast": "rob",
+   "en": "Don't mistake staying at the machine for having nowhere else to go.",
+   "ru": "То, что я не отхожу от станка, не значит, что мне больше некуда идти.",
+   "audio_en": "res://assets/audio/vo/backstory/rob_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/rob_other_ru.mp3"
+  },
+  {
+   "id": "bs_rob_anecdote",
+   "type": "backstory",
+   "cast": "rob",
+   "en": "If the replacement crew is ready, make me put the tools down.",
+   "ru": "Если сменщик пришёл, заставь меня положить инструмент.",
+   "audio_en": "res://assets/audio/vo/backstory/rob_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/rob_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_tess_nostalgia",
+   "type": "backstory",
+   "cast": "tess",
+   "en": "Our little choir had folding chairs and a piano nobody could tune.",
+   "ru": "В нашем маленьком хоре были складные стулья и расстроенное пианино.",
+   "audio_en": "res://assets/audio/vo/backstory/tess_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/tess_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_tess_regret",
+   "type": "backstory",
+   "cast": "tess",
+   "en": "When a crowd panicked, I froze. Knowing the hymns didn't make me brave.",
+   "ru": "Когда толпа запаниковала, я застыла. Знание молитв не сделало меня смелее.",
+   "audio_en": "res://assets/audio/vo/backstory/tess_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/tess_regret_ru.mp3"
+  },
+  {
+   "id": "bs_tess_pride",
+   "type": "backstory",
+   "cast": "tess",
+   "en": "I found I could start one song. A few people joined me.",
+   "ru": "Смогла начать песню. Несколько человек подхватили.",
+   "audio_en": "res://assets/audio/vo/backstory/tess_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/tess_pride_ru.mp3"
+  },
+  {
+   "id": "bs_tess_other",
+   "type": "backstory",
+   "cast": "tess",
+   "en": "It doesn't cure fear. It gives people something to do together while they are afraid.",
+   "ru": "Страх она не лечит. Просто даёт испуганным людям общее дело.",
+   "audio_en": "res://assets/audio/vo/backstory/tess_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/tess_other_ru.mp3"
+  },
+  {
+   "id": "bs_tess_anecdote",
+   "type": "backstory",
+   "cast": "tess",
+   "en": "You don't have to believe what I believe to know the next verse.",
+   "ru": "Чтобы знать следующий куплет, необязательно верить в то же, что и я.",
+   "audio_en": "res://assets/audio/vo/backstory/tess_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/tess_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_paul_nostalgia",
+   "type": "backstory",
+   "cast": "paul",
+   "en": "I drove the Brighton line. I still remember the stations in order.",
+   "ru": "Водил по Брайтонской линии. Остановки до сих пор помню по порядку.",
+   "audio_en": "res://assets/audio/vo/backstory/paul_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/paul_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_paul_regret",
+   "type": "backstory",
+   "cast": "paul",
+   "en": "A rail failed on a run I should have finished earlier. I keep trying to calculate a better departure.",
+   "ru": "На одном рейсе лопнул рельс. Я должен был закончить раньше. Всё пытаюсь рассчитать другой момент отправления.",
+   "audio_en": "res://assets/audio/vo/backstory/paul_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/paul_regret_ru.mp3"
+  },
+  {
+   "id": "bs_paul_pride",
+   "type": "backstory",
+   "cast": "paul",
+   "en": "Memory helps me find a route. It doesn't tell me which roof has fallen since.",
+   "ru": "Память помогает найти путь. Но не скажет, где с тех пор рухнул потолок.",
+   "audio_en": "res://assets/audio/vo/backstory/paul_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/paul_pride_ru.mp3"
+  },
+  {
+   "id": "bs_paul_other",
+   "type": "backstory",
+   "cast": "paul",
+   "en": "Send somebody to check before you send families through.",
+   "ru": "Проверьте маршрут до того, как поведёте семьи.",
+   "audio_en": "res://assets/audio/vo/backstory/paul_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/paul_other_ru.mp3"
+  },
+  {
+   "id": "bs_paul_anecdote",
+   "type": "backstory",
+   "cast": "paul",
+   "en": "Sometimes I call the stops out loud. If you remember one, say it with me.",
+   "ru": "Иногда называю остановки вслух. Если помнишь следующую, скажи вместе со мной.",
+   "audio_en": "res://assets/audio/vo/backstory/paul_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/paul_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_leo_nostalgia",
+   "type": "backstory",
+   "cast": "leo",
+   "en": "I miss school bells. They used to tell me when work was over.",
+   "ru": "Скучаю по школьным звонкам. Они говорили, когда работа закончилась.",
+   "audio_en": "res://assets/audio/vo/backstory/leo_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/leo_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_leo_regret",
+   "type": "backstory",
+   "cast": "leo",
+   "en": "My teacher promised to show me welding. We never had that lesson.",
+   "ru": "Учитель обещал показать сварку. До этого урока мы не дошли.",
+   "audio_en": "res://assets/audio/vo/backstory/leo_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/leo_regret_ru.mp3"
+  },
+  {
+   "id": "bs_leo_pride",
+   "type": "backstory",
+   "cast": "leo",
+   "en": "I watch the mechanics because I want to learn properly, not just fit into a small gap.",
+   "ru": "Смотрю на механиков. Хочу научиться как следует, а не просто пролезать в тесную щель.",
+   "audio_en": "res://assets/audio/vo/backstory/leo_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/leo_pride_ru.mp3"
+  },
+  {
+   "id": "bs_leo_other",
+   "type": "backstory",
+   "cast": "leo",
+   "en": "Being the smallest person here isn't a reason to give me the most dangerous job.",
+   "ru": "То, что я здесь самый маленький, не причина отдавать мне самую опасную работу.",
+   "audio_en": "res://assets/audio/vo/backstory/leo_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/leo_other_ru.mp3"
+  },
+  {
+   "id": "bs_leo_anecdote",
+   "type": "backstory",
+   "cast": "leo",
+   "en": "The wrench is too big. I would like time to grow into it.",
+   "ru": "Ключ мне велик. Хотелось бы успеть до него дорасти.",
+   "audio_en": "res://assets/audio/vo/backstory/leo_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/leo_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_fran_nostalgia",
+   "type": "backstory",
+   "cast": "fran",
+   "en": "I carried messages around the docks. Six languages and nobody spoke quietly.",
+   "ru": "Бегала с поручениями по докам. Шесть языков, и ни на одном не говорили тихо.",
+   "audio_en": "res://assets/audio/vo/backstory/fran_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/fran_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_fran_regret",
+   "type": "backstory",
+   "cast": "fran",
+   "en": "I promised my mother to stay out of trouble. That promise needs a better lawyer.",
+   "ru": "Обещала маме не влипать в неприятности. Этому обещанию нужен хороший адвокат.",
+   "audio_en": "res://assets/audio/vo/backstory/fran_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/fran_regret_ru.mp3"
+  },
+  {
+   "id": "bs_fran_pride",
+   "type": "backstory",
+   "cast": "fran",
+   "en": "I know how cargo gets through checkpoints. A route is useful only while people can use it.",
+   "ru": "Знаю, как грузы проходят посты. Маршрут полезен, пока им могут пользоваться люди.",
+   "audio_en": "res://assets/audio/vo/backstory/fran_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/fran_pride_ru.mp3"
+  },
+  {
+   "id": "bs_fran_other",
+   "type": "backstory",
+   "cast": "fran",
+   "en": "If you sell the route to a guard, tell the people still walking it.",
+   "ru": "Продали путь караульному, предупредите тех, кто по нему ещё идёт.",
+   "audio_en": "res://assets/audio/vo/backstory/fran_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/fran_other_ru.mp3"
+  },
+  {
+   "id": "bs_fran_anecdote",
+   "type": "backstory",
+   "cast": "fran",
+   "en": "I once hid medicine inside a damaged accordion. The guards were grateful when I stopped playing.",
+   "ru": "Однажды спрятала лекарства в сломанном аккордеоне. Караул был благодарен, когда я перестала играть.",
+   "audio_en": "res://assets/audio/vo/backstory/fran_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/fran_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_ellis_nostalgia",
+   "type": "backstory",
+   "cast": "ellis",
+   "en": "I remember church bells and knowing where I should be on a Sunday.",
+   "ru": "Помню церковный звон и уверенность, куда идти в воскресенье.",
+   "audio_en": "res://assets/audio/vo/backstory/ellis_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ellis_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_ellis_regret",
+   "type": "backstory",
+   "cast": "ellis",
+   "en": "When a frightened crowd reached the chapel, I locked the doors. I still cannot separate caution from cowardice.",
+   "ru": "Когда к часовне прибежала толпа, я запер двери. До сих пор не знаю, где там осторожность, а где трусость.",
+   "audio_en": "res://assets/audio/vo/backstory/ellis_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ellis_regret_ru.mp3"
+  },
+  {
+   "id": "bs_ellis_pride",
+   "type": "backstory",
+   "cast": "ellis",
+   "en": "I make sure the dead have names when we bury them.",
+   "ru": "Слежу, чтобы при погребении у умерших оставались имена.",
+   "audio_en": "res://assets/audio/vo/backstory/ellis_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ellis_pride_ru.mp3"
+  },
+  {
+   "id": "bs_ellis_other",
+   "type": "backstory",
+   "cast": "ellis",
+   "en": "I speak for the Synod. You can refuse the sermon and still ask me for help.",
+   "ru": "Я говорю от Синода. Можно отказаться от проповеди и всё равно попросить помощи.",
+   "audio_en": "res://assets/audio/vo/backstory/ellis_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ellis_other_ru.mp3"
+  },
+  {
+   "id": "bs_ellis_anecdote",
+   "type": "backstory",
+   "cast": "ellis",
+   "en": "The hymnal is held together with wire. The people don't have to be.",
+   "ru": "Псалтырь держится на проволоке. С людьми так обходиться не надо.",
+   "audio_en": "res://assets/audio/vo/backstory/ellis_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ellis_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_ann_nostalgia",
+   "type": "backstory",
+   "cast": "ann",
+   "en": "Saturday mornings smelled of oranges and wet cardboard. Benny shouted the prices and I kept the change honest.",
+   "ru": "По субботам пахло апельсинами и мокрым картоном. Бенни выкрикивал цены, а я следила, чтобы сдача была честной.",
+   "audio_en": "res://assets/audio/vo/backstory/ann_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ann_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_ann_regret",
+   "type": "backstory",
+   "cast": "ann",
+   "en": "I gave my seat on the last truck to an old woman. I never asked her name. Some nights that is all I think about.",
+   "ru": "Я уступила место в последнем грузовике старушке. Даже имени её не спросила. Бывают ночи, когда я думаю только об этом.",
+   "audio_en": "res://assets/audio/vo/backstory/ann_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ann_regret_ru.mp3"
+  },
+  {
+   "id": "bs_ann_pride",
+   "type": "backstory",
+   "cast": "ann",
+   "en": "Low ceilings still close my throat. I fixed the pump in the crawlway anyway.",
+   "ru": "От низких потолков у меня до сих пор перехватывает горло. Насос в лазе я всё равно починила.",
+   "audio_en": "res://assets/audio/vo/backstory/ann_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ann_pride_ru.mp3"
+  },
+  {
+   "id": "bs_ann_other",
+   "type": "backstory",
+   "cast": "ann",
+   "en": "If you send me somewhere tight, give me a lamp and a reason. I will go.",
+   "ru": "Если посылаешь меня в тесноту, дай лампу и причину. Я пойду.",
+   "audio_en": "res://assets/audio/vo/backstory/ann_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ann_other_ru.mp3"
+  },
+  {
+   "id": "bs_ann_anecdote",
+   "type": "backstory",
+   "cast": "ann",
+   "en": "I keep dried orange peel in a paper bag. People think it is medicine. I let them.",
+   "ru": "Я храню сушёные апельсиновые корки в бумажном пакете. Все думают, что это лекарство. Я не спорю.",
+   "audio_en": "res://assets/audio/vo/backstory/ann_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/ann_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_chris_nostalgia",
+   "type": "backstory",
+   "cast": "chris",
+   "en": "The parade ground at six, fog off the river, forty recruits pretending they were awake.",
+   "ru": "Плац в шесть утра, туман с реки и сорок новобранцев, которые делают вид, что проснулись.",
+   "audio_en": "res://assets/audio/vo/backstory/chris_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/chris_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_chris_regret",
+   "type": "backstory",
+   "cast": "chris",
+   "en": "I taught kids to march in step. Nobody taught me what to tell their mothers.",
+   "ru": "Я учил мальчишек ходить в ногу. Никто не научил меня, что говорить их матерям.",
+   "audio_en": "res://assets/audio/vo/backstory/chris_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/chris_regret_ru.mp3"
+  },
+  {
+   "id": "bs_chris_pride",
+   "type": "backstory",
+   "cast": "chris",
+   "en": "I check every bunk on this platform at dawn. Nobody has frozen in one yet.",
+   "ru": "Каждую койку на платформе я проверяю на рассвете. Пока никто в них не замёрз.",
+   "audio_en": "res://assets/audio/vo/backstory/chris_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/chris_pride_ru.mp3"
+  },
+  {
+   "id": "bs_chris_other",
+   "type": "backstory",
+   "cast": "chris",
+   "en": "Give me an order I can repeat to the line. If I cannot repeat it, they will not follow it.",
+   "ru": "Дай мне приказ, который я смогу повторить строю. Если я не могу его повторить, его не выполнят.",
+   "audio_en": "res://assets/audio/vo/backstory/chris_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/chris_other_ru.mp3"
+  },
+  {
+   "id": "bs_chris_anecdote",
+   "type": "backstory",
+   "cast": "chris",
+   "en": "I kept the mouthpiece from my bugle. No bugle. I just like knowing I could still call everyone in.",
+   "ru": "Мундштук от горна я сохранил. Самого горна нет. Просто приятно знать, что я ещё мог бы всех созвать.",
+   "audio_en": "res://assets/audio/vo/backstory/chris_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/chris_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_drew_nostalgia",
+   "type": "backstory",
+   "cast": "drew",
+   "en": "Streetball on 18th after a double shift. Some nights I lost on purpose so the little kids kept playing.",
+   "ru": "Стритбол на 18-й после двойной смены. Иногда я поддавался, чтобы малышня не бросала игру.",
+   "audio_en": "res://assets/audio/vo/backstory/drew_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/drew_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_drew_regret",
+   "type": "backstory",
+   "cast": "drew",
+   "en": "I told her I would be back before dark. I was three stations away when the dark came and stayed.",
+   "ru": "Я сказал ей, что вернусь до темноты. Темнота застала меня в трёх станциях от дома и так и не ушла.",
+   "audio_en": "res://assets/audio/vo/backstory/drew_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/drew_regret_ru.mp3"
+  },
+  {
+   "id": "bs_drew_pride",
+   "type": "backstory",
+   "cast": "drew",
+   "en": "Nobody gets a message across the tunnels faster. I still run every route twice in my head.",
+   "ru": "Никто не донесёт весть через туннели быстрее меня. Каждый маршрут я по-прежнему пробегаю в голове дважды.",
+   "audio_en": "res://assets/audio/vo/backstory/drew_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/drew_pride_ru.mp3"
+  },
+  {
+   "id": "bs_drew_other",
+   "type": "backstory",
+   "cast": "drew",
+   "en": "If it goes bad at the door, put me there. Just do not ask me to talk to them.",
+   "ru": "Если у двери станет жарко, ставь туда меня. Только не проси с ними разговаривать.",
+   "audio_en": "res://assets/audio/vo/backstory/drew_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/drew_other_ru.mp3"
+  },
+  {
+   "id": "bs_drew_anecdote",
+   "type": "backstory",
+   "cast": "drew",
+   "en": "These shoes have no grip left. I have slipped on every stair in this station and I am still not throwing them out.",
+   "ru": "На этих кроссовках не осталось протектора. Я поскользнулся на каждой лестнице станции и всё равно их не выброшу.",
+   "audio_en": "res://assets/audio/vo/backstory/drew_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/drew_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_kim_nostalgia",
+   "type": "backstory",
+   "cast": "kim",
+   "en": "A full cistern hums. On night shifts I used to fall asleep to that sound.",
+   "ru": "Полная цистерна гудит. На ночных сменах я засыпала под этот звук.",
+   "audio_en": "res://assets/audio/vo/backstory/kim_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/kim_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_kim_regret",
+   "type": "backstory",
+   "cast": "kim",
+   "en": "I learned every valve so my brother would be proud. He left before I could show him.",
+   "ru": "Я выучила каждый вентиль, чтобы брат мной гордился. Он ушёл раньше, чем я успела ему показать.",
+   "audio_en": "res://assets/audio/vo/backstory/kim_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/kim_regret_ru.mp3"
+  },
+  {
+   "id": "bs_kim_pride",
+   "type": "backstory",
+   "cast": "kim",
+   "en": "I boil, I filter, I patch. Half the coughing on this platform stops at my tap.",
+   "ru": "Кипячу, фильтрую, латаю. Половина кашля на этой платформе заканчивается у моего крана.",
+   "audio_en": "res://assets/audio/vo/backstory/kim_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/kim_pride_ru.mp3"
+  },
+  {
+   "id": "bs_kim_other",
+   "type": "backstory",
+   "cast": "kim",
+   "en": "Tell people to wash their hands. They listen to you. They roll their eyes at me.",
+   "ru": "Скажи людям мыть руки. Тебя они слушают, а на меня только закатывают глаза.",
+   "audio_en": "res://assets/audio/vo/backstory/kim_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/kim_other_ru.mp3"
+  },
+  {
+   "id": "bs_kim_anecdote",
+   "type": "backstory",
+   "cast": "kim",
+   "en": "I carry a brass valve key everywhere. Twice it opened a stuck door. Once I tapped it on a pipe and the shouting next door went quiet.",
+   "ru": "Латунный ключ от вентиля всегда при мне. Дважды он открыл заклинившую дверь. А однажды я постучала им по трубе, и ругань за стенкой сразу стихла.",
+   "audio_en": "res://assets/audio/vo/backstory/kim_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/kim_anecdote_ru.mp3"
+  },
+  {
+   "id": "bs_mina_nostalgia",
+   "type": "backstory",
+   "cast": "mina",
+   "en": "My grandmother's plot smelled of tomato leaves. Rub one between your fingers and summer stays on your hands.",
+   "ru": "Бабушкин огород пах листьями помидоров. Потрёшь лист пальцами, и лето остаётся на руках.",
+   "audio_en": "res://assets/audio/vo/backstory/mina_nostalgia_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mina_nostalgia_ru.mp3"
+  },
+  {
+   "id": "bs_mina_regret",
+   "type": "backstory",
+   "cast": "mina",
+   "en": "I ate the last apple we kept for seed. I was hungry for one evening. We could have had trees.",
+   "ru": "Я съела последнее яблоко, отложенное на семена. Голодна была всего один вечер. А могли бы вырасти деревья.",
+   "audio_en": "res://assets/audio/vo/backstory/mina_regret_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mina_regret_ru.mp3"
+  },
+  {
+   "id": "bs_mina_pride",
+   "type": "backstory",
+   "cast": "mina",
+   "en": "The first bean that sprouted under our lamps is in this can. I wired those lamps myself.",
+   "ru": "Первая фасоль, проросшая под нашими лампами, лежит в этой банке. Лампы я подключала сама.",
+   "audio_en": "res://assets/audio/vo/backstory/mina_pride_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mina_pride_ru.mp3"
+  },
+  {
+   "id": "bs_mina_other",
+   "type": "backstory",
+   "cast": "mina",
+   "en": "Light, water, patience. Give me two of them and I will fake the third.",
+   "ru": "Свет, вода, терпение. Дай мне два из трёх, а третье я как-нибудь изображу.",
+   "audio_en": "res://assets/audio/vo/backstory/mina_other_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mina_other_ru.mp3"
+  },
+  {
+   "id": "bs_mina_anecdote",
+   "type": "backstory",
+   "cast": "mina",
+   "en": "I talk to the seedlings. A neighbour laughed at me until his row came up last.",
+   "ru": "Я разговариваю с рассадой. Один сосед смеялся надо мной, пока его грядка не взошла последней.",
+   "audio_en": "res://assets/audio/vo/backstory/mina_anecdote_en.mp3",
+   "audio_ru": "res://assets/audio/vo/backstory/mina_anecdote_ru.mp3"
+  }
+ ]
+}

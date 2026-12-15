@@ -3,6 +3,7 @@
   "events": [
     {
       "id": "queens_expedition",
+      "category": "danger",
       "min_week": 6,
       "banner": "expedition",
       "title": {"ru": "Экспедиция в Квинс", "en": "Expedition to Queens"},
@@ -42,6 +43,7 @@
     },
     {
       "id": "garden_mold",
+      "category": "danger",
       "min_week": 6,
       "banner": "cough",
       "requires_room": "hydroponics",
@@ -82,6 +84,7 @@
     },
     {
       "id": "moles_vents",
+      "category": "danger",
       "min_week": 6,
       "banner": "moles",
       "title": {"ru": "Кроты в вентиляции", "en": "Moles in the Vents"},
@@ -122,6 +125,7 @@
     },
     {
       "id": "generator_sabotage",
+      "category": "danger",
       "min_week": 6,
       "banner": "brownout",
       "requires_room": "generator",
@@ -163,6 +167,7 @@
     },
     {
       "id": "showtime_betting",
+      "category": "general",
       "min_week": 6,
       "banner": "showtime",
       "title": {"ru": "Крысиные бега «Шоутайма»", "en": "Showtime rat races"},
