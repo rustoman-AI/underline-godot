@@ -8,6 +8,7 @@ What the copy gets before the Web preset is exported:
   - RU voice: left out of the main pack and exported as ru_voice.pck, which sim/web_voice.gd fetches only when the
     player picks RU. Until it is mounted, RU lines show as text.
   - Files no code or data reaches (DROP): removed.
+  - Backstory page voices (DESKTOP_VOICE): removed to keep the download small; the pages still read as text.
 Output: index.html, .js, .wasm, index.pck and ru_voice.pck in --out (default build/web_slim).
 """
 
@@ -57,6 +58,9 @@ DROP = [
     "assets/props/generator/prop_generator_fuel_drums.webp",
 ]
 
+# Voice heard on desktop only.
+DESKTOP_VOICE = "assets/audio/vo/backstory"
+
 RU_VOICE = re.compile(r"_ru\.(ogg|mp3)$")
 
 
@@ -87,6 +91,7 @@ def drop_unused(work):
                 gone += os.path.getsize(path)
                 os.remove(path)
     log("dropped %d unused files, %.1f MB" % (len(DROP), gone / 2**20))
+    shutil.rmtree(os.path.join(work, DESKTOP_VOICE), ignore_errors=True)
 
 
 def slim_textures(work):
