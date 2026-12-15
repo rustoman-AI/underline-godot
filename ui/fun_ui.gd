@@ -43,6 +43,7 @@ static func show_emergencies(st) -> void:
 	hint.add_theme_color_override("font_color", Color("ff9b8a") if advice == "hold" else Color("e8c77a"))
 	hint.set_meta("lever_advice", advice)
 	st.card_body.add_child(hint)
+	st._show_voice("lever", advice if advice != "" else "none", "body", hint.text)
 
 	var debts := FunEmergencies.unresolved_debts(st.game)
 	if not debts.is_empty():

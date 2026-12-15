@@ -11,7 +11,7 @@ Ten events, two for each of the five stations nearest Coney by tunnel hops. Each
   - `outpost`: the station is yours
   - `border`: it is not yours and touches your line
 - They show with fun mode on and off alike. The station contact is the only gate.
-- The events are not voiced.
+- Each card is read by the event narrator in EN and RU.
 - Gate: `sim/check_neighbor_events.gd`, in the default `tools/check.ps1` set. It checks:
   - the stations really are the five nearest
   - the shape, banners, EN and RU text, «ты» and no dashes
