@@ -8287,21 +8287,16 @@ func _tick_radio(delta := 0.0) -> void:
 	if NarrativeDirector.enabled(game) and not game.flags.has("narrative_factions"):
 		return
 	# A news bulletin, when one is due, takes the week's radio slot.
-	if game.has_radio_room() and not _radio_blocked():
-		var bulletin := Radio.news(game)
-		if not bulletin.is_empty():
-			game.radio_week = game.week
-			_play_radio(bulletin)
-			return
-	if Settings.radio_mode == "live":
+	var bulletin: Dictionary = Radio.news(game) if game.has_radio_room() else {}
+	if Settings.radio_mode == "live" and bulletin.is_empty():
 		_tick_radio_live(delta)
 		return
 	if not game.has_radio_room():
 		return
-	if game.week - game.radio_week < 1 or _radio_blocked():
+	if (bulletin.is_empty() and game.week - game.radio_week < 1) or _radio_blocked():
 		return
 	game.radio_week = game.week
-	_play_radio(Radio.next(_threat()))
+	_play_radio(Radio.next(_threat()) if bulletin.is_empty() else bulletin)
 
 
 ## Something the radio must not talk over: a card, the station view, the guide, a voice, or the last item still up.
