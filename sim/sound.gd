@@ -235,7 +235,8 @@ static func drain() -> void:
 
 
 ## Every file a cue may play.
-const CATEGORY_CUES := ["event_danger", "event_politics", "event_neighbor", "event_good"]
+## Every cue event_cue can return.
+const CATEGORY_CUES := ["event_danger", "event_politics", "event_neighbor", "event_good", "event_open"]
 
 
 ## The stinger for an event's "category" field (docs/sfx/event_categories.md). General events, and any

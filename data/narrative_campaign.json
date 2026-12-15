@@ -3,6 +3,7 @@
   "events": [
     {
       "id": "narrative_silence",
+      "category": "general",
       "title": {
         "en": "Eleven Seconds Over Brooklyn",
         "ru": "Одиннадцать секунд над Бруклином"
@@ -29,6 +30,7 @@
     },
     {
       "id": "narrative_neighbors",
+      "category": "neighbor",
       "title": {
         "en": "Chalk Map on the Cable Drum",
         "ru": "Меловая карта на барабане"
@@ -55,6 +57,7 @@
     },
     {
       "id": "narrative_gate_call",
+      "category": "general",
       "title": {
         "en": "A Voice on the Dead Wire",
         "ru": "Голос в мёртвом проводе"
@@ -110,6 +113,7 @@
     },
     {
       "id": "origin_p1_air",
+      "category": "general",
       "title": {
         "en": "Soot in the Intake",
         "ru": "Сажа в воздуховоде"
@@ -136,6 +140,7 @@
     },
     {
       "id": "origin_p2_food_bunks",
+      "category": "general",
       "title": {
         "en": "Clean Air and Cold Concrete",
         "ru": "Чистый воздух и ледяной бетон"
@@ -162,6 +167,7 @@
     },
     {
       "id": "origin_p3_workshop",
+      "category": "general",
       "title": {
         "en": "Behind the Traction Locker",
         "ru": "Находка за тяговым шкафом"
@@ -188,6 +194,7 @@
     },
     {
       "id": "origin_p4_gate_radio",
+      "category": "general",
       "title": {
         "en": "Sparks on the Coney Gate",
         "ru": "Искры на воротах Кони"

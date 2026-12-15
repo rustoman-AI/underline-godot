@@ -148,3 +148,10 @@ have their own; general plays the plain event-open sound.
 | moles_vents | danger | data/events_checks.json | Moles in the Vents |
 | generator_sabotage | danger | data/events_checks.json | Generator Sabotage |
 | showtime_betting | general | data/events_checks.json | Showtime rat races |
+| narrative_silence | general | data/narrative_campaign.json | Eleven Seconds Over Brooklyn |
+| narrative_neighbors | neighbor | data/narrative_campaign.json | Chalk Map on the Cable Drum |
+| narrative_gate_call | general | data/narrative_campaign.json | A Voice on the Dead Wire |
+| origin_p1_air | general | data/narrative_campaign.json | Soot in the Intake |
+| origin_p2_food_bunks | general | data/narrative_campaign.json | Clean Air and Cold Concrete |
+| origin_p3_workshop | general | data/narrative_campaign.json | Behind the Traction Locker |
+| origin_p4_gate_radio | general | data/narrative_campaign.json | Sparks on the Coney Gate |
