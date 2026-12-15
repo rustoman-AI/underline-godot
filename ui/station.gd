@@ -18428,11 +18428,25 @@ class Yard extends Control:
 	const CREW_BEAT := 1.1
 	const CREW_BOB := 0.022
 	const CREW_LEAN := 0.1
-	## Warm rim on working figures: colour, screen px out from the silhouette, and the silhouette's cap in px.
-	const RIM := Color(1.0, 0.74, 0.4, 0.55)
-	const RIM_PX := 1.6
+	## Every figure has a thin warm rim so it reads against the plates; a working one gets a brighter, warmer and
+	## slightly wider rim so it still stands out from the idle ones. Colour, and screen px out from the silhouette.
+	const RIM_IDLE := Color(1.0, 0.8, 0.52, 0.6)
+	const RIM_IDLE_PX := 1.0
+	const RIM_WORK := Color(1.0, 0.62, 0.18, 0.95)
+	const RIM_WORK_PX := 1.6
+	## The silhouette the rim is drawn from, at most this many px tall.
 	const RIM_H := 240
 	var rim_cache := {}
+	## The outline behind a figure.
+	func _draw_rim(sprite: Texture2D, dest: Rect2, working: bool) -> void:
+		var rim := _rim_tex(sprite)
+		if rim == null:
+			return
+		var step := (RIM_WORK_PX if working else RIM_IDLE_PX) / maxf(zoom, 0.01)
+		for k in 8:
+			var off := Vector2.from_angle(TAU * float(k) / 8.0) * step
+			draw_texture_rect(rim, Rect2(dest.position + off, dest.size), false, RIM_WORK if working else RIM_IDLE)
+
 	const SCAFFOLD := "res://assets/construction/scaffold.webp"
 	var glow := {}
 	var more_hits: Array = []
@@ -20569,6 +20583,8 @@ class Yard extends Control:
 			dest.size.x = -dest.size.x
 		var shade := 0.36 + fmod(_id_hash(id), 5.0) * 0.02
 		var tint := Color(clampf(shade * 1.75, 0.6, 0.78), clampf(shade * 1.5, 0.52, 0.66), clampf(shade * 1.2, 0.42, 0.54)).lerp(Color.WHITE, fig_tint_mix)
+		## Walking and standing are the idle kinds; every other animation is a job.
+		_draw_rim(tex, dest, kind != "walk" and kind != "stand")
 		draw_texture_rect(tex, dest, false, tint)
 
 	## Walks the platform from one end to the other and back, stopping for a while at each end. Position and frame
@@ -21394,13 +21410,7 @@ class Yard extends Control:
 			clampf(shade * 1.2, 0.42, 0.54))
 		if soft_figs.has(sprite):
 			tint = tint.lerp(Color.WHITE, fig_tint_mix)
-		if working:
-			var rim := _rim_tex(sprite)
-			if rim != null:
-				var step := RIM_PX / maxf(zoom, 0.01)
-				for k in 8:
-					var off := Vector2.from_angle(TAU * float(k) / 8.0) * step
-					draw_texture_rect(rim, Rect2(dest.position + off, dest.size), false, RIM)
+		_draw_rim(sprite, dest, working)
 		draw_texture_rect(sprite, dest, false, tint)
 		if tipped:
 			draw_set_transform(pan, 0.0, Vector2(zoom, zoom))
