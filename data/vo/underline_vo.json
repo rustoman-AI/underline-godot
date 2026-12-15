@@ -358,8 +358,7 @@
       "en": "I carried messages around the docks. Six languages and nobody spoke quietly.\n\nI promised my mother to stay out of trouble. That promise needs a better lawyer.\n\nI know how cargo gets through checkpoints. A route is useful only while people can use it.\n\nIf you sell the route to a guard, tell the people still walking it.\n\nI once hid medicine inside a damaged accordion. The guards were grateful when I stopped playing.",
       "audio_en": "res://assets/audio/vo/fran_story_en.ogg",
       "ru": "Бегала с поручениями по докам. Шесть языков, и ни на одном не говорили тихо.\n\nОбещала маме не влипать в неприятности. Этому обещанию нужен хороший адвокат.\n\nЗнаю, как грузы проходят посты. Маршрут полезен, пока им могут пользоваться люди.\n\nПродали путь караульному, предупредите тех, кто по нему ещё идёт.\n\nОднажды спрятала лекарства в сломанном аккордеоне. Караул был благодарен, когда я перестала играть.",
-      "audio_ru": "res://assets/audio/vo/fran_story_ru.ogg",
-      "recording_stale": true
+      "audio_ru": "res://assets/audio/vo/fran_story_ru.ogg"
     },
     {
       "id": "radio_news_001",

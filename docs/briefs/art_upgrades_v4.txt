@@ -1,0 +1,60 @@
+ART BRIEF FOR ANTIGRAVITY: ROOM UPGRADE PLATES v4, THE UPGRADE MUST BE VISIBLE. Local only, nothing is published, do not install into assets/.
+
+======== PASTE FROM HERE ========
+
+You are redrawing 12 upgrade plates for a 2D side-view game (Underline: a metro station after the world went quiet, ink and muted colour, dusty, warm lamp light, grey concrete). In game each room is a 1024x640 plate shown small (as small as 204x128 pixels) with 1 to 3 pixel-art people standing in front of it, drawn by the game on top of your image. When a room is upgraded the game swaps its plate for the upgrade plate. In v3 these 12 plates came out almost the same as the room they upgrade: a player cannot see the upgrade. This round fixes only that.
+
+WHICH PLATES, AND WHY
+We measured the mean pixel difference (0 to 255, whole image, RGB) between the base room and the approved v3 pick. The plates below sit at or under 18; the typical plate is 18 to 21. (This number also contains re-drawing noise, so even 15 means "almost nothing was added".) Workshop t1 and meeting hall t1 measure above 18, but the v3 review flagged both as hard to see at game size, so they are included.
+
+  plate                    upgrade id        diff   reference image (the CURRENT approved pick, edit this)
+  listening_post t2        dead_drop          8.2   incoming-art/rooms_v3/room_listening_post_t2_take1.png
+  infirmary t1             quarantine_ward   14.3   incoming-art/rooms_v3/room_infirmary_t1_take1.png
+  quarters t1              bunks             14.5   incoming-art/rooms_v3/room_quarters_t1_take1.png
+  hydroponics t1           grow_lamps        15.4   incoming-art/rooms_v3/room_hydroponics_t1_take1.png
+  listening_post t1        pipe_taps         15.6   incoming-art/rooms_v3/room_listening_post_t1_take2.png
+  generator t1             dynamo            16.3   incoming-art/rooms_v3/room_generator_t1_take3.png
+  quarters t2              family            16.7   incoming-art/rooms_v3/room_quarters_t2_take3.png
+  hydroponics t2           mushroom_beds     17.3   incoming-art/rooms_v3/room_hydroponics_t2_take3.png
+  radio t1                 antenna           17.5   incoming-art/rooms_v3/room_radio_t1_take2.png
+  workshop t1              drill_heads       18.9   incoming-art/rooms_v3/room_workshop_t1_take1.png   (included on review)
+  meeting_hall t1          loudspeakers      21.0   incoming-art/rooms_v3/room_meeting_hall_t1_take3.png  (included on review)
+  (generator t2, air filter t1/t2, workshop t2 measured 20 to 21 and read fine; leave them.)
+
+The reference is the approved v3 pick, NOT the base room: keep its camera, wall, palette, lamps and every prop it already has, and ADD the change below on top, large enough to read at 204x128. Quarters t2 also keeps the bunks of t1; hydroponics t2 keeps the lamps of t1; listening post t2 keeps the pipe taps of t1.
+
+WHAT MUST BE VISIBLE (the change, by upgrade id)
+  quarters t1, bunks: triple-stacked bunks along the wall, three tiers of cots with blankets, a ladder at one end.
+  quarters t2, family: curtained partitions between sleeping areas, a crib, children's drawings pinned to the wall (shapes only, no readable marks), a toy on the floor.
+  workshop t1, drill_heads: a rack on the wall holding a row of large drill heads and spare bits, a heavier drill press on the bench with a second chuck, bits laid out on a tin tray.
+  hydroponics t1, grow_lamps: a full row of bright grow lamps along the whole shelf, denser, greener plants under them.
+  hydroponics t2, mushroom_beds: dark trays of pale mushrooms on the lower shelves, under the greens, clearly a second kind of crop.
+  generator t1, dynamo: a hand-crank dynamo with a big flywheel and belt next to the boiler, copper windings showing, thick cables running to a junction box.
+  radio t1, antenna: a tall mast bracketed to the wall with guy wires and a cable run into the rack, a second small dish.
+  infirmary t1, quarantine_ward: plastic sheeting hung as a screen, a second bed behind it, a red tape cross on the curtain.
+  meeting_hall t1, loudspeakers: horn speakers fixed on the walls, a cable run along the ceiling, a microphone on a stand by the lectern.
+  listening_post t1, pipe_taps: copper taps clamped on the pipes with listening tubes running to a headset on a hook.
+  listening_post t2, dead_drop: a loose wall brick pulled half out, a small lockbox in the gap, chalk marks around it (marks only, no letters).
+
+RULES (same as v3)
+1. Whole image, 1024x640, same camera, perspective, floor line and composition as the reference. Return the whole picture, not a patch, no masks, no cut-outs, no layers.
+2. No text, letters, numbers, signs with writing, logos, flags, symbols or UI. Chalk and drawings are shapes only.
+3. No people, no faces, no figures of any kind. The game draws the people.
+4. Figure zone: the wall behind where people stand (roughly 30% to 62% of image height, about 14% of image width around the standing positions in the reference) stays DARK AND PLAIN. Put the new things above that band, below it, or at the sides of the room, never behind the standing people. A person standing in front must still read as a bright figure on a calm wall.
+5. FORBIDDEN: god rays, light shafts, volumetric beams, coloured haze, fog, smoke, steam, glow clouds, bloom, lens flare, coloured floor reflections or light pools, any colour wash over the room, new dominant colours, clean or shiny surfaces (everything is scrap, weld, tape, rust, grime), changes to the room's shell.
+6. The room stays dim, dusty and warm-brown and grey. Do not brighten the whole picture to make the change read; make the new objects themselves clear in shape and a little lighter or warmer than what is around them.
+7. Three takes per plate, take1, take2, take3, the same layout, differing only in how strong or how drawn the new objects are.
+
+CHECK BEFORE YOU HAND IT IN
+For each take, compute the mean absolute pixel difference between the take and its reference (both 1024x640 RGB). Target at least 24 and not more than 40 (below 24 the change is still too small; above 40 you have redrawn the room). Script:
+   from PIL import Image; import numpy as np
+   a=np.asarray(Image.open(REF).convert('RGB'),float); b=np.asarray(Image.open(TAKE).convert('RGB'),float)
+   print(np.abs(a-b).mean())
+Also look at it at 204x128: the new object must still be recognisable as that object.
+
+DELIVERABLES
+Folder incoming-art/rooms_v4/
+   room_<room>_t<tier>_take1.png, _take2.png, _take3.png     (36 files, 1024x640)
+   compare_<room>_t<tier>.png: one sheet per plate, 5 panels in a row at equal size, labelled: BASE ROOM | V3 PICK | TAKE 1 | TAKE 2 | TAKE 3
+   checks.txt: for each file, the difference number from the script above and a one line note of what was added.
+Do not install anything into assets/. The project lead measures the takes in game and picks one per plate.

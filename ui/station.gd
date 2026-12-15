@@ -454,6 +454,7 @@ var vo_dossier := ""
 var vo_story_progress := 0.0
 ## The backstory page last read aloud, so a redraw of the dossier does not restart it.
 var vo_page := ""
+var dossier_person := ""
 var audience_key := ""
 var audience_heard := false
 var dawn_heard := ""
@@ -8420,6 +8421,14 @@ func _tick_voice() -> void:
 		_finish_story(person_id)
 		if _dossier_open():
 			_show_dossier(person_id)
+	if WebVoice.finished:
+		WebVoice.finished = false
+		if _dossier_open() and dossier_person != "" and game.people.has(dossier_person):
+			var keep := vo_page
+			vo_page = ""
+			_show_dossier(dossier_person)
+			if WebVoice.backstory_state() == "failed":
+				vo_page = keep
 	_drain_cues()
 	FunUI.tick_voice(self)
 	if radio_bars != null:
@@ -14676,10 +14685,63 @@ func _read_page(lore_id: String, section: String) -> void:
 	var row := Voice.line(id)
 	if shot_mode or row.is_empty() or Voice.text(row) != Lore.text(lore_id, section):
 		return
+	# Web: the readings come in a pack fetched the first time a page opens; until then, and if it fails, text only.
+	WebVoice.want_backstory(self)
 	Voice.play(row, "")
 
 
+## What a person says when clicked: one short line by job and mood, in the voice of their sex or age. Sick comes
+## before hungry, angry, working and idle. A line is never repeated back to back in its state, and nobody speaks
+## again within BARK_PERSON_MS, or anyone within BARK_ANY_MS, or over a story, radio line or other speech.
+const BARK_ANY_MS := 1500
+const BARK_PERSON_MS := 8000
+var bark_at := 0
+var bark_people := {}
+var bark_turn := {}
+
+
+func _bark_state(person: Dictionary) -> String:
+	if int(person.get("sick", 0)) > 0:
+		return "sick"
+	if game.food_buffer_weeks() < 1.0:
+		return "hungry"
+	if int(person.get("mood", 0)) < 0 or int(game.discontent) >= 70:
+		return "angry"
+	var id := str(person.get("id", ""))
+	for room in game.rooms:
+		if room.staff.has(id) and not bool(room.offline):
+			return "working"
+	if not game.dig.is_empty() and game.dig.workers.has(id):
+		return "working"
+	if not game.build.is_empty() and game.build.workers.has(id):
+		return "working"
+	return "idle"
+
+
+func _bark(person_id: String) -> void:
+	var person: Dictionary = game.people.get(person_id, {})
+	var now := Time.get_ticks_msec()
+	if person.is_empty() or shot_mode or Voice.playing() or now - bark_at < BARK_ANY_MS:
+		return
+	if now - int(bark_people.get(person_id, -BARK_PERSON_MS)) < BARK_PERSON_MS:
+		return
+	var who := "y" if game._is_child(person) else ("f" if game.sex_of(person) == "f" else "m")
+	var state := _bark_state(person)
+	# Six lines a state, taken in turn from a start that depends on the person, so two clicks never give the same one.
+	var key := "%s_%s" % [state, who]
+	var turn := int(bark_turn.get(key, 0))
+	bark_turn[key] = turn + 1
+	var n := (turn + absi(person_id.hash())) % 6 + 1
+	var row := Voice.line("bark_%s_%d_%s" % [state, n, who])
+	if row.is_empty():
+		return
+	if Voice.play(row, _resident_name(person)) > 0.0:
+		bark_at = now
+		bark_people[person_id] = now
+
+
 func _show_dossier(person_id: String) -> void:
+	dossier_person = person_id
 	if not game.people.has(person_id):
 		return
 	if not _claim(ModalDeck.AMBIENT, "dossier", _show_dossier.bind(person_id)):
@@ -14717,6 +14779,10 @@ func _show_dossier(person_id: String) -> void:
 		_heading(str(Lore.TITLES[dossier_tab]))
 		_placeholder(Lore.text(lore_id, dossier_tab), "Not written yet.")
 		_read_page(lore_id, dossier_tab)
+		if WebVoice.backstory_state() == "loading":
+			var wait := _label(Copy.t("Loading voice…"), 13)
+			wait.modulate = Color(1, 1, 1, 0.6)
+			card_body.add_child(wait)
 	elif person.has("dossier"):
 		_section("Look", _dossier_line(person, "look"))
 		_section("Bio", _dossier_line(person, "bio"))
@@ -18463,10 +18529,10 @@ class Yard extends Control:
 	const CREW_LEAN := 0.1
 	## Every figure has a thin warm rim so it reads against the plates; a working one gets a brighter, warmer and
 	## slightly wider rim so it still stands out from the idle ones. Colour, and screen px out from the silhouette.
-	const RIM_IDLE := Color(1.0, 0.8, 0.52, 0.6)
-	const RIM_IDLE_PX := 1.0
-	const RIM_WORK := Color(1.0, 0.62, 0.18, 0.95)
-	const RIM_WORK_PX := 1.6
+	const RIM_IDLE := Color(0.82, 0.8, 0.76, 0.26)
+	const RIM_IDLE_PX := 0.8
+	const RIM_WORK := Color(1.0, 0.62, 0.18, 0.8)
+	const RIM_WORK_PX := 1.0
 	## The silhouette the rim is drawn from, at most this many px tall.
 	const RIM_H := 240
 	var rim_cache := {}
@@ -18483,6 +18549,8 @@ class Yard extends Control:
 	const SCAFFOLD := "res://assets/construction/scaffold.webp"
 	var glow := {}
 	var more_hits: Array = []
+	## Screen rectangles of the figures drawn this frame, newest last: {id, rect}. A tap on one makes the person speak.
+	var fig_hits: Array = []
 	## "?" discs next to room signs: {rect, type, uid} in screen space.
 	var help_hits: Array = []
 	var art_aspect := 1.6
@@ -18944,6 +19012,11 @@ class Yard extends Control:
 				pending_level = -1
 				station._open_people_for(str(mark.filter))
 				return
+		for i in range(fig_hits.size() - 1, -1, -1):
+			if fig_hits[i].rect.has_point(screen):
+				pending_level = -1
+				station._bark(str(fig_hits[i].id))
+				return
 		var hit: Dictionary = _hit(screen)
 		if hit.is_empty():
 			pending_level = -1
@@ -19072,6 +19145,7 @@ class Yard extends Control:
 			living.begin_frame(life_t)
 		_poll_clear_burst()
 		more_hits.clear()
+		fig_hits.clear()
 		help_hits.clear()
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.06, 0.07))
 		draw_set_transform(pan, 0.0, Vector2(zoom, zoom))
@@ -19247,14 +19321,14 @@ class Yard extends Control:
 			room = station.game._room(str(spot.room))
 			room_type = str(room.type)
 		if kind == "hidden":
-			_blit_fill(cell_rock, rect)
+			_blit_fill(cell_rock, rect, true)
 			var shade := 0.5
 			if living != null and living.enabled():
 				shade = living.frontier_alpha(level, cell, kind)
 			draw_rect(rect, Color(0, 0, 0, shade))
 			_draw_rough(rect, level * 6 + cell, 0.7)
 		elif kind == "undug":
-			_blit_fill(cell_rock, rect)
+			_blit_fill(cell_rock, rect, true)
 			var shade := 0.3
 			if living != null and living.enabled():
 				shade = living.frontier_alpha(level, cell, kind)
@@ -19369,7 +19443,9 @@ class Yard extends Control:
 		var n := (salt * 131 + i * 17) % 997
 		return float(n)
 
-	func _blit_fill(texture: Texture2D, rect: Rect2) -> void:
+	## jitter: the tile row of a cell is mirrored or shifted sideways, chosen from the cell's own position, so
+	## neighbouring cells do not show the same pattern and nothing changes between frames or saves.
+	func _blit_fill(texture: Texture2D, rect: Rect2, jitter := false) -> void:
 		if texture == null:
 			_paint_rock(rect, 1)
 			return
@@ -19378,16 +19454,26 @@ class Yard extends Control:
 		if tile.x < 2.0 or tile.y < 2.0:
 			draw_texture_rect(texture, rect, false)
 			return
+		var mirror := false
+		var shift := 0.0
+		if jitter:
+			var h := absi(hash(Vector2i(roundi(rect.position.x), roundi(rect.position.y))))
+			mirror = h % 2 == 1
+			shift = float((h / 2) % 1000) / 1000.0 * tile.x
 		var y := rect.position.y
 		while y < rect.end.y - 0.5:
-			var x := rect.position.x
+			var x := rect.position.x - shift
 			while x < rect.end.x - 0.5:
 				var dest := Rect2(x, y, tile.x, tile.y)
 				var cut := dest.intersection(rect)
 				if cut.size.x > 0.5 and cut.size.y > 0.5:
 					var src_pos := (cut.position - dest.position) / scale
 					var src_size := cut.size / scale
-					draw_texture_rect_region(texture, cut, Rect2(src_pos, src_size))
+					if mirror:
+						src_pos.x = (dest.end.x - cut.end.x) / scale
+						draw_texture_rect_region(texture, Rect2(cut.end.x, cut.position.y, -cut.size.x, cut.size.y), Rect2(src_pos, src_size))
+					else:
+						draw_texture_rect_region(texture, cut, Rect2(src_pos, src_size))
 				x += tile.x
 			y += tile.y
 
@@ -19785,7 +19871,7 @@ class Yard extends Control:
 			target = _ghost(type, art.get(type, null))
 			workers = station.game.build.get("workers", [])
 		else:
-			_blit_fill(cell_rock, rect)
+			_blit_fill(cell_rock, rect, true)
 			draw_rect(rect, Color(0, 0, 0, 0.2))
 			_draw_cracks(rect, level * 6 + cell, 5, Color(0.02, 0.015, 0.01, 0.85), maxf(1.5, rect.size.y * 0.01))
 			target = _ghost("#dug", cell_dug)
@@ -20619,6 +20705,7 @@ class Yard extends Control:
 		## Walking and standing are the idle kinds; every other animation is a job.
 		_draw_rim(tex, dest, kind != "walk" and kind != "stand")
 		draw_texture_rect(tex, dest, false, tint)
+		fig_hits.append({"id": id, "rect": Rect2(pan + dest.abs().position * zoom, dest.abs().size * zoom)})
 
 	## Walks the platform from one end to the other and back, stopping for a while at each end. Position and frame
 	## come from the clock, so nothing is stored. Reduce motion stands him still on a neutral frame.
@@ -21426,6 +21513,7 @@ class Yard extends Control:
 		var fitted := _pose_size(sprite, cell_h) * scale
 		fitted.y *= 1.0 + breath
 		_draw_shadow(Vector2(cx, foot_y), fitted.x * 0.42, fitted.y * 0.035)
+		fig_hits.append({"id": id, "rect": Rect2(pan + Vector2(cx - fitted.x * 0.5, foot_y - fitted.y) * zoom, fitted * zoom)})
 		var tipped := lean != 0.0
 		if tipped:
 			var world := Transform2D(0.0, Vector2(zoom, zoom), 0.0, pan)

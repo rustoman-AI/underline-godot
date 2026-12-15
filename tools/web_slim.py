@@ -8,7 +8,8 @@ What the copy gets before the Web preset is exported:
   - RU voice: left out of the main pack and exported as ru_voice.pck, which sim/web_voice.gd fetches only when the
     player picks RU. Until it is mounted, RU lines show as text.
   - Files no code or data reaches (DROP): removed.
-  - Backstory page voices (DESKTOP_VOICE): removed to keep the download small; the pages still read as text.
+  - Backstory page voices: left out of the main pack and exported as backstory_en.pck and backstory_ru.pck, which
+    sim/web_voice.gd fetches the first time a backstory page is opened. They are not part of the first download.
 Output: index.html, .js, .wasm, index.pck and ru_voice.pck in --out (default build/web_slim).
 """
 
@@ -58,8 +59,9 @@ DROP = [
     "assets/props/generator/prop_generator_fuel_drums.webp",
 ]
 
-# Voice heard on desktop only.
-DESKTOP_VOICE = "assets/audio/vo/backstory"
+BACKSTORY_DIR = "assets/audio/vo/backstory"
+# Export preset name and the file it writes, for each pack fetched on demand.
+PACKS = [("Web RU voice", "ru_voice.pck"), ("Web backstory EN", "backstory_en.pck"), ("Web backstory RU", "backstory_ru.pck")]
 
 RU_VOICE = re.compile(r"_ru\.(ogg|mp3)$")
 
@@ -91,7 +93,6 @@ def drop_unused(work):
                 gone += os.path.getsize(path)
                 os.remove(path)
     log("dropped %d unused files, %.1f MB" % (len(DROP), gone / 2**20))
-    shutil.rmtree(os.path.join(work, DESKTOP_VOICE), ignore_errors=True)
 
 
 def slim_textures(work):
@@ -146,31 +147,42 @@ def ru_voice_files(work):
         if "_originals" in dirpath:
             continue
         for name in files:
-            if RU_VOICE.search(name):
-                out.append("res://" + os.path.relpath(os.path.join(dirpath, name), work).replace(os.sep, "/"))
+            rel = os.path.relpath(os.path.join(dirpath, name), work).replace(os.sep, "/")
+            if RU_VOICE.search(name) and not rel.startswith(BACKSTORY_DIR + "/"):
+                out.append("res://" + rel)
     return sorted(out)
 
 
-def write_presets(work, ru_files):
+def backstory_files(work, lang):
+    out = []
+    for name in sorted(os.listdir(os.path.join(work, BACKSTORY_DIR))):
+        if name.endswith(("_%s.mp3" % lang, "_%s.ogg" % lang)):
+            out.append("res://%s/%s" % (BACKSTORY_DIR, name))
+    return out
+
+
+def write_presets(work, packs):
     path = os.path.join(work, "export_presets.cfg")
     text = open(path, encoding="utf-8").read()
     m = re.search(r'\[preset\.(\d+)\]\n\nname="Web"\n.*?(?=\n\[preset\.\d+\]\n|\Z)', text, re.S)
     if not m:
         sys.exit("no Web preset in export_presets.cfg")
     block = m.group(0)
-    ru_pattern = "%s/*_ru.ogg, %s/*_ru.mp3" % (VOICE_DIR, VOICE_DIR)
-    web = re.sub(r'(?m)^exclude_filter="(.*)"$', lambda x: 'exclude_filter="%s, %s"' % (x.group(1), ru_pattern), block, count=1)
+    # The main pack leaves out every RU line and every backstory reading; each pack below carries its own set.
+    left_out = "%s/*_ru.ogg, %s/*_ru.mp3, %s/*" % (VOICE_DIR, VOICE_DIR, BACKSTORY_DIR)
+    web = re.sub(r'(?m)^exclude_filter="(.*)"$', lambda x: 'exclude_filter="%s, %s"' % (x.group(1), left_out), block, count=1)
     text = text.replace(block, web)
-    last = max(int(x) for x in re.findall(r"\[preset\.(\d+)\]", text))
-    pack = block.replace("[preset.%s]" % m.group(1), "[preset.%d]" % (last + 1), 1)
-    pack = pack.replace("[preset.%s.options]" % m.group(1), "[preset.%d.options]" % (last + 1), 1)
-    pack = pack.replace('name="Web"', 'name="Web RU voice"', 1)
-    pack = re.sub(r'(?m)^export_filter=".*"$', 'export_filter="resources"', pack, count=1)
-    files = ", ".join('"%s"' % f for f in ru_files)
-    pack = re.sub(r'(?m)^(export_filter="resources")$', r'\1\nexport_files=PackedStringArray(%s)' % files.replace("\\", "\\\\"), pack, count=1)
-    text = text.rstrip("\n") + "\n\n" + pack + "\n"
+    for name, files_list in packs:
+        last = max(int(x) for x in re.findall(r"\[preset\.(\d+)\]", text))
+        pack = block.replace("[preset.%s]" % m.group(1), "[preset.%d]" % (last + 1), 1)
+        pack = pack.replace("[preset.%s.options]" % m.group(1), "[preset.%d.options]" % (last + 1), 1)
+        pack = pack.replace('name="Web"', 'name="%s"' % name, 1)
+        pack = re.sub(r'(?m)^export_filter=".*"$', 'export_filter="resources"', pack, count=1)
+        files = ", ".join('"%s"' % f for f in files_list)
+        pack = re.sub(r'(?m)^(export_filter="resources")$', r'\1\nexport_files=PackedStringArray(%s)' % files.replace("\\", "\\\\"), pack, count=1)
+        text = text.rstrip("\n") + "\n\n" + pack + "\n"
+        log("presets: '%s' packs %d files" % (name, len(files_list)))
     open(path, "w", encoding="utf-8", newline="\n").write(text)
-    log("presets: Web leaves out %d RU voice files; 'Web RU voice' packs them" % len(ru_files))
 
 
 def godot(work, *args, timeout=3600):
@@ -196,11 +208,12 @@ def export(work, out):
     if code != 0 or not os.path.exists(os.path.join(out, "index.pck")):
         print(text[-4000:])
         sys.exit("Web export failed")
-    log("export RU voice pack")
-    code, text = godot(work, "--export-pack", "Web RU voice", os.path.join(out, "ru_voice.pck"))
-    if code != 0 or not os.path.exists(os.path.join(out, "ru_voice.pck")):
-        print(text[-4000:])
-        sys.exit("RU voice pack export failed")
+    for preset, pack_name in PACKS:
+        log("export %s" % pack_name)
+        code, text = godot(work, "--export-pack", preset, os.path.join(out, pack_name))
+        if code != 0 or not os.path.exists(os.path.join(out, pack_name)):
+            print(text[-4000:])
+            sys.exit("%s export failed" % pack_name)
 
 
 def report(out):
@@ -211,12 +224,14 @@ def report(out):
         raw = os.path.getsize(path)
         gz = len(gzip.compress(open(path, "rb").read(), 6)) if name.endswith((".wasm", ".js", ".html", ".pck")) else raw
         log("%-28s %10.1f %10.1f" % (name, raw / 2**20, gz / 2**20))
-        if name == "ru_voice.pck":
-            total["ru"] += gz / 2**20
+        if name == "ru_voice.pck" or name == "backstory_ru.pck":
+            total["ru"] += gz / 2**20 if name == "ru_voice.pck" else 0.0
+        elif name == "backstory_en.pck":
+            pass
         else:
             total["en"] += gz / 2**20
             total["ru"] += gz / 2**20
-    log("download, EN player: %.1f MB; RU player: %.1f MB (gzip over the wire)" % (total["en"], total["ru"]))
+    log("first download, EN player: %.1f MB; RU player: %.1f MB (gzip over the wire); backstory packs load on first use" % (total["en"], total["ru"]))
 
 
 def main():
@@ -230,7 +245,7 @@ def main():
         drop_unused(a.work)
         slim_textures(a.work)
         slim_voice(a.work, os.path.join(os.path.dirname(a.work), "voice_cache"))
-        write_presets(a.work, ru_voice_files(a.work))
+        write_presets(a.work, [("Web RU voice", ru_voice_files(a.work)), ("Web backstory EN", backstory_files(a.work, "en")), ("Web backstory RU", backstory_files(a.work, "ru"))])
         export(a.work, a.out)
     report(a.out)
 
