@@ -126,6 +126,8 @@ func _shown(game: Game, row: Dictionary) -> String:
 				bad.append("%s: no ending %s" % [row.id, part])
 				return "<missing>"
 			return Copy.t(str(ENDINGS[part]))
+		"lever":
+			return _copy_key(row, "fun.lever.advice_" + id, "lever advice")
 		"law":
 			return _copy_key(row, "law.line_text." + id, "law line")
 		"mandate":

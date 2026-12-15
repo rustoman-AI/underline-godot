@@ -126,3 +126,12 @@ Benny's RU story kept dropping its last sentence. Per owner decision it now has 
 Flagged now: 2 lines, the Jay St rumor (Whisper false alarm, left by decision) and Fran's story (left for now). [flagged.md](flagged.md), [flagged_reel.mp3](flagged_reel.mp3).
 
 Also in this step, from the merge review: the effect hints on choice labels ("(Papers +1)", "(truth fragment)") are back in EN and RU on 33 labels, with the new wording kept, and Leo is again the speaker of the knock events.
+
+## Second run, 14 December 2026
+
+Lines that were new or had no take after the full run: 171 takes (EN and RU), listed in [new_run.tsv](new_run.tsv). This covers the neighbor, pool, story and leader event cards, the EN lines that were still silent, and the emergency card's four advice lines (kind `lever`).
+
+- Same casting and model as the full run; all 171 pass the local Whisper check (the Jay St rumor EN needed "Jay Street" spelled out for the take).
+- Nobody has listened to them.
+- Loudness: these are at -23 LUFS; the earlier event takes are at about -21 LUFS.
+- Not voiced: achievements (no narrator text), and 13 follow-up cards that the game cannot reach.
