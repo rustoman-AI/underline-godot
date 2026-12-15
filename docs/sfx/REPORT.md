@@ -59,3 +59,25 @@ Three takes each of calm, tension and game over. None clearly beats the current 
 | game over | 7.3; 20.2, 14.0, 9.3 | takes 1 and 2 are mostly silence |
 
 The best take of each is in [music_candidates.mp3](music_candidates.mp3) (20 s each: calm, tension, game over) in case your ear disagrees.
+
+# Crowd murmur and event stingers
+
+## Crowd loops
+
+[listen_walla.mp3](listen_walla.mp3): room loop with the crowd, one beep, the room loop alone (what plays today), two beeps.
+Order: meeting hall 1, 2, 3, then platform 1, 2, 3.
+
+| Room | Level | Heard from | Take | Level wobble (dB) |
+|------|-------|------------|------|-------------------|
+| meeting hall | 1, 2, 3 | 1, 2, 3+ crew | 2, 1, 1 | 3.4, 1.2, 0.9 |
+| platform | 1, 2, 3 | 1-3, 4-8, 9+ crew and waiting residents | 2, 2, 3 | 0.7, 0.9, 0.4 |
+
+All six pass the room-loop seam checks. A local speech-to-text pass found no words in any take.
+
+## Event stingers
+
+[listen_event_stingers.mp3](listen_event_stingers.mp3): category stinger, one beep, the generic event-open sound, two beeps.
+Order: danger, politics, neighbor, good news. Takes 1, 1, 2, 2, level-matched to the generic one.
+Events have no category field, so the game goes by event id (`Sound.EVENT_CUES`); unlisted events keep the generic sound.
+
+Picked by measurement only; nobody has listened to them.

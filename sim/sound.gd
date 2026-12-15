@@ -21,6 +21,10 @@ const CUES := {
 	"map_click": "res://assets/audio/map_click.ogg",
 	"event_open": "res://assets/audio/event_open.ogg",
 	"emergency": "res://assets/audio/emergency.ogg",
+	"event_danger": "res://assets/audio/event_danger.ogg",
+	"event_politics": "res://assets/audio/event_politics.ogg",
+	"event_neighbor": "res://assets/audio/event_neighbor.ogg",
+	"event_good": "res://assets/audio/event_good.ogg",
 	"achievement": "res://assets/audio/achievement.ogg",
 }
 const AMBIENT := "res://assets/audio/ambient.ogg"
@@ -28,6 +32,11 @@ const MENU_TONE := "res://assets/audio/menu_tone.ogg"
 const DRIP := "res://assets/audio/drip.ogg"
 const RADIO_CUE := "res://assets/audio/radio.ogg"
 const ROOM_DIR := "res://assets/audio/rooms"
+## Crowd murmur over the room loop, three densities: assets/audio/walla/<type>_<1..3>.ogg.
+## Each entry is the head count at which level 2 and level 3 start.
+const WALLA_DIR := "res://assets/audio/walla"
+const WALLA_STEPS := {"meeting_hall": [2, 3], "platform": [4, 9]}
+const WALLA_DB := -3.0
 # Seconds between drips for each Settings.drips mode.
 ## "steady" is a fixed beat: one drop every DRIP_STEADY seconds.
 const DRIP_STEADY := 40.0
@@ -54,7 +63,7 @@ const FILE_DB := {"click_01": 3.0, "click_02": -2.5, "new_week": -6.0}
 ## A press that also starts an action cue (confirm, end_turn, card_open...) plays only that cue.
 const PAIR_MS := 80
 ## Cues that land while end_turn swells wait for its impact, then follow one another QUEUE_STEP_MS apart.
-const AFTER_END_TURN := ["build_done", "card_open", "event_open", "new_week", "audience_open"]
+const AFTER_END_TURN := ["build_done", "card_open", "event_open", "event_danger", "event_politics", "event_neighbor", "event_good", "new_week", "audience_open"]
 const END_TURN_MS := 1250
 const QUEUE_STEP_MS := 700
 ## Per-room trim on top of the open/hover level, and seconds open before the loop fades away.
@@ -75,6 +84,9 @@ static var drone: AudioStreamPlayer
 static var drip: AudioStreamPlayer
 static var drip_timer: Timer
 static var room_player: AudioStreamPlayer
+static var walla_player: AudioStreamPlayer
+static var walla_tween: Tween
+static var walla_now := ""
 static var room_tween: Tween
 static var room_now := ""
 static var room_open_now := false
@@ -135,6 +147,11 @@ static func boot(tree_host: Node) -> void:
 	room_player.name = "Room"
 	room_player.volume_db = SILENT_DB
 	host.add_child(room_player)
+	walla_player = AudioStreamPlayer.new()
+	walla_player.bus = "Music"
+	walla_player.name = "Walla"
+	walla_player.volume_db = SILENT_DB
+	host.add_child(walla_player)
 	voice = AudioStreamPlayer.new()
 	voice.bus = "Radio"
 	voice.name = "Voice"
@@ -163,14 +180,14 @@ static func stop_all() -> void:
 	halted = true
 	queued.clear()
 	queue_ms = 0
-	for tween in [click_tween, drip_tween, radio_tween, room_tween, voice_tween]:
+	for tween in [click_tween, drip_tween, radio_tween, room_tween, walla_tween, voice_tween]:
 		if tween != null and tween.is_valid():
 			tween.kill()
 	for timer in [voice_timer, drip_timer]:
 		if timer != null and is_instance_valid(timer):
 			timer.stop()
 	var all: Array = players.values()
-	all.append_array([ambient, drone, drip, room_player, radio_cue, voice, voice_tail])
+	all.append_array([ambient, drone, drip, room_player, walla_player, radio_cue, voice, voice_tail])
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree != null and tree.root != null:
 		# The score and any other player in the tree (a check may quit with the station still up).
@@ -217,6 +234,24 @@ static func drain() -> void:
 
 
 ## Every file a cue may play.
+## Which events get which stinger. Events have no category of their own, so this goes by id: the start of
+## the id covers the follow-ups (cough, cough_next). Anything not listed keeps the plain event_open.
+const EVENT_CUES := {
+	"event_neighbor": ["nb_"],
+	"event_politics": ["preacher", "toll", "smuggler", "loan", "inez_count", "fran_crate", "static", "breathers_price", "the_list"],
+	"event_danger": ["rumble", "knock", "clog", "cough", "salt", "leak", "nightshift", "diesel", "stores_turn", "desertion"],
+	"event_good": ["birth", "hymn", "market_food", "market_next", "bait_throw", "barnum_cabinet", "sylvia_tide"],
+}
+
+
+static func event_cue(event_id: String) -> String:
+	for cue in EVENT_CUES:
+		for start in EVENT_CUES[cue]:
+			if event_id == start or event_id.begins_with(start if str(start).ends_with("_") else str(start) + "_"):
+				return str(cue)
+	return "event_open"
+
+
 static func cue_files(cue: String) -> PackedStringArray:
 	var entry = CUES.get(cue, [])
 	return PackedStringArray(entry) if entry is Array else PackedStringArray([str(entry)])
@@ -343,12 +378,13 @@ static func _drip_due() -> void:
 
 
 ## Fades the room loop for `type` in, or out when `type` is empty.
-static func room(type: String, open: bool) -> void:
+static func room(type: String, open: bool, people := 0) -> void:
 	if room_player == null:
 		return
 	Settings.load_file()
 	if not Settings.room_sounds or (Settings.quiet_cues and not open):
 		type = ""
+	_walla(type, open, people)
 	var stream := _room_stream(type)
 	if stream == null:
 		type = ""
@@ -381,6 +417,46 @@ static func room(type: String, open: bool) -> void:
 		if open and ROOM_FADE_AFTER.has(type):
 			room_tween.tween_interval(float(ROOM_FADE_AFTER[type]))
 			room_tween.tween_property(room_player, "volume_db", SILENT_DB, ROOM_FADE_OUT)
+
+
+## 0 when the room has no crowd or nobody is in it, else 1..3.
+static func walla_level(type: String, people: int) -> int:
+	if not WALLA_STEPS.has(type) or people <= 0:
+		return 0
+	var steps: Array = WALLA_STEPS[type]
+	return 3 if people >= int(steps[1]) else (2 if people >= int(steps[0]) else 1)
+
+
+static func _walla(type: String, open: bool, people: int) -> void:
+	if walla_player == null:
+		return
+	var level := walla_level(type, people)
+	var path := "%s/%s_%d.ogg" % [WALLA_DIR, type, level] if level > 0 else ""
+	var stream: AudioStream = null
+	if path != "":
+		stream = _stream(path)
+		if stream == null:
+			path = ""
+	if path == "" and walla_now == "" and not walla_player.playing:
+		return
+	if walla_tween != null and walla_tween.is_valid():
+		walla_tween.kill()
+	walla_tween = host.create_tween()
+	if path == "":
+		walla_now = ""
+		walla_tween.tween_property(walla_player, "volume_db", SILENT_DB, 0.7)
+		walla_tween.tween_callback(walla_player.stop)
+		return
+	if path != walla_now or not walla_player.playing:
+		walla_now = path
+		walla_player.stop()
+		walla_player.stream = stream
+		if "loop" in stream:
+			stream.set("loop", true)
+		walla_player.volume_db = SILENT_DB
+		walla_player.play(rng.randf_range(0.0, 6.0))
+	var target := (ROOM_DB_OPEN if open else ROOM_DB_HOVER) + WALLA_DB
+	walla_tween.tween_property(walla_player, "volume_db", target, 0.45)
 
 
 static func _swap_room(type: String, stream: AudioStream) -> void:

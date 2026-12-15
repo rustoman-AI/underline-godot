@@ -10410,7 +10410,7 @@ func _paint_dawn() -> void:
 	if bool(ev.get("night_run", false)):
 		_paint_night_resolve(ev)
 		return
-	Sound.play("event_open")
+	Sound.play(Sound.event_cue(str(ev.get("id", ""))))
 	note_incident(ev)
 	var kicker := "" if str(ev.get("burial_id", "")) != "" else "Event"
 	_open_card(game.line_of(ev, "title"), false, kicker)
@@ -13165,7 +13165,20 @@ func _sync_room_sound() -> void:
 		Sound.room("", false)
 		return
 	var type := room_open if room_open != "" else room_hover
-	Sound.room(type, type == room_open)
+	Sound.room(type, type == room_open, _people_in(type))
+
+
+## Heads for the crowd murmur: the crew of that room type, plus everyone waiting when it is the platform.
+func _people_in(type: String) -> int:
+	if game == null or type == "":
+		return 0
+	var heads := 0
+	for room in game.rooms:
+		if str(room.type) == type:
+			heads += room.staff.size()
+	if type == "platform" and yard != null:
+		heads += yard._idle_ids().size()
+	return heads
 
 
 func _heading(text: String) -> void:
