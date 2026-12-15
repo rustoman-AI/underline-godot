@@ -2602,34 +2602,7 @@ func _place_chrome() -> void:
 		wall_button.offset_top = -margin - tool_h
 		wall_button.text = Copy.t("wall.open")
 		wall_button.tooltip_text = Copy.t("wall.desc")
-	if hub_button != null and hub_button.visible:
-		var view_w := 210.0
-		var tray_right := margin + tool_w * 5.0 + 48.0
-		var end_left := size.x - margin - end_w - 8.0
-		var view_left := clampf((size.x - view_w) * 0.5, tray_right, maxf(tray_right, end_left - view_w))
-		hub_button.anchor_left = 0.0
-		hub_button.anchor_top = 0.0
-		hub_button.anchor_right = 0.0
-		hub_button.anchor_bottom = 0.0
-		hub_button.custom_minimum_size = Vector2(view_w, tool_h)
-		hub_button.offset_left = view_left
-		hub_button.offset_top = size.y - margin - tool_h
-		hub_button.offset_right = view_left + view_w
-		hub_button.offset_bottom = size.y - margin
-	if tray != null:
-		tray.anchor_left = 0.0
-		tray.anchor_top = 1.0
-		tray.anchor_right = 0.0
-		tray.anchor_bottom = 1.0
-		for child in tray.get_children():
-			if child is Control:
-				(child as Control).custom_minimum_size = Vector2(tool_w, tool_h)
-		var tools := tray.get_child_count()
-		var gap := float(tray.get_theme_constant("separation"))
-		tray.offset_left = margin
-		tray.offset_top = -margin - tool_h
-		tray.offset_right = margin + tool_w * float(tools) + gap * float(maxi(0, tools - 1))
-		tray.offset_bottom = -margin
+	_place_tool_row(margin, tool_w, tool_h, end_w)
 	if footer != null:
 		footer.anchor_left = 0.0
 		footer.anchor_right = 1.0
@@ -2651,6 +2624,57 @@ func _place_chrome() -> void:
 	_sync_away_badge()
 	_sync_sick_badge()
 	_sync_narrative_tools()
+
+
+## The bottom row: tools from the left, Station view between them and the right-hand buttons. No button may
+## overlap another, so the tools narrow when the row is full and Station view drops to its icon.
+func _place_tool_row(margin: float, tool_w: float, tool_h: float, end_w: float) -> void:
+	if tray == null:
+		return
+	var shown := 0
+	for child in tray.get_children():
+		if child is Control and (child as Control).visible:
+			shown += 1
+	var gap := float(tray.get_theme_constant("separation"))
+	var hub_on := hub_button != null and hub_button.visible
+	## Left edge of the leftmost right-hand button: Wall, or Network on the map.
+	var right_edge := size.x - margin - end_w - 8.0 - (240.0 if showing_network else 132.0 + 8.0 + 112.0)
+	var hub_min := 48.0
+	var room := right_edge - 8.0 - margin - (hub_min + 8.0 if hub_on else 0.0)
+	var cell := tool_w
+	if shown > 0:
+		cell = clampf(floorf((room - gap * float(shown - 1)) / float(shown)), 44.0, tool_w)
+	tray.anchor_left = 0.0
+	tray.anchor_top = 1.0
+	tray.anchor_right = 0.0
+	tray.anchor_bottom = 1.0
+	for child in tray.get_children():
+		if child is Control:
+			(child as Control).custom_minimum_size = Vector2(cell, tool_h)
+	var tray_right := margin + cell * float(shown) + gap * float(maxi(0, shown - 1))
+	tray.offset_left = margin
+	tray.offset_top = -margin - tool_h
+	tray.offset_right = tray_right
+	tray.offset_bottom = -margin
+	if not hub_on:
+		return
+	var space := right_edge - 8.0 - (tray_right + 8.0)
+	var full := space >= 150.0
+	var view_w := minf(210.0, space) if full else hub_min
+	var view_left := clampf((size.x - view_w) * 0.5, tray_right + 8.0, maxf(tray_right + 8.0, right_edge - 8.0 - view_w))
+	hub_button.clip_text = true
+	hub_button.text = Copy.t("Station view") if full else ""
+	hub_button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT if full else HORIZONTAL_ALIGNMENT_CENTER
+	hub_button.tooltip_text = Copy.t("Station view")
+	hub_button.anchor_left = 0.0
+	hub_button.anchor_top = 0.0
+	hub_button.anchor_right = 0.0
+	hub_button.anchor_bottom = 0.0
+	hub_button.custom_minimum_size = Vector2(view_w, tool_h)
+	hub_button.offset_left = view_left
+	hub_button.offset_top = size.y - margin - tool_h
+	hub_button.offset_right = view_left + view_w
+	hub_button.offset_bottom = size.y - margin
 
 
 func _sync_narrative_tools() -> void:
