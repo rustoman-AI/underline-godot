@@ -87,3 +87,19 @@ Picked by measurement only; nobody has listened to them.
 - **Bulletins:** 20, EN and RU, radio voices (Pete, Arcades). Text and conditions in docs/vo/radio_news.md.
 - **Backstories:** all 150 pages of data/backstories.json, EN and RU. A page is read when it is opened in the dossier, and only while the recording matches the text. Generated newcomers have none. Old Man Coney's "nostalgia" EN is flatter than the voice check likes; the words are right.
 - **Library sounds:** [listen_library.mp3](listen_library.mp3): new sound, one beep, what it replaces, two beeps. Pin on station select (was map click), paper on opening a dossier, stamp on law and audience orders, route on a trade order, train on supply and recall orders (all three were the plain confirm).
+
+# Hero line retakes
+
+30 lines the player hears most (prologue, week one, emergencies, endings), EN and RU, three new takes each with stronger direction.
+A new take replaced the current one only if every word was there and either the current one had dropped words, or the pitch moved at least 35% more at the same pace.
+[listen_hero.mp3](listen_hero.mp3): new take, one beep, old take, two beeps.
+
+| Time | Line | Why replaced |
+|---|---|---|
+| 0:00 | prologue_s1_surface ru | old take skipped words |
+| 1:19 | prologue_s2_stillwell en | old take skipped words |
+| 3:08 | prologue_s3_survivors en | old take skipped words |
+| 4:31 | fun_short_air en | livelier delivery |
+| 4:40 | end_hope ru | livelier delivery |
+
+The other takes were kept. Pitch movement is a stand-in for liveliness, not proof of a better read.
