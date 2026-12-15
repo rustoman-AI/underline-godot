@@ -21,7 +21,7 @@ const LINES := [
 	["salvage.fitted", "Fitted {name}", "Поставили: {name}"],
 	["salvage.locked", "Need a blueprint.", "Нужен чертёж."],
 	["salvage.blueprints", "Blueprints", "Чертежи"],
-	["salvage.need_listening", "Needs Listening Post", "Нужен пост прослушки"],
+	["salvage.need_listening", "Needs Listening post", "Нужен пост прослушки"],
 	["listening.need_intel", "Need intel 2", "Нужна разведка 2"],
 	["salvage.need_blueprint", "Need a blueprint.", "Нужен чертёж."],
 	["salvage.node.grow_lamps", "grow lamps", "фитолампы"],
