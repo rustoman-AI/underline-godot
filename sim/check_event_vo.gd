@@ -93,6 +93,13 @@ func _shown(game: Game, row: Dictionary) -> String:
 			if ev.is_empty():
 				bad.append("%s: no event %s" % [row.id, id])
 				return "<missing>"
+			if part == "body" and row.has("count"):
+				var variants: Dictionary = ev.get("text_by_count", {})
+				var n := str(int(row.count))
+				if not variants.has(n):
+					bad.append("%s: %s has no text for a start of %s" % [row.id, id, n])
+					return "<missing>"
+				return Copy.t(game.line_of({"text": variants[n]}, "text"))
 			if part == "body":
 				return Copy.t(game.line_of(ev, "text"))
 			var by = ev.get("by", {})

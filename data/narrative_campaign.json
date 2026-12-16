@@ -12,6 +12,12 @@
         "en": "Mara sets an oil lamp on an upturned cable drum while diesel exhaust curls along the ceiling. \"At twenty to four in the morning the sky over New York flashed white, every substation blew at once, and refinery smoke turned the avenues into poison,\" she says quietly, rubbing soot from her knuckles. \"Nobody who climbed the Coney stairs ever walked back down. Ten of us made it behind this welded bulkhead, boss. You ran the night shift before the Flash. Keep our air clean and our bellies fed, and maybe we live long enough to learn who locked Stillwell against us.\"",
         "ru": "Мара ставит масляный фонарь на перевёрнутый кабельный барабан, пока под сводом тянется сизый выхлоп дизеля. «Без двадцати четыре утра небо над Нью Йорком вспыхнуло белым, подстанции сгорели разом, а едкий смог с нефтехранилищ выжег улицы», тихо говорит она, стирая копоть с костяшек. «Никто из поднявшихся по лестнице Кони назад не спустился. Нас десятеро за заваренным шлюзом, командир. До катастрофы ты вёл ночную смену. Дай людям чистый воздух и еду, а дальше разберёмся, кто запер перед нами Стиллуэлл»."
       },
+      "text_by_count": {
+        "25": {
+          "en": "Mara sets an oil lamp on an upturned cable drum while diesel exhaust curls along the ceiling. \"At twenty to four in the morning the sky over New York flashed white, every substation blew at once, and refinery smoke turned the avenues into poison,\" she says quietly, rubbing soot from her knuckles. \"Nobody who climbed the Coney stairs ever walked back down. Twenty-five of us made it behind this welded bulkhead, boss. You ran the night shift before the Flash. Keep our air clean and our bellies fed, and maybe we live long enough to learn who locked Stillwell against us.\"",
+          "ru": "Мара ставит масляный фонарь на перевёрнутый кабельный барабан, пока под сводом тянется сизый выхлоп дизеля. «Без двадцати четыре утра небо над Нью Йорком вспыхнуло белым, подстанции сгорели разом, а едкий смог с нефтехранилищ выжег улицы», тихо говорит она, стирая копоть с костяшек. «Никто из поднявшихся по лестнице Кони назад не спустился. Нас двадцать пять за заваренным шлюзом, командир. До катастрофы ты вёл ночную смену. Дай людям чистый воздух и еду, а дальше разберёмся, кто запер перед нами Стиллуэлл»."
+        }
+      },
       "choices": [
         {
           "id": "take_shift",

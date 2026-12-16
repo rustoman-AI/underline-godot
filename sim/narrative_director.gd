@@ -7,6 +7,12 @@ static func enabled(game) -> bool:
 	return game != null and bool(game.flags.get("narrative_v1", false))
 
 
+## How many people this run began with: the From One Room roster, or balance.json start_pop. Opening lines that
+## state a headcount pick their variant by this.
+static func start_count(game) -> int:
+	return OriginCampaign.ORIGIN_ROSTER.size() if OriginCampaign.is_from_one(game) else int(game.bal.start_pop)
+
+
 static func start(game, origin: String = "classic") -> void:
 	if OriginCampaign.normalize_origin(origin) == "from_one" or OriginCampaign.is_from_one(game):
 		if not OriginCampaign.is_from_one(game):

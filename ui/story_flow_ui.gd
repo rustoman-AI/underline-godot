@@ -350,7 +350,9 @@ static func on_event_card_shown(station, ev: Dictionary) -> void:
 	var eid := str(ev.get("id", ""))
 	match eid:
 		"narrative_silence":
-			VoiceoverManager.emit(station.game, "opening.premise", "intro:world", Copy.t("Station"))
+			# The premise line says "ten lives", so it plays only when the run began with the ten.
+			if NarrativeDirector.start_count(station.game) == OriginCampaign.ORIGIN_ROSTER.size():
+				VoiceoverManager.emit(station.game, "opening.premise", "intro:world", Copy.t("Station"))
 		"narrative_neighbors":
 			VoiceoverManager.emit(station.game, "opening.purpose", "intro:purpose", Copy.t("Station"))
 		"narrative_gate_call":

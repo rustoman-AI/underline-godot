@@ -2684,6 +2684,21 @@
       "ru": "Есть смысл, только если на этой неделе правда чего-то не хватит. При высоком недовольстве или угрозе бунта не стоит.",
       "audio_en": "res://assets/audio/vo/events/evt_lever_advice_none_body_en.mp3",
       "audio_ru": "res://assets/audio/vo/events/evt_lever_advice_none_body_ru.mp3"
+    },
+    {
+     "id": "evt_narrative_silence_body_25",
+     "type": "event_show",
+     "kind": "event",
+     "event": "narrative_silence",
+     "part": "body",
+     "count": 25,
+     "speaker": "Mara",
+     "en": "Mara sets an oil lamp on an upturned cable drum while diesel exhaust curls along the ceiling. \"At twenty to four in the morning the sky over New York flashed white, every substation blew at once, and refinery smoke turned the avenues into poison,\" she says quietly, rubbing soot from her knuckles. \"Nobody who climbed the Coney stairs ever walked back down. Twenty-five of us made it behind this welded bulkhead, boss. You ran the night shift before the Flash. Keep our air clean and our bellies fed, and maybe we live long enough to learn who locked Stillwell against us.\"",
+     "ru": "Мара ставит масляный фонарь на перевёрнутый кабельный барабан, пока под сводом тянется сизый выхлоп дизеля. «Без двадцати четыре утра небо над Нью Йорком вспыхнуло белым, подстанции сгорели разом, а едкий смог с нефтехранилищ выжег улицы», тихо говорит она, стирая копоть с костяшек. «Никто из поднявшихся по лестнице Кони назад не спустился. Нас двадцать пять за заваренным шлюзом, командир. До катастрофы ты вёл ночную смену. Дай людям чистый воздух и еду, а дальше разберёмся, кто запер перед нами Стиллуэлл».",
+     "voice_en": "At twenty to four in the morning the sky over New York flashed white, every substation blew at once, and refinery smoke turned the avenues into poison. Nobody who climbed the Coney stairs ever walked back down. Twenty-five of us made it behind this welded bulkhead, boss. You ran the night shift before the Flash. Keep our air clean and our bellies fed, and maybe we live long enough to learn who locked Stillwell against us.",
+     "voice_ru": "Без двадцати четыре утра небо над Нью Йорком вспыхнуло белым, подстанции сгорели разом, а едкий смог с нефтехранилищ выжег улицы. Никто из поднявшихся по лестнице Кони назад не спустился. Нас двадцать пять за заваренным шлюзом, командир. До катастрофы ты вёл ночную смену. Дай людям чистый воздух и еду, а дальше разберёмся, кто запер перед нами Стиллуэлл.",
+     "audio_en": "res://assets/audio/vo/events/evt_narrative_silence_body_25_en.mp3",
+     "audio_ru": "res://assets/audio/vo/events/evt_narrative_silence_body_25_ru.mp3"
     }
   ]
 }

@@ -9733,6 +9733,9 @@ func _present_event(ev: Dictionary) -> bool:
 	if _has_event(pending, id) or week_event_ids.has(id):
 		return false
 	var copy: Dictionary = _copy(ev)
+	if copy.has("text_by_count"):
+		copy.text = copy.text_by_count.get(str(NarrativeDirector.start_count(self)), copy.text)
+		copy.erase("text_by_count")
 	if id == "refugees":
 		var n := rng.randi_range(int(bal.refugee_min), int(bal.refugee_max))
 		if NarrativeDirector.enabled(self):
