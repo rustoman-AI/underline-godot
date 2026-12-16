@@ -1,5 +1,5 @@
 {
- "_note": "Resident barks (click on a figure). who: m man, f woman, y child. Text in docs/vo/barks.md.",
+ "_note": "Resident barks (click on a figure). who: m man, f woman, y young man or boy, o older woman; each resident keeps one (station.gd _bark_voice). Text in docs/vo/barks.md.",
  "lines": [
   {
    "id": "bark_working_1_m",
@@ -990,6 +990,336 @@
    "ru": "Запиши себе.",
    "audio_en": "res://assets/audio/vo/barks/bark_angry_6_y_en.mp3",
    "audio_ru": "res://assets/audio/vo/barks/bark_angry_6_y_ru.mp3"
+  },
+  {
+   "id": "bark_working_1_o",
+   "type": "bark",
+   "state": "working",
+   "n": 1,
+   "who": "o",
+   "en": "Hands are full.",
+   "ru": "Руки заняты.",
+   "audio_en": "res://assets/audio/vo/barks/bark_working_1_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_working_1_o_ru.mp3"
+  },
+  {
+   "id": "bark_working_2_o",
+   "type": "bark",
+   "state": "working",
+   "n": 2,
+   "who": "o",
+   "en": "Nearly done here.",
+   "ru": "Почти готово.",
+   "audio_en": "res://assets/audio/vo/barks/bark_working_2_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_working_2_o_ru.mp3"
+  },
+  {
+   "id": "bark_working_3_o",
+   "type": "bark",
+   "state": "working",
+   "n": 3,
+   "who": "o",
+   "en": "Don't jog the bench.",
+   "ru": "Верстак не толкай.",
+   "audio_en": "res://assets/audio/vo/barks/bark_working_3_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_working_3_o_ru.mp3"
+  },
+  {
+   "id": "bark_working_4_o",
+   "type": "bark",
+   "state": "working",
+   "n": 4,
+   "who": "o",
+   "en": "It still runs.",
+   "ru": "Ещё фурычит.",
+   "audio_en": "res://assets/audio/vo/barks/bark_working_4_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_working_4_o_ru.mp3"
+  },
+  {
+   "id": "bark_working_5_o",
+   "type": "bark",
+   "state": "working",
+   "n": 5,
+   "who": "o",
+   "en": "Pass me that.",
+   "ru": "Подай вон то.",
+   "audio_en": "res://assets/audio/vo/barks/bark_working_5_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_working_5_o_ru.mp3"
+  },
+  {
+   "id": "bark_working_6_o",
+   "type": "bark",
+   "state": "working",
+   "n": 6,
+   "who": "o",
+   "en": "Same shift, again.",
+   "ru": "Опять эта смена.",
+   "audio_en": "res://assets/audio/vo/barks/bark_working_6_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_working_6_o_ru.mp3"
+  },
+  {
+   "id": "bark_idle_1_o",
+   "type": "bark",
+   "state": "idle",
+   "n": 1,
+   "who": "o",
+   "en": "Got something for me?",
+   "ru": "Есть дело?",
+   "audio_en": "res://assets/audio/vo/barks/bark_idle_1_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_idle_1_o_ru.mp3"
+  },
+  {
+   "id": "bark_idle_2_o",
+   "type": "bark",
+   "state": "idle",
+   "n": 2,
+   "who": "o",
+   "en": "Nothing on my hands.",
+   "ru": "Руки ничем не заняты.",
+   "audio_en": "res://assets/audio/vo/barks/bark_idle_2_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_idle_2_o_ru.mp3"
+  },
+  {
+   "id": "bark_idle_3_o",
+   "type": "bark",
+   "state": "idle",
+   "n": 3,
+   "who": "o",
+   "en": "I can work.",
+   "ru": "Могу поработать.",
+   "audio_en": "res://assets/audio/vo/barks/bark_idle_3_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_idle_3_o_ru.mp3"
+  },
+  {
+   "id": "bark_idle_4_o",
+   "type": "bark",
+   "state": "idle",
+   "n": 4,
+   "who": "o",
+   "en": "The lamp's burning low.",
+   "ru": "Лампа догорает.",
+   "audio_en": "res://assets/audio/vo/barks/bark_idle_4_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_idle_4_o_ru.mp3"
+  },
+  {
+   "id": "bark_idle_5_o",
+   "type": "bark",
+   "state": "idle",
+   "n": 5,
+   "who": "o",
+   "en": "Counting rivets.",
+   "ru": "Считаю заклёпки.",
+   "audio_en": "res://assets/audio/vo/barks/bark_idle_5_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_idle_5_o_ru.mp3"
+  },
+  {
+   "id": "bark_idle_6_o",
+   "type": "bark",
+   "state": "idle",
+   "n": 6,
+   "who": "o",
+   "en": "Put me somewhere.",
+   "ru": "Поставь меня куда-нибудь.",
+   "audio_en": "res://assets/audio/vo/barks/bark_idle_6_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_idle_6_o_ru.mp3"
+  },
+  {
+   "id": "bark_hungry_1_o",
+   "type": "bark",
+   "state": "hungry",
+   "n": 1,
+   "who": "o",
+   "en": "Bowl time yet?",
+   "ru": "Миски скоро?",
+   "audio_en": "res://assets/audio/vo/barks/bark_hungry_1_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_hungry_1_o_ru.mp3"
+  },
+  {
+   "id": "bark_hungry_2_o",
+   "type": "bark",
+   "state": "hungry",
+   "n": 2,
+   "who": "o",
+   "en": "Bowl's been light.",
+   "ru": "Порции всё меньше.",
+   "audio_en": "res://assets/audio/vo/barks/bark_hungry_2_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_hungry_2_o_ru.mp3"
+  },
+  {
+   "id": "bark_hungry_3_o",
+   "type": "bark",
+   "state": "hungry",
+   "n": 3,
+   "who": "o",
+   "en": "My belt's out of holes.",
+   "ru": "Ремень уже не затянуть.",
+   "audio_en": "res://assets/audio/vo/barks/bark_hungry_3_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_hungry_3_o_ru.mp3"
+  },
+  {
+   "id": "bark_hungry_4_o",
+   "type": "bark",
+   "state": "hungry",
+   "n": 4,
+   "who": "o",
+   "en": "Is that smell real?",
+   "ru": "Это запах настоящий?",
+   "audio_en": "res://assets/audio/vo/barks/bark_hungry_4_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_hungry_4_o_ru.mp3"
+  },
+  {
+   "id": "bark_hungry_5_o",
+   "type": "bark",
+   "state": "hungry",
+   "n": 5,
+   "who": "o",
+   "en": "Save me a crust.",
+   "ru": "Оставь хоть корку.",
+   "audio_en": "res://assets/audio/vo/barks/bark_hungry_5_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_hungry_5_o_ru.mp3"
+  },
+  {
+   "id": "bark_hungry_6_o",
+   "type": "bark",
+   "state": "hungry",
+   "n": 6,
+   "who": "o",
+   "en": "Can't think, just bread.",
+   "ru": "В голове один хлеб.",
+   "audio_en": "res://assets/audio/vo/barks/bark_hungry_6_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_hungry_6_o_ru.mp3"
+  },
+  {
+   "id": "bark_sick_1_o",
+   "type": "bark",
+   "state": "sick",
+   "n": 1,
+   "who": "o",
+   "en": "Keep your sleeve up.",
+   "ru": "Прикрой рот рукавом.",
+   "audio_en": "res://assets/audio/vo/barks/bark_sick_1_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_sick_1_o_ru.mp3"
+  },
+  {
+   "id": "bark_sick_2_o",
+   "type": "bark",
+   "state": "sick",
+   "n": 2,
+   "who": "o",
+   "en": "Floor keeps tilting.",
+   "ru": "Пол качается.",
+   "audio_en": "res://assets/audio/vo/barks/bark_sick_2_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_sick_2_o_ru.mp3"
+  },
+  {
+   "id": "bark_sick_3_o",
+   "type": "bark",
+   "state": "sick",
+   "n": 3,
+   "who": "o",
+   "en": "Just this cough.",
+   "ru": "Кашель замучил.",
+   "audio_en": "res://assets/audio/vo/barks/bark_sick_3_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_sick_3_o_ru.mp3"
+  },
+  {
+   "id": "bark_sick_4_o",
+   "type": "bark",
+   "state": "sick",
+   "n": 4,
+   "who": "o",
+   "en": "I need to lie down.",
+   "ru": "Мне бы прилечь.",
+   "audio_en": "res://assets/audio/vo/barks/bark_sick_4_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_sick_4_o_ru.mp3"
+  },
+  {
+   "id": "bark_sick_5_o",
+   "type": "bark",
+   "state": "sick",
+   "n": 5,
+   "who": "o",
+   "en": "Cold, then hot.",
+   "ru": "То знобит, то жарит.",
+   "audio_en": "res://assets/audio/vo/barks/bark_sick_5_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_sick_5_o_ru.mp3"
+  },
+  {
+   "id": "bark_sick_6_o",
+   "type": "bark",
+   "state": "sick",
+   "n": 6,
+   "who": "o",
+   "en": "Anything for the fever?",
+   "ru": "От жара есть что?",
+   "audio_en": "res://assets/audio/vo/barks/bark_sick_6_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_sick_6_o_ru.mp3"
+  },
+  {
+   "id": "bark_angry_1_o",
+   "type": "bark",
+   "state": "angry",
+   "n": 1,
+   "who": "o",
+   "en": "Count the bowls again.",
+   "ru": "Пересчитай миски.",
+   "audio_en": "res://assets/audio/vo/barks/bark_angry_1_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_angry_1_o_ru.mp3"
+  },
+  {
+   "id": "bark_angry_2_o",
+   "type": "bark",
+   "state": "angry",
+   "n": 2,
+   "who": "o",
+   "en": "Not another promise.",
+   "ru": "Хватит обещаний.",
+   "audio_en": "res://assets/audio/vo/barks/bark_angry_2_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_angry_2_o_ru.mp3"
+  },
+  {
+   "id": "bark_angry_3_o",
+   "type": "bark",
+   "state": "angry",
+   "n": 3,
+   "who": "o",
+   "en": "Who signed that?",
+   "ru": "Кто это подписал?",
+   "audio_en": "res://assets/audio/vo/barks/bark_angry_3_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_angry_3_o_ru.mp3"
+  },
+  {
+   "id": "bark_angry_4_o",
+   "type": "bark",
+   "state": "angry",
+   "n": 4,
+   "who": "o",
+   "en": "Your hands are clean.",
+   "ru": "У тебя руки чистые.",
+   "audio_en": "res://assets/audio/vo/barks/bark_angry_4_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_angry_4_o_ru.mp3"
+  },
+  {
+   "id": "bark_angry_5_o",
+   "type": "bark",
+   "state": "angry",
+   "n": 5,
+   "who": "o",
+   "en": "We're not blind.",
+   "ru": "Мы не слепые.",
+   "audio_en": "res://assets/audio/vo/barks/bark_angry_5_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_angry_5_o_ru.mp3"
+  },
+  {
+   "id": "bark_angry_6_o",
+   "type": "bark",
+   "state": "angry",
+   "n": 6,
+   "who": "o",
+   "en": "Write that down.",
+   "ru": "Запиши себе.",
+   "audio_en": "res://assets/audio/vo/barks/bark_angry_6_o_en.mp3",
+   "audio_ru": "res://assets/audio/vo/barks/bark_angry_6_o_ru.mp3"
   }
  ]
 }

@@ -46,5 +46,4 @@ EN and RU are written separately. RU avoids past tense and gendered forms, so an
 | older woman | Carol | Babushka Valya |
 | young | Josh | Max |
 
-The game records sex for every resident but not age. Older and young voices would go to people named in the data for it
-(Leo is a schoolboy); everyone else gets the man or woman voice.
+Each resident keeps one voice for good, chosen from their id among the voices of their sex: men get Mark/Leonid or Josh/Max, women get Alexandra/Kari or Carol/Babushka Valya. A child gets Josh/Max (boy) or Alexandra/Kari (girl). The game has no age data, so the older voice can land on any adult woman.

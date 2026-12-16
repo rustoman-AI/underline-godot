@@ -16,6 +16,17 @@ func _run() -> void:
 	var game = st.game
 	var id := str(game.residents[0].id)
 	var person: Dictionary = game.people[id]
+	var voices := {"m": 0, "f": 0, "y": 0, "o": 0}
+	for one in game.residents:
+		var v: String = st._bark_voice(one)
+		if v != st._bark_voice(one):
+			bad.append("voice changes for " + str(one.id))
+		if (v in ["f", "o"]) != (game.sex_of(one) == "f"):
+			bad.append("wrong sex voice for " + str(one.id))
+		voices[v] += 1
+	for v in voices:
+		if voices[v] == 0:
+			bad.append("nobody has voice " + v)
 	var seen := {}
 	for n in 6:
 		person["sick"] = 0
@@ -42,7 +53,7 @@ func _run() -> void:
 		if said == "":
 			bad.append("no line on bark %d" % k)
 			continue
-		if not said.begins_with("bark_sick_"):
+		if not said.begins_with("bark_sick_") or not said.ends_with("_" + st._bark_voice(person)):
 			bad.append("wrong state line " + said)
 		if said == first:
 			bad.append("same line twice: " + said)

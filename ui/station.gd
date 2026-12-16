@@ -14690,7 +14690,7 @@ func _read_page(lore_id: String, section: String) -> void:
 	Voice.play(row, "")
 
 
-## What a person says when clicked: one short line by job and mood, in the voice of their sex or age. Sick comes
+## What a person says when clicked: one short line by job and mood, in the one voice that is theirs. Sick comes
 ## before hungry, angry, working and idle. A line is never repeated back to back in its state, and nobody speaks
 ## again within BARK_PERSON_MS, or anyone within BARK_ANY_MS, or over a story, radio line or other speech.
 const BARK_ANY_MS := 1500
@@ -14698,6 +14698,16 @@ const BARK_PERSON_MS := 8000
 var bark_at := 0
 var bark_people := {}
 var bark_turn := {}
+
+
+## One voice for life, picked from the id among the voices of their sex: "m" and "y" (young man) for men, "f" and
+## "o" (older woman) for women. A girl still a child is never given the older voice.
+func _bark_voice(person: Dictionary) -> String:
+	var fem := game.sex_of(person) == "f"
+	if game._is_child(person):
+		return "f" if fem else "y"
+	var pool: Array = ["f", "o"] if fem else ["m", "y"]
+	return str(pool[absi(str(person.get("id", "")).hash()) % pool.size()])
 
 
 func _bark_state(person: Dictionary) -> String:
@@ -14725,7 +14735,7 @@ func _bark(person_id: String) -> void:
 		return
 	if now - int(bark_people.get(person_id, -BARK_PERSON_MS)) < BARK_PERSON_MS:
 		return
-	var who := "y" if game._is_child(person) else ("f" if game.sex_of(person) == "f" else "m")
+	var who := _bark_voice(person)
 	var state := _bark_state(person)
 	# Six lines a state, taken in turn from a start that depends on the person, so two clicks never give the same one.
 	var key := "%s_%s" % [state, who]
