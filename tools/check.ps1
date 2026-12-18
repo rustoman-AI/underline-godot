@@ -3,7 +3,7 @@ param(
     [switch]$All,
     # 0 uses the per-check limits below; a number applies that limit to every check.
     [int]$TimeoutSeconds = 0,
-    [ValidateRange(1, 8)][int]$Jobs = 3
+    [ValidateRange(1, 8)][int]$Jobs = 2
 )
 $ErrorActionPreference = 'Stop'
 # Per-check time limits in seconds. A check that runs past its limit is killed and reported TIMEOUT, so one

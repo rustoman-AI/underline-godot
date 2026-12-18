@@ -280,6 +280,10 @@
       "en": "Night runs",
       "ru": "Ночные выходы"
     },
+    "run.panel_short": {
+      "en": "Night",
+      "ru": "Ночь"
+    },
     "run.pick_site": {
       "en": "Pick a known site",
       "ru": "Выберите известное место"

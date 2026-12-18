@@ -30,7 +30,7 @@ const SCENES := [
 		"speaker_en": "Station Chronicle",
 		"speaker_ru": "Хроника узла Кони",
 		"body_en": "At twenty to four in the morning a blinding white flash tore across the upper sky over New York. Earth's weakened magnetic shield failed for eleven seconds, and every substation from Manhattan to the Coney boardwalk blew at once.\n\nHarbor refineries ignited along the bay. Freezing chemical smog and black ash rolled down the avenues until three breaths on the street burned human lungs raw. Broken water mains flooded the stairwells as tens of thousands fled into the Brooklyn subway tunnels. Nobody who climbed back up to look ever returned.",
-		"body_ru": "Без двадцати четыре утра ослепительная белая вспышка распорола небо над Нью Йорком. Ослабленный магнитный щит Земли рухнул на одиннадцать секунд, и все подстанции от Манхэттена до побережья Кони сгорели в один миг.\n\nВдоль залива вспыхнули нефтехранилища. Ледяной ядовитый смог и чёрный пепел накрыли проспекты так плотно, что три вдоха на улице выжигали лёгкие до крови. Прорванные магистрали хлынули на лестницы, когда десятки тысяч людей бросились вниз, в тоннели бруклинского метро. Никто из поднявшихся наверх на разведку больше не вернулся.",
+		"body_ru": "Без двадцати четыре утра ослепительная белая вспышка распорола небо над Нью-Йорком. Ослабленный магнитный щит Земли рухнул на одиннадцать секунд, и все подстанции от Манхэттена до побережья Кони сгорели в один миг.\n\nВдоль залива вспыхнули нефтехранилища. Ледяной ядовитый смог и чёрный пепел накрыли проспекты так плотно, что три вдоха на улице выжигали лёгкие до крови. Прорванные магистрали хлынули на лестницы, когда десятки тысяч людей бросились вниз, в тоннели бруклинского метро. Никто из поднявшихся наверх на разведку больше не вернулся.",
 		"btn_en": "Continue",
 		"btn_ru": "Далее",
 	},
@@ -494,7 +494,7 @@ func _show_scene(index: int, restart_vo: bool = true) -> void:
 	for i in _pips.size():
 		_pips[i].color = BRASS if i <= _scene_idx else Color(1.0, 1.0, 1.0, 0.22)
 
-	_lang_btn.text = "RU ▸ EN" if ru else "EN ▸ RU"
+	_lang_btn.text = "RU / EN" if ru else "EN / RU"
 	_skip_btn.text = "Пропустить пролог  »" if ru else "Skip Prologue  »"
 
 	var spk := str(sc.get("speaker_ru" if ru else "speaker_en", ""))
@@ -556,7 +556,7 @@ func _build_nav_row(sc: Dictionary, ru: bool) -> void:
 
 	var self_ref: WeakRef = weakref(self)
 	if _scene_idx > 0:
-		var back_btn := _make_chrome_button("◂ Назад" if ru else "◂ Back", func() -> void:
+		var back_btn := _make_chrome_button("‹ Назад" if ru else "‹ Back", func() -> void:
 			var live = self_ref.get_ref()
 			if live != null and not live._closing:
 				Sound.play("click")
@@ -570,7 +570,7 @@ func _build_nav_row(sc: Dictionary, ru: bool) -> void:
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	nav.add_child(spacer)
 
-	var next_label := str(sc.get("btn_ru" if ru else "btn_en", "Далее" if ru else "Continue")) + "  ▸"
+	var next_label := str(sc.get("btn_ru" if ru else "btn_en", "Далее" if ru else "Continue")) + "  ›"
 	var next_btn := _make_primary_button(next_label, func() -> void:
 		var live = self_ref.get_ref()
 		if live != null and not live._closing:

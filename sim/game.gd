@@ -2003,7 +2003,7 @@ func _dawn_after_orders() -> void:
 	for d in demands:
 		if bool(d.paid):
 			continue
-		var ultimatum := "ULTIMATUM %s wants %d tokens, %d turns left" % [_fname(str(d.faction)), int(d.amount), int(d.deadline)]
+		var ultimatum := "ULTIMATUM %s wants %d tokens, %d %s left" % [_fname(str(d.faction)), int(d.amount), int(d.deadline), "turn" if int(d.deadline) == 1 else "turns"]
 		if Copy.ru():
 			ultimatum = "ULTIMATUM %s хочет %s, осталось %s." % [Copy.t(_fname(str(d.faction))), Copy.stock(int(d.amount), "tokens"), Words.count(int(d.deadline), "week")]
 		_log(ultimatum, true)
@@ -10612,7 +10612,7 @@ func _apply_event(action: Dictionary) -> bool:
 		if burial_choice == "bury":
 			MarksKit.note_bury(self)
 	else:
-		_note_moment("dilemma", {"title": line_of(ev, "title"), "choice": line_of(choice, "label")}, 3)
+		_note_moment("dilemma", {"title": Copy.t(line_of(ev, "title")), "choice": Copy.t(line_of(choice, "label"))}, 3)
 		var named := str(action.get("person", ""))
 		if named != "" and people.has(named):
 			_life_note(people[named], "named_dilemma", {})

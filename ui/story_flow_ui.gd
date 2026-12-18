@@ -494,7 +494,7 @@ static func append_ledger_strip(station, expanded_default: bool) -> void:
 		toggle.add_theme_font_override("font", station.display_font)
 	for cname in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		toggle.add_theme_color_override(cname, Color("e2a63a") if cname == "font_hover_color" else Color("d9cbb4"))
-	toggle.text = "%s %s (%d)" % ["▾" if is_open else "▸", title_word, lines.size()]
+	toggle.text = "%s %s (%d)" % ["−" if is_open else "+", title_word, lines.size()]
 	var st_ref: WeakRef = weakref(station)
 	var detail_ref: WeakRef = weakref(detail)
 	var toggle_ref: WeakRef = weakref(toggle)
@@ -506,7 +506,7 @@ static func append_ledger_strip(station, expanded_default: bool) -> void:
 			return
 		det.visible = not det.visible
 		_ledger_open_by_week[wkey] = det.visible
-		tog.text = "%s %s (%d)" % ["▾" if det.visible else "▸", title_word, lines.size()]
+		tog.text = "%s %s (%d)" % ["−" if det.visible else "+", title_word, lines.size()]
 		if st_live != null:
 			st_live._fit_card.call_deferred()
 	)

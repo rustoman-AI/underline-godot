@@ -186,7 +186,7 @@ func _rebuild() -> void:
 		if not on and not placed_party:
 			_add_party_rows(box, party_rows)
 			placed_party = true
-		var mark := "✓ %s" % name if on else name
+		var mark := "√ %s" % name if on else name
 		var btn := _row(mark, on, true)
 		btn.pressed.connect(_toggle_runner.bind(pid))
 		box.add_child(btn)

@@ -382,8 +382,8 @@
       "ru": "Обещание: {text}"
     },
     "mandate.pick": {
-      "en": "Choose Mandates.",
-      "ru": "Выберите Мандаты."
+      "en": "Choose Mandates",
+      "ru": "Выберите мандаты"
     },
     "mandate.pick_title": {
       "en": "Mandate",
@@ -430,8 +430,8 @@
       "ru": "Ультиматум через {n} нед."
     },
     "ticker.season": {
-      "en": "{season} · {n} wk",
-      "ru": "{season} через {n} нед."
+      "en": "Season: {season} in {n} wk",
+      "ru": "Сезон: {season} через {n} нед."
     },
     "ticker.law_cooldown": {
       "en": "Law desk · {n} wk",

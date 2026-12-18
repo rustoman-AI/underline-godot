@@ -140,6 +140,8 @@ static func count_noun(n: int, one: String) -> String:
 
 static func stock(n: int, key: String) -> String:
 	if not ru():
+		if n == 1 and (key == "materials" or key == "tokens"):
+			return "1 " + key.trim_suffix("s")
 		return "%d %s" % [n, key]
 	var forms = STOCK.get(key, null)
 	if forms == null:

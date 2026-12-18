@@ -203,6 +203,8 @@ var hints_late := false
 const CARD_CLICK_GUARD_MS := 350
 ## The audience card may be wider (800 px) and reach over the dimmed ticker row; reset by every _open_card.
 var card_roomy := false
+## A card that was too tall at its first width gets the wide one before anything is squeezed.
+var card_widened := false
 ## Book of Laws. Adaptation is the default leaf. Creed opens from the week-6 card.
 var laws_tab := "adapt"
 var laws_open_after := false
@@ -2476,6 +2478,8 @@ func _fit_goal() -> void:
 	narrative_goal.size = Vector2(w, 0)
 	## A notice bar that pushes the strip down moves the map floats under it too.
 	if moved:
+		if side != null:
+			_place_drawer()
 		_restack_yard_notices()
 		if network_view != null and network_view.has_method("_restack_map_floats"):
 			network_view.call("_restack_map_floats")
@@ -2550,9 +2554,14 @@ func _place_chrome() -> void:
 		night_button.offset_top = night_button.offset_bottom - 44.0
 		night_button.custom_minimum_size = Vector2(end_w, 44)
 		night_button.add_theme_font_size_override("font_size", 16)
+		night_button.text = Copy.t("run.panel_title")
+		night_button.tooltip_text = ""
 		if not drawer_open:
 			## Inside the collapsed People rail, above its round mark, so it never floats over the yard.
 			night_button.add_theme_font_size_override("font_size", 12)
+			# The full name does not fit 56 px in Russian: it broke into single syllables.
+			night_button.text = Copy.t("run.panel_short")
+			night_button.tooltip_text = Copy.t("run.panel_title")
 			night_button.custom_minimum_size = Vector2(56, 44)
 			night_button.offset_right = -2.0
 			night_button.offset_left = -58.0
@@ -2768,6 +2777,9 @@ func _place_drawer() -> void:
 	var top := 78.0
 	if hud != null and hud.size.y > 8.0:
 		top = hud.size.y
+	# The objective strip floats above the right column too; with a hint bar up it covered the People header.
+	if narrative_goal != null and narrative_goal.visible and drawer_open:
+		top = maxf(top, narrative_goal.position.y + maxf(narrative_goal.size.y, 26.0) + 4.0)
 	if people_expand != null:
 		people_expand.visible = drawer_open
 	if people_tab != null:
@@ -2856,7 +2868,7 @@ func _fit_card() -> void:
 	if card == null or not dim.visible:
 		return
 	var margin := 24.0
-	var max_w := minf(size.x - margin * 2.0, 800.0 if card_roomy else 680.0)
+	var max_w := minf(size.x - margin * 2.0, 800.0 if card_roomy or card_widened else 680.0)
 	var top_limit := _card_top_limit()
 	var bottom_limit := 12.0
 	var max_h := size.y - top_limit - bottom_limit
@@ -2944,6 +2956,10 @@ func _shrink_card() -> void:
 		_queue_shrink()
 		return
 	if h > max_h and card_body.get_child_count() > 0:
+		if not card_roomy and not card_widened and size.x - 48.0 > max_w + 1.0:
+			card_widened = true
+			_fit_card()
+			return
 		var top_child := card_body.get_child(0)
 		if top_child is Control and top_child.has_meta("banner") and top_child.visible:
 			## The banner gives up only the height the card lacks, and never drops below the reserved band.
@@ -7107,7 +7123,7 @@ func _show_assign(uid: String) -> void:
 	for row in free:
 		card_body.add_child(_assign_row(uid, row, swap_out))
 	if not busy.is_empty():
-		var arrow := "▾" if picker_busy_open else "▸"
+		var arrow := "−" if picker_busy_open else "+"
 		var fold := _button("%s %s (%d)" % [arrow, Copy.t("Busy (take off other work)"), busy.size()], _toggle_picker_busy.bind(uid))
 		fold.custom_minimum_size.y = 44
 		fold.add_theme_font_size_override("font_size", 17)
@@ -7392,7 +7408,7 @@ func _law_side(law_id: String, why: String) -> Button:
 	var on := game.laws_on.has(law_id)
 	var label := _law_title(defin)
 	if on:
-		label = "%s  ✓  %s" % [label, Copy.t("law.in_force")]
+		label = "%s  √  %s" % [label, Copy.t("law.in_force")]
 	var button := _button(label, _ask_law.bind(law_id) if not on else func() -> void: pass)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -8930,6 +8946,12 @@ func _journal_line(row: Dictionary) -> String:
 				if not leg.is_empty():
 					title = Copy.t(str(leg.title))
 					choice = Copy.t(str(leg.suffer)) if str(row.get("choice_id", "")) == "leave" else ""
+			# Cards made at run time (the opening faults) are not in the catalog; the receipt kept their words.
+			var receipt = row.get("receipt", {})
+			if title == "" and receipt is Dictionary:
+				title = game.line_of(receipt, "title")
+				if choice == "":
+					choice = game.line_of(receipt, "label")
 			if title == "":
 				title = str(row.get("event_id", ""))
 			return "%s: %s" % [title, choice] if choice != "" else title
@@ -10786,7 +10808,7 @@ func _party_block() -> void:
 		box.add_child(_party_line(Copy.t("party.away_block"), 14, false))
 	for member in info.members:
 		var away := " · %s" % Copy.t("party.away") if bool(member.get("away", false)) else ""
-		var text := "%s · %s %d%s" % [str(member.get("name", "")), Copy.skill("fight"), int(member.get("fight", 0)), away]
+		var text := "%s · %s %d%s" % [Copy.person(str(member.get("name", ""))), Copy.skill("fight"), int(member.get("fight", 0)), away]
 		var row := _button(text, _toggle_party.bind(str(member.get("id", ""))))
 		row.custom_minimum_size.y = 44
 		if locked:
@@ -11423,7 +11445,7 @@ func _alert_chips(urgent: PackedStringArray, news: int) -> void:
 		chip.tooltip_text = Copy.gloss(line)
 		flow.add_child(chip)
 	if news > 0:
-		var caption := Copy.t("Morning news (%d) ▾") % news if news_open else Copy.t("Morning news (%d) ▸") % news
+		var caption := Copy.t("Morning news (%d) −") % news if news_open else Copy.t("Morning news (%d) +") % news
 		flow.add_child(_chip(caption, false, _toggle_news))
 	if flow.get_child_count() > 0:
 		card_body.add_child(flow)
@@ -11488,10 +11510,11 @@ func _chip(text: String, alert: bool, cb: Callable) -> Button:
 	var stop := full.find(". ")
 	if stop > 0:
 		short = full.substr(0, stop + 1)
-	if short.length() > 46:
-		short = short.substr(0, 45).strip_edges() + "…"
+	# 46 cut "if the harvest fails" to "harve…"; the tooltip that held the rest does not show on a touch screen.
+	if short.length() > 66:
+		short = short.substr(0, 65).strip_edges() + "…"
 	var chip := Button.new()
-	chip.text = ("⚠ " + short) if alert else short
+	chip.text = ("! " + short) if alert else short
 	chip.tooltip_text = full
 	chip.focus_mode = Control.FOCUS_NONE
 	chip.custom_minimum_size = Vector2(0, 26)
@@ -12982,6 +13005,7 @@ func _open_card(heading: String, with_close: bool = true, tag: String = "") -> v
 		_sync_room_sound()
 	on_paper = true
 	card_roomy = false
+	card_widened = false
 	_wipe(card_body)
 	card_body.add_theme_constant_override("separation", 6)
 	## Same full-screen veil on the yard and on the map. It stays above the map sheet and the unit sprites.
@@ -16779,7 +16803,9 @@ func _fill_menu_root() -> void:
 	menu_root.add_child(_menu_choice("Settings", _open_settings.bind(false), false))
 	menu_root.add_child(_menu_choice(Achievements.ui("menu"), _open_achievements, false))
 	menu_root.add_child(_menu_choice("Credits", _open_credits, false))
-	menu_root.add_child(_menu_choice("Quit", _quit_game, false))
+	# A browser tab has nothing to quit to.
+	if not OS.has_feature("web"):
+		menu_root.add_child(_menu_choice("Quit", _quit_game, false))
 	if BuildInfo.show_log_chrome(OS.is_debug_build(), OS.has_feature("playtest")):
 		menu_root.add_child(_log_row(false))
 	var push := Control.new()
@@ -16805,7 +16831,8 @@ func _fill_menu_root() -> void:
 func _menu_choice(caption: String, cb: Callable, primary: bool) -> Button:
 	var button := _button(caption, cb, "confirm" if primary else "click")
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.custom_minimum_size = Vector2(280, 52)
+	# At 720p the nine rows plus the notice plate are taller than the screen; the version line fell off the bottom.
+	button.custom_minimum_size = Vector2(280, 52 if size.y >= 780.0 else 44)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if primary:
 		_style_primary(button)
@@ -17449,6 +17476,9 @@ func _on_game_note(what: String, data: Dictionary) -> void:
 
 ## First launch asks about the log; after a launch that never reached session_end, offers the log folder once.
 func _playtest_prompts() -> void:
+	# The log is a file on the player's disk; a browser build has no folder to open or send, so it never asks.
+	if OS.has_feature("web"):
+		return
 	if Settings.log_consent == "":
 		_show_consent()
 	elif PlaytestLog.crashed and Settings.log_consent == "yes":
