@@ -62,7 +62,7 @@ const SCENES := [
 		"speaker_en": "Inez Calder  ·  Station Envoy",
 		"speaker_ru": "Инес Кальдер  ·  Голос общины",
 		"body_en": "You were the senior night shift engineer on this spur. Now ten cold, exhausted survivors sit around our single roaring generator waiting for your call: mechanic Mara Quill, veteran Jonah Peck, medic Ruth Adel, wire tech Nora Kim, myself, and five Coney neighbors pulled from the stairs.\n\nSeconds before the welding torch sealed the last gap in the steel doors, there was room to drag one final heavy load out of the smoke. What did you order the crew to save?",
-		"body_ru": "До катастрофы вы были старшим сменным инженером этого участка. Теперь десять продрогших людей сидят у единственного гудящего генератора и ждут вашего слова: механик Мара Куилл, ветеран Джона Пек, фельдшер Рут Адель, связистка Нора Ким, я и пятеро соседей с лестницы Кони.\n\nЗа секунду до того, как горелка наглухо заварила последнюю щель гермоворот, из дыма можно было втащить внутрь только один тяжёлый груз. Что вы приказали спасти?",
+		"body_ru": "До катастрофы ночная смена этого участка была на тебе. Теперь десять продрогших людей сидят у единственного гудящего генератора и ждут твоего слова: механик Мара Куилл, ветеран Джона Пек, фельдшер Рут Адель, связистка Нора Ким, я и пятеро соседей с лестницы Кони.\n\nЗа секунду до того, как горелка наглухо заварила последнюю щель гермоворот, из дыма можно было втащить внутрь только один тяжёлый груз. Что втащили по твоему приказу?",
 		"choices": [
 			{
 				"id": "haul_meds",

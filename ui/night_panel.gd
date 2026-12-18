@@ -181,7 +181,7 @@ func _rebuild() -> void:
 	var placed_party := false
 	for person in bench:
 		var pid := str(person.get("id", ""))
-		var name := str(person.get("name", pid))
+		var name := Copy.person(str(person.get("name", pid)))
 		var on := picked.has(pid)
 		if not on and not placed_party:
 			_add_party_rows(box, party_rows)
@@ -221,7 +221,7 @@ func _add_pack(box: VBoxContainer, game, current_site: String) -> void:
 func _add_party_rows(box: VBoxContainer, party_rows: Array) -> void:
 	for person in party_rows:
 		var pid := str(person.get("id", ""))
-		var name := str(person.get("name", pid))
+		var name := Copy.person(str(person.get("name", pid)))
 		var blocked := _row("%s — %s" % [name, Copy.t("run.party_block")], false, false)
 		blocked.disabled = true
 		blocked.tooltip_text = Copy.t("run.party_block")

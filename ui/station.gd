@@ -2546,36 +2546,8 @@ func _place_chrome() -> void:
 		hud.offset_bottom = hud_h
 	_fit_goal()
 	chrome_bottom = margin + tool_h + 4.0
-	if night_button != null:
-		## The People rail's round mark sits on the right edge, in the yard and on the map.
-		## Night runs used to share that corner with it. Keep the button above End turn, inset past the rail.
-		var rail := 0.0 if drawer_open else 68.0
-		## Network is the tall bottom row (tool_h). End turn is shorter, so a gap above End turn
-		## still left Night runs 2 px onto Network. Clear the whole row by 6 px.
-		var night_clear := 6.0
-		night_button.anchor_left = 1.0
-		night_button.anchor_right = 1.0
-		night_button.anchor_top = 1.0
-		night_button.anchor_bottom = 1.0
-		night_button.offset_right = -margin - rail
-		night_button.offset_left = -margin - rail - end_w
-		night_button.offset_bottom = -margin - tool_h - night_clear
-		night_button.offset_top = night_button.offset_bottom - 44.0
-		night_button.custom_minimum_size = Vector2(end_w, 44)
-		night_button.add_theme_font_size_override("font_size", 16)
-		night_button.text = Copy.t("run.panel_title")
-		night_button.tooltip_text = ""
-		if not drawer_open:
-			## Inside the collapsed People rail, above its round mark, so it never floats over the yard.
-			night_button.add_theme_font_size_override("font_size", 12)
-			# The full name does not fit 56 px in Russian: it broke into single syllables.
-			night_button.text = Copy.t("run.panel_short")
-			night_button.tooltip_text = Copy.t("run.panel_title")
-			night_button.custom_minimum_size = Vector2(56, 44)
-			night_button.offset_right = -2.0
-			night_button.offset_left = -58.0
-			night_button.offset_bottom = -chrome_bottom - 50.0
-			night_button.offset_top = night_button.offset_bottom - 44.0
+	_night_args = [margin, tool_h, end_w]
+	_place_night()
 	if end_button != null:
 		end_button.anchor_left = 1.0
 		end_button.anchor_right = 1.0
@@ -2686,8 +2658,8 @@ func _place_tool_row(margin: float, tool_w: float, tool_h: float, end_w: float) 
 	if not hub_on:
 		return
 	var space := right_edge - 8.0 - (tray_right + 8.0)
-	## From ten tools the row is busy enough: Station view keeps to its icon.
-	var full := space >= 150.0 and shown < 10
+	## From ten tools on a narrow row, Station view keeps to its icon.
+	var full := space >= 150.0 and (shown < 10 or space >= 240.0)
 	var view_w := minf(210.0, space) if full else hub_min
 	var view_left := clampf((size.x - view_w) * 0.5, tray_right + 8.0, maxf(tray_right + 8.0, right_edge - 8.0 - view_w))
 	hub_button.clip_text = true
@@ -2802,6 +2774,48 @@ func _place_ahead() -> void:
 	ahead.offset_top = maxf(80.0, ahead.offset_bottom - real_h)
 
 
+var _night_args: Array = []
+
+
+## Night runs: inside the collapsed People rail, or just left of the open panel. It used to sit on the open
+## panel, where a click meant for it (or for the list under it) changed the tunnel party.
+func _place_night() -> void:
+	if night_button == null or _night_args.is_empty():
+		return
+	var margin: float = _night_args[0]
+	var tool_h: float = _night_args[1]
+	var end_w: float = _night_args[2]
+	## The People rail's round mark sits on the right edge, in the yard and on the map.
+	## Night runs used to share that corner with it. Keep the button above End turn, inset past the rail.
+	var rail := minf(380.0, size.x * 0.42) + 8.0 - margin if drawer_open else 68.0
+	## Network is the tall bottom row (tool_h). End turn is shorter, so a gap above End turn
+	## still left Night runs 2 px onto Network. Clear the whole row by 6 px.
+	var night_clear := 6.0
+	night_button.anchor_left = 1.0
+	night_button.anchor_right = 1.0
+	night_button.anchor_top = 1.0
+	night_button.anchor_bottom = 1.0
+	night_button.offset_right = -margin - rail
+	night_button.offset_left = -margin - rail - end_w
+	night_button.offset_bottom = -margin - tool_h - night_clear
+	night_button.offset_top = night_button.offset_bottom - 44.0
+	night_button.custom_minimum_size = Vector2(end_w, 44)
+	night_button.add_theme_font_size_override("font_size", 16)
+	night_button.text = Copy.t("run.panel_title")
+	night_button.tooltip_text = ""
+	if not drawer_open:
+		## Inside the collapsed People rail, above its round mark, so it never floats over the yard.
+		night_button.add_theme_font_size_override("font_size", 12)
+		# The full name does not fit 56 px in Russian: it broke into single syllables.
+		night_button.text = Copy.t("run.panel_short")
+		night_button.tooltip_text = Copy.t("run.panel_title")
+		night_button.custom_minimum_size = Vector2(56, 44)
+		night_button.offset_right = -2.0
+		night_button.offset_left = -58.0
+		night_button.offset_bottom = -chrome_bottom - 50.0
+		night_button.offset_top = night_button.offset_bottom - 44.0
+
+
 func _place_drawer() -> void:
 	if side == null:
 		return
@@ -2828,6 +2842,7 @@ func _place_drawer() -> void:
 	else:
 		drawer_tween = create_tween()
 		drawer_tween.tween_property(side, "offset_left", goal, 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_place_night()
 	side.offset_right = size.x
 	side.offset_top = top
 	side.offset_bottom = size.y - chrome_bottom

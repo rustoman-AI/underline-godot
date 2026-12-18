@@ -27,3 +27,5 @@ Contrast is figure against the wall behind it, in game at 1280x720, measured the
 ## For a next round
 
 Infirmary: a grey or dirty sheet, pushed to one side, with the cross low on it. Hydroponics t1: lamps on the top rail only, not strips between the shelves. Listening post: one large object each, placed at the side of the room.
+
+Installed 2026-12-18: the nine clear and weak picks. infirmary t1 and hydroponics t1 keep their v3 plates. Station view: rooms_v4_final.png.
