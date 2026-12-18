@@ -1,6 +1,6 @@
 # Unvoiced player-facing text: inventory and credit proposal (2026-12-18)
 
-**Nothing here has been spent.** Waiting for your confirmation.
+**Recorded 2026-12-18:** tiers A, B and C (29 cards, EN and RU, including "Chalk Map on the Cable Drum" and "A Voice on the Dead Wire", which the tier table below missed) and the RU trailer. Tier D waits for your OK on the new scene 3 text. 7,213 credits left after this (3,000 reserve).
 
 Credits left: **19,659** (reserve 3,000, so **16,659** can be spent before Dec 22).
 

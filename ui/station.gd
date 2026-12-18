@@ -484,6 +484,13 @@ var radio_live_week := -1
 var sentence_re := RegEx.create_from_string("[^.!?\u2026]+[.!?\u2026]+[\"'\u00bb\u201d]?")
 
 
+## The web shell keeps its title art over the canvas until a real frame is on it (tools/web_slim.py).
+func _web_drawn() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	JavaScriptBridge.eval("window.ulReady && window.ulReady()")
+
+
 func _ready() -> void:
 	Copy.boot()
 	Settings.load_file()
@@ -562,6 +569,8 @@ func _ready() -> void:
 			_focus_lang_pick()
 		elif not Settings.intro_seen:
 			_play_intro()
+		if OS.has_feature("web"):
+			_web_drawn()
 	if _want_checks():
 		await _check_shots()
 	elif _want_wall():
@@ -2643,6 +2652,12 @@ func _place_chrome() -> void:
 func _place_tool_row(margin: float, tool_w: float, tool_h: float, end_w: float) -> void:
 	if tray == null:
 		return
+	## Tools appear between layouts (Pending, Journal, Observer). Without a new pass they sat on Station view.
+	_row_args = [margin, tool_w, tool_h, end_w]
+	for child in tray.get_children():
+		if child is Control and not child.has_meta("row_watched"):
+			child.set_meta("row_watched", true)
+			(child as Control).visibility_changed.connect(_queue_tool_row)
 	var shown := 0
 	for child in tray.get_children():
 		if child is Control and (child as Control).visible:
@@ -2671,7 +2686,8 @@ func _place_tool_row(margin: float, tool_w: float, tool_h: float, end_w: float) 
 	if not hub_on:
 		return
 	var space := right_edge - 8.0 - (tray_right + 8.0)
-	var full := space >= 150.0
+	## From ten tools the row is busy enough: Station view keeps to its icon.
+	var full := space >= 150.0 and shown < 10
 	var view_w := minf(210.0, space) if full else hub_min
 	var view_left := clampf((size.x - view_w) * 0.5, tray_right + 8.0, maxf(tray_right + 8.0, right_edge - 8.0 - view_w))
 	hub_button.clip_text = true
@@ -2687,6 +2703,22 @@ func _place_tool_row(margin: float, tool_w: float, tool_h: float, end_w: float) 
 	hub_button.offset_top = size.y - margin - tool_h
 	hub_button.offset_right = view_left + view_w
 	hub_button.offset_bottom = size.y - margin
+
+
+var _row_args: Array = []
+var _row_queued := false
+
+
+func _queue_tool_row() -> void:
+	if _row_queued or _row_args.is_empty():
+		return
+	_row_queued = true
+	_redo_tool_row.call_deferred()
+
+
+func _redo_tool_row() -> void:
+	_row_queued = false
+	_place_tool_row(_row_args[0], _row_args[1], _row_args[2], _row_args[3])
 
 
 func _sync_narrative_tools() -> void:
@@ -7925,6 +7957,9 @@ func _toast(text: String, hold: float = 1.8) -> void:
 	var on_map := showing_network
 	if not on_map:
 		toast_y = _yard_toast_y(toast_y)
+	## With a card up the yard row is the card's title. The dimmed top bar is free.
+	if dim != null and dim.visible:
+		toast_y = 6.0
 	var origin := Vector2(16.0 + icon_w, toast_y)
 	## R10 / YA1: yard toasts were bare outlined ink over the skyline. Plate every toast.
 	## Map keeps the paper slip; yard uses the dark tip plate so it reads on the skyline.
@@ -10465,7 +10500,9 @@ func _paint_dawn() -> void:
 	if check_flash:
 		var rolled := _check_result_line()
 		if rolled != "":
-			_body(rolled)
+			## Unlabelled, the last roll read as the end of this card's own story.
+			_choice_divider()
+			_body(Copy.t("Last check: %s") % rolled)
 			check_flash = false
 	StoryFlowUI.append_ledger_strip(self, false)
 	var urgent: PackedStringArray = []
@@ -10532,7 +10569,9 @@ func _paint_dawn() -> void:
 		checkpick_open = ""
 	if after_n > 0:
 		_body(Copy.t("%s waiting after this one.") % Words.count(after_n, "other", "others"))
-	var later := _button("Not now", _close_card)
+	if event_mode == "all":
+		_body(Copy.t("The week ends once this is answered."))
+	var later := _button("Back to the station" if event_mode == "all" else "Not now", _close_card)
 	_style_choice(later)
 	later.custom_minimum_size.y = 40
 	later.add_theme_font_size_override("font_size", 17)
@@ -11181,14 +11220,11 @@ func _show_audience() -> void:
 	var help: Dictionary = game.help_effects()
 	var offer := _leader_text(game.help_line(fid, "offer"))
 	var help_why := ""
+	## The terms are listed above and the help cost sits under its button: saying both twice made the card
+	## taller than a 720p screen.
 	if not help.is_empty() and offer != "":
-		_heading(Copy.t("Help"))
-		var cost := _label("· %s: %s. %s" % [Copy.t("Cost"), Copy.stock(int(help.amount), str(help.resource)), Copy.t("Regard %s") % _signed(int(help.standing))], 15)
-		cost.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		cost.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card_body.add_child(cost)
 		help_why = game.help_reason()
-	var take := _audience_buttons("Take the deal", _answer_audience.bind(true), "Refuse", _deal_words(game.audience_effects()), Copy.t("No change now"))
+	var take := _audience_buttons("Take the deal", _answer_audience.bind(true), "Refuse", "", Copy.t("No change now"))
 	if why != "":
 		take.disabled = true
 		take.tooltip_text = why
@@ -11660,7 +11696,7 @@ func _relabel_intents() -> void:
 		if chips.size() != live.size():
 			var at := child.get_index()
 			card_body.remove_child(child)
-			child.free()
+			child.queue_free()
 			_intent_row(_morning_lines())
 			var added := card_body.get_child(card_body.get_child_count() - 1)
 			if added.has_meta("intent_row"):
@@ -19375,10 +19411,7 @@ class Yard extends Control:
 			draw_rect(rect, Color(0, 0, 0, shade))
 			_draw_rough(rect, level * 6 + cell, 1.0)
 		elif kind == "dug":
-			if cell_dug != null:
-				_blit_room(cell_dug, rect)
-			else:
-				_paint_rock(rect, level * 6 + cell)
+			_draw_hollow(rect, level * 6 + cell)
 			_draw_dug_props(rect, level * 6 + cell, str(spot.get("pile", "")) != "")
 			StoryFlowUI.draw_origin_yard_overlay(self, spot, rect, kind, level, cell)
 		else:
@@ -19898,6 +19931,19 @@ class Yard extends Control:
 		ghosts[key] = tex
 		return tex
 
+	## A dug bay with nothing built: the same rock as the tunnel around it, cut back into a recess with a floor,
+	## so it still reads apart from the uncut cells.
+	func _draw_hollow(rect: Rect2, seed_cell: int) -> void:
+		if cell_rock == null:
+			_paint_rock(rect, seed_cell)
+			return
+		_blit_fill(cell_rock, rect, true)
+		var lip := rect.size.y * 0.09
+		var inner := Rect2(rect.position + Vector2(lip, lip), rect.size - Vector2(lip * 2.0, lip * 1.5))
+		draw_rect(inner, Color(0, 0, 0, 0.42))
+		draw_rect(Rect2(inner.position.x, inner.end.y - lip * 1.4, inner.size.x, lip * 1.4), Color(0.30, 0.23, 0.15, 0.55))
+		draw_rect(inner, Color(0.02, 0.015, 0.01, 0.9), false, maxf(2.0, rect.size.y * 0.02))
+
 	func _draw_site(rect: Rect2, level: int, cell: int) -> void:
 		var building := _job_is_build(level, cell)
 		var target: Texture2D = null
@@ -19905,8 +19951,7 @@ class Yard extends Control:
 		if building:
 			var type := str(station.game.build.type)
 			draw_rect(rect, Color(0.08, 0.07, 0.06))
-			if cell_dug != null:
-				_blit_room(cell_dug, rect)
+			_draw_hollow(rect, level * 6 + cell)
 			draw_rect(rect, Color(0, 0, 0, 0.5))
 			target = _ghost(type, art.get(type, null))
 			workers = station.game.build.get("workers", [])
@@ -19914,7 +19959,7 @@ class Yard extends Control:
 			_blit_fill(cell_rock, rect, true)
 			draw_rect(rect, Color(0, 0, 0, 0.2))
 			_draw_cracks(rect, level * 6 + cell, 5, Color(0.02, 0.015, 0.01, 0.85), maxf(1.5, rect.size.y * 0.01))
-			target = _ghost("#dug", cell_dug)
+			target = _ghost("#dug", cell_rock)
 			workers = station.game.dig.get("workers", [])
 		var reveal := _job_reveal(level, cell)
 		var floor := rect
@@ -20737,15 +20782,16 @@ class Yard extends Control:
 		var bx := float(ANIM_BODY_X.get(kind, 0.5))
 		_draw_shadow(Vector2(x, foot_y), body_h * 0.13, body_h * 0.02)
 		var dest := Rect2(x - size.x * ((1.0 - bx) if flip else bx), foot_y - WALK_FLOOR * k, size.x, size.y)
+		## A negative width mirrors the texture in place: the position stays the left edge. Moving it too put every
+		## flipped figure one cell to the right, on top of its neighbour.
 		if flip:
-			dest.position.x += dest.size.x
 			dest.size.x = -dest.size.x
 		var shade := 0.36 + fmod(_id_hash(id), 5.0) * 0.02
 		var tint := Color(clampf(shade * 1.75, 0.6, 0.78), clampf(shade * 1.5, 0.52, 0.66), clampf(shade * 1.2, 0.42, 0.54)).lerp(Color.WHITE, fig_tint_mix)
 		## Walking and standing are the idle kinds; every other animation is a job.
 		_draw_rim(tex, dest, kind != "walk" and kind != "stand")
 		draw_texture_rect(tex, dest, false, tint)
-		fig_hits.append({"id": id, "rect": Rect2(pan + dest.abs().position * zoom, dest.abs().size * zoom)})
+		fig_hits.append({"id": id, "rect": Rect2(pan + dest.position * zoom, dest.size.abs() * zoom)})
 
 	## Walks the platform from one end to the other and back, stopping for a while at each end. Position and frame
 	## come from the clock, so nothing is stored. Reduce motion stands him still on a neutral frame.
@@ -21562,7 +21608,6 @@ class Yard extends Control:
 			foot_y = 0.0
 		var dest := Rect2(cx - fitted.x * 0.5, foot_y - fitted.y, fitted.x, fitted.y)
 		if flip and not tipped:
-			dest.position.x += dest.size.x
 			dest.size.x = -dest.size.x
 		var shade := 0.36 + fmod(_id_hash(id), 5.0) * 0.02
 		var tint := Color(

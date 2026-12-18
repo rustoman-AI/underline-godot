@@ -40,7 +40,7 @@ static func launch_prologue(station) -> PrologueCinematic:
 	for ch in station.get_children():
 		if ch is PrologueCinematic:
 			station.remove_child(ch)
-			ch.free()
+			ch.queue_free()
 	station._close_card()
 	if station.ahead != null:
 		station.ahead.visible = false

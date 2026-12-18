@@ -89,7 +89,7 @@ func _game():
 func _rebuild() -> void:
 	for child in get_children():
 		remove_child(child)
-		child.free()
+		child.queue_free()
 	var game = _game()
 	if game == null:
 		return

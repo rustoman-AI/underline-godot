@@ -16,9 +16,9 @@ Not heard: no audio was listened to. "Audio" findings come from the browser's ow
 | Main menu: the version line fell off the bottom, the notice plate touched the edge | p0_02, r_07 | **fixed**: shorter buttons at 720 p, no Quit button on web |
 | Right-edge "Night runs" tab broke into one syllable per line in RU ("Ночны / е / выход / ы") | r_48 | **fixed**: short label "Night" / «Ночь» there, full name as the tooltip |
 | People panel header ("People: 10 · Working 10 · Free 0") half covered by the objective strip | r_48, o_34, o_53 | **fixed**: the panel starts below the strip |
-| Envoy card (Directorate) is taller than the screen, effects text appears above and under the buttons | c_18, c_19 | partly fixed by the wider card; the duplicated effects text is **open** (needs a layout change in the envoy card) |
+| Envoy card (Directorate) is taller than the screen, effects text appears above and under the buttons | c_18, c_19 | **fixed** (round 2): the effects are no longer repeated under the buttons and as a second Help block |
 | Dice-check option text cut at the bottom edge ("If they are spotted, people…") | c_48_b, c_60_b, c_89_b | covered by the wider card, **recheck** in the next build |
-| Observer panel is taller than the screen and sits over the resource bar | r_52, o_75 | **open**: fixed-size sheet, needs a design call |
+| Observer panel is taller than the screen and sits over the resource bar | r_52, o_75 | **fixed** (round 2): Close sits in the header, smaller portrait at 720p |
 | Map screen: "+ Council" and the top node label sit under the objective strip | c_37, o_61, r_51 | **open** |
 | After the Queens expedition a result line renders under the bottom bar | o_92 | **open** |
 | Prologue scene 3: choice cards' last line sits on the bottom edge | o_17 | **open** |
@@ -27,9 +27,9 @@ Not heard: no audio was listened to. "Audio" findings come from the browser's ow
 
 | Problem | Where | Status |
 |---|---|---|
-| "Seasoned in the Air filter." toast covers the card title | c_54_a, c_91_b, c_105 | **open** |
+| "Seasoned in the Air filter." toast covers the card title | c_54_a, c_91_b, c_105 | **fixed** (round 2): toasts move to the top bar while a card is open |
 | A faded caption line is drawn behind the bottom-bar buttons | c_53_a, c_62, c_90_a | **open** |
-| Bottom bar crowds from week 7: "Pending" over "Station view", labels over icons; at one moment Pending was unclickable | o_30, o_67..o_77, c_61 | **open** (bar reflow when new buttons appear) |
+| Bottom bar crowds from week 7: "Pending" over "Station view", labels over icons; at one moment Pending was unclickable | o_30, o_67..o_77, c_61 | **fixed** (round 2): the row is laid out again when a tool appears; Station view is an icon from ten tools |
 | Duplicate "Cable radio" toast and caption box, both over rooms | o_52, o_59 | **open** |
 | Tutorial bubbles cover room headers | c_10, c_15 | **open** |
 | "Long Odds" toast over the Laws panel's Close row | c_52_a | **open** |
@@ -71,16 +71,16 @@ Not heard: no audio was listened to. "Audio" findings come from the browser's ow
 
 | Finding | Status |
 |---|---|
-| About 25 to 38 s from page open to the first cinematic frame in headless software rendering (a real GPU is faster). No loading indicator while the 79 MB EN download runs | **open** |
+| About 25 to 38 s from page open to the first cinematic frame in headless software rendering (a real GPU is faster). No loading indicator while the 79 MB EN download runs | **fixed** (round 2): title art, progress bar, "Loading..." / «Загрузка...» until the first game frame |
 | RU switch fetches `ru_voice.pck` (23 MB) with nothing shown | **open**: the lazy-pack "Loading voice…" state exists for backstories only |
 
 ## 6. Console
 
-Godot printed `Object … was freed or unreferenced while a signal is being emitted` twice in each of runs o and r (around radio staffing / network). No page errors, no failed requests, nothing in run c. **Open**, not reproduced on demand.
+Godot printed `Object … was freed or unreferenced while a signal is being emitted` twice in each of runs o and r (around radio staffing / network). No page errors, no failed requests, nothing in run c. **Fixed** (round 2, not re-observed): panels rebuilt by their own buttons now queue their old children for freeing instead of freeing them at once.
 
 ## 7. Unclear moments (open, in rough order of cost to a new player)
 
-- "Not now" on a card does not dismiss it: End turn brings the same card back, up to five clicks in a row (c_46, c_50, o_72).
+- "Not now" re-showed the card on End turn. **Fixed** (round 2): a card opened by End turn says "The week ends once this is answered." and its button reads "Back to the station".
 - While one build runs, every other build option goes grey with no reason (r_24, o_30), although the card says both rooms rise "together".
 - A hint says "build Hydroponics" while Hydroponics exists. This is the "second one" advice, but it reads as stale (c_22, o_44, r_41).
 - "Open the Creed" does nothing at once, the Laws panel appears later on top of another card (c_43, o_80).
@@ -88,7 +88,7 @@ Godot printed `Object … was freed or unreferenced while a signal is being emit
 - "2 others waiting after this one." sits between two choice buttons (c_05).
 - Build list "+0 / wk" for rooms that produce nothing until staffed (c_13, o_21, r_14).
 - Top icons have no labels, tools appear one by one with no introduction (o_19).
-- Card "A chain across the tunnel" body ended with a sentence from another event (c_67): not reproduced from data, **needs a repro**.
+- Card "A chain across the tunnel" seemed to carry another event's sentence: it was the previous dice check's result, shown unlabelled. **Fixed** (round 2): it now sits under a divider as "Last check: …".
 - First deaths ("We lost one of ours today.") come with no cause (c_36).
 - Week counter stays on the old week while the chain of week cards appears (c_28, r_16).
 
@@ -101,8 +101,8 @@ Godot printed `Object … was freed or unreferenced while a signal is being emit
 ## Art (list only, for the next Antigravity brief; crops in `polish/art/`)
 
 1. The same dark-corridor card banner is reused on about ten different cards (Chalk Map, Story night, Tide at the grate, Water point, Meeting that never ended, Rust in the barrel, Empty seats): [crop](polish/art/repeated_card_banner_dark_corridor.png).
-2. Hydroponics shows three or four figures overlapping in one small room: [crop](polish/art/hydroponics_figures_overlap.png).
-3. Every unbuilt bay uses the same blue-grey brick "free compartment" art, with the pile caption over it: [crop](polish/art/free_compartment_tile_and_pile_label.png).
+2. Hydroponics figures overlapped. **Fixed in code** (round 2): every mirrored figure was drawn one width to the right of its spot.
+3. Dug, unbuilt bays drew the old blue-grey `cell_dug`. **Fixed** (round 2): they draw `cell_rock` (v3 take2) cut back into a recess. Uncut cells and the top row already drew `cell_rock`, darkened.
 4. Top row is large empty dark cells with a tiny pick icon: [crop](polish/art/empty_dark_cells_top_row.png).
 5. The "Station view" screen is static art with a dim band at the bottom.
 6. The relay card has no speaker portrait although Mara speaks.

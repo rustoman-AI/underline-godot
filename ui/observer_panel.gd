@@ -66,7 +66,7 @@ func _rebuild() -> void:
 	var stale: Array = get_children()
 	for child in stale:
 		remove_child(child)
-		child.free()
+		child.queue_free()
 	var game = host.game if host != null else null
 	if game == null:
 		return
@@ -91,6 +91,12 @@ func _rebuild() -> void:
 	var title := _lab(Copy.t("obs.title"), 22, true, PAPER_INK)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
+	## At 720p the tail scrolls and its Close is below the fold: a second way out stays in the head.
+	var cross := _btn("×", _close)
+	cross.tooltip_text = Copy.t("Close")
+	cross.focus_mode = Control.FOCUS_NONE
+	cross.custom_minimum_size = Vector2(40, 36)
+	head.add_child(cross)
 	_body.add_child(head)
 	var content_w := width - 20.0
 	var stacked := content_w < 536.0
@@ -99,7 +105,7 @@ func _rebuild() -> void:
 	_main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_main.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_body.add_child(_main)
-	var bust_scale := 0.75 if stacked or cap < 460.0 else 1.0
+	var bust_scale := 0.75 if stacked or cap < 700.0 else 1.0
 	_bust = _make_bust(game, bust_scale)
 	_main.add_child(_bust)
 	_scroll = ScrollContainer.new()

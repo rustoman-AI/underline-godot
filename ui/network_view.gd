@@ -4118,7 +4118,7 @@ func _fill_govpick() -> void:
 			drop.append(child)
 	for child in drop:
 		column.remove_child(child)
-		child.free()
+		child.queue_free()
 	var g: Dictionary = game.bal.governor
 	var place := str(game.station_text(_gov_sid, "community"))
 	var title := _gov_label(Copy.t("Who holds %s?") % place, 18, true)
@@ -4149,7 +4149,8 @@ func _fill_govpick() -> void:
 	column.add_child(_gov_notice)
 	column.move_child(_gov_notice, _gov_scroll.get_index())
 	for child in _gov_list.get_children():
-		child.free()
+		_gov_list.remove_child(child)
+		child.queue_free()
 	_gov_ids.clear()
 	var readable := WhoHoldsIt.goods_readable(game, _gov_sid)
 	for row in game.governor_candidates(_gov_sid):

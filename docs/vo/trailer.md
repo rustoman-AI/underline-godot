@@ -1,4 +1,4 @@
-# Trailer narration, Chroma gameplay video: APPROVED with edits (EN recorded; RU waits for your check)
+# Trailer narration, Chroma gameplay video: APPROVED with edits (EN and RU recorded)
 
 EN recorded: three voices, two takes each, in docs/trailer/vo/ (trailer_en_A_t1.mp3 ... trailer_en_C_t2.mp3). A is the primary. Edits you asked for are in; line 2 changed because the starting population is not always ten (see below).
 
@@ -36,17 +36,15 @@ Cost: about 450 characters a take, so under 1,500 for all three.
 
 The classic start has 25 residents. Only "From One Room" starts with ten. A trailer that can show either must not say ten, so line 2 is "A handful of you sealed yourselves in with one generator." It is true in both. If the footage is only From One Room, "Ten of you" works too.
 
-## RU translation, for your check (not recorded)
+## RU (approved and recorded 2026-12-18)
 
-RU keeps the same structure and the "ты" form of the narration. Voice: Nester Surovy (the RU counterpart of take A, Henry).
+Voice: Nester Surovy. Two takes: docs/trailer/vo/trailer_ru_t1.mp3 and trailer_ru_t2.mp3.
 
 | EN | RU |
 |---|---|
-| One night, the surface stopped answering. | Одной ночью поверхность перестала отвечать. |
-| A handful of you sealed yourselves in with one generator. | Горстка вас заперлась внизу с одним генератором. |
-| Dig out rooms. Feed people. Decide who sleeps on the floor. | Рой залы. Корми людей. Решай, кто спит на полу. |
-| Other stations will help you. Every favor has a price. | Другие станции помогут тебе. У каждой услуги есть цена. |
-| The line runs further than you think. Not all of it is friendly. | Линия тянется дальше, чем ты думаешь. И не вся она дружелюбна. |
+| One night, the surface stopped answering. | Однажды ночью поверхность перестала отвечать. |
+| A handful of you sealed yourselves in with one generator. | Горстка выживших заперлась внизу с одним генератором. |
+| Dig out rooms. Feed people. Decide who sleeps on the floor. | Копай новые комнаты. Корми людей. Решай, кто спит на полу. |
+| Other stations will help you. Every favor has a price. | Другие станции помогут. Но за каждую услугу придётся платить. |
+| The line runs further than you think. Not all of it is friendly. | Линия тянется дальше, чем ты думаешь. И не везде тебе рады. |
 | Hold one station. Somebody up there is still counting. | Удержи одну станцию. Там, наверху, кто-то всё ещё считает. |
-
-Say "record RU" or send edits.

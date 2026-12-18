@@ -216,6 +216,51 @@ def export(work, out):
             sys.exit("%s export failed" % pack_name)
 
 
+# The stock shell shows a thin bar on grey and then a black screen while the engine opens the first scene.
+# This overlay keeps the title art up until the game says it has drawn (window.ulReady, ui/station.gd).
+LOAD_ART = "assets/hubs/hub_coney_island.webp"
+LOAD_LOGO = "assets/ui/title_logo.png"
+LOAD_HTML = """<style>
+#ul-load { position: fixed; inset: 0; z-index: 10; background: #100c08 url(title_bg.jpg) center / cover no-repeat;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 9vh; }
+#ul-load img { width: min(56vw, 560px); margin-bottom: auto; margin-top: 12vh; }
+#ul-load .bar { width: min(52vw, 520px); height: 12px; border: 1px solid #b89a6a; background: rgba(10,8,5,0.8); }
+#ul-load .fill { width: 0; height: 100%; background: #e2a63a; transition: width 0.3s; }
+#ul-load .label { font: 20px 'Courier New', monospace; color: #f4efe4; margin-top: 12px; text-shadow: 0 0 6px #000, 0 0 3px #000; }
+</style>
+<div id="ul-load"><img src="title_logo.png" alt="Underline"><div class="bar"><div class="fill" id="ul-fill"></div></div><div class="label" id="ul-label">Loading...</div></div>
+<script>
+(function () {
+  if ((navigator.language || '').toLowerCase().indexOf('ru') === 0) { document.getElementById('ul-label').textContent = 'Загрузка...'; }
+  // Download is the first nine tenths of the bar; opening the game is the rest.
+  window.ulProgress = function (current, total) {
+    var fill = document.getElementById('ul-fill');
+    if (fill && total > 0) { fill.style.width = (90 * current / total).toFixed(1) + '%'; }
+  };
+  window.ulReady = function () { var el = document.getElementById('ul-load'); if (el) { el.remove(); } };
+}());
+</script>
+"""
+
+
+def loading_screen(work, out):
+    log("loading screen")
+    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", os.path.join(work, LOAD_ART), "-vf", "scale=1280:-2",
+                    "-q:v", "5", os.path.join(out, "title_bg.jpg")], check=True)
+    shutil.copyfile(os.path.join(REPO, LOAD_LOGO), os.path.join(out, "title_logo.png"))
+    path = os.path.join(out, "index.html")
+    html = open(path, encoding="utf-8").read()
+    for old, new in (
+            ('<canvas id="canvas">', LOAD_HTML + '<canvas id="canvas">'),
+            ("'onProgress': function (current, total) {", "'onProgress': function (current, total) {\n\t\t\t\twindow.ulProgress(current, total);"),
+            ("}).then(() => {\n\t\t\tsetStatusMode('hidden');", "}).then(() => {\n\t\t\twindow.ulProgress(95, 90);\n\t\t\tsetTimeout(window.ulReady, 60000);\n\t\t\tsetStatusMode('hidden');"),
+            ("function displayFailureNotice(err) {", "function displayFailureNotice(err) {\n\t\twindow.ulReady();")):
+        if html.count(old) != 1:
+            sys.exit("loading screen: the HTML shell changed, cannot find %r" % old)
+        html = html.replace(old, new)
+    open(path, "w", encoding="utf-8", newline="\n").write(html)
+
+
 def report(out):
     log("\n%-28s %10s %10s" % ("file", "MB", "gzip MB"))
     total = {"en": 0.0, "ru": 0.0}
@@ -247,6 +292,7 @@ def main():
         slim_voice(a.work, os.path.join(os.path.dirname(a.work), "voice_cache"))
         write_presets(a.work, [("Web RU voice", ru_voice_files(a.work)), ("Web backstory EN", backstory_files(a.work, "en")), ("Web backstory RU", backstory_files(a.work, "ru"))])
         export(a.work, a.out)
+        loading_screen(a.work, a.out)
     report(a.out)
 
 

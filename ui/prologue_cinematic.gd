@@ -506,7 +506,7 @@ func _show_scene(index: int, restart_vo: bool = true) -> void:
 	# Rebuild speaker portrait badges
 	for ch in _speaker_box.get_children():
 		_speaker_box.remove_child(ch)
-		ch.free()
+		ch.queue_free()
 	var st = _station()
 	for pkey in ["portrait_id", "second_portrait_id"]:
 		var pid := str(sc.get(pkey, ""))
@@ -525,7 +525,7 @@ func _show_scene(index: int, restart_vo: bool = true) -> void:
 	# Rebuild interactive action area
 	for ch in _action_box.get_children():
 		_action_box.remove_child(ch)
-		ch.free()
+		ch.queue_free()
 
 	if sc.has("choices"):
 		_build_choice_cards(sc.get("choices", []), ru)
