@@ -38,6 +38,12 @@ func _run() -> void:
 				for _i in 3:
 					await process_frame
 				_check(st, "%s %dx%d%s" % [lang, size.x, size.y, " map" if on_map else ""], size)
+				if not on_map:
+					## The room grid ends before the collapsed People rail.
+					st.yard.fit()
+					var right: float = st.yard.pan.x + st.yard._station_rect().end.x * st.yard.zoom
+					if right > size.x - 60.0 + 0.5:
+						_fail("%s %dx%d: the grid runs under the People rail, ends at %.0f" % [lang, size.x, size.y, right])
 	st.free()
 	if failed == 0:
 		print("TOOL ROW CHECK OK")

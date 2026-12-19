@@ -2830,7 +2830,7 @@ func _place_drawer() -> void:
 		people_expand.visible = drawer_open
 	if people_tab != null:
 		people_tab.visible = not drawer_open
-	var w := 60.0
+	var w := Yard.RAIL_W
 	if drawer_open:
 		w = minf(380.0, size.x * 0.42)
 	var goal := size.x - w
@@ -18556,6 +18556,7 @@ class Yard extends Control:
 	## Share of the view height the camera may show as sky above the station.
 	const SKY_SHARE := 0.2
 	const OPEN_WIDTH := 0.96
+	const RAIL_W := 60.0
 	const PLATFORM_RAIL := 0.96
 	const SKYLINE_FRAC := 0.164
 	const SOIL_LIP := 0.032
@@ -19211,7 +19212,9 @@ class Yard extends Control:
 		var bottom := 96.0
 		if station != null:
 			bottom = station.chrome_bottom
-		return Rect2(0, top, size.x, maxf(48.0, size.y - top - bottom))
+		## The grid ends before the collapsed People rail. An opened panel lies over it, without a re-fit.
+		var rail := RAIL_W if station != null and station.side != null and station.side.visible else 0.0
+		return Rect2(0, top, size.x - rail, maxf(48.0, size.y - top - bottom))
 
 	func _geo() -> Dictionary:
 		var aspect := art_aspect if art_aspect > 0.4 else 1.9
@@ -19559,7 +19562,7 @@ class Yard extends Control:
 					var src_size := cut.size / scale
 					if mirror:
 						src_pos.x = (dest.end.x - cut.end.x) / scale
-						draw_texture_rect_region(texture, Rect2(cut.end.x, cut.position.y, -cut.size.x, cut.size.y), Rect2(src_pos, src_size))
+						draw_texture_rect_region(texture, Rect2(cut.position, Vector2(-cut.size.x, cut.size.y)), Rect2(src_pos, src_size))
 					else:
 						draw_texture_rect_region(texture, cut, Rect2(src_pos, src_size))
 				x += tile.x
@@ -19946,18 +19949,18 @@ class Yard extends Control:
 		ghosts[key] = tex
 		return tex
 
-	## A dug bay with nothing built: the same rock as the tunnel around it, cut back into a recess with a floor,
+	## A dug bay with nothing built: the same rock as the tunnel around it, shaded as a shallow recess,
 	## so it still reads apart from the uncut cells.
 	func _draw_hollow(rect: Rect2, seed_cell: int) -> void:
 		if cell_rock == null:
 			_paint_rock(rect, seed_cell)
 			return
 		_blit_fill(cell_rock, rect, true)
-		var lip := rect.size.y * 0.09
-		var inner := Rect2(rect.position + Vector2(lip, lip), rect.size - Vector2(lip * 2.0, lip * 1.5))
-		draw_rect(inner, Color(0, 0, 0, 0.42))
-		draw_rect(Rect2(inner.position.x, inner.end.y - lip * 1.4, inner.size.x, lip * 1.4), Color(0.30, 0.23, 0.15, 0.55))
-		draw_rect(inner, Color(0.02, 0.015, 0.01, 0.9), false, maxf(2.0, rect.size.y * 0.02))
+		## Soft inner shadow only: a few nested frames, darkest at the edge. No light band.
+		var step := rect.size.y * 0.035
+		draw_rect(rect, Color(0, 0, 0, 0.18))
+		for i in 4:
+			draw_rect(rect.grow(-step * (float(i) + 0.5)), Color(0, 0, 0, 0.34 - 0.08 * float(i)), false, step)
 
 	func _draw_site(rect: Rect2, level: int, cell: int) -> void:
 		var building := _job_is_build(level, cell)

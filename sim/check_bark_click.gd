@@ -70,6 +70,10 @@ func _run() -> void:
 	st._bark(id)
 	if Voice.now_id != "":
 		bad.append("spoke again inside the cooldown")
+	## Let the voice and UI players go before quitting, or their streams are reported as leaked at exit.
+	Voice.stop()
+	st.free()
+	await create_timer(0.5).timeout
 	if bad.is_empty():
 		print("BARK CLICK CHECK OK")
 		quit(0)
