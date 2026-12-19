@@ -18558,8 +18558,9 @@ class Yard extends Control:
 	const OPEN_WIDTH := 0.96
 	const RAIL_W := 60.0
 	const PLATFORM_RAIL := 0.96
-	const SKYLINE_FRAC := 0.164
-	const SOIL_LIP := 0.032
+	## Rows of the painting that are sky and buildings, down to the street.
+	const SKYLINE_FRAC := 0.245
+	const SKY_DARK := Color(0.278, 0.247, 0.200)
 	const ROCK_LIP := 0.0
 	var art := {}
 	var tier_cache := {}
@@ -19370,30 +19371,27 @@ class Yard extends Control:
 		var lower_h := dest.size.y * src_h / tex.y
 		var lower_y := dest.position.y + dest.size.y * src_y / tex.y
 		draw_texture_rect_region(backdrop_tex, Rect2(dest.position.x, lower_y, dest.size.x, lower_h), Rect2(0, src_y, tex.x, src_h))
-		var soil_src := tex.y * SOIL_LIP
-		var soil_h := dest.size.y * SOIL_LIP
-		var soil_y := lower_y - soil_h
-		draw_texture_rect_region(
-			backdrop_tex,
-			Rect2(dest.position.x, soil_y, dest.size.x, soil_h),
-			Rect2(0, tex.y * SKYLINE_FRAC, tex.x, soil_src))
-		var screen_h := size.y
-		if station != null and station.size.y > 8.0:
-			screen_h = station.size.y
-		var band_h := minf(0.22 * screen_h / maxf(zoom, 0.001), maxf(soil_y - (72.0 - pan.y) / maxf(zoom, 0.001), 8.0))
-		var band := Rect2(dest.position.x, soil_y - band_h, dest.size.x, band_h)
-		var sky_w := tex.x
-		var sky_h := tex.y * SKYLINE_FRAC
-		var cover := maxf(band.size.x / sky_w, band.size.y / sky_h)
-		var vis_w := band.size.x / cover
-		var vis_h := band.size.y / cover
-		var sky_src := Rect2((sky_w - vis_w) * 0.5, sky_h - vis_h, vis_w, vis_h)
+		## Above the station: one cut of the painting's skyline, at the same scale as the rock below, ending at
+		## street level right on the station ceiling. It was two cuts at two scales, so building bases repeated.
 		var sky_top := (72.0 - pan.y) / maxf(zoom, 0.001)
 		if station != null and station.hud != null and station.hud.size.y > 8.0:
 			sky_top = (station.hud.size.y - pan.y) / maxf(zoom, 0.001)
-		if band.position.y > sky_top:
-			draw_rect(Rect2(dest.position.x, sky_top, dest.size.x, band.position.y - sky_top), Color(0.11, 0.13, 0.16))
-		draw_texture_rect_region(backdrop_tex, band, sky_src)
+		var room := lower_y - sky_top
+		if room <= 0.0:
+			return
+		var per_px := dest.size.y / tex.y
+		var rows := minf(room / per_px, tex.y * SKYLINE_FRAC)
+		var shown := rows * per_px
+		draw_texture_rect_region(backdrop_tex, Rect2(dest.position.x, lower_y - shown, dest.size.x, shown),
+			Rect2(0, tex.y * SKYLINE_FRAC - rows, tex.x, rows))
+		## A screen taller than the painting: its dark sky carries on, faded in so there is no edge.
+		if shown < room - 0.5:
+			var top := lower_y - shown
+			draw_rect(Rect2(dest.position.x, sky_top, dest.size.x, top - sky_top), SKY_DARK)
+			var fade := minf(28.0 * per_px, shown)
+			draw_polygon(PackedVector2Array([Vector2(dest.position.x, top), Vector2(dest.end.x, top),
+				Vector2(dest.end.x, top + fade), Vector2(dest.position.x, top + fade)]),
+				PackedColorArray([SKY_DARK, SKY_DARK, Color(SKY_DARK, 0.0), Color(SKY_DARK, 0.0)]))
 
 	func _draw_cell(rect: Rect2, level: int, cell: int) -> void:
 		var shift := 0.0
